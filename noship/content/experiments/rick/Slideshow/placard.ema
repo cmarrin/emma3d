@@ -1,0 +1,60 @@
+#Emma V0.3 utf8 lua
+
+/*
+######################################################################
+#
+#   Description:
+#   Simple Textured Placard
+#
+#   Author(s) : Rick Pasetto
+#
+######################################################################
+*/
+
+	// public interface
+field SFVec3f translation	0 0 0
+field SFRotation rotation	0 0 1 0
+field SFVec3f scale			1 1 1
+field SFString url	""
+field SFString name			""
+field SFBoolean visible     true TO MyShape.visible
+field SFFloat opacity		1.0		DO {
+	--print("self.opacity = ", self.opacity);
+	self.MAT.diffuse = { 1, 1, 1, self.opacity }
+}
+
+DEF MyShape Shape {
+	translation FROM self.translation
+	rotation FROM self.rotation
+	scale FROM self.scale
+	material DEF MAT Material {
+		ambient 1 1 1 1
+		emissive 1 1 1 1
+		depthWrite false
+		sceneBlend "ALPHA_BLEND"
+		texture Texture {
+			surface ImageSurface {
+				url FROM self.url DO { 
+					--print("URL set to: ", self.url); 
+				}
+			}
+		}
+	}
+	geometry Mesh {
+		vertexDefinition [
+			"VEC3F", "POSITION",
+			"VEC3F", "NORMAL",
+			"VEC2F", "TEXTURE_COORDINATES"
+		]
+		vertex [ 
+			-1, -1, 0,		0, 0, 1,		0.0, 1.0,
+			  1, -1, 0,		0, 0, 1,		1.0, 1.0,
+			  1,   1, 0,		0, 0, 1,		1.0, 0.0,
+			-1,   1, 0,		0, 0, 1,		0.0, 0.0,
+		]
+		index [
+			0, 1, 2,
+			0, 2, 3,
+		]
+	}
+}

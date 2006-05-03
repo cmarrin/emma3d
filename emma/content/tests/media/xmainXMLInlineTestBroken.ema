@@ -1,0 +1,72 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Test of XMLInline
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+*/
+
+function initialize() {
+	print();
+	print();
+	print();
+	print("Test of XMLInline");
+	print();
+	print("You should see the following in the console:");
+	print("     loadStatus=REQUESTED");
+	print("     loadStatus=LOADED");
+	print();
+	print("     XMLInlineTest.xml loaded, XML tree is:");
+	print("         ... an XML hierarchy of elements ...");
+	print();
+	print("    Finished printing XML tree.")
+	print();
+	print();
+	
+	-- set the url here so the loading messages come out after the intro message
+	self.X.url = "http://emma3d.org/nonesuch/XMLInlineTest.xml"
+}
+
+PROTO XMLInline "protos@XMLInline.ema"
+
+DEF X XMLInline {
+	loadStatus DO { print("    loadStatus=", X.loadStatus) }
+	loadTime DO {
+		print()
+		print("    XMLInlineTest.xml loaded, XML tree is:")
+		self:getTop():printElement(X.element, "")
+		print()
+		print("    Finished printing XML tree.")
+	}
+}
+
+function printElement(element, indent) {
+	print("        ", indent, "Element name=", element.tag)
+	if element.attr ~= nil then
+		print("        ", indent, "attribute:")
+		for p in pairs(element.attr) do
+			if (type(p) == "string") then
+				print("            ", indent, p, "=", element.attr[p])
+			else
+				-- ignore numerical entries which describe the ordering of attributes
+				-- print("            ", indent, p, "=", element.attr[p])
+			end
+		end
+		
+		local i = 1
+		while element[i] ~= nil do
+			if type(element[i]) == "string" then
+				print("        ", indent, "'", element[i], "'")
+			elseif type(element[i]) == "table" then
+				self:printElement(element[i], indent.."    ")
+			end
+			
+			i = i + 1
+		end
+	end
+}

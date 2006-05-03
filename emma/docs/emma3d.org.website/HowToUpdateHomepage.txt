@@ -1,0 +1,13 @@
+1) Edit document elements here in the tree,
+    e.g. footer.logos.html
+
+2) use winSCP to copy over the master homepage template from the website:
+    e.g. marrin.com:/home/emma3d/public_html/templates/c7_doopal/index.php
+	[ this is the Emma33d.org homepage, using the c7_doopal mambo style template ]
+
+3) save the previous version of the homepage template on the host
+
+4) integrate the new document element into this homepage template
+    on your local copy
+
+5) use winSCP to push your merged template back over to the original location

@@ -1,0 +1,87 @@
+#Emma V0.3 utf8 lua
+
+/*
+-- ######################################################################
+-- #
+-- #   Description:   Test Viewer
+-- #
+-- #   Author(s) : Rick Pasetto	
+-- #
+-- ######################################################################
+*/
+
+field SFFloat stepSize 800
+
+function initialize() {
+	print("----");
+	print("MyViewer initialize: root.environment=", root.environment);
+	self:initViewpoint();
+}
+	
+function initViewpoint() {
+	print("initViewpoint Viewpoint: ", root.environment.viewpoint );
+	print("initViewpoint Viewpoint[0]: ", root.environment.viewpoint[0] );
+	print("initViewpoint root.environment.camera: ", root.environment.camera );
+	print("initViewpoint root.environment.setViewpoint: ",
+		  root.environment.camera.setViewpoint );
+	if ( root.environment.viewpoint.length > 0 ) then
+		root.environment.camera:setViewpoint(root.environment.viewpoint[0]);
+	end
+}
+
+function dumpCamera( label, camera ) {
+	print(camera);
+	print("Camera ", label .. ": " .. camera );
+	print("Camera position: ", camera:getPosition() );
+	print("Camera direction: ", camera:getDirection() );
+	print("Camera up vector: ", camera:getUp() );
+	print("Camera right vector: ", camera:getRight() );
+	print("Camera orientation: ", camera:getOrientation() );
+}	
+
+private field SFFloat rotateFactor  400 
+
+ButtonSensor {
+	buttonOfInterest [ "UP", "DOWN", "LEFT", "RIGHT", "SPACE", "RETURN" ]
+	pressTime DO {
+
+		print("root.environment = ", root.environment);
+		print("root.environment.camera = ", root.environment.camera);
+
+		print( "<<myviewer: ", string , " pressed >>");
+		self:dumpCamera("before", root.environment.camera);
+		
+		center = SFVec3f();
+		
+		if ( string == "SPACE" ) then
+			print("Viewpoint[0]:", root.environment.viewpoint[0] );
+			self:initViewpoint();
+		elseif ( string == "DOWN" or string == "UP" ) then
+			if ( string == "DOWN" ) then
+				s = stepSize;
+			else
+				s = -stepSize;
+			end
+			move = SFVec3f( 0, 0, s );
+			print("move: ", move);
+			root.environment.camera:moveRelative(move);
+		elseif (string == "LEFT" or string == "RIGHT") then
+			if ( string == "LEFT" ) then
+				s = stepSize;
+			else
+				s = -stepSize;
+			end
+			
+			local position = root.environment.camera:getPosition();	
+			local rot = SFRotation( 0, 1, 0, s / rotateFactor * Math.PI);
+			local rotMatrix = SFMatrix3D();
+			rotMatrix:setRotate(rot);
+			local newPosition = rotMatrix:multMatrixVec(position);
+			print("New position: ", newPosition);
+			root.environment.camera:setPosition( newPosition );
+			root.environment.camera:lookAt( center );
+		end
+		
+		self:dumpCamera("after", root.environment.camera);
+	}
+}

@@ -1,0 +1,72 @@
+July 26, 2005
+www-vrml@web3d.org
+x3d-public@web3d.org 
+ogre forums
+xcosmo@yahoogroups.com
+
+
+
+
+We are very excited to announce the open-source Emma3D project, a free
+multimedia presentation engine built on Lua and Ogre3D:
+http://emma3d.org/
+
+Emma3D is an effort to introduce the public at large to a new class of
+interactive media experience on the web, culminating years of experience
+building web3d systems by its principal team and utilizing existing advanced
+open-source components, such as the very fast and widely-adopted Lua
+scripting engine
+http://www.lua.org/uses.html
+and the highly-popular Ogre3D rendering engine
+http://www.ogre3d.org/
+with advanced features such as shadows, skeletal animation, shaders,
+particle systems and high dynamic range rendering with available OpenGL and
+Direct3D support.
+
+Emma is available under the LGPL and we are eagerly anticipating community
+involvement at large. You can find our roadmap at:
+http://emma3d.org/index.php?option=com_content&task=view&id=5&Itemid=6
+and answers to most questions at the Emma General FAQ:
+http://emma3d.org/index.php?option=com_content&task=view&id=10&Itemid=25
+and the Emma Content Development FAQ:
+http://emma3d.org/index.php?option=com_content&task=view&id=11&Itemid=25
+
+You can signup for our mailing list at:
+http://lists.sourceforge.net/lists/listinfo/emma3d-public
+
+Emma forums are at:
+http://www.emma3d.org/index2.php?option=com_forum
+
+Emma public content repository for you to find and share content:
+http://emma3d.org/index.php?option=com_remository&Itemid=32
+
+Emma at SourceForge:
+http://sourceforge.net/projects/emma3d
+
+You can also download a very early 0.2 version of Emma to experience it
+personally 
+http://emma3d.org/index.php?option=com_content&task=view&id=13&Itemid=36
+
+Emma will be introduced at Siggraph 2005 in Los Angeles.
+http://www.siggraph.org/s2005/
+
+If you are attending the conference this year, you can see
+the demos and learn more about Emma at the
+
+Open-Source Web3D Technologies/Emma3D BOF
+
+9:30 AM, Thursday, August 4th, 2005
+
+You can check the Siggraph BOF schedule on site for the location.
+
+We're looking forward to seeing you there and hearing from you on the Emma
+forums!
+
+Chris Marrin
+Rob Myers
+Murat Aktihanoglu
+
+emma3d@emma3d.org
+http://emma3d.org/
+
+

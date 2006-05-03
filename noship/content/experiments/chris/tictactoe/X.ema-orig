@@ -1,0 +1,105 @@
+#Emma V0.3 utf8 lua
+
+DEF dad_GROUND Transform {
+	children DEF GROUND Group {
+		children DEF dad_Wizard_Group Transform {
+			scale .5 .5 .5
+			children DEF Wizard_Group Group {
+				children DEF dad_Group2 Transform {
+					children DEF Group2 Group {
+						children DEF dad_Wizard_Group0 Transform {
+							children DEF Wizard_Group0 Group {
+								children [
+									DEF dad_Box1 Transform {
+										children DEF Box1 Shape {
+											appearance Appearance {
+												material DEF Red_mat Material {
+													ambientIntensity 0.200
+													shininess 0.200
+													transparency 0.300
+													diffuseColor 1 0 0
+												}
+											}
+											geometry PROTO "Box.ema" {
+												size= 3 .5 .5
+											}
+										}
+									}
+									DEF dad_Box2 Transform {
+										children DEF Box2 Shape {
+											appearance Appearance {
+												material USE Red_mat
+											}
+											geometry Box {
+												size .5 3 .5
+											}
+										}
+									}
+									DEF dad_Box3 Transform {
+										children DEF Box3 Shape {
+											appearance Appearance {
+												material USE Red_mat
+											}
+											geometry Box {
+												size .5 .5 3
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+DEF Wizard0 Timer {
+	cycleInterval 10.000 
+	loop true 
+	startTime -1.000
+}
+
+DEF Wizard0_rot0 Vector Interpolator {
+	type "SPHERICAL"
+	key [ 0 .25 .5 .75 1 ]
+	keyValue [
+		0 1 0 0
+		0 1 0 1.571
+		0 1 0 3.142
+		0 1 0 4.712
+		0 1 0 6.283
+	]
+}
+
+DEF Wizard Timer {
+	cycleInterval 10.000 
+	loop true 
+	startTime -1.000
+}
+
+DEF Wizard_rot0 Vector Interpolator {
+	type "SPHERICAL"
+	key [ 0 .25 .5 .75 1 ]
+	keyValue [
+		0 1 0 0
+		0 1 0 1.571
+		0 1 0 3.142
+		0 1 0 4.712
+		0 1 0 6.283
+	]
+}
+
+DEF vizx_init Timer {
+	cycleInterval 0.1 
+	loop true 
+}
+
+ROUTE vizx_init.cycleTime TO Wizard0.startTime
+ROUTE vizx_init.cycleTime TO Wizard.startTime
+ROUTE vizx_init.cycleTime TO vizx_init.'stopTime
+ROUTE Wizard0.fraction_changed TO Wizard0_rot0.set_fraction
+ROUTE Wizard0_rot0.value_changed TO dad_Wizard_Group0.set_rotation
+ROUTE Wizard.fraction_changed TO Wizard_rot0.set_fraction
+ROUTE Wizard_rot0.value_changed TO dad_Group2.set_rotation

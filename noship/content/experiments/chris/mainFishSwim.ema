@@ -1,0 +1,35 @@
+#Emma V0.1 utf8 lua
+
+/*######################################################################
+# Copyright (C) 2005		Chris Marrin	
+##########################################################################
+#
+#   Description:
+#   Swimming fish test
+#
+#   Author(s) : Chris Marrin
+#
+########################################################################*/
+
+function initialize() {
+	print();
+	print();
+	print("You should see a fish swimming on the screen with his");                             
+	print("eyes mysteriously following you around");                             
+	print();
+	print();
+}
+
+PROTO FishSwim "../../common/protos/FishSwim.ema"
+
+field SFEnvironment environment Environment {
+	viewpoint Viewpoint {
+		position 0 0 5
+	}
+	//background BackgroundColor {
+	//	color 0 0 .4
+	//	transparency 0.5 
+	//}
+}
+
+FishSwim { }

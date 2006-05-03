@@ -1,0 +1,67 @@
+<emma version="0.6">
+
+<meta name="description" content="A Walker proto that implements IWalkWOCollision"/>
+<meta name="author" content="Murat Aktihanoglu"/>
+
+
+<!--walker ai proto  holds all the logic for walking-->
+<proto class="WalkerAI" src="WalkerAI.xma"/>
+<WalkerAI id="Walker1"/>
+
+<!-- declare the interface -->
+<interface class="IWalkWOCollision" src="IWalkWOCollision.xma" />
+
+<!-- implementation indicator for the interface -->
+<implement class="IWalkWOCollision"/>
+
+<!-- implementation of the interface -->
+<script>
+	<![CDATA[
+		function getNextPosition()
+			print("Ninja:getNextPosition")
+			Walker1:getNextPosition(self)
+		end
+		
+		function negotiate()
+			print("Ninja:negotiate")
+		end
+	]]>
+</script>
+<!-- end of implementation of the interface -->
+
+<!--this holds the current target robot is trying to get to-->
+<field name="targetPoint" class="SFVec3f">-5 0 0</field>
+
+<!--this holds the current offset values to get to the target-->
+<field name="offsetX">0</field>
+<field name="offsetZ">0</field>
+
+<!--this holds the model's rotation offset, since these models are quite random-->
+<field name="offsetRotation">3.1415926535898</field>
+
+
+<Shape id="WALKER" translation="0 -2 0" rotation="0 1 0 0" scale="0.02 0.02 0.02">
+	<geometry>
+		<MeshInline	url="../assets/ninja.mesh" assetURLs="../assets/ninja.material">
+			<currentAnimations>
+				<MeshAnimation name="Walk"/>
+			</currentAnimations>
+			<timer>
+				<Timer loop="true"/>
+			</timer>
+		</MeshInline>
+	</geometry>
+</Shape>	
+
+<!-- this timer will be used to move the proto around randomly -->
+<Timer id="T" interval="30"	loop="true">
+	<fraction>
+		<do>
+			<![CDATA[
+				--local ai = require "WalkerAI"
+				--ai.makeNextMove(self)
+				Walker1.makeNextMove(self)
+			]]>
+		</do>
+	</fraction>
+</Timer>

@@ -1,0 +1,50 @@
+<emma version="0.6">
+
+<meta name="description" content="A Flocker proto that implements IFlocker"/>
+<meta name="author" content="Murat Aktihanoglu"/>
+
+<!-- declare the interface -->
+<interface class="IFlock" src="IFlock.xma" />
+
+<!-- implementation indicator for the interface -->
+<implement class="IFlock"/>
+
+<!-- implementation of the interface -->
+<field name="speed">
+	1.0
+</field>
+
+<script>
+	<![CDATA[
+		function flockTo(target)
+		
+		end
+	]]>
+</script>
+<!-- end of implementation of the interface -->
+
+<Shape id="Rotor" translation="0 -2 0" rotation="0 1 0 0" scale="0.05 0.05 0.05">
+	<geometry>
+		<MeshInline	url="../assets/robot.mesh">
+			<assetURLs>"../assets/Examples.program", "../assets/Example_Basic.cg", "../assets/robot.material"
+			</assetURLs>
+			<currentAnimations>
+				<MeshAnimation name="Walk"/>
+			</currentAnimations>
+			<timer>
+				<Timer loop="true"/>
+			</timer>
+		</MeshInline>
+	</geometry>
+</Shape>	
+
+<!-- this timer will be used to move the proto towards the target -->
+<Timer id="T" interval="30"	loop="true">
+	<fraction>
+		<do>
+			<![CDATA[
+				--self.Rotor.position = { T.fraction*Math.PI*2, 1, 0, 0 }
+			]]>
+		</do>
+	</fraction>
+</Timer>

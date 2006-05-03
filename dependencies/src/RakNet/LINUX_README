@@ -1,0 +1,32 @@
+This program is free software; you can redistribute it and/or
+modify it for free.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+======================
+Makefiles
+======================
+
+those new makefiles are based on the old ones by NathanH, i almost rewrote everything he done but i left some basic stuff, before compile, make sure to check the file makefile.defs, change the INCLUDE_DIR= to your include directory(generally /usr/local/include or /usr/include) and LIBS_DIR to your library directory( usually /usr/lib or /usr/local/lib ).
+
+1-To compile raknet just type "make" on the root directory
+2-To install it, log as root ( su ) and type "make install", after install it, check your /etc/ld.so.config(in debian) for the lib directories, if your LIBS_DIR directory isnt there, include it, and run ldconfig after the install process.
+3-To compile the linux samples go to the linux sample directories and run make
+4-To compile a program using raknet just use -I/usr/local/include(or your INCLUDE_DIR) and -lraknet for linking
+
+
+by romulo fernandes(abra185@gmail.com) feel
+free to distribute it or even modify it. 
+Theres no compilation for macOSX present cause i dont have a mac system, if you want to use those, use NathanH makefiles. Thanks.
+
+if you get errors related to speex do one of the following:
+1. just download the devel package for speex from your distributions package repository and install that 
+2. you could download speex from the speex homepage (google for it) and compile and install that
+3. if you don't plan to use the voice part of raknet you can disable it by removing in Makefile the voicestatic and voiceshared from that line:
+all: static shared voicestatic voiceshared
+
+the speex distributed with raknet in the zip archive is actually pretty useless for linux users, cause you would need to run configure to get some of the headers built, but configure seams to be broken because it has been on a windows filesystem, where all the flags like "executable" get removed.
+
+updated by Simon Schmeisser (mail_to_wrt@gmx.de)

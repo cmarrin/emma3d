@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!DOCTYPE CodeBlocks_workspace_file>
+<CodeBlocks_workspace_file>
+	<Workspace title="emma workspace">
+		<Project filename="runtime/fusion/fusion.cbp" active="1"/>
+		<Project filename="runtime/emma/emma.cbp"/>
+		<Project filename="runtime/nodecore/nodecore.cbp"/>
+		<Project filename="runtime/node2D/node2D.cbp"/>
+		<Project filename="runtime/node3D/node3D.cbp"/>
+		<Project filename="runtime/rendermanager/rendermanager.cbp"/>
+		<Project filename="runtime/ematranslator/ematranslator.cbp"/>
+		<Project filename="runtime/wxgui/wxgui.cbp"/>
+		<Project filename="runtime/aggrendermanager/aggrendermanager.cbp"/>
+		<Project filename="runtime/meshtranslator/meshtranslator.cbp"/>
+		<Project filename="apps/emmaApp/emmaApp.cbp"/>
+		<Project filename="apps/emmaMDI/EmmaMFCApp.cbp"/>
+		<Project filename="apps/qa/EmmaAutoLoader/EmmaAutoLoader.cbp"/>
+		<Project filename="apps/mozilla/emmaplugin.cbp"/>
+		<Project filename="apps/activex/emmaactivex.cbp"/>
+		<Project filename="apps/authoring/translators/VRML2mesh/scripts/VRML2mesh.cbp"/>
+		<Project filename="runtime/geometryutils/geometryutils.cbp"/>
+		<Project filename="runtime/manipulators/manipulators.cbp"/>
+		<Project filename="apps/standalone/standalone.cbp"/>
+		<Project filename="runtime/viewers/viewers.cbp"/>
+		<Project filename="apps/configManager/emmaConfigManager.cbp"/>
+		<Project filename="../dependencies/src/agg23/agg23.cbp"/>
+		<Project filename="../dependencies/src/curl-7.15.1/libcurl/libcurl.cbp"/>
+		<Project filename="../dependencies/src/Expat-1.95.8/Source/lib/expatw_static.cbp"/>
+		<Project filename="../dependencies/src/lua-5.1-alpha/liblua.cbp"/>
+		<Project filename="../dependencies/src/lua-5.1-alpha/lua.cbp"/>
+		<Project filename="../dependencies/src/lua-5.1-alpha/luac.cbp"/>
+		<Project filename="../dependencies/src/luaexpat-1.0.1/vc6/luaexpat_dll.cbp"/>
+		<Project filename="../dependencies/src/wxLua/wxLua.cbp"/>
+		<Project filename="../dependencies/src/zlib123/zlib.cbp"/>
+		<Project filename="../dependencies/src/SDL-1.2.9/VisualC/SDL/SDL.cbp"/>
+	</Workspace>
+</CodeBlocks_workspace_file>

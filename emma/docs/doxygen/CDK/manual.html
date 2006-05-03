@@ -1,0 +1,575 @@
+<HTML>
+	<HEAD>
+		<TITLE>Emma Manual</TITLE>
+	</HEAD>
+	<BODY>
+		<H2>Emma</H2>
+		<UL>
+			<LI>
+				<H2>Introduction:</H2>
+			<LI>
+				<H2>EMA&nbsp;format:</H2>
+				<UL>
+					<LI>
+						<!--StartFragment -->
+							<P>Emma's .ema file format provides an uncluttered declarative scene markup format, 
+								which describes a set of multimedia Objects (known as Nodes) and establishes 
+								the relationships between those Nodes. Each Node presents its interface as a 
+								set of Fields; these Fields are used to set and alter the properties which 
+								control the Node's behavior. This unifying Node/Field architecture gives Emma 
+								the flexibility for extension into a wide range of composable media, 
+								interactivity, and behavioral domains. The current set of predefined Nodes, 
+								Fields, and other useful Objects is documented in this guide (see <A href="file:///c:/svn/emma/mainline/emma/docs/doxygen/CDK/annotated.html">
+									Class List</A> above).</P>
+							<P>For example, the .ema markup below presents a 3D teapot on the screen.
+							</P>
+							<PRE>	#Emma V0.3 utf8 lua
+
+	Shape {
+		scale 0.05 0.05 0.05
+		material Material {
+			diffuse Color.red
+		}	
+		geometry MeshInline {
+			url "teapot.mesh"
+		}
+	}
+</PRE>
+							The first line is the .ema markup header, required to read this file format. 
+							This simple scene includes a <TT>Shape</TT> node; its <TT>scale</TT> field 
+							assigns small x,y, and z scale factors to reduce the size of the model it 
+							contains. A <TT>Material</TT> node is assigned to the <TT>Shape</TT>'s <TT>material</TT>
+							field, with its <TT>diffuse</TT> color component set to draw the model red. 
+							Finally, a <TT>MeshInline</TT> node is assigned to the <TT>Shape</TT>'s <TT>geometry</TT>
+							field. The <TT>MeshInline</TT> reads in the teapot model described by the mesh 
+							geometry contained in the binary file "teapot.mesh." This mesh file was 
+							exported from 3D Studio Max, a commercial modelling and animation application.
+							<P></P>
+							<P>The .ema file format provides a simple, human readable syntax for describing 
+								Emma's objects. However, .ema will be directly translatable into its companion 
+								XML syntax, .xma, and back again, to afford content production and generation 
+								efforts with the programmable power of XML. .xma translation is slated for 
+								development as part of Emma's content authoring framework.</P>
+							<P>For example, the .xma markup below presents the same 3D teapot on the screen.
+							</P>
+							<PRE></NODE></PRE>
+					</LI>
+				</UL>
+			<LI>
+				<H2>LUA&nbsp;format:</H2>
+			<LI>
+				<H2>Nodes:</H2>
+			<LI>
+				<H2>Fields and Events:</H2>
+			</LI>
+		</UL>
+		<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px"> <BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+				<P><!--StartFragment --> Fields Fields and Events Whenever you make an assignment 
+					to a Field that is contained in an Emma Node, it has the ability to generate an <EM>
+						event</EM>. An event is simply a Lua function that gets called whenever the 
+					Field value is set. These functions have access to the same global variables as 
+					any Lua function in Emma. Additionally, it has access to a <TT>self</TT> variable, 
+					which is the Node containing the field that fired, and to the <TT>TOP</TT> variable, 
+					which is set to the Prototype instance containing that Node.</P>
+				<P>&nbsp;</P>
+				<P>The Emma language supports routing syntax and function syntax for adding events 
+					to Fields. It looks like this:
+				</P>
+				<P>
+					field SFFloat myval DO { print("myval is set to ",self.myval) } TO 
+					OTHERNODE.otherval<BR>
+					<BR>
+					Timer { fraction DO { print("fraction is set to ",self.fraction) }</P>
+				<P>The first two lines set events on a Field being declared as a top-level 
+					interface in a Prototype. The last line adds an event to the Field of a Node 
+					instance. Note that you can have more than one event on a Field. The function 
+					associated with each is called in the order in which it appears in the markup.</P>
+				<P>&nbsp;</P>
+				<P>Emma routing allows a convenient shorthand for defining simple connections 
+					between Fields. In the same way you can use the DO syntax to place a function 
+					on a field, you can use the keywords TO and FROM to specify a destination (in 
+					the case of TO) or source (in the case of FROM) for an event. You can also use 
+					a separate ROUTE statement, where you specify both the source and destination 
+					of the event. Routing in Emma is handled using Lua function calls. These 3 
+					statements:
+				</P>
+				<P>
+					fraction TO OTHERNODE.fraction DEF T Group { translation FROM INTERP.value } 
+					ROUTE MOUSE.pos TO CONTROL.pos</P>
+				<P>each create a small Lua function that looks like this:
+				</P>
+				<P>
+					fraction.addEvent(function(self) TOP.OTHERNODE.fraction = self.fraction end) 
+					TOP.INTERP.value.addEvent(function(self) TOP.T.translation = TOP.INTERP.value 
+					end) TOP.MOUSE.pos.addEvent(function(self) TOP.CONTROL.pos end)</P>
+				<P>So all the same rules apply to routes as to DO scripts.</P>
+				<P>&nbsp;</P>
+				<P>Events are added to a field with the addEvent function, like this:
+				</P>
+				<P>
+					local i = T.fraction.addEvent(function(self) print("fraction is 
+					",self.fraction) end)</P>
+				<P>addEvent returns an index number which can be used to later remove that event 
+					like this:
+				</P>
+				<P>
+					T.fraction.removeEvent(i)</P>
+			</BLOCKQUOTE></BLOCKQUOTE>
+		<UL dir="ltr">
+			<LI>
+				<H2>Initialization</H2>
+			</LI>
+		</UL>
+		<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px"> <BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+				<P dir="ltr" style="MARGIN-RIGHT: 0px">During the creation of a declarative PROTO 
+					instance, the initialization sequence is as follows:</P>
+				<P dir="ltr" style="MARGIN-RIGHT: 0px">Create the instance and setup its prototype 
+					hierarchy chain</P>
+				<P dir="ltr" style="MARGIN-RIGHT: 0px">Call its preInitialize( ) function, if any</P>
+				<P dir="ltr" style="MARGIN-RIGHT: 0px">Set all the initial values of its fields</P>
+				<P dir="ltr" style="MARGIN-RIGHT: 0px">Create its implicit scene graph, if any</P>
+				<P dir="ltr" style="MARGIN-RIGHT: 0px">Create all its internal DO scripts, FROM and 
+					TO routes and ROUTE statements</P>
+				<P dir="ltr" style="MARGIN-RIGHT: 0px">Call its initialize( ) function, if any 
+					(which runs at the next render loop cycle)</P>
+				<P dir="ltr" style="MARGIN-RIGHT: 0px">Therefore, the author can gain control and 
+					execute code in two places: a preInitialize( ) function which runs before any 
+					other initialization on the object, and and initialize( ) function which runs 
+					after all other initialization. The final iniitalize( ) call is actually 
+					deferred until the next render loop cycle. So if many objects are created at 
+					once (e.g., as part of a hierarchy of objects) all of their initialize( ) 
+					function will be executed at this time, in the order they were created.</P>
+			</BLOCKQUOTE></BLOCKQUOTE>
+		<UL>
+			<LI>
+				<H2>Root object</H2>
+			</LI>
+		</UL>
+		<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px"> <BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+				<P>Root object holds pointers to the top Node of the scene graph and the current 
+					Environment object and global settings. It can be accessed from lua and C++.</P>
+				<OL dir="ltr" style="MARGIN-RIGHT: 0px">
+					<LI>
+						<STRONG>root</STRONG>
+				<OL>
+					<LI>
+						<STRONG>settings</STRONG>
+				: holds global variables that apply to the whole runtime. Fields:
+				<OL>
+					<LI>
+						<STRONG>extensions : </STRONG>
+				an Array of extensions that are loaded by default&nbsp;before a&nbsp;scene is 
+				loaded. Current list:
+				<OL>
+					<LI>
+					emmaogrerendermanager.emx
+					<LI>
+					EmmaNodeCore.emx
+					<LI>
+					EmmaNode3D.emx
+					<LI>
+					EmmaNode2D.emx
+					<LI>
+					EmmaEmaTranslator.emx
+					<LI>
+					emmaaggrendermanager.emx
+					<LI>
+						EmmaMeshTranslator.emx
+					</LI>
+				</OL>
+				<LI>
+					<STRONG>streams :</STRONG>&nbsp;list of all open streams
+				<LI>
+					<STRONG>streamMimeMap : </STRONG>
+				a list of mappings from mimetypes to proto's
+				<LI>
+					<STRONG>streamExtMap</STRONG>
+				:a list of mappings from extensions to proto's
+				<LI>
+					<STRONG>media: </STRONG>an Object that describes where Emma should find various 
+					assets and protos. You can add more locations to these arrays.
+					<OL>
+				<LI>
+					<STRONG>system : </STRONG>an Array of paths where system resources can be 
+					found. Initial value:
+					<OL>
+				<LI>
+				"&lt;&lt;$APP_DIR&gt;&gt;media/protos/"
+				<LI>
+					"&lt;&lt;$SYS_DIR&gt;&gt;media/protos/"
+				</LI>
+				</OL>
+				<LI>
+					<STRONG>protos : </STRONG>
+				an Array of paths where protos can be found
+				<LI>
+					<STRONG>extensions : </STRONG>
+				an Array of paths where extensions can be found.
+				<LI>
+					<STRONG>fonts : </STRONG>an Array of paths where&nbsp;font resources can be 
+					found.<STRONG> </STRONG>
+				<LI>
+					<STRONG>sysfonts :&nbsp;</STRONG>an Array of paths where system&nbsp;fonts can 
+					be found.<STRONG> </STRONG>
+				<LI>
+					<STRONG>user : </STRONG>an Array of paths&nbsp;that are used for saving files 
+					and other user-specific actions.<STRONG>&nbsp;</STRONG></LI></OL>
+				<LI>
+					<DIV><STRONG>log : </STRONG>an Object that holds properties of the Emma logger.</DIV>
+					<OL dir="ltr">
+				<LI>
+					<DIV><STRONG>level :</STRONG>&nbsp; sets level of log output. Can be "ERROR", 
+						"WARNING", "INFO", "DEBUG".</DIV>
+				<LI>
+					<DIV><STRONG>screen : </STRONG>specifies if the console window should be visible. 
+						Can be true or false.</DIV>
+				<LI>
+					<DIV><STRONG>file:</STRONG> </STRONG>specifies if&nbsp;log&nbsp;messages should 
+						be&nbsp;written to a file. Can be true or false.</DIV>
+				<LI>
+					<DIV><STRONG>network: </STRONG></STRONG>specifies if log messages should be sent to 
+						the network. Can be true or false.</DIV>
+				<LI>
+					<DIV><STRONG>networkPort : </STRONG>specifies port number for network logging.</DIV>
+				<LI>
+					<DIV><STRONG>graphicsLogFile : </STRONG>specifies if the graphics 
+						subsystem&nbsp;should create a log file. Can be true or false.&nbsp;</DIV>
+				</LI>
+				</OL></LI></OL>
+				<LI>
+					<STRONG>scene</STRONG>&nbsp;: holds a pointer to the top of the main scene 
+				graph, usually a ProtoNode.
+				    <OL>
+					<LI>
+						<STRONG>environment</STRONG>&nbsp;: holds the
+					&quot;root scene's&quot; Environment node with 
+					variables specific to the main scene graph. Note that there can be other 
+					sub-scene graphs in the scene in the form of SceneSurfaces with their own 
+					Environment nodes.
+					</OL>
+				<LI>
+					<STRONG>filename</STRONG>: holds a string which is the full path to the 
+				main scene graph file.
+				<LI>
+					<STRONG>renderer: </STRONG>
+				holds a pointer to the renderer object.
+				<LI>
+					<STRONG>rendererType: </STRONG>can be"DIRECT3D9", "DIRECT3D7"&nbsp; or 
+					"OPENGL". This is read-only.</LI></OL></LI></OL>
+				<P dir="ltr">In addition to the above information, system environment variables are 
+					available with a variety of information relevant to Emma. These are accessible 
+					through the Lua <STRONG>os.getenv( )</STRONG> function call. The values are:</P>
+				<P dir="ltr">
+					<TABLE id="Table1" cellSpacing="1" cellPadding="1" width="500" border="1">
+						<TR>
+							<TD width="35%" colSpan="" height="31" rowSpan=""><STRONG>Variable Name</STRONG></TD>
+							<TD height="31"><STRONG>Description</STRONG></TD>
+						</TR>
+						<TR>
+							<TD height="41">$CONTAINER_NAME</TD>
+							<TD height="41">Name of the container of this runtime, one of: "standalone", 
+								"mfcapp", "mozilla", "activex" or "autoloader"</TD>
+						</TR>
+						<TR>
+							<TD>$BUILD_REVISION</TD>
+							<TD>The svn revision number at which this build was created.</TD>
+						</TR>
+						<TR>
+							<TD>$BUILD_USER</TD>
+							<TD>The username of who created this build of the runtime.</TD>
+						</TR>
+						<TR>
+							<TD>$BUILD_DATE</TD>
+							<TD>
+								<P>The date this runtime was built, in the format:
+									<BR>
+									&nbsp;&nbsp;&nbsp; yyyy/mm/dd-hh:mm.</P>
+							</TD>
+						</TR>
+						<TR>
+							<TD>$MAJOR_VERSION</TD>
+							<TD>Major version number of this runtime.</TD>
+						</TR>
+						<TR>
+							<TD>$MINOR_VERSION</TD>
+							<TD>Minor version number of this runtime.</TD>
+						</TR>
+						<TR>
+							<TD>$VERSION_NAME</TD>
+							<TD>Code name of this version of the runtime.</TD>
+						</TR>
+						<TR>
+							<TD>$BUILD_CONFIG</TD>
+							<TD>Configuration of the build, one of: "debug" or "release"</TD>
+						</TR>
+						<TR>
+							<TD>$APP_DIR</TD>
+							<TD>Directory containing the root file of the current scene.</TD>
+						</TR>
+						<TR>
+							<TD>$SYS_DIR</TD>
+							<TD>Directory containing the&nbsp;Emma executable and shared library files.</TD>
+						</TR>
+						<TR>
+							<TD>$LIB_DIR</TD>
+							<TD>Directory containing library content, such as systemwide prototypes, 
+								translators and image assets.</TD>
+						</TR>
+						<TR>
+							<TD>$FONTS_DIR</TD>
+							<TD>Directory containing fonts installed for the use of Emma content.</TD>
+						</TR>
+						<TR>
+							<TD>$SYSFONTS_DIR</TD>
+							<TD>Directory containing system-wide fonts in a format that can be used by Emma.</TD>
+						</TR>
+						<TR>
+							<TD>$USER_DIR</TD>
+							<TD>Directory used for local storage of application data for this user.</TD>
+						</TR>
+						<TR>
+							<TD>$PERSIST_DIR</TD>
+							<TD>Directory used for persisting data for later use by this application.</TD>
+						</TR>
+						<TR>
+							<TD>$FILTER_MODE</TD>
+							<TD>If set to "true", indicates that the runtime should load the root scene file 
+								and then output the generated Lua code to stdout and exit. This allows for 
+								converting accepted Emma file formats to Lua.</TD>
+						</TR>
+					</TABLE>
+				</P>
+			</BLOCKQUOTE></BLOCKQUOTE>
+		<UL>
+			<LI>
+				<H2>Scenes and Environments</H2>						
+			</LI>
+			<P>A Scene in Emma is a rendered version of a node hierarchy.  For
+			instance, the root scene (root.scene) is rendered into the main
+			Emma window.  Another type of Scene is the one that exists in a
+			SceneSurface -- one that renders into a texture which is applied to
+			an object in the &quot;parent scene&quot;.  Each Scene has an associated
+			&quot;environment&quot;, represented as an SFNode field, with an Environment
+			node in it.  The Environment node has fields governing how a scene
+			should be rendered (e.g. detail level, background color, etc.),
+			as well as the camera that renders the scene, relevant viewpoints
+			in a scene, and the viewer that dictates camera control (see the
+			[[VIEWERS]] document on Viewer design).
+			</P>
+			<P>The environment field actually lives in the scene's root node: a
+			ProtoNode.  However, there are three methods that an author may use
+			to access or affect the environment, each with its own merits and
+			caveats:
+			<OL>
+			    <LI><TT>self.environment</TT> - this represents
+				&quot;this&quot; Proto's environment field.  When this proto is
+				the scene root, accessing this will affect the scene.  However,
+				when this proto is NOT the scene root, it will have no effect.
+				This is the most modular way to access the environment...when
+				in doubt, use this method.
+				</LI>
+				<LI><TT>getSceneRoot().environment</TT> - this represents the 
+				&quot;current scene's&quot; environment.  That is, if you
+				imagine walking up the scene hierarchy, it represents the
+				environment of the first scene root you hit.  This might be
+				outside the scope of a proto, but will stop at the "innermost"
+				scene (for instance, a SceneSurface).  This is the next most
+				likely (and safest) method to use.
+				</LI>
+				<LI><TT>root.scene.environment</TT> - this represents the
+				<i>actual</i> root scene's environment: the scene rendering
+				to the Emma window.  Affecting this environment will affect
+				the "outermost" scene.  If you are implementing a Proto and you
+				use this method, a user of your proto might have an unwanted 
+				affect on their main scene.  Use this only if you really mean
+				to affect the main scene's environment.
+				</LI>
+			</OL>
+			</P>
+			<P>Note that in the simplest of scenes, all three of these access
+			methods are equivalent.  It is only when you introduce Proto
+			encapsulation, and/or SceneSurfaces, that these three access
+			methods differ.  Here are some examples:
+			</P>
+			<TABLE border="1" cellSpacing="1" cellPadding="1"><TR>
+			<TD><PRE>#Emma V0.3 utf8 lua
+# Single, simple proto
+Shape {
+    scale 0.05 0.05 0.05
+    material Material {
+        diffuse Color.red
+    }   
+    geometry MeshInline {
+        url "teapot.mesh"
+    }
+}
+</PRE></TD>
+		<TD>root.scene.environment == getSceneRoot().environment == self.environment</TD>
+			</TR>
+			<TR>
+			<TD><PRE>#Emma V0.3 utf8 lua
+# Proto in a scene
+PROTO MyProto [ Shape {
+    scale 0.05 0.05 0.05
+    material Material {
+        diffuse Color.red
+    }   
+    geometry MeshInline {
+        url "teapot.mesh"
+    }
+} ]
+
+MyProto {}
+</PRE></TD>
+		<TD>In main file, 
+		root.scene.environment == getSceneRoot().environment == self.environment. 
+		<BR>In MyProto,
+		root.scene.environment == getSceneRoot().environment != self.environment
+		</TD>
+		</TR>
+			<TR>
+			<TD><PRE>#Emma V0.3 utf8 lua
+# Proto in a SceneSurface
+PROTO MyProto [ Shape {
+    scale 0.05 0.05 0.05
+    material Material {
+        diffuse Color.red
+    }   
+    geometry MeshInline {
+        url "teapot.mesh"
+    }
+} ]
+
+Shape {
+    material Material { 
+        texture Texture {
+            surface DEF SURFACE SceneSurface {
+                scene MyProto {}
+            }
+        }
+    }
+}
+</PRE></TD>
+		<TD>In main file, 
+		root.scene.environment == getSceneRoot().environment == self.environment. 
+		<BR>In MyProto,
+		root.scene.environment != getSceneRoot().environment != self.environment
+		</TD>
+		</TR>
+		</TABLE>
+		<P>
+		In the last case in the table above, the <TT>SceneSurface</TT> node's
+		'environment' field adopts the subscene's exposed environment.  That
+		way, the author of the contained proto maintains control over how her
+		content is displayed, even if composed into a SceneSurface, an
+		important point.  In addition, the author of the container scene may
+		specify an environment directly via the environment field in
+		SceneSurface.  This only has an effect if the contained scene does
+		<i>not</i> expose an environment (which all Protos do, but not all
+		nodes do).  For instance:
+		</P>
+		<TABLE border="1" cellSpacing="1" cellPadding="1"><TR><TD>
+<PRE>Shape {
+    material Material { 
+        texture Texture {
+            surface DEF SURFACE SceneSurface {
+                scene Group {...}
+                environment DEF SURFACE_ENV Environment {
+                    headlight false 
+                }
+            }
+        }
+    }
+}
+</PRE>
+		</TD><TD>SURFACE's environment is SURFACE.environment, because
+		<TT>Group</TT> does not have an environment field</TD></TR>
+<TR><TD>
+<PRE>PROTO MyProto [ ... ]
+Shape {
+    material Material { 
+        texture Texture {
+            surface DEF SURFACE SceneSurface {
+                scene MyProto {...}
+                environment DEF SURFACE_ENV Environment { 
+                    headlight false 
+                }
+            }
+        }
+    }
+}
+</PRE>
+		</TD><TD>SURFACE's environment is MyProto.environment, because
+		<TT>MyProto</TT> <i>does</i> have an environment field</TD></TR>
+		</TABLE>
+		</UL>
+		<UL>
+			<LI>
+				<H2>Environment (IS THIS OBSOLETE????)</H2>
+			</LI>
+		</UL><s>
+		<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px"> <BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+				<P>&nbsp;<!--StartFragment --> The environment resource contains a number of 
+					settings used to control Emma's runtime environment. These include: @code 
+					resource.environment.renderer = "DIRECT3D9"; @endcode @param renderer sets the 
+					low-level graphics rendering subsystem to be used. Possible values are 
+					"DIRECT3D7", "DIRECT3D9", or "OPENGL". Default value: "DIRECT3D9" @code 
+					resource.environment.log.level = "INFO"; resource.environment.log.screen = 
+					true; resource.environment.log.file = false; resource.environment.log.network = 
+					false; resource.environment.log.networkPort = 444; 
+					resource.environment.log.graphicsLogFile = false; @endcode @param log.level 
+					sets the level of message traffic output to the log file. Possible values are 
+					"NONE", "ERROR", "INFO", or "DEBUG". Default value: "NONE" @param log.screen 
+					specifies whether message output will be sent to the screen console. Default 
+					value: true @param log.file specifies whether message output will be sent to 
+					the log file. Default value: false @param log.network specifies whether message 
+					output will be sent to the network. Default value: false @param log.networkPort 
+					specifies the network port opened for message output. Default value: 444 @param 
+					log.graphicsLogFile specifies whether graphics subsystem message output will be 
+					sent to a graphics log file. Default value: false
+				</P>
+			</BLOCKQUOTE></BLOCKQUOTE></s>
+		<UL>
+			<LI>
+				<H2>Extensions</H2>
+			</LI>
+		</UL>
+		<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px"> <BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+				<P>&nbsp;<!--StartFragment --> The Emma&nbsp;extension loading mechanism happens 
+					before the root content file is loaded, so it is there when the content is 
+					loaded. To this end we have a compiled-in Lua file called init.lua which 
+					defines an array of strings in the global 'resource.extensions'. These are the 
+					set of native and declarative files that will be loaded on startup. But they 
+					are not loaded yet. First we load and execute another Lua file called 
+					local.lua. We look for this in the user's directory (e.g., on Windows: 
+					C:/Documents and Settings/<USERNAME>/Application Data/emma/). If it is not there, we look in 
+    the directory where the executable was run from. If this exists, we run it 
+    and it can change the extensions array. Then we get the string for the 
+    content file to load and look in its directory for a file called app.lua. 
+    This file can also fiddle with the extensions array. When all this is done, 
+    we go through this array and load any extensions present. Then we load the 
+    content file.</USERNAME>
+				</P>
+			</BLOCKQUOTE></BLOCKQUOTE>
+		<UL>
+			<LI>
+				<H2>Navigation</H2>
+			<LI>
+				<H2>Protos</H2>
+			</LI>
+		</UL>
+		<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px"> <BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+				<P>PROTO MyBox "MyBox.ema"</P>
+			</BLOCKQUOTE></BLOCKQUOTE>
+		<UL>
+			<LI>
+				<H2>WxGUI</H2>
+			</LI>
+		</UL>
+		<UL>
+			<LI>
+				<H2>Creating dynamic nodes</H2>
+			</LI>
+		</UL>
+	</BODY>
+</HTML>

@@ -1,0 +1,77 @@
+This is a quick HOWTO on how to do Branching in Emma.  For more detail,
+see http://emma3d.org/svn/emma/mainline/noship/docs/planning/ParallelDevelopmentProposal.pdf.
+
+You can create a branch off of mainline by right-clicking on
+c:/svn/emma/mainline and choosing "TortoiseSVN->Branch/Tag..."  This
+will bring up a "Copy (Branch / Tag)" dialog.  Then:
+
+1) Make sure the "From WC at URL" shows
+svn+ssh://www.marrin.com/home/svn/emma/mainline
+
+2) Make sure to set "To URL" to the URL of a new branch.  Please put
+your branch in the 'branches' subdir (which is a peer of mainline) and
+name it according to the naming convention documented in
+http://emma3d.org/svn/emma/mainline/noship/docs/planning/ParallelDevelopmentProposal.pdf:
+namely, call it "b-exp-<branch-name>" for a workbranch, and
+"b-<release-name>" for a release branch.
+For instance if you wanted to make a new workbranch called
+"b-exp-murat", you would make this "To URL" be
+svn+ssh://www.marrin.com/home/svn/emma/branches/b-exp-murat"
+
+3) Choose what revision you wish to branch from mainline.  BE CAREFUL
+HERE!  You MUST record the revision you branch from in the log message
+below!  Thus, you are better off choosing a specific revision instead
+of choosing HEAD.
+(If you choose "Working Copy" this automatically chooses the revision
+you had checked out in mainline, AND it copies your changed/added
+files to the branch in one fell swoop.  I did this for mine, but I
+don't recommend it:  It is probably better to have separate change
+histories)
+
+4) Enter a Log message.  YOU MUST ENTER THE REVISION HERE that you
+branched from.  You will need this when you need to specify a revision
+range later on when you do mergebacks from mainline.  Also, please put
+"Owner: murat" in the log message so we know who owns that branch.
+
+That's it for creating a branch.  After the branch is created, you can
+either (1) switch your workarea to use that branch, or (2) simply
+checkout that branch.  I did (2), because I want to have both mainline
+and my branch, but it takes forever to check out and it uses a lot of
+disk space.  I haven't tried "Switch", so I'd be interested in your
+experience if you try it.  Then, you can use the branch just like you
+used mainline, editing and submitting files.
+
+You as the branch owner are then responsible for mergebacks from
+mainline.  When you begin, start by not having ANY files modified in
+your branch!  Then, start by right-clicking on your branch and
+choosing "TortoiseSVN->Merge...".  This is where that revision is
+important.  The "From:" area of the dialog is the starting revision,
+and the "To:" area of the dialog is the "To:" revision.   Again, as
+before, you need to note down the revisions you merge.  Click "Dry
+Run" to do a trial run of the merge.  Make sure it looks okay and
+choose "Merge" when you are ready.  This will merge mainline into your
+branch IN YOUR WORKING AREA.  You then resolve and check in as you
+would normally.  NOTE: in your checkin message make sure to put
+something like:
+
+Merged from mainline versions 1234 to 1243
+
+So you can again do your next merge.
+
+All of this is documented in the TortoiseSVN help pages and in the
+Subversion manual (http://svnbook.red-bean.com/en/1.1/index.html).
+
+***IMPORTANT NOTE on merging:
+
+The revision numbers you give as the start and end revisions are
+apparently NOT inclusive!  They mean "merge from the branch at
+the starting revision number to the branch at the ending revision
+number."  In other words, in the above example, the merge will 
+NOT include the changes made in revision 1234!  It will merge
+mainline's state at change 1234 to mainline's state at change 1243.
+
+So, for example, if you wish to merge change 1234 only, you should
+specify a starting revision of 1233 and an ending revision of 1234.
+
+Again, see http://svnbook.red-bean.com/en/1.1/svn-book.html#svn-ch-4-sect-3.1
+for more details.

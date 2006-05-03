@@ -1,0 +1,47 @@
+<emma version="0.5">
+<!--
+##########################################################################
+#
+#   Description:
+#   Test of the Vec4f object
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+-->
+
+	<script>
+		print();
+		print();
+		print();
+		print("Test of the Vec4f object");
+		print();
+		print("You should see the following printed to the console:")
+		print("    v             = 1 2 3 4")
+		print("    v.normalize() = 0.93541437387466")
+		print("    -v            = -0.267261236906 -0.534522473812 -0.801783680916 -1")
+		print("    v*2           = 0.534522473812 1.06904494762 1.60356736183 2")
+		print("    v2            = 3 4 5 6")
+		print("    v+v2          = 3.26726126671 4.53452253342 5.80178356171 7")
+		print("    v-v2          = -2.73273873329 -3.46547746658 -4.19821643829 -5")
+		print();
+		print("======= Start Test =======")
+		print();
+		local v = Vec4f(1,2,3,4)
+		print("    v             = ", v)
+		print("    v.normalize() = ", v:normalize())
+		print("    -v            = ", -v)
+		print("    v*2           = ", v*2)
+		local v2 = Vec4f(3,4,5,6)
+		print("    v2            = ", v2)
+		print("    v+v2          = ", v+v2)
+		print("    v-v2          = ", v-v2)
+		print("    v.y           = ", v.y)
+		print("    v2[1]         = ", v2[1])
+		v2[3] = 12;
+		print("    v2.w          = ", v2.w)
+		print("    v2            = ", v2)
+		print();
+		print();
+	</script>
+</emma>

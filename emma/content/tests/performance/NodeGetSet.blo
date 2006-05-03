@@ -1,0 +1,31 @@
+#Blendo V0.9 utf8
+//
+// Timing test for accessing a native object
+//
+// Machine				Status				Time (rel)
+// -------				------				----------
+// 2.8GHz P4								
+// 1.7GHz P4								13.5 sec
+
+PROTO MyNode [
+	field SFVec3f a 1 2 3
+	field SFVec3f b 4 5 6
+]
+
+DEF v1 MyNode { }
+
+function initialize() {
+	print("Start test...");
+	var c = new SFVec3f(10,11,12);
+	var d = [7,8,9];
+	var t = getCurrentTime();
+	for (var i=0; i<1000000; ++i) {
+		v1.a = d;
+		v1.b = c;
+		var ax = v1.a.x;
+		var ay = v1.a.y;
+		var az = v1.a.z;
+	}
+	t = getCurrentTime() - t;
+	print("Test took "+t+" seconds");
+}

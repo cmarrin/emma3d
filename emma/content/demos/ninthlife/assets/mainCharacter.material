@@ -1,0 +1,55 @@
+material MainguyMaterial/mainBodyTexture1
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+            specular 0.9 0.9 0.9 0.0
+            emissive 0.3 0.3 0.3
+            texture_unit
+            {
+                texture mainCharacter.png 
+            }
+        }
+    }
+}
+
+material MainguyMaterial/Sword1
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+            specular 0.9 0.9 0.9 0.0
+            emissive 0.0 0.0 0.0
+            texture_unit
+            {
+                texture sword.png 
+            }
+        }
+    }
+}
+
+material MainguyMaterial/Sheathe1
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+            specular 0.9 0.9 0.9 0.0
+            emissive 0.0 0.0 0.0
+            texture_unit
+            {
+                texture sheathe.png 
+            }
+        }
+    }
+}
+
+

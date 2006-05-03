@@ -1,0 +1,13 @@
+#Emma V0.3 utf8 lua
+
+PROTO XMLInline "protos@XMLInline.ema"
+
+function initialize() {
+	print("initialize: ", eventTime);
+	X.url = "http://emma3d.org/homerow.xml";
+}
+
+DEF X XMLInline {
+   url DO { print("URL set to ", url, " at ", eventTime); }
+   loadTime DO { print("Loaded: ", eventTime); }
+}

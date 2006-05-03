@@ -1,0 +1,10 @@
+#Blendo V1.0 utf8
+
+PROTO VP [
+	field String value DO { print("value is '"+this.value+"'"); }
+]
+
+VP {
+	value "Something cool"
+}
+

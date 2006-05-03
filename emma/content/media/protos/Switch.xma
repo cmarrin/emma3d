@@ -1,0 +1,28 @@
+<emma version="0.6">
+
+<meta name="description" content="Implements a Switch, which is a group of children where at most
+	one child is rendered at a time. The child to render is set in
+	the whichChoice field. If less than zero or greater than or
+	equal to the number of children, no child is rendered. Otherwise
+	the child at the matching index is rendered"/>
+<meta name="author" content="Chris Marrin"/>
+
+<field name="whichChoice">-1</field>
+<field	class="MFChildNode" name="children">[]</field>
+
+<script>
+		<![CDATA[
+			function eventsProcessed(self)
+				if self.whichChoice < 0 || self.whichChoice >= self.children.length then
+					self.G.children.length = 0
+				else
+					self.G.children.length = 1
+					self.G.children[0] = self.children[self.whichChoice]
+				end
+			end
+		]]>
+</script>
+
+<Group id="G" />
+
+</emma>

@@ -1,0 +1,57 @@
+Creating a C++ object that is accessible to Lua is a simple matter of having 
+your class look like this:
+
+    class MyClass : public Fusion::Object {
+        ...
+
+        DECLARE_CLASS(MyClass, Object);
+        ...
+
+        Object* someFunction(double num);
+    };
+
+To make someFunction() visible to Lua, you add this to the initializeClass() 
+method (which every class needs to implement):
+
+    registerFunction("someFunction", someFunction);
+
+This does all the work of pushing params onto the lua stack and then getting the 
+returned value (an Object* in this case) back onto the stack. I borrowed from toLua++ 
+to perform this trick!
+
+To use this new class in Lua, you introduce it into the Lua global namespace (or as a 
+property of some other Lua object if you like:
+
+    registerGlobalObject("MyClass", MyClass::newClassObject());
+
+Now, in Lua you go like this:
+
+    local obj = MyClass()
+    local obj2 = obj:someFunction(2.75)
+
+Fusion objects look like userdata objects to Lua. They have an embedded table, so you 
+can go like this:
+
+    obj.newfield = "hello"
+
+Fusion objects follow the Javascript prototype delegation model, so you can go:
+
+    MyClass.newtoo = 1.25
+
+and then every instance of MyClass will have a newtoo property:
+
+    if obj.newtoo == 1.25 then print("yes, it does") end
+
+You can create objects that fit in this hierarchy in C++ as well:
+
+    class MyClass2 : public MyClass {
+        ...
+        DECLARE_CLASS(MyClass2, MyClass);
+        ...
+    };
+
+And now you can go:
+
+    local obj3 = MyClass2()
+
+and it will have a newtoo property as well.

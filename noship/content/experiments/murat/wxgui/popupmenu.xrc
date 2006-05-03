@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<resource version="2.3.0.1" xmlns="http://www.wxwidgets.org/wxxrc">
+    <object class="wxMenu" name="ID_MENU">
+        <object class="wxMenuItem" name="ID_MENUITEM">
+            <label>Mars</label>
+        </object>
+        <object class="separator">
+        </object>
+        <object class="wxMenuItem" name="ID_MENUITEM1">
+            <label>Earth</label>
+        </object>
+    </object>
+</resource>

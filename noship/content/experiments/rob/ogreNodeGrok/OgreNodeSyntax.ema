@@ -1,0 +1,365 @@
+
+	// version [B], a very IndexedFaceSet-like way of encoding per-vertex information (athene.mesh)
+OgreMesh {
+	subMeshes [
+		OgreSubMesh {
+			material OgreMaterialLump { }		// use of default material settings, as per example "1 - Default" (?)
+			// usesharedvertices false
+			// use32bitindexes false		// this should be optimized internally; not for the artist to specify
+			type "TRIANGLE_LIST"		// every 3 coordIndices = 1 independent face
+				// "TRIANGLE_STRIP"	// after 1st  coordinate, each 2 new coords add a face to the strip, -1 delimits)
+				// "TRIANGLE_FAN"		// after 1st  2coordinate, each 1 new coord adds a face to the fan, -1 delimits)
+			coordIndex [						// was submesh.faces element
+				1, 2, 3,
+				4, 5, 6,
+			]
+			vertexPool OgreVertexPool {		// was geometry; use new name to avoid confusion with Shape.geometry :}
+				// positions true
+				// normals true
+				// texture_coord_dimensions_0 2		// this is bogus; Jim's array of texCoords was much cooler for multiTexturing
+				// texture_coord_dimensions_1 3		// ogre defines a maximum of 7 texture coordinates for 7 textures
+				// texture_coords 2							// how many texture coordinates per vertex
+																	// instead, use parallel MFVecNF arrays, as below
+				coord Coordinate {
+					point [
+						0 0 0,
+						1 0 0,
+						... (5338 of these)
+					]
+				}
+				normal Normal {
+					vector [
+						0 0 0,
+						1 0 0,
+						... (5338 of these)
+					]
+				}
+				texCoord [							// note use of texCoord as an MFTextureCoordinate array for multi-texturing
+					TextureCoordinate {		// traditional 2D texture coordinates
+						point [
+							0 0
+							1 0
+							... (5338 of these)
+						]
+					}
+					TextureCoordinate3D {	// supports 3D texture coordinates
+						point [
+							0 0 0
+							0 1 0
+							... (5338 of these)
+						]
+					}
+				]
+			}
+		}
+	]
+}
+
+	// a shared geometry example (knot.mesh), using version [B] syntax
+OgreMesh {
+	sharedVertexPool		// was sharedgeometry; provide a non-rendering place to park shared vertex data
+	  DEF SharedVertexPool OgreVertexPool {		
+		// positions true
+		// normals true
+		// texture_coord_dimensions_0 2
+		// texture_coords 1
+		coord Coordinate {
+            point [
+                61.4732 0.00846273 38.8556,
+				... (1834 of these)
+			]
+		}
+		normal Normal {
+			vector [
+                0.685546 0.0375416 -0.72706,
+				... (1834 of these)
+			]
+		}
+		texCoord TextureCoordinate {
+			point [
+                 0 1,
+				... (1834 of these)
+			]
+		}
+	}
+	subMeshes [
+		DEF SubMesh_0 OgreSubMesh {
+			material OgreMaterialLump { }		// use of default material settings, as per example "2 - Default" (?)
+			// usesharedvertices true
+			// use32bitindexes false
+			type "TRIANGLE_LIST"
+			coordIndex [
+				1, 2, 3,
+				4, 5, 6,
+				... (2880 of these)
+			]
+			vertexPool USE SharedVertexPool
+		}
+	]
+    meshLOD OgreMeshLOD {						// was meshlevelofdetail
+		// numlevels 6									// can be derived from new field; = range.length+1
+		range [ 500, 1000, 1500, 2000, 2500 ]	// new field to encode level switching; derived from fromdepthsquared below
+		// manual false		// should be an internal detail; could be maintained by subclass of MeshLOD[Generated]
+        levels [
+			OgreMeshLODGenerated {
+				// fromdepthsquared 250000			// re-encode as OgreMeshLOD.range[0] = sqrt(fromdepthsquared);
+				subMeshBasis USE SubMesh_0	// was geometry; use new name to avoid confusion with Shape.geometry
+				coordIndex [									// was lodfacelist
+					0 12	13,
+					... (2304 of these)
+				]
+            }
+			OgreMeshLODGenerated {
+				// fromdepthsquared 1000000
+				subMeshBasis USE SubMesh_0
+				coordIndex [
+					0 12	13,
+					... (1844 of these)
+				]
+            }
+			OgreMeshLODGenerated {
+				// fromdepthsquared 2250000
+				subMeshBasis USE SubMesh_0
+				coordIndex [
+					0 12	13,
+					... (1476 of these)
+				]
+            }
+			OgreMeshLODGenerated {
+				// fromdepthsquared 4000000
+				subMeshBasis USE SubMesh_0
+				coordIndex [
+					0 12	13,
+					... (1182 of these)
+				]
+            }
+			OgreMeshLODGenerated {
+				// fromdepthsquared 6250000
+				subMeshBasis USE SubMesh_0
+				coordIndex [
+					0 12	13,
+					... (946 of these)
+				]
+            }
+		]
+	}
+}
+
+	// a mesh+skeleton example (fish.mesh), using version [B] syntax
+OgreMesh {
+    submeshes [
+        OgreSubMesh {
+			material OgreMaterialLump { url "Examples/Fish" }
+			// usesharedvertices false
+			// use32bitindexes false
+			type "TRIANGLE_LIST"
+            coordIndex [
+                 1 2 3,
+				... (815 of these)
+            ]
+            geometry OgreVertexBuffer {
+                // positions true
+				// normals true
+				// texture_coord_dimensions_0 2
+				// texture_coords 1
+				coord Coordinate {
+                    point [
+                         0 0 0,
+						... (531 of these)
+					]
+				}
+				normal Normal {
+					vector [
+                        0 0 0,
+						... (531 of these)
+					]
+				}
+				texCoord TextureCoordinate {		// note that these were accreted here from multiple vertexbuffer elements
+					point [
+						0 1,
+						... (531 of these)
+					]
+				}
+			}
+            boneAssignment OgreVertexBoneAssignment {
+				coordIndex [							// was vertexboneassignment.vertexindex
+					1, ..., 8, 9, 9, 10, 10, 10, ...
+					... (745 of these)
+					530
+				]
+				boneIndex [							// was vertexboneassignment.boneindex
+					1, ..., 1, 1, 2, 2, 3, 4, ...
+					... (745 of these)
+					3
+				]
+				weight [									// was vertexboneassignment.weight
+					1, ..., 1, .000001, 0.999999, 0.132347, 0.531142, 0.336512, ...
+					... (745 of these)
+					0.311835
+				]
+            }
+        }
+    }
+    skeleton OgreSkeletonLump{ url "fish.skeleton" }		// see discussion under robot.mesh.skeleton below
+}
+
+	// a skeleton example (fish.skeleton), using version [B] syntax
+OgreSkeleton {
+    bones [
+		OgreBone {
+			// id 0									// is this necessary?; is always bones[id]; only use of these in boneparent assignment...
+			name "zzwxy"
+			parentName "Bone01"		// was boneparent.parent;  should this be done by DEF/USE reference instead?
+					// the posing of these seems limited to basic Transform fields; translation, rotation, scale
+            translation 0 0 0					// was position
+			rotation 1 0 0 0
+        }
+		... (5 of these)
+        OgreBone{
+			// id 4
+			name "Bone04"
+			parentName "Bone03"		// was boneparent.parent
+            translation  1.3291 0.000000180418 0 
+            rotation 1 0 0 0
+        }
+    ]
+    animations [
+        OgreAnimation {
+			name "swim"
+			length 2.0							// candidate to pull out into a fraction-based animation; duration field
+            tracks [
+				OgreAnimationTrack {
+					boneTarget "zzwxy"	// was animations.animation.tracks.track.bone
+                    keyframes [
+                        OgreKeyframe {
+							time 0					// candidate to convert from this "frame-time" into a 0-1 fraction
+                            translation 0 0 0		// was translate
+                            rotation 1 0 0 0		// was rotate
+                            scale 1 1 1
+                        }
+                    ]
+                }
+				...
+				OgreAnimationTrack {
+					boneTarget "Bone03"
+                    keyframes [
+                        OgreKeyframe {
+							time 0
+                            translation 0 0 0
+                            rotation 1 0 0 0
+                            scale 1 1 1
+                        }
+                        OgreKeyframe {
+							time 1
+                            translation 0 0 0
+                            rotation 0 0 -1 0.610865
+                            scale 1 1 1
+                        }
+                        OgreKeyframe {
+							time 2
+                            translation 0 0 0
+                            rotation 1 0 0 0
+                            scale 1 1 1
+                        }
+                    ]
+                }
+				... (for each of [zzwxy, Bone01, Bone02, Bone03, Bone04 ] )
+            ]
+        }
+    ]
+}
+
+	// a mesh+skeleton example (robot.mesh), using version [B] syntax
+OgreMesh {
+    submeshes [
+        OgreSubmesh {
+			material OgreMaterialLump { url "Examples/Robot" }
+			// usesharedvertices false
+			// use32bitindexes false
+			type "TRIANGLE_LIST"
+            coordIndex [
+                0, 1, 2,
+				3, 4, 5,
+				... (308 of these)
+            ]
+            vertexPool OgreVertexPool {
+                // positions true
+				// normals true
+				// texture_coord_dimensions_0 2
+				// texture_coords 1
+				coord Coordinate {
+					point [
+                        14.8357 42.0759 21.8862,
+						... (295 of these)
+					]
+				}
+				normal Normal {
+					vector [
+                        0.712716 -0.694832 0.0961511,
+						... (295 of these)
+					]
+                }
+				texCoord TextureCoordinate {
+                    point [
+						0.050098 0.570065
+						... (295 of these)
+					]
+				}
+            }
+            boneAssignment OgreBoneAssignment {
+				coordIndex [							// was vertexboneassignment.vertexindex
+					0, ... (305 of these)
+				]
+				boneIndex [							// was vertexboneassignment.boneindex
+					17,  ... (305 of these)
+				]
+				weight [									// was vertexboneassignment.weight
+					1, ... (305 of these)
+				]
+            }
+        }
+    ]
+    skeleton Node {	// will become an OgreSkeletonLump { } upon loading
+		$proto "robot.skeleton"
+	}
+	// or, alternatively,
+	// skeleton Node {	// will become an OgreSkeleton { } upon loading
+	//    $proto "robot.skeleton.ema"
+	// }
+}
+
+	// a skeleton example (robot.skeleton), using version [B] syntax
+OgreSkeleton {
+    bones [
+        OgreBone {
+			// id 0
+			name "Joint1"
+			parentName "root"
+            translation 0 51.5913 -0.0159202
+            rotation 1 0 0 0
+        }
+		... (one for each of of Joint1 through Joint18)
+    ]
+    animations [
+        OgreAnimation {
+			name "Die"
+			length 0.541667
+            tracks [
+                OgreAnimationTrack {
+					boneTarget "Joint1"
+                    keyframes [
+                        OgreKeyframe {
+							time 0
+                            translation 0 0 0
+                            rotation 1 0 0 0
+                            scale 1 1 1			// note: factor 1 is also allowed, as an alternative specifying uniform scale
+                        }
+						... (one for each keyframe; at time 0, 0.0833333, 0.166667, 0.25, 0.291667, 0.333333, 0.5, 0.541667)
+                    ]
+                }
+                ... (one for each boneTarget "Joint1" through "Joint18")
+            ]
+        }
+		... (one for each animation name "Die", "Idle", "Shoot", "Slump", "Walk")
+    ]
+}

@@ -1,0 +1,37 @@
+float Kd: register(c1);
+float Ks: register(c2);
+float4 darkWood: register(c3);
+float4 liteWood: register(c4);
+float frequency: register(c5);
+float noiseScale: register(c6);
+float ringScale: register(c7);
+float4 lightDir: register(c0);
+sampler Noise: register(s0);
+float4 main(float3 pos: TEXCOORD0, float3 normal: TEXCOORD1, float3 viewVec: TEXCOORD2) : COLOR {
+   // Signed noise
+   float snoise = 2 * tex3D(Noise, pos) - 1;
+
+   // Rings will go along z axis, perturbed with some noise
+   float ring = frac(frequency * pos.z + noiseScale * snoise);
+   // Map [0,1] to 0->1->0 with 4(x-x^2)
+   ring *= 4 * (1 - ring);
+
+   // Adjust ring smoothness and shape, and add some noise
+   float lrp = pow(ring, ringScale) + snoise;
+   float4 base = lerp(darkWood, liteWood, lrp);
+
+   normal = normalize(normal);
+   // Soft diffuse
+   float diffuse = 0.5 + 0.5 * dot(lightDir, normal);
+   // Standard specular
+   float specular = pow(saturate(dot(reflect(-normalize(viewVec), normal), lightDir)), 12);
+
+   return Kd * diffuse * base + Ks * specular;
+}
+
+
+
+
+
+
+

@@ -1,0 +1,18 @@
+#! /bin/sh
+#
+# genbuilddefs
+#
+# usage: genbuilddefs
+#
+# This script generates a .cpp file with the defines
+# CHANGELIST, BUILD_DATE and BUILD_USER in it.
+#
+echo -n "#define CHANGELIST "
+if type svn >/dev/null 2>&1; then svn info | grep Revision | sed "s/Revision: //"; else echo -1; fi
+echo '#define BUILD_DATE  ' `date '+%Y/%m/%d-%R'` 
+echo '#define BUILD_USER ' `whoami`
+echo '#define _STRINGIZE(s) #s'
+echo '#define STRINGIZE(s) _STRINGIZE(s)'
+echo 'const char* getCHANGELIST() { return STRINGIZE(CHANGELIST); }'
+echo 'const char* getBUILD_DATE() { return STRINGIZE(BUILD_DATE); }'
+echo 'const char* getBUILD_USER() { return STRINGIZE(BUILD_USER); }'

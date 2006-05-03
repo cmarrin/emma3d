@@ -1,0 +1,32 @@
+#Emma V0.3 utf8 lua
+
+field SFNode  nodeA			NULL 
+field SFNode  nodeB			NULL 
+
+//-- Transition "interface'
+field SFFloat fraction		0 DO {
+   if ( self.fraction < 0.5 ) then
+	   if ( false == self.isOnA ) then
+		   print("Switch: node A");
+		   G.children = nodeA;
+		   self.isOnA = true;
+	   end
+   else
+	   if ( true == self.isOnA ) then
+		   print("Switch: node B");
+		   G.children = nodeB;
+		   self.isOnA = false;
+	   end
+   end
+}
+
+function initialize()
+{
+   -- Start off with node A
+   G.children = nodeA
+   self.isOnA = true
+}
+
+DEF G Group {
+   children []
+}

@@ -1,0 +1,83 @@
+--[[
+##########################################################################
+#
+#   Description:
+#	This is a test program which shows how an emma file is translated
+#	into Lua. This is the emma file being translated
+#
+#		function render(rc) { print("Rendering!!!"); }
+#
+#		PROTO VP [
+#			field SFString value
+#				DO { print("value is '"..self.value.."'") }
+#			DEF A Node { }
+#		]
+#
+#		VP { value "Something cool" }
+#
+#	This script is compiled with the equivalent of loadfile()
+#	which returns a function object. When executed the result
+#	is a prototype for objects of this type. For instance
+#	if this were loaded as the root scene, the resultant prototype
+#	would then be instantiated (by calling it as a function) and
+#	the resulting object would be used as the scene root.
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+]]
+
+print();
+print();
+print();
+print("Simple declarative prototyping example");
+print();
+print("This file implements the equivalent of the following Emma");
+print(".ema file:");
+print("        PROTO VP [");
+print("            field SFString value");
+print("                DO { print(\"value is '\"..self.value..\"'\") }");
+print("            DEF A Node { }");
+print("        ]");
+print("");
+print("        VP { value \"Something cool\" }");
+print();
+print("You should see the following printed to the console:");
+print();
+print("    value is 'Something cool'");
+print();
+print("Start test...");
+print();
+
+-- This function is just a wrapper around the actual
+-- generated code. The translation of the emma file above
+-- would generate the contents of this function (everything
+-- between the '//-----' marks) and then execute it to 
+-- generate the top-level proto. This is actually a Function
+-- object which can be called using new to construct an instance
+-- of the top-level proto. 
+-- <emma>
+
+-------
+return class ( Group, function()
+	function initialize(self)
+		children = {
+			-- VP { value "Something cool" }
+			VP { value = "Something cool" }
+		};
+	end
+	-- PROTO VP [
+	VP = class ( Group, function()
+		function initialize(self)
+			-- DEF A Node { }
+			children = Node {
+				DEF = "A",
+			}
+		end
+		-- field SFString value
+		value = SFString(
+			-- DO { print("value is '",this.value,"'") }
+			DO { function(self) print("    value is '",self.value,"'"); end }
+		)
+	}
+}

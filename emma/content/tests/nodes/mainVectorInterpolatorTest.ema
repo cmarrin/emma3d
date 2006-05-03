@@ -1,0 +1,134 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Test of VectorInterpolator
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+*/
+
+function initialize() {
+	print();
+	print();
+	print();
+	print("Test of VectorInterpolator");
+	print();
+	print("You should see three boxes, each with its own animation.");
+	print("A) follows a triangular path around the screen; ");
+	print("  it moves slowest on the base leg, a bit faster");
+	print("  on the right leg, and fastest on the left leg.");
+	print("B) rotates in the middle of the window.");
+	print("C) sits in the upper right corner of the window,");
+	print("  color cycling through red, green, blue, white,");
+	print("  and back to red.");
+	print();
+	print();
+}
+
+PROTO MyMesh [
+	Mesh {
+		vertexDefinition [
+			"VEC3F", "POSITION",
+			"VEC3F", "NORMAL",
+			"COLOR", "DIFFUSE",
+		]
+		vertex [ 
+			-1, -1, 0,		0, 0, 1,		Color.red,
+			1, -1, 0,		0, 0, 1,		Color.green,
+			1,   1, 0,		0, 0, 1,		Color.blue,
+				-1,   1, 0,		0, 0, 1,		Color.white,
+		]
+		index [
+			0, 1, 2,
+			0, 2, 3,
+		]
+	}	
+]
+
+// translation
+DEF S1 Shape {
+	geometry MyMesh {}
+}
+
+// rotation
+DEF S2 Shape {
+	geometry MyMesh {}
+}
+
+// change color
+DEF S3 Shape {
+	translation 3 3 0
+	material DEF MyMaterial Material { diffuse 1 0 0 }
+	geometry Mesh {
+		vertexDefinition [
+			"VEC3F", "POSITION",
+			"VEC3F", "NORMAL",
+		]
+		vertex [ 
+			-1, -1, 0,		0, 0, 1,
+			  1, -1, 0,		0, 0, 1,
+			  1,   1, 0,		0, 0, 1,
+			-1,   1, 0,		0, 0, 1,
+		]
+		index [
+			0, 1, 2,
+			0, 2, 3,
+		]
+	}
+}
+
+DEF V1 VectorInterpolator {
+	easeInFraction 0.2
+	easeOutFraction 0.1
+	type "LINEAR"
+	key [ 0 0.6 0.9 1 ]
+	keyValue [
+		-3 -3 0,
+		  3 -3 0,
+		  0 2.31 0,
+		-3 -3 0,
+	]
+	value TO self.S1.translation
+}
+
+DEF V2 VectorInterpolator {
+	type "SPHERICAL"
+	key [ 0 0.25 0.5 0.75 1 ]
+	keyValue [
+		0 0 1 0,
+		0 0 1 1.57,
+		0 0 1 3.14,
+		0 0 1 4.71,
+		0 0 1 0,
+	]
+	value TO self.S2.rotation
+}
+
+DEF V3 VectorInterpolator {
+	type "RGB"
+	key [ 0 0.25 0.5 0.75 1 ]
+	keyValue [
+		1 0 0,
+		0 1 0,
+		0 0 1,
+		1 1 1,
+		1 0 0
+	]
+	value TO self.S3.material.diffuse
+			// TO self.MyMaterial.diffuse
+			DO {
+				--print("value is ", self.value);
+			}
+}
+
+Timer {
+	loop true
+	interval 10
+	fraction	TO self.V1.fraction
+				TO self.V2.fraction
+				TO self.V3.fraction
+}

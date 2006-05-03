@@ -1,0 +1,22 @@
+Machine Info - flood
+-----------------------------------------
+
+HW Make     :	Dell
+HW Model    :	Dimension 8400
+CPU         :	Pentium 4 3.0 GHz
+Main Memory :	2 GB 
+
+OS          :	Windows XP Media Center Edition
+Service Pack:	2
+
+Gfx Make    :	NVIDIA
+Gfx Model   :	GeForce 6800
+Gfx Bus     :	PCI Express x16
+Gfx Memory  :	256 MB
+
+DirectX     :	9.0c (4.09.0000.0904)
+Gfx Driver  :	nv4_disp.dll 6.14.10.6684
+
+DirectDraw Acceleration:	Enabled
+Direct3D Acceleration:		Enabled
+AGP Texture Acceleration:	Enabled

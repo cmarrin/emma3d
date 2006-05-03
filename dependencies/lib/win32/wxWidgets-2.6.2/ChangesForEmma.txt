@@ -1,0 +1,54 @@
+In gsockmsw.cpp:
+
+...
+
+static WCHAR szgClassName[1024];
+
+...
+
+
+bool GSocketGUIFunctionsTableConcrete::OnInit()
+{
+  static LPCTSTR pclassname = NULL;
+  int i;
+
+  /* Create internal window for event notifications */
+  
+  // MA !!!
+  // Do not use the same name all the time
+  // On reload, this causes problems !!!
+  memset(szgClassName,0,sizeof(szgClassName));
+  swprintf(szgClassName,TEXT("%s_%d"),CLASSNAME, (unsigned int)time(NULL) );
+
+  hWin = wxCreateHiddenWindow(&pclassname, (LPCTSTR)szgClassName/*CLASSNAME*/, _GSocket_Internal_WinProc);
+  // End MA
+  if (!hWin)
+      return false;
+
+  /* Initialize socket list */
+  InitializeCriticalSection(&critical);
+...
+}
+
+void GSocketGUIFunctionsTableConcrete::OnExit()
+{
+#ifdef __WXWINCE__
+/* Delete the threads here */
+	for(unsigned int i=0; i < currSocket; i++)
+		CloseHandle(hThread[i]);
+#endif
+  /* Destroy internal window */
+  DestroyWindow(hWin);
+
+  // MA
+  UnregisterClass( (LPCWSTR)szgClassName/*CLASSNAME*/, INSTANCE);
+  // End MA
+
+  /* Unlock wsock32.dll */
+  if (gs_wsock32dll)
+  {
+      FreeLibrary(gs_wsock32dll);
+      gs_wsock32dll = 0;
+  }
+...
+}

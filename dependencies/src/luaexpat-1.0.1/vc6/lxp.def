@@ -1,0 +1,7 @@
+LIBRARY		lxp.dll
+
+VERSION 1.0.1
+
+EXPORTS
+
+luaopen_lxp

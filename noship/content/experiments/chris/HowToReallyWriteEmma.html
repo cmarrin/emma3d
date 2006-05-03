@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+	<head>
+		<title></title>
+		<meta name="GENERATOR" content="Microsoft Visual Studio .NET 7.1">
+		<meta name="vs_targetSchema" content="http://schemas.microsoft.com/intellisense/ie5">
+	</head>
+	<body>
+		<H1 align="center">How to REALLY Write Emma Content</H1>
+		<P align="left">While writing&nbsp;content this week I was constantly thinking 
+			about the style in which you write Emma, what works and what doesn't, what I 
+			think we need to keep and what I think could be let go. Here are some 
+			observations:</P>
+		<UL>
+			<LI>
+				<DIV align="left">With the flexible formatting I am proposing, I think the XML 
+					format will be tolerable. This includes the ability to include field values and 
+					attributes (<FONT face="Courier"><STRONG>&lt;translation value="1 2 3" /&gt;</STRONG></FONT>)</DIV>
+			</LI>
+			<LI>
+				<DIV align="left">Whereever CDATA (the text between a start and end tag) calls for 
+					script code, I want that code to be literal Lua (unless you are using 
+					Lavascript, then it should be pure Lavascript). This includes everywhere inside 
+					a <STRONG><FONT face="Courier">&lt;PROTO&gt;</FONT></STRONG> and, of course, at 
+					the top level (inside the <FONT face="Courier"><STRONG>&lt;emma&gt;</STRONG></FONT>
+					tag in XML). So you have this:</DIV>
+			</LI>
+		</UL>
+		<PRE>	&lt;emma&gt;<BR>	    -- ###################################################################### <BR>	    -- # <BR>	    -- # Description:<BR>	    -- # Spinning Proto sample<BR>	    -- # <BR>	    -- # Author(s) : Chris Marrin<BR>	    -- # <BR>	    -- ######################################################################<BR>	    <BR>	    function initialize()<BR>	        print("This is a demo of a spinning Box")<BR>	    end<BR><BR>	<BR>	    &lt;PROTO name="Spinner"&gt;<BR>	        &lt;field name="speed" value="1" /&gt;<BR>	        &lt;field name="children" /&gt;<BR>	<BR><BR>	        &lt;Group id="G"&gt;<BR>	            &lt;children FROM="self.children" /&gt;<BR>	        &lt;/Group&gt;<BR><BR>	<BR>	        &lt;Timer loop="true"&gt;<BR>	            &lt;on_fraction&gt;<BR>	                &lt;DO&gt; G.rotation = { 0,1,0,fraction*math.pi*2 } &lt;/DO&gt;<BR>	            &lt;/on_fraction&gt;<BR>	        &lt;/Timer&gt;<BR>	    &lt;/PROTO&gt;<BR>	<BR>	    &lt;n name="Spinner" speed="3"&gt;<BR>	        &lt;children&gt;<BR>	            &lt;Shape&gt;<BR>	                &lt;material&gt;<BR>	                    &lt;Material diffuse="1 0 0" /&gt;<BR>	                &lt;/material&gt;<BR>	                &lt;geometry&gt;<BR>	                    &lt;n url="<A href="mailto:protos@Box.xma">protos@Box.xma</A>" size="2 3 1" /&gt;<BR>	                &lt;/geometry&gt;<BR>	            &lt;/Shape&gt;<BR>	        &lt;/children&gt;<BR>	    &lt;/n&gt;<BR>	&lt;/emma&gt;</PRE>
+		<P>This is nice because, in the small number of places where Lua is allowed (in the 
+			emma tag, outside any other elements, in the PROTO tag, outside any other 
+			elements and in the DO tag) it is literal Lua, so we can just toss it into the 
+			output file, as is. <STRONG>One important note: If we do use literal Lua, we get 
+				rid of the "feature" of automatically prepending 'self' to every function call. 
+				This is good because there are no more surprises about self being there or not. 
+				But it is bad because you need self as the first parameter if you want implicit 
+				self to work (being able to say 'G' rather than 'self.G', for instance). We 
+				need to discuss this.</STRONG></P>
+		<UL>
+			<LI>
+				<DIV>Getting rid of literal "fields" (properties that implicitly fire events) is a 
+					very good thing from an implementation and performance standpoint. But 
+					something I found while writing this content is that I don't think it is a bad 
+					thing for the author either. When you're writing code, there is no indication 
+					if the property your setting a value in will fire an event or not. Making this 
+					explicit (<FONT face="Courier"><STRONG>set_isActive(true)</STRONG></FONT> rather 
+					than <STRONG><FONT face="Courier">isActive=true</FONT></STRONG>) will help 
+					readability, I believe.</DIV>
+			</LI>
+			<LI>
+				<DIV>However, declaring fields in a PROTO and initializing field value 
+					declaratively is very important. So, in the above example, defining the <FONT face="Courier">
+						<STRONG>speed</STRONG></FONT> and <FONT face="Courier"><STRONG>children</STRONG></FONT>
+					fields, and initializing things like <FONT face="Courier"><STRONG>diffuse</STRONG></FONT>
+					and <FONT face="Courier"><STRONG>loop</STRONG></FONT> need to stay the way they 
+					are. This is all handled in the translation between .xma and .lua. Defining 
+					fields cause corresponding get_ and set_ methods to be generated, and 
+					initializers go into a table to be assigned to the object.</DIV>
+			</LI>
+		</UL>
+		<P>I'm sure I will have more observations as time goes on...</P>
+		<P>&nbsp;</P>
+	</body>
+</html>

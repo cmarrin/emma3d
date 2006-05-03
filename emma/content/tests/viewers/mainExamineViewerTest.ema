@@ -1,0 +1,36 @@
+#Emma V0.6 utf8 lua
+
+/*
+-- ######################################################################
+-- #
+-- #   Description:  Tests Basic Examine Viewer PROTO
+-- #   
+-- #   Author(s) : Rick Pasetto
+-- #
+-- ######################################################################
+*/
+
+//PROTO ExamineViewer "protos@ExamineViewer.ema"
+function initialize() {
+    root.defaultViewer = "protos@ExamineViewer.ema"
+}
+
+field SFNode environment Environment {
+	//viewer ExamineViewer {}
+	viewpoints Viewpoint {
+		position  0 0 500 
+	}
+}
+
+Shape{
+	translation 0 -80 0
+	rotation 0 1 0 2.5
+	geometry MeshInline {
+		url "../assets/ninja.mesh"
+		assetURLs "../assets/ninja.material"			
+		currentAnimations [
+			MeshAnimation { name "Walk" }
+		]
+		timer Timer { loop true }
+	},
+}

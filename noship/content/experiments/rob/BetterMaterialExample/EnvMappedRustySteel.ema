@@ -1,0 +1,25 @@
+#Emma V0.wishlist utf8 lua
+
+Material {
+	technique Technique {
+		pass Pass {
+			texture_unit TextureUnit {
+				texture Texture {
+					surface ImageSurface {
+						url "RustySteel.jpg"
+					}
+				}
+			}
+			texture_unit TextureUnit {
+				texture Texture {
+					surface ImageSurface {
+						url "spheremap.png"
+					}
+				}
+				colour_op_ex [ "add", "src_texture", "src_current" ]
+				colour_op_multipass_fallback [ "one",  "one" ]
+				env_map "spherical"
+			}
+		}
+	}
+}

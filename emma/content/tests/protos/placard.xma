@@ -1,0 +1,53 @@
+<emma version="0.6">
+
+<meta name="description" content="Textured Placard"/>
+<meta name="author" content="Rob Myers"/>
+
+<field class="SFVec3f" name="translation">0 0 0
+</field>
+<field class="SFRotation" name="rotation">0 0 1 0
+</field>
+<field class="SFVec3f" name="scale">1 1 1
+</field>
+<field class="SFString" name="textureUrl">""
+</field>
+
+<Shape>
+	<translation from="self.translation"/>
+	<rotation from="self.rotation"/>
+	<scale from="self.scale"/>
+	<material>
+		<Material ambient="1 1 1 1">
+			<texture>
+				<Texture>
+					<surface>
+						<ImageSurface>
+							<url from="self.textureUrl"/>
+						</ImageSurface>
+					</surface>
+				</Texture>
+			</texture>
+		</Material>
+	</material>
+	<geometry>
+		<Mesh>
+			<vertexDefinition>
+				"VEC3F", "POSITION",
+				"VEC3F", "NORMAL",
+				"VEC2F", "TEXTURE_COORDINATES"
+			</vertexDefinition>
+			<vertex> 
+				-1, -1, 0,		0, 0, 1,		0.0, 1.0,
+				1, -1, 0,		0, 0, 1,		1.0, 1.0,
+				1,   1, 0,		0, 0, 1,		1.0, 0.0,
+				-1,   1, 0,		0, 0, 1,		0.0, 0.0,
+			</vertex>
+			<index>
+				0, 1, 2,
+				0, 2, 3,
+			</index>
+		</Mesh>
+	</geometry>
+</Shape>
+
+</emma>

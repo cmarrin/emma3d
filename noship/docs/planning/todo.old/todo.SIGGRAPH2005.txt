@@ -1,0 +1,61 @@
+Demos
+    All
+	- fix nav, make it a Proto  - CM
+	- put nav Proto into all demos  - CM
+	- provide an .ema version of ALL demos  - RM
+	- add a ground "shadow" matte to all characters  - RM  artwork done
+
+    guiAuthoring/mainNinjaMoves.lua
+	- add skybox backgrounds "Sunset"  - RM
+	- put a circler script into edit box  - RM
+	- pick better animation riffs, use radio button interface  - RM(?)
+
+    guiAuthoring/mainRotatingHead.lua
+	- bring up dialog out of the way (not centered)  - CM
+
+    particlesRainSmoke/main.lua
+	- use a Nav Proto
+	- use Placard Proto  - RM  written; need to test
+	- add NinjaStunt  - RM
+	- write RobotStunt  - RM
+	- fix relative size of Robot  - RM
+	- create dead Robot at base of smoke  - RM
+
+    sceneSurfaces/mainSceneSurface.lua
+	- change dirty glass "terrain_detail_wiped.jpg"  - RM  done; need to test
+	- add opaque picture frame  - RM
+	- extend ground plane into distance  - RM
+
+    scenes
+	mainNinjaColumnsShadow.ema
+	    - fix disappearing Ninja bug   - MA
+    	mainEnvMapTest.ema
+	mainMeshAnimationBlend2.ema (same as rain bg)
+	mainMeshAnimationBlend.ema  (same as rain bg)
+	mainNinjaColumnsShadow.ema
+	mainParticleInline2Test.ema
+	mainRobotIndividuals.ema
+	mainRobotSpinTest.ema
+	mainViewpointTest.ema
+	    - add background  - RM
+	
+    New!
+	- show Emma content running in IE, FireFox  - MA
+	- add animating PointLight in scene  - RM
+
+Whitepaper
+    write intro  - RM
+    finish meat  - CM
+    illustrations
+	- finished particleRainSmoke screen snap  - RM
+	- Emma architecture block diagram  - CM
+	- Emma import/export/toolchain diagram  - RM
+
+BOF
+    Write Flyer, Agenda handouts
+    Outline:
+	demos
+	positioning
+	ogre-emma content code comparison
+	architectural highlights
+

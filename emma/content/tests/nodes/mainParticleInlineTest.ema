@@ -1,0 +1,32 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   ParticleInline test
+#
+#   Author(s) : Murat Aktihanoglu	
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("ParticleInline test");
+	print();
+	print("You should see the \"PurpleFountain\" particle system animating");
+	print();
+}
+
+
+Shape {
+	translation 0 -100 -200
+	geometry ParticleInline {
+		url "../assets/fountain.particle"
+		name "Examples/PurpleFountain"
+		assetURLs "../assets/Flare.material"
+	}
+}

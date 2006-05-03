@@ -1,0 +1,151 @@
+#Emma V0.3 utf8 lua
+
+/*
+######################################################################
+#
+#   Description:
+#   Reads in an XML file from the url field and parses it into a
+#	Lua hierarchy of tables. The element field contains the root 
+#	element table. Each table in the hierarchy (including the root
+#	table) contains the following properties:
+#
+#		tag		- The name of the element
+#
+#		attr	- A table of this element's attributes, represented
+#				as key/value pairs. If the element has no
+#				attributes, this property will not be present.
+#
+#		[1..n]	- Children of this element are stored in numeric
+#				properties, starting at index 1. Each property
+#				is either a string or a table containing an
+#				element. The order of the children is the same
+#				as they appear in the XML file.
+#
+#   Author(s) : Chris Marrin
+#
+#	Portions of this code adapted from lom.lua
+#	http://www.keplerproject.org/luaexpat/
+#	See Copyright Notice in license.html
+#
+######################################################################
+*/
+
+field		SFURL		url			""		DO { self:loadurl() }
+field		SFValue		element		NULL
+
+eventOut	SFDouble	loadTime
+eventOut	SFString	loadStatus
+
+PROTO lxp "lxp"
+
+private function loadurl() {
+	if url == "" then
+		loadStatus = "NONE"
+		element = nil
+		return
+	end
+	
+	loadStatus = "REQUESTED"
+	
+	local f
+	local i = 0
+	while true do
+		local fn = self.url:resolve(i)
+		i = i + 1
+		
+		if fn == "" then
+			log("ERROR", "proto ", "Could not resolve url '",self.url,"'");
+			return nil;
+		end
+	
+		local errmsg, err
+		f, errmsg, err = io.open(fn)
+		
+		if f ~= nil then
+			break
+		elseif err ~= 2 then
+			log("ERROR", "proto ", "Error opening url '",self.url,"':");
+			log("ERROR", "proto ", "    ",errmsg);
+			return nil;
+		end
+	end
+	
+	-- file is open, now read lines and parse into the lom	
+	local tinsert, tremove, getn = table.insert, table.remove, table.getn
+	local assert, type, print = assert, type, print
+	local lxp = lxp
+
+	local function starttag (p, tag, attr)
+		local stack = p:getcallbacks().stack
+		local newelement = {tag = tag, attr = attr}
+		tinsert(stack, newelement)
+	end
+
+	local function endtag (p, tag)
+		local stack = p:getcallbacks().stack
+		local element = tremove(stack)
+		assert(element.tag == tag)
+		local level = getn(stack)
+		tinsert(stack[level], element)
+	end
+
+	local function text (p, txt)
+		local stack = p:getcallbacks().stack
+		local element = stack[getn(stack)]
+		local n = getn(element)
+		if type(element[n]) == "string" then
+			element[n] = element[n] .. txt
+		else
+			tinsert(element, txt)
+		end
+	end	
+	
+	local c = { StartElement = starttag,
+				EndElement = endtag,
+				CharacterData = text,
+				_nonstrict = true,
+				stack = {{}}
+				}
+	local p = lxp.new(c)
+	local success = true
+	
+	for s in f:lines() do
+		if f.error ~= 0 then
+			log("ERROR", "proto ", "Error reading file '",self.url,"':");
+			log("ERROR", "proto ", "    ",File.getErrorString(f.error));
+			success = false
+			break
+		end
+		
+		local status, msg, line, col
+		
+		if s == "" then
+			-- finished
+			status, msg, line, col = p:parse()
+		else		
+			status, msg, line, col = p:parse(s)
+		end
+		
+		if not status then
+			log("ERROR", "proto ", "XML error in '",self.url,"':");
+			log("ERROR", "proto ", "    ",msg, ", on line ", line, ", col ", col);
+			success = false
+			break
+		end
+		
+		if s == "" then
+			break
+		end
+	end
+	
+	p:close()
+	
+	if success then
+		self.element = c.stack[1][1]
+		self.loadStatus = "LOADED"
+		self.loadTime = eventTime
+	else
+		self.element = { }
+		self.loadStatus = "FAILED"
+	end
+}

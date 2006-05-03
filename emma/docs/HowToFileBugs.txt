@@ -1,0 +1,47 @@
+
+How to file a bug:
+------------------
+
+Emma uses sourceforge for bug reports: 
+
+http://www.sf.net/projects/emma3d
+
+*******
+Try to always put something in the URL field. 
+
+Simply put a relative path (or enough to make it obvious) to the content in the tree. 
+
+Or if you make a special test case, check that in to the tree under 
+
+mainline/content/bugTests/<bug number>/main.{lua,ema,xma}. ( e.g. bugTests/44/main.lua )
+
+If you have support files, put them in that same directory. 
+
+When the bug is fixed, put a copy of the files into the directory 
+
+mainline/content/bugTests/<bug number>/verify/  ( e.g. bugTests/44/verify/main.lua
+
+Make any needed changes here. The file in this directory should still be called
+main.{lua,ema,xma} and the support files needed should also be here. 
+
+This allows our automatic tester to look in the bug directories and know which bug files should
+be tested. 
+
+You can optionally delete the files in the root <bug number> directory ( bugTests/44/*.* except the 'verify' directory )
+after the bug is fixed to keep the tree clean.
+
+How to check-in bug fixes:
+--------------------------
+When you check in a fix that fixes a bug, please include on the first line of the log description the bug number you are fixing, like this:
+
+FIX 1234567: Frobitzed the flamling
+
+How to close a bug:
+--------------------
+
+When you close the bug in the bug system, put in the bug comments section something like:
+
+Fixed by revision 9867
+to denote that, this bug was fixed by that revision number.
+
+

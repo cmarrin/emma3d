@@ -1,0 +1,37 @@
+#Emma V0.3 utf8 lua
+
+/*
+######################################################################
+#
+#   Description:
+#   Scene test with Ninja, two Robots, and two particle systems
+#
+#   Author(s) : Murat Aktihanoglu	
+#
+######################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Scene test with Ninja, two Robot, and two particle systems");
+	print();
+	print("You should see rain, 2 robots, a ninja, and smoke in the scene");
+	print();
+}
+
+PROTO Placard "placard.ema"
+
+	// ground plane
+Placard {
+	translation 0 -65 0
+	rotation 1 0 0 -1.5708
+	scale 500 500 500
+	textureUrl "../assets/grass_1024.jpg"
+}
+
+
+Viewpoint {
+	position 0 0 350
+}

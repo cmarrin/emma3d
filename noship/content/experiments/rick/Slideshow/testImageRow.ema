@@ -1,0 +1,42 @@
+#Emma V0.5 utf8 lua
+
+PROTO ExamineViewer "protos@ExamineViewer.ema"
+PROTO ImageRow "imageRow.ema"
+PROTO Thumbnail "thumb.ema"
+PROTO ZoomHighlighter "zoomHighlighter.ema"
+PROTO ScaleHighlighter "scaleHighlighter.ema"
+PROTO Dragger "2Ddragger.ema"
+
+//--ExamineViewer {}
+
+DEF Row ImageRow {
+	highlighter ScaleHighlighter { }
+	dragger Dragger { visible false }
+	images [
+		Thumbnail {
+			url "Blue hills.jpg"
+		}
+		Thumbnail {
+			url "Sunset.jpg"
+		}
+		Thumbnail {
+			url "Water lilies.jpg"
+		}
+		Thumbnail {
+			url "Winter.jpg"
+		}
+		Thumbnail {
+			url "Grand Canyon Thumb.jpg"
+		}
+	]
+}
+
+ButtonSensor {
+	buttonOfInterest "SPACE"
+	pressTime DO { Row:relayout() }
+}
+
+ButtonSensor {
+	buttonOfInterest "RETURN"
+	pressTime DO { Row:move( { 1, 3 } , 4 ) }
+}

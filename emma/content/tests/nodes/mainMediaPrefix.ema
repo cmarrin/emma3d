@@ -1,0 +1,58 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Test of media prefix access of images
+#
+#   Author(s) : Rob Myers
+#
+##########################################################################
+*/
+
+function preInitialize ( ) {
+	print();
+	print();
+	print();
+	print("Test of media prefix access of images");
+	print();
+	
+	root.settings.media.test = Array();
+    root.settings.media.test[0] = "<<$APP_DIR>>nonexistant/";
+    root.settings.media.test[1] = "<<$APP_DIR>>../assets/";
+
+	print("  Looking for image in ", root.settings.media.test[0]);
+	print("  Looking for image in ", root.settings.media.test[1]);
+	print();
+	print("You should see a placard with an image");
+	print();
+}
+
+Shape {
+	material Material {
+		emissive 1 1 1
+		texture Texture {
+			surface ImageSurface {
+				url "test@WeirdEye.png"
+			}
+		}
+	}
+	geometry Mesh {
+		vertexDefinition [
+			"VEC3F", "POSITION",
+			"VEC3F", "NORMAL",
+			"VEC2F", "TEXTURE_COORDINATES"
+		]
+		vertex [ 
+			-1, -1, 0,		0, 0, 1,		0.0, 1.0,
+			  1, -1, 0,		0, 0, 1,		1.0, 1.0,
+			  1,   1, 0,		0, 0, 1,		1.0, 0.0,
+			-1,   1, 0,		0, 0, 1,		0.0, 0.0,
+		]
+		index [
+			0, 1, 2,
+			0, 2, 3,
+		]
+	}
+}

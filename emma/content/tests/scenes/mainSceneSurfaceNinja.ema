@@ -1,0 +1,80 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Scene Surface Test
+#
+#   Author(s) : Murat Aktihanoglu, Chris Marrin
+#
+##########################################################################
+*/
+
+PROTO ExamineViewer "protos@ExamineViewer.ema"
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Scene Surface Test");
+	print();
+	print("You should see a coarse Ninja in a 'mirror'");
+	print();
+}
+
+DEF V ExamineViewer { }
+
+field SFNode environment Environment {
+	viewer V
+}
+
+DEF SHAPE Shape {
+	scale 2 2 1
+	material Material {
+		ambient 1 1 1 1
+		texture Texture {
+			surface SceneSurface {
+				scene Group {
+					children [
+						Shape {
+							translation 0 -3 0
+							rotation 0 1 0 2.9
+							scale 0.03 0.03 0.03
+							geometry MeshInline {
+								url "../assets/ninja.mesh"
+								assetURLs "../assets/ninja.material"
+								currentAnimations MeshAnimation { name "Walk" }
+								timer Timer { loop true }
+							}
+						}
+					]
+				}
+			}
+		}
+	}			
+	geometry Mesh {
+		vertex [
+			-2, 2, 0,  0.0, 0.0,
+			  2, 2, 0,  1.0, 0.0,
+			 -2,-2, 0,  0.0, 1.0,
+			  2,-2, 0,  1.0, 1.0,
+		]
+		index [
+			0, 3, 1,
+			0, 2, 3,
+		]
+		meshType "TRIANGLE_INDEXED",
+		vertexDefinition [ "VEC3F", "POSITION", "VEC2F", "TEXTURE_COORDINATES" ]
+		vertexType "HBU_DYNAMIC_WRITE_ONLY_DISCARDABLE"
+		indexType "HBU_STATIC_WRITE_ONLY"
+	}
+}
+
+PointLight {
+	location 100 0 0
+	color 1 1 1
+	specularColor 1 1 1
+	attenuation 1 0 0
+	radius 1000
+}

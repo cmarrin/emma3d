@@ -1,0 +1,12 @@
+#Emma V0.3 utf8 lua
+
+Shape {
+	material DEF White_mat Material {
+		ambient 0.2 0.2 0.2
+		shininess 0.200
+		diffuse 1 1 1 0.7
+	}
+	geometry PROTO "protos@Box.ema" {
+		size .5 .5 .5
+	}
+}

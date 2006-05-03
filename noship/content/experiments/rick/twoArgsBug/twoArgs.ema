@@ -1,0 +1,14 @@
+#Emma V0.3 utf8 lua
+
+function f( one, two ) {
+	print("one = ", one);
+	print("two = ", two);
+}	
+
+DEF B ButtonSensor {
+	buttonOfInterest [ "UP", "DOWN", "LEFT", "RIGHT", "SPACE", "RETURN" ]
+	pressTime DO {
+		print("Do something: B is ", self.B);
+		self.f( "Foo", self.B );
+	}
+}

@@ -1,0 +1,75 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Camera test");
+	print();
+	print("Wait 1 second for test...");
+
+	self.T.startTime = eventTime;
+}
+
+function testCamera() {
+	print("Testing getters...");
+	print("Camera position: ", root.scene.environment.camera:getPosition() );
+	print("Camera direction: ", root.scene.environment.camera:getDirection() );
+	print("Camera up vector: ", root.scene.environment.camera:getUp() );
+	print("Camera right vector: ", root.scene.environment.camera:getRight() );
+	print("Camera orientation: ", root.scene.environment.camera:getOrientation() );
+	print("Camera near limit: ", root.scene.environment.camera:getNearLimit() );
+	print("Camera far limit: ", root.scene.environment.camera:getVisibilityLimit() );
+	print("Camera aspect ratio: ", root.scene.environment.camera:getAspectRatio() );
+	print("Camera field of view: ", root.scene.environment.camera:getFieldOfView() );
+	print("Camera projection type: ", root.scene.environment.camera:getProjectionType() );
+	print();
+	print("Testing setters (not Irish)...");
+	print("setting position to 0,0,200...");
+	root.scene.environment.camera:setPosition( SFVec3f(0, 0, 200) );
+	print("moving to 100,100,300...");
+	root.scene.environment.camera:move( SFVec3f( 100, 100, 100 ) );
+	print("looking at 0,0,0...");
+	root.scene.environment.camera:lookAt( SFVec3f( 0, 0, 0 ) );
+	print("pull out along local axis by 0,0,400:");
+	root.scene.environment.camera:moveRelative( SFVec3f( 0, 0, 400 ) );
+	print("rotate along z axis:");
+	root.scene.environment.camera:rotate( SFRotation( 0, 0, 1, Math.PI/8 ) );
+	print("Camera orientation is now: ", root.scene.environment.camera:getOrientation() );
+	print("Setting camera orientation ..." );
+	root.scene.environment.camera:setOrientation( SFRotation( 0, 1, 0, 0 ) );
+	print("returning position to 0,0,200...");
+	root.scene.environment.camera:setPosition( SFVec3f(0, 0, 200) );
+	print("setting near limit to 400 (model should disappear)...");
+	root.scene.environment.camera:setNearLimit( 400 );
+	print("setting near limit back to 100 (model should reappear)...");
+	root.scene.environment.camera:setNearLimit( 100 );
+	print("setting far limit to 100 (model should disappear)...");
+	root.scene.environment.camera:setVisibilityLimit( 100 );
+	print("setting near limit back to 10000 (model should reappear)...");
+	root.scene.environment.camera:setVisibilityLimit( 10000 );
+	print("setting aspect ratio to 16:9...");
+	root.scene.environment.camera:setAspectRatio( 16/9 );
+	print("setting aspect ratio back to 4:3...");
+	root.scene.environment.camera:setAspectRatio( 4/3 );
+	print("setting field of view to 1/2 current field of view...");
+	fov = root.scene.environment.camera:getFieldOfView();
+	root.scene.environment.camera:setFieldOfView( fov / 2 );
+	print("setting projection type to ORTHO...");
+	root.scene.environment.camera:setProjectionType("ORTHO");
+}
+
+DEF T Timer {
+	interval 1
+	loop false
+	cycleTime DO {
+		self:testCamera();
+	}
+}

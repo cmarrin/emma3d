@@ -1,0 +1,5928 @@
+<skeleton>
+	<bones>
+		<bone id="0" name="Bone01">
+			<position x="1.03268" y="5.42963" z="2.37337e-007" />
+			<rotation angle="-3.16821">
+				<axis x="5.20628e-007" y="0.0" z="-1.0" />
+			</rotation>
+		</bone>
+		<bone id="1" name="Bone02">
+			<position x="161.545" y="9.51623e-006" z="1.39298e-005" />
+			<rotation angle="-0.0381178">
+				<axis x="7.15256e-007" y="3.75267e-005" z="1.0" />
+			</rotation>
+		</bone>
+		<bone id="2" name="Bone03">
+			<position x="41.5682" y="9.40411e-006" z="-7.37937e-006" />
+			<rotation angle="-0.0329223">
+				<axis x="-5.50705e-007" y="-3.3454e-005" z="1.0" />
+			</rotation>
+		</bone>
+		<bone id="3" name="Bone04">
+			<position x="43.0447" y="1.56934e-005" z="0.0" />
+			<rotation angle="-0.0177536">
+				<axis x="0.0" y="0.0" z="-1.0" />
+			</rotation>
+		</bone>
+		<bone id="4" name="Bone05">
+			<position x="35.8444" y="1.49959e-005" z="0.0" />
+			<rotation angle="-0.0266641">
+				<axis x="0.0" y="0.0" z="-1.0" />
+			</rotation>
+		</bone>
+		<bone id="5" name="Bone06">
+			<position x="24.8443" y="-4.70194e-007" z="0.0" />
+			<rotation angle="-0.209905">
+				<axis x="0.0063176" y="-0.998173" z="-0.0600835" />
+			</rotation>
+		</bone>
+		<bone id="6" name="Bone07">
+			<position x="75.4946" y="-3.1576e-007" z="6.1579e-007" />
+			<rotation angle="0.0">
+				<axis x="-0.000834948" y="-0.0906917" z="0.995879" />
+			</rotation>
+		</bone>
+		<bone id="7" name="Bone08">
+			<position x="24.8443" y="-4.70194e-007" z="4.18448e-007" />
+			<rotation angle="-0.347677">
+				<axis x="-0.0300536" y="-0.176804" z="0.983787" />
+			</rotation>
+		</bone>
+		<bone id="8" name="Bone09">
+			<position x="74.0474" y="-6.45397e-005" z="1.73523e-006" />
+			<rotation angle="0.0">
+				<axis x="0.00722723" y="0.0548745" z="-0.998467" />
+			</rotation>
+		</bone>
+		<bone id="9" name="Bone10">
+			<position x="24.8443" y="-4.70212e-007" z="4.18455e-007" />
+			<rotation angle="-0.701115">
+				<axis x="0.0760049" y="0.213405" z="0.974003" />
+			</rotation>
+		</bone>
+		<bone id="10" name="Bone11">
+			<position x="70.2913" y="0.000104862" z="4.09564e-006" />
+			<rotation angle="0.0">
+				<axis x="0.0102329" y="0.0133063" z="0.999859" />
+			</rotation>
+		</bone>
+		<bone id="11" name="Bone12">
+			<position x="24.8443" y="0.0" z="4.18448e-007" />
+			<rotation angle="-0.359906">
+				<axis x="-0.0143102" y="0.0789156" z="-0.996779" />
+			</rotation>
+		</bone>
+		<bone id="12" name="Bone13">
+			<position x="77.5601" y="1.93857e-005" z="-4.69781e-007" />
+			<rotation angle="0.0">
+				<axis x="-0.0029531" y="-0.109107" z="0.994026" />
+			</rotation>
+		</bone>
+		<bone id="13" name="Bone14">
+			<position x="24.8443" y="-4.70194e-007" z="4.18448e-007" />
+			<rotation angle="-0.750201">
+				<axis x="-0.104275" y="0.277277" z="-0.955115" />
+			</rotation>
+		</bone>
+		<bone id="14" name="Bone15">
+			<position x="76.8565" y="1.58385e-005" z="1.03918e-006" />
+			<rotation angle="0.0">
+				<axis x="0.776701" y="-0.318437" z="-0.543446" />
+			</rotation>
+		</bone>
+		<bone id="15" name="Bone49">
+			<position x="24.8443" y="0.0" z="0.0" />
+			<rotation angle="-4.11268">
+				<axis x="3.3435e-007" y="-2.32792e-007" z="-1.0" />
+			</rotation>
+		</bone>
+		<bone id="16" name="Bone50">
+			<position x="47.0892" y="9.77632e-006" z="0.0" />
+			<rotation angle="-1.29491">
+				<axis x="0.0507651" y="-0.0678343" z="-0.996404" />
+			</rotation>
+		</bone>
+		<bone id="17" name="Bone51">
+			<position x="64.3919" y="8.82033e-007" z="0.0" />
+			<rotation angle="0.0">
+				<axis x="-0.00803053" y="0.00348245" z="0.999962" />
+			</rotation>
+		</bone>
+		<bone id="18" name="Bone52">
+			<position x="24.8443" y="4.83481e-007" z="0.0" />
+			<rotation angle="-2.4825">
+				<axis x="3.91287e-007" y="1.32481e-007" z="-1.0" />
+			</rotation>
+		</bone>
+		<bone id="19" name="Bone53">
+			<position x="41.2222" y="-4.13802e-006" z="0.0" />
+			<rotation angle="-1.55201">
+				<axis x="0.0571176" y="0.0582382" z="0.996667" />
+			</rotation>
+		</bone>
+		<bone id="20" name="Bone54">
+			<position x="76.641" y="6.83986e-006" z="-7.59852e-007" />
+			<rotation angle="0.0">
+				<axis x="0.0659494" y="0.067619" z="0.995529" />
+			</rotation>
+		</bone>
+		<bone id="21" name="Bone40">
+			<position x="35.8444" y="1.03275e-006" z="0.0" />
+			<rotation angle="-1.98537">
+				<axis x="-3.34946e-007" y="2.67816e-007" z="1.0" />
+			</rotation>
+		</bone>
+		<bone id="22" name="Bone41">
+			<position x="56.839" y="0.000250661" z="0.0" />
+			<rotation angle="-0.811163">
+				<axis x="-0.0446856" y="0.104749" z="-0.993494" />
+			</rotation>
+		</bone>
+		<bone id="23" name="Bone42">
+			<position x="72.9332" y="2.64734e-005" z="3.37525e-007" />
+			<rotation angle="0.0">
+				<axis x="-0.00855551" y="-0.0108002" z="0.999905" />
+			</rotation>
+		</bone>
+		<bone id="24" name="Bone46">
+			<position x="35.8444" y="-3.9681e-005" z="0.0" />
+			<rotation angle="-2.40474">
+				<axis x="3.80019e-007" y="1.27244e-007" z="-1.0" />
+			</rotation>
+		</bone>
+		<bone id="25" name="Bone47">
+			<position x="49.5489" y="-0.000217882" z="0.0" />
+			<rotation angle="-1.30424">
+				<axis x="-0.0380865" y="-0.0502802" z="0.998009" />
+			</rotation>
+		</bone>
+		<bone id="26" name="Bone48">
+			<position x="92.7873" y="2.4107e-005" z="-4.39038e-007" />
+			<rotation angle="0.0">
+				<axis x="4.9683e-005" y="0.00918541" z="-0.999958" />
+			</rotation>
+		</bone>
+		<bone id="27" name="Bone37">
+			<position x="43.0447" y="-3.96022e-005" z="0.0" />
+			<rotation angle="-1.97628">
+				<axis x="-3.38676e-007" y="2.63639e-007" z="1.0" />
+			</rotation>
+		</bone>
+		<bone id="28" name="Bone38">
+			<position x="75.9358" y="9.58834e-006" z="0.0" />
+			<rotation angle="-0.86026">
+				<axis x="0.0273773" y="-0.0606102" z="-0.997786" />
+			</rotation>
+		</bone>
+		<bone id="29" name="Bone39">
+			<position x="69.3251" y="7.53226e-006" z="0.0" />
+			<rotation angle="0.0">
+				<axis x="0.00140729" y="0.00122391" z="0.999998" />
+			</rotation>
+		</bone>
+		<bone id="30" name="Bone43">
+			<position x="43.0432" y="4.14395e-005" z="0.0" />
+			<rotation angle="-2.18587">
+				<axis x="3.52666e-007" y="1.19722e-007" z="-1.0" />
+			</rotation>
+		</bone>
+		<bone id="31" name="Bone44">
+			<position x="65.7665" y="-5.24196e-007" z="0.0" />
+			<rotation angle="-1.00523">
+				<axis x="0.0632381" y="0.116059" z="0.991227" />
+			</rotation>
+		</bone>
+		<bone id="32" name="Bone45">
+			<position x="79.8022" y="-1.94736e-005" z="4.38866e-006" />
+			<rotation angle="0.0">
+				<axis x="-0.176351" y="-0.847916" z="-0.499938" />
+			</rotation>
+		</bone>
+		<bone id="33" name="Bone34">
+			<position x="41.5663" y="-7.03573e-006" z="1.19932e-007" />
+			<rotation angle="-1.99723">
+				<axis x="1.53553e-007" y="-2.38419e-007" z="1.0" />
+			</rotation>
+		</bone>
+		<bone id="34" name="Bone35">
+			<position x="88.6772" y="2.9293e-005" z="1.76566e-005" />
+			<rotation angle="-0.762676">
+				<axis x="-0.0344647" y="0.0863281" z="-0.99567" />
+			</rotation>
+		</bone>
+		<bone id="35" name="Bone36">
+			<position x="60.1928" y="-5.33776e-006" z="-1.40963e-005" />
+			<rotation angle="0.0">
+				<axis x="0.0384199" y="-0.0211913" z="0.999037" />
+			</rotation>
+		</bone>
+		<bone id="36" name="Bone24">
+			<position x="161.545" y="2.09076e-005" z="3.8621e-005" />
+			<rotation angle="-3.0953">
+				<axis x="2.82665e-007" y="0.0" z="-1.0" />
+			</rotation>
+		</bone>
+		<bone id="37" name="Bone25">
+			<position x="149.416" y="9.10021e-006" z="0.0" />
+			<rotation angle="-0.283217">
+				<axis x="0.0" y="0.0" z="1.0" />
+			</rotation>
+		</bone>
+		<bone id="38" name="Bone26">
+			<position x="11.3263" y="-7.90457e-007" z="0.0" />
+			<rotation angle="0.0">
+				<axis x="-9.17305e-007" y="-4.8718e-007" z="1.0" />
+			</rotation>
+		</bone>
+		<bone id="39" name="Bone27">
+			<position x="161.545" y="2.35293e-005" z="3.8621e-005" />
+			<rotation angle="-2.05536">
+				<axis x="3.65334e-007" y="0.0" z="-1.0" />
+			</rotation>
+		</bone>
+		<bone id="40" name="Bone28">
+			<position x="81.6151" y="5.37202e-006" z="0.0" />
+			<rotation angle="-0.792961">
+				<axis x="0.128782" y="0.328547" z="0.935667" />
+			</rotation>
+		</bone>
+		<bone id="41" name="Bone29">
+			<position x="70.8792" y="-8.5301e-006" z="1.10344e-005" />
+			<rotation angle="0.0">
+				<axis x="0.366061" y="0.74254" z="0.560923" />
+			</rotation>
+		</bone>
+		<bone id="42" name="connectBone01">
+			<position x="81.6151" y="7.48309e-006" z="0.0" />
+			<rotation angle="-0.795706">
+				<axis x="-0.131883" y="-0.336568" z="0.932378" />
+			</rotation>
+		</bone>
+		<bone id="43" name="Bone30">
+			<position x="71.0347" y="-1.85101e-005" z="1.24625e-006" />
+			<rotation angle="-3.14159">
+				<axis x="0.00385234" y="-1.39773e-007" z="-0.999993" />
+			</rotation>
+		</bone>
+		<bone id="44" name="Bone31">
+			<position x="161.545" y="1.62601e-005" z="3.85037e-005" />
+			<rotation angle="-2.08777">
+				<axis x="-4.95552e-007" y="3.44057e-007" z="1.0" />
+			</rotation>
+		</bone>
+		<bone id="45" name="Bone32">
+			<position x="91.5776" y="-0.000670542" z="0.0" />
+			<rotation angle="-0.761529">
+				<axis x="0.0530335" y="-0.13388" z="-0.989577" />
+			</rotation>
+		</bone>
+		<bone id="46" name="Bone33">
+			<position x="57.5964" y="9.0009e-006" z="3.03536e-007" />
+			<rotation angle="0.0">
+				<axis x="-0.00446496" y="0.0131354" z="0.999904" />
+			</rotation>
+		</bone>
+		<bone id="47" name="connectBone02">
+			<position x="161.545" y="0.0" z="0.0" />
+			<rotation angle="-3.31796">
+				<axis x="0.0814384" y="0.00722432" z="-0.996652" />
+			</rotation>
+		</bone>
+		<bone id="48" name="Bone20">
+			<position x="125.906" y="-2.49958e-005" z="-2.43317e-005" />
+			<rotation angle="-1.68078">
+				<axis x="0.780042" y="-0.512884" z="-0.358446" />
+			</rotation>
+		</bone>
+		<bone id="49" name="Bone21">
+			<position x="8.05689" y="-3.48728e-007" z="5.54051e-007" />
+			<rotation angle="0.0">
+				<axis x="7.34609e-007" y="2.60287e-007" z="-1.0" />
+			</rotation>
+		</bone>
+		<bone id="50" name="connectBone03">
+			<position x="161.545" y="3.62227e-007" z="0.0" />
+			<rotation angle="-3.31802">
+				<axis x="-0.0768612" y="-0.0068183" z="-0.997019" />
+			</rotation>
+		</bone>
+		<bone id="51" name="Bone23">
+			<position x="125.722" y="3.35297e-007" z="-1.34772e-005" />
+			<rotation angle="-3.68727">
+				<axis x="0.399861" y="0.602064" z="-0.691108" />
+			</rotation>
+		</bone>
+		<bone id="52" name="Bone22">
+			<position x="8.05689" y="1.51558e-006" z="-1.88026e-007" />
+			<rotation angle="0.0">
+				<axis x="0.00673926" y="-0.00185795" z="-0.999976" />
+			</rotation>
+		</bone>
+		<bone id="53" name="connectBone04">
+			<position x="161.545" y="3.62227e-007" z="0.0" />
+			<rotation angle="-2.97647">
+				<axis x="-0.20643" y="0.0174605" z="-0.978306" />
+			</rotation>
+		</bone>
+		<bone id="54" name="Bone19">
+			<position x="76.2427" y="1.49062e-005" z="2.18299e-005" />
+			<rotation angle="-2.29306">
+				<axis x="-0.391414" y="-0.695175" z="0.602931" />
+			</rotation>
+		</bone>
+		<bone id="55" name="Bone18">
+			<position x="66.9204" y="5.33025e-006" z="9.47442e-007" />
+			<rotation angle="0.0">
+				<axis x="0.000164294" y="-0.000530052" z="1.0" />
+			</rotation>
+		</bone>
+		<bone id="56" name="connectBone05">
+			<position x="161.545" y="3.62227e-007" z="0.0" />
+			<rotation angle="-2.97677">
+				<axis x="0.214484" y="-0.0181417" z="-0.976559" />
+			</rotation>
+		</bone>
+		<bone id="57" name="Bone16">
+			<position x="76.8123" y="4.63735e-006" z="-1.31861e-005" />
+			<rotation angle="-1.97125">
+				<axis x="0.763965" y="-0.422563" z="-0.487646" />
+			</rotation>
+		</bone>
+		<bone id="58" name="Bone17">
+			<position x="66.9204" y="5.69511e-006" z="7.66213e-007" />
+			<rotation angle="0.0">
+				<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+			</rotation>
+		</bone>
+	</bones>
+	<bonehierarchy>
+		<boneparent bone="Bone02" parent="Bone01" />
+		<boneparent bone="Bone03" parent="Bone02" />
+		<boneparent bone="Bone04" parent="Bone03" />
+		<boneparent bone="Bone05" parent="Bone04" />
+		<boneparent bone="Bone06" parent="Bone05" />
+		<boneparent bone="Bone07" parent="Bone06" />
+		<boneparent bone="Bone08" parent="Bone05" />
+		<boneparent bone="Bone09" parent="Bone08" />
+		<boneparent bone="Bone10" parent="Bone05" />
+		<boneparent bone="Bone11" parent="Bone10" />
+		<boneparent bone="Bone12" parent="Bone05" />
+		<boneparent bone="Bone13" parent="Bone12" />
+		<boneparent bone="Bone14" parent="Bone05" />
+		<boneparent bone="Bone15" parent="Bone14" />
+		<boneparent bone="Bone49" parent="Bone05" />
+		<boneparent bone="Bone50" parent="Bone49" />
+		<boneparent bone="Bone51" parent="Bone50" />
+		<boneparent bone="Bone52" parent="Bone05" />
+		<boneparent bone="Bone53" parent="Bone52" />
+		<boneparent bone="Bone54" parent="Bone53" />
+		<boneparent bone="Bone40" parent="Bone04" />
+		<boneparent bone="Bone41" parent="Bone40" />
+		<boneparent bone="Bone42" parent="Bone41" />
+		<boneparent bone="Bone46" parent="Bone04" />
+		<boneparent bone="Bone47" parent="Bone46" />
+		<boneparent bone="Bone48" parent="Bone47" />
+		<boneparent bone="Bone37" parent="Bone03" />
+		<boneparent bone="Bone38" parent="Bone37" />
+		<boneparent bone="Bone39" parent="Bone38" />
+		<boneparent bone="Bone43" parent="Bone03" />
+		<boneparent bone="Bone44" parent="Bone43" />
+		<boneparent bone="Bone45" parent="Bone44" />
+		<boneparent bone="Bone34" parent="Bone02" />
+		<boneparent bone="Bone35" parent="Bone34" />
+		<boneparent bone="Bone36" parent="Bone35" />
+		<boneparent bone="Bone24" parent="Bone01" />
+		<boneparent bone="Bone25" parent="Bone24" />
+		<boneparent bone="Bone26" parent="Bone25" />
+		<boneparent bone="Bone27" parent="Bone01" />
+		<boneparent bone="Bone28" parent="Bone27" />
+		<boneparent bone="Bone29" parent="Bone28" />
+		<boneparent bone="connectBone01" parent="Bone27" />
+		<boneparent bone="Bone30" parent="connectBone01" />
+		<boneparent bone="Bone31" parent="Bone01" />
+		<boneparent bone="Bone32" parent="Bone31" />
+		<boneparent bone="Bone33" parent="Bone32" />
+		<boneparent bone="connectBone02" parent="Bone01" />
+		<boneparent bone="Bone20" parent="connectBone02" />
+		<boneparent bone="Bone21" parent="Bone20" />
+		<boneparent bone="connectBone03" parent="Bone01" />
+		<boneparent bone="Bone23" parent="connectBone03" />
+		<boneparent bone="Bone22" parent="Bone23" />
+		<boneparent bone="connectBone04" parent="Bone01" />
+		<boneparent bone="Bone19" parent="connectBone04" />
+		<boneparent bone="Bone18" parent="Bone19" />
+		<boneparent bone="connectBone05" parent="Bone01" />
+		<boneparent bone="Bone16" parent="connectBone05" />
+		<boneparent bone="Bone17" parent="Bone16" />
+	</bonehierarchy>
+	<animations>
+		<animation name="swim" length="6.0">
+			<tracks>
+				<track bone = "Bone01">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="7.48792e-006" y="0.000431659" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="7.48792e-006" y="0.000431659" z="-1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone02">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0" y="-4.2623e-005" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0" y="-4.2623e-005" z="-1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone03">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="8.69059e-007" y="-8.88271e-006" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="8.69059e-007" y="-8.88271e-006" z="-1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone04">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-1.64356e-006" y="3.74441e-005" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-1.64356e-006" y="3.74441e-005" z="1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone05">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-4.51664e-006" y="-0.000263836" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-4.51664e-006" y="-0.000263836" z="-1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone06">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00717309" y="-0.999762" z="0.0205874" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.422973">
+								<axis x="0.0" y="1.0" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0627804">
+								<axis x="-0.00327761" y="0.999995" z="-0.000103017" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.263437">
+								<axis x="0.0" y="1.0" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.122165">
+								<axis x="-0.00196509" y="0.999998" z="-0.000120279" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.077818">
+								<axis x="-0.00186515" y="0.999998" z="-7.26868e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.407468">
+								<axis x="-0.000779051" y="1.0" z="-0.000161055" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.00365396">
+								<axis x="0.0" y="-1.0" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.362874">
+								<axis x="0.0" y="1.0" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.142643">
+								<axis x="-0.00212561" y="0.999998" z="-0.000151962" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.305304">
+								<axis x="0.0" y="1.0" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.349159">
+								<axis x="-0.000845255" y="1.0" z="-0.000149187" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0132814" y="-0.9968" z="0.0788254" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0132814" y="-0.9968" z="0.0788254" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0132814" y="-0.9968" z="0.0788254" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0132814" y="-0.9968" z="0.0788254" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0132814" y="-0.9968" z="0.0788254" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0132814" y="-0.9968" z="0.0788254" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0132814" y="-0.9968" z="0.0788254" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0132814" y="-0.9968" z="0.0788254" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0132814" y="-0.9968" z="0.0788254" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone07">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00522377" y="0.999952" z="-0.00825044" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00571162" y="0.998717" z="-0.0503149" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="1.52588e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.010985" y="0.995798" z="-0.0909218" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00943942" y="0.999703" z="-0.0224852" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00968458" y="0.996807" z="-0.0792656" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00754975" y="0.999886" z="-0.0130761" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="-1.52588e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0179577" y="0.999762" z="-0.0123935" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0478416" y="0.945598" z="-0.321801" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0149804" y="0.999302" z="-0.0342273" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="-1.52588e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00864477" y="0.999321" z="-0.0358224" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="-3.8147e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0123579" y="0.999152" z="0.0392818" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0257444" y="0.99884" z="0.0406855" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00876972" y="0.999895" z="-0.011546" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00876972" y="0.999895" z="-0.011546" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00876972" y="0.999895" z="-0.011546" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00876972" y="0.999895" z="-0.011546" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00876972" y="0.999895" z="-0.011546" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00876972" y="0.999895" z="-0.011546" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00876972" y="0.999895" z="-0.011546" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00876972" y="0.999895" z="-0.011546" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00876972" y="0.999895" z="-0.011546" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone08">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00722723" y="0.0548745" z="-0.998467" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0181914">
+								<axis x="0.00167771" y="0.999999" z="0.000181243" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.202034">
+								<axis x="-0.00230056" y="0.999997" z="-6.54847e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.136266">
+								<axis x="-0.00123124" y="-0.999999" z="-8.4102e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.286115">
+								<axis x="-0.0014167" y="0.999999" z="-3.63639e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.106892">
+								<axis x="-0.00157022" y="-0.999999" z="-8.42078e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.132792">
+								<axis x="-0.00364912" y="0.999993" z="-7.5181e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0826106">
+								<axis x="-0.00453966" y="0.99999" z="-2.02598e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0592474">
+								<axis x="0.00137587" y="-0.999999" z="-0.000209059" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.267817">
+								<axis x="-0.00187586" y="0.999998" z="-8.50156e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.153991">
+								<axis x="0.000129791" y="-1.0" z="-0.000178114" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.21957">
+								<axis x="-0.000761384" y="1.0" z="8.37318e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00722723" y="0.0548745" z="-0.998467" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00722723" y="0.0548745" z="-0.998467" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00722723" y="0.0548745" z="-0.998467" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00722723" y="0.0548745" z="-0.998467" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00722723" y="0.0548745" z="-0.998467" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00722723" y="0.0548745" z="-0.998467" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00722723" y="0.0548745" z="-0.998467" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00722723" y="0.0548745" z="-0.998467" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00722723" y="0.0548745" z="-0.998467" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone09">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.262656" y="0.180378" z="-0.94788" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="1.52588e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00535207" y="-0.156247" z="0.987704" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="2.28882e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0341882" y="0.179174" z="0.983223" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="1.52588e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0761841" y="-0.00923616" z="0.997051" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0407878" y="0.168098" z="0.984926" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="-1.52588e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0565517" y="-0.0182864" z="0.998232" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="3.05176e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00559762" y="0.107022" z="0.994241" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="-1.06047e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0674928" y="-0.27621" z="0.958725" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0290131" y="-0.102022" z="0.994359" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="1.52588e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.437376" y="-0.0233715" z="0.898975" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="-1.52588e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.34234" y="-0.584847" z="0.735362" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0628588" y="-0.0438623" z="0.997058" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.262656" y="0.180378" z="-0.94788" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.262656" y="0.180378" z="-0.94788" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.262656" y="0.180378" z="-0.94788" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.262656" y="0.180378" z="-0.94788" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.262656" y="0.180378" z="-0.94788" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.262656" y="0.180378" z="-0.94788" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.262656" y="0.180378" z="-0.94788" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.262656" y="0.180378" z="-0.94788" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.262656" y="0.180378" z="-0.94788" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone10">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.295613" y="0.137846" z="0.94531" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.371141">
+								<axis x="0.000864323" y="-1.0" z="-0.000161884" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0672017">
+								<axis x="-1.48738e-006" y="1.0" z="-1.60521e-007" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.300743">
+								<axis x="0.00067123" y="-1.0" z="-0.000101323" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0945464">
+								<axis x="1.83801e-006" y="-1.0" z="7.61737e-007" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.10807">
+								<axis x="1.81705e-006" y="-1.0" z="7.14065e-007" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.290754">
+								<axis x="9.34325e-007" y="-1.0" z="2.63502e-007" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.053597">
+								<axis x="0.00450563" y="0.99999" z="0.000121266" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.375095">
+								<axis x="1.95483e-006" y="-1.0" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.00585938">
+								<axis x="-7.95295e-007" y="1.0" z="2.30452e-006" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.205541">
+								<axis x="-0.00137611" y="-0.999999" z="0.000142383" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0575198">
+								<axis x="0.00356857" y="-0.999994" z="-0.000101678" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.295613" y="0.137846" z="0.94531" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.295613" y="0.137846" z="0.94531" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.295613" y="0.137846" z="0.94531" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.295613" y="0.137846" z="0.94531" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.295613" y="0.137846" z="0.94531" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.295613" y="0.137846" z="0.94531" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.295613" y="0.137846" z="0.94531" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.295613" y="0.137846" z="0.94531" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.295613" y="0.137846" z="0.94531" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone11">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0353174" y="0.067612" z="-0.997086" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.320359" y="-0.280328" z="-0.904868" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0122168" y="-0.550032" z="-0.835054" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0342392" y="-0.271947" z="-0.961703" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.106016" y="-0.111439" z="-0.9881" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="1.58934e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0889035" y="0.00326201" z="-0.996035" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="1.95857e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0786177" y="-0.294108" z="-0.952533" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="1.52588e-005" y="1.69581e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.220657" y="-0.2737" z="-0.936162" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.18545" y="-0.294613" z="-0.937449" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0921048" y="0.00891395" z="-0.995709" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0386758" y="0.0563697" z="-0.997661" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="1.52588e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.667269" y="-0.251287" z="-0.701147" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0353174" y="0.067612" z="-0.997086" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0353174" y="0.067612" z="-0.997086" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0353174" y="0.067612" z="-0.997086" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0353174" y="0.067612" z="-0.997086" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0353174" y="0.067612" z="-0.997086" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0353174" y="0.067612" z="-0.997086" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0353174" y="0.067612" z="-0.997086" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0353174" y="0.067612" z="-0.997086" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0353174" y="0.067612" z="-0.997086" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone12">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.017217" y="-0.109047" z="0.993887" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0314632">
+								<axis x="-4.10571e-007" y="1.0" z="5.10485e-007" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.174461">
+								<axis x="-0.000890063" y="-1.0" z="7.79378e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.174252">
+								<axis x="-3.64218e-007" y="1.0" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.223532">
+								<axis x="-0.000422325" y="-1.0" z="4.74601e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.111477">
+								<axis x="-3.46961e-007" y="1.0" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0691328">
+								<axis x="-0.00321774" y="-0.999995" z="0.000111415" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0623153">
+								<axis x="-0.00298677" y="0.999996" z="-9.3093e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.109227">
+								<axis x="-3.7328e-007" y="1.0" z="1.25779e-007" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.227802">
+								<axis x="-0.000618936" y="-1.0" z="7.08983e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.173327">
+								<axis x="-3.12677e-007" y="1.0" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.160908">
+								<axis x="-0.000982432" y="-1.0" z="7.92806e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.017217" y="-0.109047" z="0.993887" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.017217" y="-0.109047" z="0.993887" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.017217" y="-0.109047" z="0.993887" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.017217" y="-0.109047" z="0.993887" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.017217" y="-0.109047" z="0.993887" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.017217" y="-0.109047" z="0.993887" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.017217" y="-0.109047" z="0.993887" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.017217" y="-0.109047" z="0.993887" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.017217" y="-0.109047" z="0.993887" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone13">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.821692" y="0.568538" z="-0.0398376" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="-3.8147e-005" y="1.16298e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0138505" y="0.0580297" z="-0.998219" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.475651" y="0.627961" z="-0.615972" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="-2.28882e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0460532" y="-0.88671" z="-0.460026" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="-3.8147e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0602704" y="0.0926953" z="-0.993869" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="-2.28882e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0655421" y="0.381204" z="-0.922165" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="-4.57764e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.044463" y="0.137298" z="0.989531" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="-3.05176e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0225513" y="0.35412" z="-0.934928" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.139833" y="0.349825" z="-0.92632" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="-1.52588e-005" y="1.0314e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0293452" y="-0.421717" z="-0.906252" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="-2.28882e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00840944" y="0.323449" z="-0.946208" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="-2.28882e-005" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0796307" y="-0.351569" z="-0.932769" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.821692" y="0.568538" z="-0.0398376" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.821692" y="0.568538" z="-0.0398376" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.821692" y="0.568538" z="-0.0398376" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.821692" y="0.568538" z="-0.0398376" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.821692" y="0.568538" z="-0.0398376" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.821692" y="0.568538" z="-0.0398376" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.821692" y="0.568538" z="-0.0398376" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.821692" y="0.568538" z="-0.0398376" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.821692" y="0.568538" z="-0.0398376" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone14">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.776701" y="-0.318437" z="-0.543446" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.384562">
+								<axis x="0.0" y="-1.0" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.12229">
+								<axis x="0.0" y="-1.0" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.213463">
+								<axis x="0.0" y="-1.0" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.310322">
+								<axis x="0.0" y="-1.0" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0398248">
+								<axis x="-0.00475112" y="-0.999989" z="9.42874e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.432732">
+								<axis x="0.0" y="-1.0" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.025325">
+								<axis x="-0.012269" y="-0.999925" z="0.000154584" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.317619">
+								<axis x="0.0" y="-1.0" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.200042">
+								<axis x="-0.000785678" y="-1.0" z="7.87025e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.128328">
+								<axis x="0.0" y="-1.0" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.38142">
+								<axis x="0.000527405" y="-1.0" z="-0.000101838" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.776701" y="-0.318437" z="-0.543446" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.776701" y="-0.318437" z="-0.543446" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.776701" y="-0.318437" z="-0.543446" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.776701" y="-0.318437" z="-0.543446" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.776701" y="-0.318437" z="-0.543446" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.776701" y="-0.318437" z="-0.543446" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.776701" y="-0.318437" z="-0.543446" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.776701" y="-0.318437" z="-0.543446" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.776701" y="-0.318437" z="-0.543446" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone15">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.758585" y="-0.398532" z="-0.515482" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.261995" y="-0.301244" z="-0.916848" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770881" y="0.485071" z="-0.412854" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.255123" y="0.10056" z="-0.961665" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="1.15774e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.282385" y="0.0784404" z="-0.956089" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.135962" y="-0.149894" z="0.979309" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="1.00948e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.064161" y="0.291861" z="-0.954306" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.38438" y="0.0249079" z="-0.922839" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0433326" y="-0.0477339" z="-0.99792" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.257917" y="0.120739" z="-0.958593" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.984592" y="0.170776" z="-0.0375917" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.213735" y="0.0969891" z="0.972065" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.758585" y="-0.398532" z="-0.515482" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.758585" y="-0.398532" z="-0.515482" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.758585" y="-0.398532" z="-0.515482" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.758585" y="-0.398532" z="-0.515482" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.758585" y="-0.398532" z="-0.515482" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.758585" y="-0.398532" z="-0.515482" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.758585" y="-0.398532" z="-0.515482" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.758585" y="-0.398532" z="-0.515482" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.758585" y="-0.398532" z="-0.515482" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone49">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-1.77701e-006" y="-4.3489e-007" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-1.77701e-006" y="-4.3489e-007" z="1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone50">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.39234" y="-0.0539068" z="0.918239" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.273389">
+								<axis x="0.000120915" y="1.0" z="-0.000318232" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.39234" y="-0.0539068" z="0.918239" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.273389">
+								<axis x="0.000120915" y="1.0" z="-0.000318232" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.39234" y="-0.0539068" z="0.918239" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.273389">
+								<axis x="0.000120915" y="1.0" z="-0.000318232" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.39234" y="-0.0539068" z="0.918239" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.273389">
+								<axis x="0.000120915" y="1.0" z="-0.000318232" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.39234" y="-0.0539068" z="0.918239" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.273389">
+								<axis x="0.000120915" y="1.0" z="-0.000318232" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.39234" y="-0.0539068" z="0.918239" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.273389">
+								<axis x="0.000120915" y="1.0" z="-0.000318232" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.39234" y="-0.0539068" z="0.918239" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.39234" y="-0.0539068" z="0.918239" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.39234" y="-0.0539068" z="0.918239" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.39234" y="-0.0539068" z="0.918239" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.39234" y="-0.0539068" z="0.918239" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.39234" y="-0.0539068" z="0.918239" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.39234" y="-0.0539068" z="0.918239" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.39234" y="-0.0539068" z="0.918239" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.39234" y="-0.0539068" z="0.918239" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone51">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0215184" y="0.0301443" z="0.999314" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.630138" y="0.776271" z="-0.0181268" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0215184" y="0.0301443" z="0.999314" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.630138" y="0.776271" z="-0.0181268" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0215184" y="0.0301443" z="0.999314" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.630138" y="0.776271" z="-0.0181268" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0215184" y="0.0301443" z="0.999314" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.630138" y="0.776271" z="-0.0181268" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0215184" y="0.0301443" z="0.999314" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.630138" y="0.776271" z="-0.0181268" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0215184" y="0.0301443" z="0.999314" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.630138" y="0.776271" z="-0.0181268" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0215184" y="0.0301443" z="0.999314" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0215184" y="0.0301443" z="0.999314" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0215184" y="0.0301443" z="0.999314" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0215184" y="0.0301443" z="0.999314" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0215184" y="0.0301443" z="0.999314" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0215184" y="0.0301443" z="0.999314" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0215184" y="0.0301443" z="0.999314" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0215184" y="0.0301443" z="0.999314" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0215184" y="0.0301443" z="0.999314" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone52">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="8.65508e-007" y="-2.84771e-006" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="8.65508e-007" y="-2.84771e-006" z="1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone53">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0275562" y="0.0723784" z="-0.996997" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.203683">
+								<axis x="-0.00129982" y="-0.999999" z="-2.1763e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0275562" y="0.0723784" z="-0.996997" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.203683">
+								<axis x="-0.00129982" y="-0.999999" z="-2.1763e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0275562" y="0.0723784" z="-0.996997" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.203683">
+								<axis x="-0.00129982" y="-0.999999" z="-2.1763e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0275562" y="0.0723784" z="-0.996997" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.203683">
+								<axis x="-0.00129982" y="-0.999999" z="-2.1763e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0275562" y="0.0723784" z="-0.996997" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.203683">
+								<axis x="-0.00129982" y="-0.999999" z="-2.1763e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0275562" y="0.0723784" z="-0.996997" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.203683">
+								<axis x="-0.00129982" y="-0.999999" z="-2.1763e-005" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0275562" y="0.0723784" z="-0.996997" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0275562" y="0.0723784" z="-0.996997" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0275562" y="0.0723784" z="-0.996997" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0275562" y="0.0723784" z="-0.996997" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0275562" y="0.0723784" z="-0.996997" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0275562" y="0.0723784" z="-0.996997" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0275562" y="0.0723784" z="-0.996997" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0275562" y="0.0723784" z="-0.996997" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0275562" y="0.0723784" z="-0.996997" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone54">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0659494" y="0.067619" z="0.995529" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.113216" y="-0.139388" z="0.983745" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0659494" y="0.067619" z="0.995529" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.113216" y="-0.139388" z="0.983745" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0659494" y="0.067619" z="0.995529" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.113216" y="-0.139388" z="0.983745" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0659494" y="0.067619" z="0.995529" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.113216" y="-0.139388" z="0.983745" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0659494" y="0.067619" z="0.995529" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.113216" y="-0.139388" z="0.983745" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0659494" y="0.067619" z="0.995529" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.113216" y="-0.139388" z="0.983745" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0659494" y="0.067619" z="0.995529" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0659494" y="0.067619" z="0.995529" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0659494" y="0.067619" z="0.995529" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0659494" y="0.067619" z="0.995529" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0659494" y="0.067619" z="0.995529" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0659494" y="0.067619" z="0.995529" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0659494" y="0.067619" z="0.995529" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0659494" y="0.067619" z="0.995529" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0659494" y="0.067619" z="0.995529" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone40">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.06447e-006" y="3.53356e-006" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.06447e-006" y="3.53356e-006" z="-1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone41">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0382644" y="-0.0529955" z="-0.997861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.124496">
+								<axis x="0.00267771" y="-0.999996" z="-0.000167098" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0382644" y="-0.0529955" z="-0.997861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.124496">
+								<axis x="0.00267771" y="-0.999996" z="-0.000167098" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0382644" y="-0.0529955" z="-0.997861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.124496">
+								<axis x="0.00267771" y="-0.999996" z="-0.000167098" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0382644" y="-0.0529955" z="-0.997861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.124496">
+								<axis x="0.00267771" y="-0.999996" z="-0.000167098" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0382644" y="-0.0529955" z="-0.997861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.124496">
+								<axis x="0.00267771" y="-0.999996" z="-0.000167098" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0382644" y="-0.0529955" z="-0.997861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.124496">
+								<axis x="0.00267771" y="-0.999996" z="-0.000167098" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0382644" y="-0.0529955" z="-0.997861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0382644" y="-0.0529955" z="-0.997861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0382644" y="-0.0529955" z="-0.997861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0382644" y="-0.0529955" z="-0.997861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0382644" y="-0.0529955" z="-0.997861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0382644" y="-0.0529955" z="-0.997861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0382644" y="-0.0529955" z="-0.997861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0382644" y="-0.0529955" z="-0.997861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0382644" y="-0.0529955" z="-0.997861" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone42">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0141254" y="0.5867" z="0.809681" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="-1.52588e-005" y="-2.21838e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0998692" y="0.012894" z="-0.994917" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0141254" y="0.5867" z="0.809681" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="-1.52588e-005" y="-2.21838e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0998692" y="0.012894" z="-0.994917" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0141254" y="0.5867" z="0.809681" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="-1.52588e-005" y="-2.21838e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0998692" y="0.012894" z="-0.994917" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0141254" y="0.5867" z="0.809681" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="-1.52588e-005" y="-2.21838e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0998692" y="0.012894" z="-0.994917" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0141254" y="0.5867" z="0.809681" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="-1.52588e-005" y="-2.21838e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0998692" y="0.012894" z="-0.994917" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0141254" y="0.5867" z="0.809681" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="-1.52588e-005" y="-2.21838e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0998692" y="0.012894" z="-0.994917" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0141254" y="0.5867" z="0.809681" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0141254" y="0.5867" z="0.809681" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0141254" y="0.5867" z="0.809681" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0141254" y="0.5867" z="0.809681" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0141254" y="0.5867" z="0.809681" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0141254" y="0.5867" z="0.809681" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0141254" y="0.5867" z="0.809681" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0141254" y="0.5867" z="0.809681" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0141254" y="0.5867" z="0.809681" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone46">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-3.18647e-007" y="7.57923e-007" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-3.18647e-007" y="7.57923e-007" z="-1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone47">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.021084" y="-0.348443" z="0.937093" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.156224">
+								<axis x="-0.00141348" y="0.999999" z="0.000110735" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.021084" y="-0.348443" z="0.937093" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.156224">
+								<axis x="-0.00141348" y="0.999999" z="0.000110735" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.021084" y="-0.348443" z="0.937093" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.156224">
+								<axis x="-0.00141348" y="0.999999" z="0.000110735" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.021084" y="-0.348443" z="0.937093" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.156224">
+								<axis x="-0.00141348" y="0.999999" z="0.000110735" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.021084" y="-0.348443" z="0.937093" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.156224">
+								<axis x="-0.00141348" y="0.999999" z="0.000110735" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.021084" y="-0.348443" z="0.937093" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.156224">
+								<axis x="-0.00141348" y="0.999999" z="0.000110735" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.021084" y="-0.348443" z="0.937093" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.021084" y="-0.348443" z="0.937093" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.021084" y="-0.348443" z="0.937093" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.021084" y="-0.348443" z="0.937093" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.021084" y="-0.348443" z="0.937093" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.021084" y="-0.348443" z="0.937093" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.021084" y="-0.348443" z="0.937093" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.021084" y="-0.348443" z="0.937093" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.021084" y="-0.348443" z="0.937093" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone48">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0416577" y="-0.0180293" z="0.998969" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0903095" y="-0.216586" z="-0.972077" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0416577" y="-0.0180293" z="0.998969" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0903095" y="-0.216586" z="-0.972077" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0416577" y="-0.0180293" z="0.998969" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0903095" y="-0.216586" z="-0.972077" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0416577" y="-0.0180293" z="0.998969" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0903095" y="-0.216586" z="-0.972077" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0416577" y="-0.0180293" z="0.998969" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0903095" y="-0.216586" z="-0.972077" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0416577" y="-0.0180293" z="0.998969" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0903095" y="-0.216586" z="-0.972077" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0416577" y="-0.0180293" z="0.998969" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0416577" y="-0.0180293" z="0.998969" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0416577" y="-0.0180293" z="0.998969" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0416577" y="-0.0180293" z="0.998969" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0416577" y="-0.0180293" z="0.998969" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0416577" y="-0.0180293" z="0.998969" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0416577" y="-0.0180293" z="0.998969" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0416577" y="-0.0180293" z="0.998969" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0416577" y="-0.0180293" z="0.998969" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone37">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0" y="-1.52755e-007" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0" y="-1.52755e-007" z="-1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone38">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0506728" y="0.0680283" z="0.996396" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.126621">
+								<axis x="0.00220213" y="0.999997" z="-0.000139815" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0506728" y="0.0680283" z="0.996396" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.126621">
+								<axis x="0.00220213" y="0.999997" z="-0.000139815" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0506728" y="0.0680283" z="0.996396" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.126621">
+								<axis x="0.00220213" y="0.999997" z="-0.000139815" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0506728" y="0.0680283" z="0.996396" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.126621">
+								<axis x="0.00220213" y="0.999997" z="-0.000139815" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0506728" y="0.0680283" z="0.996396" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.126621">
+								<axis x="0.00220213" y="0.999997" z="-0.000139815" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0506728" y="0.0680283" z="0.996396" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.126621">
+								<axis x="0.00220213" y="0.999997" z="-0.000139815" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0506728" y="0.0680283" z="0.996396" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0506728" y="0.0680283" z="0.996396" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0506728" y="0.0680283" z="0.996396" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0506728" y="0.0680283" z="0.996396" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0506728" y="0.0680283" z="0.996396" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0506728" y="0.0680283" z="0.996396" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0506728" y="0.0680283" z="0.996396" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0506728" y="0.0680283" z="0.996396" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0506728" y="0.0680283" z="0.996396" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone39">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00217103" y="0.0577056" z="-0.998331" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0080971" y="0.0814378" z="-0.996646" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00217103" y="0.0577056" z="-0.998331" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0080971" y="0.0814378" z="-0.996646" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00217103" y="0.0577056" z="-0.998331" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0080971" y="0.0814378" z="-0.996646" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00217103" y="0.0577056" z="-0.998331" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0080971" y="0.0814378" z="-0.996646" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00217103" y="0.0577056" z="-0.998331" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0080971" y="0.0814378" z="-0.996646" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00217103" y="0.0577056" z="-0.998331" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0080971" y="0.0814378" z="-0.996646" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00217103" y="0.0577056" z="-0.998331" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00217103" y="0.0577056" z="-0.998331" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00217103" y="0.0577056" z="-0.998331" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00217103" y="0.0577056" z="-0.998331" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00217103" y="0.0577056" z="-0.998331" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00217103" y="0.0577056" z="-0.998331" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00217103" y="0.0577056" z="-0.998331" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00217103" y="0.0577056" z="-0.998331" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00217103" y="0.0577056" z="-0.998331" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone43">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-1.92133e-007" y="0.0" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-1.92133e-007" y="0.0" z="-1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone44">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.109829" y="-0.0796559" z="0.990754" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.168242">
+								<axis x="0.0" y="-1.0" z="3.61448e-007" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.109829" y="-0.0796559" z="0.990754" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.168242">
+								<axis x="0.0" y="-1.0" z="3.61448e-007" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.109829" y="-0.0796559" z="0.990754" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.168242">
+								<axis x="0.0" y="-1.0" z="3.61448e-007" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.109829" y="-0.0796559" z="0.990754" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.168242">
+								<axis x="0.0" y="-1.0" z="3.61448e-007" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.109829" y="-0.0796559" z="0.990754" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.168242">
+								<axis x="0.0" y="-1.0" z="3.61448e-007" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.109829" y="-0.0796559" z="0.990754" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.168242">
+								<axis x="0.0" y="-1.0" z="3.61448e-007" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.109829" y="-0.0796559" z="0.990754" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.109829" y="-0.0796559" z="0.990754" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.109829" y="-0.0796559" z="0.990754" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.109829" y="-0.0796559" z="0.990754" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.109829" y="-0.0796559" z="0.990754" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.109829" y="-0.0796559" z="0.990754" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.109829" y="-0.0796559" z="0.990754" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.109829" y="-0.0796559" z="0.990754" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.109829" y="-0.0796559" z="0.990754" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone45">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.164306" y="0.803878" z="-0.571651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="1.07303e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.115647" y="0.18301" z="0.976285" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.164306" y="0.803878" z="-0.571651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="1.07303e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.115647" y="0.18301" z="0.976285" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.164306" y="0.803878" z="-0.571651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="1.07303e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.115647" y="0.18301" z="0.976285" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.164306" y="0.803878" z="-0.571651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="1.07303e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.115647" y="0.18301" z="0.976285" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.164306" y="0.803878" z="-0.571651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="1.07303e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.115647" y="0.18301" z="0.976285" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.164306" y="0.803878" z="-0.571651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="1.07303e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.115647" y="0.18301" z="0.976285" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.164306" y="0.803878" z="-0.571651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.164306" y="0.803878" z="-0.571651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.164306" y="0.803878" z="-0.571651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.164306" y="0.803878" z="-0.571651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.164306" y="0.803878" z="-0.571651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.164306" y="0.803878" z="-0.571651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.164306" y="0.803878" z="-0.571651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.164306" y="0.803878" z="-0.571651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.164306" y="0.803878" z="-0.571651" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone34">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-2.54415e-007" y="0.0" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-2.54415e-007" y="0.0" z="1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone35">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.033658" y="-0.00629756" z="0.999413" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0929795">
+								<axis x="-0.00520859" y="-0.974669" z="-0.223591" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.033658" y="-0.00629756" z="0.999413" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0929795">
+								<axis x="-0.00520859" y="-0.974669" z="-0.223591" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.033658" y="-0.00629756" z="0.999413" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0929795">
+								<axis x="-0.00520859" y="-0.974669" z="-0.223591" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.033658" y="-0.00629756" z="0.999413" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0929795">
+								<axis x="-0.00520859" y="-0.974669" z="-0.223591" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.033658" y="-0.00629756" z="0.999413" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0929795">
+								<axis x="-0.00520859" y="-0.974669" z="-0.223591" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.033658" y="-0.00629756" z="0.999413" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0929795">
+								<axis x="-0.00520859" y="-0.974669" z="-0.223591" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.033658" y="-0.00629756" z="0.999413" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.033658" y="-0.00629756" z="0.999413" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.033658" y="-0.00629756" z="0.999413" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.033658" y="-0.00629756" z="0.999413" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.033658" y="-0.00629756" z="0.999413" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.033658" y="-0.00629756" z="0.999413" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.033658" y="-0.00629756" z="0.999413" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.033658" y="-0.00629756" z="0.999413" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.033658" y="-0.00629756" z="0.999413" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone36">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00587375" y="0.087329" z="-0.996162" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0976956" y="-9.56266e-005" z="-0.995216" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00587375" y="0.087329" z="-0.996162" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0976956" y="-9.56266e-005" z="-0.995216" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00587375" y="0.087329" z="-0.996162" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0976956" y="-9.56266e-005" z="-0.995216" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00587375" y="0.087329" z="-0.996162" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0976956" y="-9.56266e-005" z="-0.995216" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00587375" y="0.087329" z="-0.996162" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0976956" y="-9.56266e-005" z="-0.995216" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00587375" y="0.087329" z="-0.996162" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0976956" y="-9.56266e-005" z="-0.995216" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00587375" y="0.087329" z="-0.996162" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00587375" y="0.087329" z="-0.996162" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00587375" y="0.087329" z="-0.996162" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00587375" y="0.087329" z="-0.996162" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00587375" y="0.087329" z="-0.996162" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00587375" y="0.087329" z="-0.996162" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00587375" y="0.087329" z="-0.996162" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00587375" y="0.087329" z="-0.996162" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00587375" y="0.087329" z="-0.996162" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone24">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-3.35524e-006" y="2.59408e-005" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-3.35524e-006" y="2.59408e-005" z="1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone25">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-9.17305e-007" y="-4.8718e-007" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.662512">
+								<axis x="0.0" y="0.0" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.661483">
+								<axis x="0.0" y="0.0" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.628787">
+								<axis x="0.0" y="0.0" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.525485">
+								<axis x="0.0" y="0.0" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.322712">
+								<axis x="0.0" y="0.0" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-9.17305e-007" y="-4.8718e-007" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.662512">
+								<axis x="0.0" y="0.0" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.661483">
+								<axis x="0.0" y="0.0" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.608154">
+								<axis x="0.0" y="0.0" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.44356">
+								<axis x="0.0" y="0.0" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.173279">
+								<axis x="0.0" y="0.0" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-9.17305e-007" y="-4.8718e-007" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-9.17305e-007" y="-4.8718e-007" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-9.17305e-007" y="-4.8718e-007" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-9.17305e-007" y="-4.8718e-007" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-9.17305e-007" y="-4.8718e-007" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-9.17305e-007" y="-4.8718e-007" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-9.17305e-007" y="-4.8718e-007" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-9.17305e-007" y="-4.8718e-007" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-9.17305e-007" y="-4.8718e-007" z="1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone26">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0" y="1.5111e-006" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="6.80277e-007" y="0.0" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0978155" y="0.995205" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.9235" y="0.383598" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-2.20167e-007" y="3.41621e-006" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.15375e-007" y="-6.58878e-007" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0" y="1.5111e-006" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="6.80277e-007" y="0.0" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0978155" y="0.995205" z="0.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-3.65778e-007" y="1.7126e-006" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="1.40166e-006" y="-1.30771e-006" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-6.04836e-007" y="-4.70748e-007" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0" y="1.5111e-006" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0" y="1.5111e-006" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0" y="1.5111e-006" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0" y="1.5111e-006" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0" y="1.5111e-006" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0" y="1.5111e-006" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0" y="1.5111e-006" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0" y="1.5111e-006" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0" y="1.5111e-006" z="1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone27">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="1.00657e-006" y="0.0" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="1.00657e-006" y="0.0" z="1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone28">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0730426" y="0.464983" z="0.882301" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.131983">
+								<axis x="0.0236385" y="0.385406" z="0.922444" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.272448">
+								<axis x="0.048271" y="0.380964" z="0.923329" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.131983">
+								<axis x="0.0236385" y="0.385406" z="0.922444" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0730426" y="0.464983" z="0.882301" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.131983">
+								<axis x="0.0235757" y="0.385408" z="0.922445" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.272448">
+								<axis x="0.048271" y="0.380964" z="0.923329" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.131983">
+								<axis x="0.0235757" y="0.385408" z="0.922445" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0730426" y="0.464983" z="0.882301" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.131983">
+								<axis x="0.0236385" y="0.385406" z="0.922444" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.272448">
+								<axis x="0.048271" y="0.380964" z="0.923329" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.131983">
+								<axis x="0.0236385" y="0.385406" z="0.922444" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0730426" y="0.464983" z="0.882301" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0730426" y="0.464983" z="0.882301" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0730426" y="0.464983" z="0.882301" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0730426" y="0.464983" z="0.882301" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0730426" y="0.464983" z="0.882301" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0730426" y="0.464983" z="0.882301" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0730426" y="0.464983" z="0.882301" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0730426" y="0.464983" z="0.882301" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0730426" y="0.464983" z="0.882301" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone29">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.326293" y="-0.851994" z="0.409437" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="1.63962e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.607782" y="-0.792549" z="-0.0496651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="1.56867e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.341956" y="0.670387" z="0.658519" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="1.63962e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.607782" y="-0.792549" z="-0.0496651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.326293" y="-0.851994" z="0.409437" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.234665" y="-0.747019" z="0.622009" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="1.56867e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.341956" y="0.670387" z="0.658519" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.234665" y="-0.747019" z="0.622009" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.326293" y="-0.851994" z="0.409437" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="1.63962e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.607782" y="-0.792549" z="-0.0496651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="1.56867e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.341956" y="0.670387" z="0.658519" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="1.63962e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.607782" y="-0.792549" z="-0.0496651" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.326293" y="-0.851994" z="0.409437" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.326293" y="-0.851994" z="0.409437" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.326293" y="-0.851994" z="0.409437" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.326293" y="-0.851994" z="0.409437" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.326293" y="-0.851994" z="0.409437" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.326293" y="-0.851994" z="0.409437" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.326293" y="-0.851994" z="0.409437" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.326293" y="-0.851994" z="0.409437" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.326293" y="-0.851994" z="0.409437" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "connectBone01">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.14873" y="0.577" z="-0.803088" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.135346">
+								<axis x="-0.026962" y="-0.449525" z="0.892861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.278399">
+								<axis x="-0.0554235" y="-0.443694" z="0.894463" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.135346">
+								<axis x="-0.026962" y="-0.449525" z="0.892861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.14873" y="0.577" z="-0.803088" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.135346">
+								<axis x="-0.0268752" y="-0.449531" z="0.892861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.278399">
+								<axis x="-0.0554235" y="-0.443694" z="0.894463" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.135346">
+								<axis x="-0.0268752" y="-0.449531" z="0.892861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.14873" y="0.577" z="-0.803088" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.135346">
+								<axis x="-0.026962" y="-0.449525" z="0.892861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.278399">
+								<axis x="-0.0554235" y="-0.443694" z="0.894463" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.135346">
+								<axis x="-0.026962" y="-0.449525" z="0.892861" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.14873" y="0.577" z="-0.803088" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.14873" y="0.577" z="-0.803088" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.14873" y="0.577" z="-0.803088" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.14873" y="0.577" z="-0.803088" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.14873" y="0.577" z="-0.803088" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.14873" y="0.577" z="-0.803088" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.14873" y="0.577" z="-0.803088" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.14873" y="0.577" z="-0.803088" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.14873" y="0.577" z="-0.803088" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone30">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.199004" y="-0.145393" z="-0.969153" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.842707" y="-0.30278" z="0.445163" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0458893" y="0.70188" z="0.710815" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.842707" y="-0.30278" z="0.445163" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.199004" y="-0.145393" z="-0.969153" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.210303" y="0.00756942" z="0.977607" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0458893" y="0.70188" z="0.710815" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.210303" y="0.00756942" z="0.977607" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.199004" y="-0.145393" z="-0.969153" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.842707" y="-0.30278" z="0.445163" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0458893" y="0.70188" z="0.710815" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.842707" y="-0.30278" z="0.445163" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.199004" y="-0.145393" z="-0.969153" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.199004" y="-0.145393" z="-0.969153" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.199004" y="-0.145393" z="-0.969153" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.199004" y="-0.145393" z="-0.969153" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.199004" y="-0.145393" z="-0.969153" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.199004" y="-0.145393" z="-0.969153" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.199004" y="-0.145393" z="-0.969153" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.199004" y="-0.145393" z="-0.969153" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.199004" y="-0.145393" z="-0.969153" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone31">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-5.32253e-007" y="0.0" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-5.32253e-007" y="0.0" z="1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone32">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0477793" y="-0.0568607" z="-0.997238" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.232239">
+								<axis x="-0.000956018" y="1.0" z="-0.000111879" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0477793" y="-0.0568607" z="-0.997238" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.232239">
+								<axis x="-0.000956018" y="1.0" z="-0.000111879" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0477793" y="-0.0568607" z="-0.997238" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.232239">
+								<axis x="-0.000956018" y="1.0" z="-0.000111879" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0477793" y="-0.0568607" z="-0.997238" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.232239">
+								<axis x="-0.000956018" y="1.0" z="-0.000111879" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0477793" y="-0.0568607" z="-0.997238" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.232239">
+								<axis x="-0.000956018" y="1.0" z="-0.000111879" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0477793" y="-0.0568607" z="-0.997238" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.232239">
+								<axis x="-0.000956018" y="1.0" z="-0.000111879" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0472854" y="-0.39453" z="-0.917665" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0472854" y="-0.39453" z="-0.917665" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0472854" y="-0.39453" z="-0.917665" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0472854" y="-0.39453" z="-0.917665" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0472854" y="-0.39453" z="-0.917665" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0472854" y="-0.39453" z="-0.917665" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0472854" y="-0.39453" z="-0.917665" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0472854" y="-0.39453" z="-0.917665" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0472854" y="-0.39453" z="-0.917665" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone33">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0698955" y="-0.405836" z="-0.911269" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="-1.14558e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0762146" y="-0.219107" z="-0.97272" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0698955" y="-0.405836" z="-0.911269" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="-1.14558e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0762146" y="-0.219107" z="-0.97272" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0698955" y="-0.405836" z="-0.911269" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="-1.14558e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0762146" y="-0.219107" z="-0.97272" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0698955" y="-0.405836" z="-0.911269" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="-1.14558e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0762146" y="-0.219107" z="-0.97272" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0698955" y="-0.405836" z="-0.911269" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="-1.14558e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0762146" y="-0.219107" z="-0.97272" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0698955" y="-0.405836" z="-0.911269" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="-1.14558e-005" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0762146" y="-0.219107" z="-0.97272" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0646012" y="-0.406195" z="-0.9115" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0646012" y="-0.406195" z="-0.9115" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0646012" y="-0.406195" z="-0.9115" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0646012" y="-0.406195" z="-0.9115" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0646012" y="-0.406195" z="-0.9115" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0646012" y="-0.406195" z="-0.9115" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0646012" y="-0.406195" z="-0.9115" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0646012" y="-0.406195" z="-0.9115" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0646012" y="-0.406195" z="-0.9115" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "connectBone02">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0514825" y="0.397613" z="0.916108" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0514825" y="0.397613" z="0.916108" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone20">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.951891" y="0.219693" z="-0.213633" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.670608">
+								<axis x="-0.0682233" y="-0.0171865" z="0.997522" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.666841">
+								<axis x="-0.0680452" y="-0.0179032" z="0.997522" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.655343">
+								<axis x="-0.0674885" y="-0.0201219" z="0.997517" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.635269">
+								<axis x="-0.0664982" y="-0.0240981" z="0.997496" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.604888">
+								<axis x="-0.0649457" y="-0.0303978" z="0.997426" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.561223">
+								<axis x="-0.0626033" y="-0.0401558" z="0.99723" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.802439">
+								<axis x="-0.20304" y="0.584004" z="-0.785948" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.724477">
+								<axis x="-0.182362" y="0.599699" z="-0.779169" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.526026">
+								<axis x="-0.130651" y="0.630931" z="-0.764759" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.278375">
+								<axis x="-0.0686672" y="0.654332" z="-0.753083" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0784012">
+								<axis x="-0.0215706" y="0.662327" z="-0.748904" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.951891" y="0.219693" z="-0.213633" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.951891" y="0.219693" z="-0.213633" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.951891" y="0.219693" z="-0.213633" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.951891" y="0.219693" z="-0.213633" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.951891" y="0.219693" z="-0.213633" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.951891" y="0.219693" z="-0.213633" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.951891" y="0.219693" z="-0.213633" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.951891" y="0.219693" z="-0.213633" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.951891" y="0.219693" z="-0.213633" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone21">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-1.58461e-007" y="-6.32784e-007" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.327904" y="-0.0266172" z="0.944336" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0820479" y="-0.0792419" z="-0.993473" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.791613" y="-0.237214" z="-0.563097" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.028402" y="-0.00720475" z="0.999571" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.215718" y="-0.0479938" z="-0.975276" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0380943" y="0.0358604" z="0.998631" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.776782" y="0.472838" z="0.415973" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.302215" y="-0.667503" z="-0.680518" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.0456587" y="0.948226" z="0.314296" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.23997" y="-0.163267" z="0.956953" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.040081" y="0.0331059" z="0.998648" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-1.58461e-007" y="-6.32784e-007" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-1.58461e-007" y="-6.32784e-007" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-1.58461e-007" y="-6.32784e-007" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-1.58461e-007" y="-6.32784e-007" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-1.58461e-007" y="-6.32784e-007" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-1.58461e-007" y="-6.32784e-007" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-1.58461e-007" y="-6.32784e-007" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-1.58461e-007" y="-6.32784e-007" z="-1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-1.58461e-007" y="-6.32784e-007" z="-1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "connectBone03">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.170106" y="0.658843" z="-0.732796" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.170106" y="0.658843" z="-0.732796" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone23">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0208534" y="0.026608" z="-0.999428" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.670204">
+								<axis x="-0.0675122" y="-0.0170487" z="0.997573" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.666437">
+								<axis x="-0.067329" y="-0.0177655" z="0.997573" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.654939">
+								<axis x="-0.0667583" y="-0.0199833" z="0.997569" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.634866">
+								<axis x="-0.0657377" y="-0.0239597" z="0.997549" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.604485">
+								<axis x="-0.0641403" y="-0.0302585" z="0.997482" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.560821">
+								<axis x="-0.0617274" y="-0.0400153" z="0.997291" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.802656">
+								<axis x="-0.202426" y="0.583848" z="-0.786223" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.724704">
+								<axis x="-0.181673" y="0.599526" z="-0.779464" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.526278">
+								<axis x="-0.129668" y="0.630688" z="-0.765126" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.278659">
+								<axis x="-0.0667422" y="0.653851" z="-0.753674" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="-0.0787108">
+								<axis x="-0.0145761" y="0.660529" z="-0.750659" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0208534" y="0.026608" z="-0.999428" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0208534" y="0.026608" z="-0.999428" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0208534" y="0.026608" z="-0.999428" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0208534" y="0.026608" z="-0.999428" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0208534" y="0.026608" z="-0.999428" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0208534" y="0.026608" z="-0.999428" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0208534" y="0.026608" z="-0.999428" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0208534" y="0.026608" z="-0.999428" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0208534" y="0.026608" z="-0.999428" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone22">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0036268" y="0.0042767" z="-0.999984" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.509107" y="-0.801356" z="0.314068" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.673789" y="-0.710483" z="0.203034" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.206127" y="-0.480069" z="-0.852669" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.882579" y="0.44731" z="-0.1448" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.00383303" y="-0.103663" z="-0.994605" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.399908" y="0.255568" z="0.880204" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.532805" y="0.378444" z="0.756901" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.165521" y="0.0253398" z="0.985881" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.00256808" y="0.991575" z="0.129507" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0751569" y="-0.628547" z="0.774132" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.148576" y="0.0588784" z="-0.987147" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0036268" y="0.0042767" z="-0.999984" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0036268" y="0.0042767" z="-0.999984" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0036268" y="0.0042767" z="-0.999984" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0036268" y="0.0042767" z="-0.999984" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0036268" y="0.0042767" z="-0.999984" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0036268" y="0.0042767" z="-0.999984" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0036268" y="0.0042767" z="-0.999984" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0036268" y="0.0042767" z="-0.999984" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.0036268" y="0.0042767" z="-0.999984" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "connectBone04">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.336188" y="0.756193" z="0.561382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.336188" y="0.756193" z="0.561382" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone19">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="-0.770802" y="-0.129278" z="0.62382" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone18">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.000162381" y="0.000143167" z="1.0" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "connectBone05">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.229857" y="-0.947402" z="-0.222699" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.229857" y="-0.947402" z="-0.222699" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone16">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="0.92968" y="-0.148286" z="0.337205" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+				<track bone = "Bone17">
+					<keyframes>
+						<keyframe time="0.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="0.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="1.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="2.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="3.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="4.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="5.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="6.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="7.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="8.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="9.5">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+						<keyframe time="10.0">
+							<translate x="0.0" y="0.0" z="0.0" />
+							<rotate angle="0.0">
+								<axis x="2.43206e-005" y="0.0032864" z="0.999995" />
+							</rotate>
+						</keyframe>
+					</keyframes>
+				</track>
+			</tracks>
+		</animation>
+	</animations>
+</skeleton>

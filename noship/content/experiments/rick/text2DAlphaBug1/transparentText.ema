@@ -1,0 +1,52 @@
+#Emma V0.3 utf8 lua
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Text should be transparent");
+	print("(Press 'l' to turn off headlight if it is still on)");
+	print();
+	print();
+
+// XXX THIS DOESN'T WORK???
+	root.environment.headlight = false;
+}
+
+// XXX THIS DOESN'T WORK???
+Environment {
+   headlight false
+}
+
+Shape {
+   translation 0 0 -1
+   scale 1.5 1.5 1.5
+   material Material {
+	  ambient 0 0 1 1
+	  emissive 0 0 1 1
+   }
+   geometry Mesh {
+	  vertexDefinition [
+		 "VEC3F", "POSITION",
+		 "VEC3F", "NORMAL",
+		 "VEC2F", "TEXTURE_COORDINATES"
+	  ]
+	  vertex [ 
+		 -0.5, -0.375, 0,		0, 0, 1,		0.0, 1.0,
+		 0.5, -0.375, 0,		0, 0, 1,		1.0, 1.0,
+		 0.5,   0.375, 0,		0, 0, 1,		1.0, 0.0,
+			-0.5,   0.375, 0,		0, 0, 1,		0.0, 0.0,
+	  ]
+	  index [
+		 0, 1, 2,
+		 0, 2, 3,
+	  ]
+   }
+}
+Shape {
+	geometry Text2D {
+		string "The quick brown fox"
+		color 1 1 1 0.5
+		font "verdana18_bold"
+	}
+}

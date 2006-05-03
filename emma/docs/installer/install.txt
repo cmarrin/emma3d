@@ -1,0 +1,16 @@
+Emma Installation Notes
+
+version 0.5
+
+February 27, 2006
+
+1 ) Run EmmaInstaller.msi.
+
+2 ) Choose an installation location, e.g. c:\program files\emma
+
+3 ) Open http://emma3d.org/0.5/content/demos/scenes/mainPluginTest.html in Internet Explorer to verify the Emma activex control.
+
+4 ) Open http://emma3d.org/0.5/content/demos/scenes/mainPluginTest.html in Mozilla Firefox to verify the Emma plugin.
+    If the emma plugin cannot be found, close down all Firefox windows, and then try again.
+
+5 ) Run c:\program files\emma\emma.exe or c:\program files\emma\emmamfcapp.exe to verify Emma as a stand-alone application.

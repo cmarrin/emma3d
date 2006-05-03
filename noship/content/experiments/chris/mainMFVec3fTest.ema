@@ -1,0 +1,40 @@
+#Emma V0.1 utf8 lua
+
+/* ######################################################################
+# Copyright (C) 2005		Chris Marrin	
+##########################################################################
+#
+#   Description:
+#   Simple SFVec3f test
+#
+#   Author(s) : Chris Marrin
+#
+########################################################################*/
+
+field MFVec3f vec [ 1 2 3, 4 5 6, 7 8 9 ]
+field MFFloat f [ ]
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Simple SFVec3f sanity test");
+	print();
+	print("You should see the following printed to the console:");
+	print("    vec[2].y = 8");
+	print("    vec = [ 1 2 3, 4 5 5.69999980927, 7 8 9 ]");
+	print("    set vec to [ 0, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13, -14 ]");
+	print("    vec = [ 0 -1 -2, -3 -4 -5, -6 -7 -8, -9 -10 -11, -12 -13 -14 ]");
+	print();
+	print("    vec[2].y = ",self.vec[2].y);
+	self.vec[1].z = 5.7;
+	print("    vec = ",self.vec);
+	for i = 0,15-1 do
+		self.f[i] = -i;
+	end
+	print("    set vec to ",self.f);
+	self.vec = self.f;
+	print("    vec = ",self.vec);
+	print();
+	print();
+}

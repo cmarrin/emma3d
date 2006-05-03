@@ -1,0 +1,35 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Prototype for testing rendering of a Proto's SRNode field in the presence of an MFChildren field
+#
+#   Author(s) : Rob Myers
+#
+##########################################################################
+*/
+
+field SRNode myDrawingNode NULL
+
+Group {
+	children [
+		Shape {
+			translation -2.5 0 0
+			geometry Text2D {
+				string "Ancillary Text One"
+				color Color.blue
+				font "verdana18_bold"
+			}
+		}
+		Shape {
+			translation 2.5 0 0
+			geometry Text2D {
+				string "Ancillary Text Two"
+				color Color.red
+				font "verdana18_bold"
+			}
+		}
+	]
+}

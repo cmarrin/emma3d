@@ -1,0 +1,273 @@
+<html>
+	<head>
+		<title></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+		<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+	</head>
+	<body>
+		<H1>Javascript Compatibility</H1>
+		<p>Oct 13, 2005 - Chris Marrin - Initial draft.</p>
+		<P>
+			<hr>
+		</P>
+		<H2>Overview</H2>
+		<P>Emma's native scripting language is Lua. We will have Javascript compatibility 
+			in 3 ways:</P>
+		<UL>
+			<LI>
+				Javascript object model</LI>
+			<LI>
+				Set of Javascript object types</LI>
+			<LI>
+				Translation from Javascript to Lua</LI></UL>
+		<P>Each of these will be treated separately.</P>
+		<H2>Object Model</H2>
+		<P>Emma uses a Javascript object model built on top of native Lua object types.</P>
+		<H2>Object Types</H2>
+		<P>Emma has a set of Javascript objects in the core. Here is a list of the object 
+			types and their current status.</P>
+		<H3>global object</H3>
+		<P>All functions and properties implemented except:
+		</P>
+		<UL>
+			<LI>
+				decodeURI( )</LI>
+			<LI>
+				decodeURIComponent( )</LI>
+			<LI>
+				encodeURI( )</LI>
+			<LI>
+				encodeURIComponent( )</LI></UL>
+		<H3>Object</H3>
+		<P>All functions and properties implemented except:</P>
+		<UL>
+			<LI>
+				prototype.constructor property - this should be a function that can construct 
+				objects of this type</LI>
+			<LI>
+				toLocaleString( )</LI>
+			<LI>
+				propertyIsEnumerable( )</LI>
+			<LI>
+				hasOwnProperty( )</LI></UL>
+		<H3>Function</H3>
+		<P>Not implemented. Need to implement this as a wrapper around the Lua function 
+			type, derived from Object. Properties and methods to implement:</P>
+		<UL>
+			<LI>
+				constructor, passing params (p1, p2, ..., pn, body) should produce a function 
+				which would take the passed params and have the passed body.</LI>
+			<LI>
+				apply( ), call( ) - calls the function, with different argument types</LI>
+			<LI>
+				length - returns the number of args in the function signature</LI></UL>
+		<H3>Array</H3>
+		<P>All functions and properties implemented except:</P>
+		<UL>
+			<LI>
+				concat( )&nbsp;- returns a new Array with existing array elements and passed 
+				args appended</LI>
+			<LI>
+				pop( ) - remove the last element of the array and return it</LI>
+			<LI>
+				reverse( ) - reverse the elements of the array</LI>
+			<LI>
+				shift( ) - remove the first element of the array and return it</LI>
+			<LI>
+				slice( ) - return a new Array with a subset of the Array elements</LI>
+			<LI>
+				sort( ) - sort the Array elements using a passed sort function</LI>
+			<LI>
+				splice( ) - delete and optionally insert elements</LI>
+			<LI>
+				unshift( ) - add the passed elements to the Array</LI></UL>
+		<H3>String</H3>
+		<P>Not implemented. Need to implement as a wrapper around Lua string type, derived 
+			from Object. Need to implement:</P>
+		<UL>
+			<LI>
+				constructor which takes an argument which is converted to a string and used as 
+				the initial value</LI>
+			<LI>
+				fromCharCode( ) - Converts the passed args to characters and returns a string 
+				with those characters</LI>
+			<LI>
+				charAt( ) - returns the character at the passed index as a string value</LI>
+			<LI>
+				charCodeAt( ) - returns the character at the passed index as a number</LI>
+			<LI>
+				concat( ) - returns a new string which is the current string with the passed 
+				arguments converted to strings and appended.</LI>
+			<LI>
+				indexOf( ) - find the first occurance of the passed substring</LI>
+			<LI>
+				lastIndexOf( ) - find the last occurance of the passed substring</LI>
+			<LI>
+				localeCompare( )&nbsp;- compare two strings using the current locale</LI>
+			<LI>
+				match( ) - match parts of the string using the passed regexp</LI>
+			<LI>
+				replace( ) - replace the passed search string with the passed replace string</LI>
+			<LI>
+				search( ) - search for the passed regexp in the string</LI>
+			<LI>
+				slice( ) - return a new string with a subset of the string</LI>
+			<LI>
+				split( ) - return an Array with parts of the string split up by the passed 
+				separator</LI>
+			<LI>
+				substring( ) - return a new string with a subset of the string</LI>
+			<LI>
+				toLowerCase( ) - return a new string with all characters of the string 
+				converted to lower case</LI>
+			<LI>
+				toLocaleLowerCase( ) - return a new string with all characters of the string 
+				converted to lower case, using the current locale</LI>
+			<LI>
+				toUpperCase( ) - return a new string with all characters of the string 
+				converted to&nbsp;upper case</LI>
+			<LI>
+			toLocaleUpperCase( ) - return a new string with all characters of the string 
+			converted to&nbsp;upper case, using the current locale
+			<LI>
+				length - property which holds the current number of characters - read-only</LI></UL>
+		<H3>Boolean</H3>
+		<P>Not implemented. Need to implement as a wrapper around Lua&nbsp;boolean type, 
+			derived from Object. Need to implement:</P>
+		<UL>
+			<LI>
+				constructor which converts its argument into a boolean value and uses that as 
+				the initial value</LI></UL>
+		<H3>Number</H3>
+		<P>Not implemented. Need to implement as a wrapper around Lua&nbsp;number type, 
+			derived from Object. Need to implement:</P>
+		<UL>
+			<LI>
+			constructor which converts its argument into a number value and uses that as 
+			the initial value
+			<LI>
+			MAX_VALUE, MIN_VALUE
+			<LI>
+			NaN
+			<LI>
+			NEGATIVE_INFINITY, POSITIVE_INFINITY
+			<LI>
+			toFixed( ) - returns a fixed point notation string
+			<LI>
+			toExponential( ) - returns a string with an exponent
+			<LI>
+				toPrecision( ) - returns a string in fixed or exponential notation</LI></UL>
+		<H3>Math</H3>
+		<P>All functions and properties implemented except:</P>
+		<UL>
+			<LI>
+				max( ), min( )</LI></UL>
+		<H3>Date</H3>
+		<P>Not implemented. Derived from Object. Need to implement</P>
+		<UL>
+			<LI>
+				constructor which converts its argument into a&nbsp;date and uses that as the 
+				initial value</LI>
+			<LI>
+				parse( ) - parse the passed string into a date</LI>
+			<LI>
+				UTC( ) - passed args are a date in UTC timezone</LI>
+			<LI>
+				toDateString( ) - returns a string with the current date (without time) 
+				represented</LI>
+			<LI>
+				toTimeString( ) - returns a string with the current time (without date) 
+				represented</LI>
+			<LI>
+				toLocaleString( ) - returns a string with the current time and date, in the 
+				current locale format&nbsp;</LI>
+			<LI>
+				toLocaleDateString( ) - returns a string with the current date (without time) 
+				represented, in the current locale format</LI>
+			<LI>
+			toLocaleTimeString( ) - returns a string with the current time (without date) 
+			represented, in the current locale format
+			<LI>
+			getTime( )
+			<LI>
+			getFullYear( ), getUTCFullYear( )
+			<LI>
+			getMonth( ), getUTCMonth( )
+			<LI>
+			getDate( ), getUTCDate( )
+			<LI>
+			getDay( ), getUTCDay( )
+			<LI>
+			getHours( ), getUTCHours( )
+			<LI>
+			getMinutes( ), getUTCMinutes( )
+			<LI>
+			getSeconds( ), getUTCSeconds( )
+			<LI>
+			getMilliseconds( ), getUTCMilliseconds( )
+			<LI>
+			getTimezoneOffset( )
+			<LI>
+			setTime( )
+			<LI>
+			setMilliseconds( ), setUTCMilliseconds( )
+			<LI>
+			setSeconds( ), setUTCSeconds( )
+			<LI>
+			setMinutes( ), setUTCMinutes( )
+			<LI>
+			setHours( ), setUTCHours( )
+			<LI>
+			setDate( ), setUTCDate( )
+			<LI>
+			setMonth( ), setUTCMonth( )
+			<LI>
+			setFullYear( ), setUTCFullYear( )
+			<LI>
+				toUTCString( )</LI></UL>
+		<H3>RegExp</H3>
+		<P>Not implemented. Derived&nbsp;from Object.&nbsp;Need to implement:</P>
+		<UL>
+			<LI>
+				constructor.</LI>
+			<LI>
+				exec( )</LI>
+			<LI>
+				test( )</LI>
+			<LI>
+				source, global, ignoreCase, multiline, lastIndex - flags to control processing</LI></UL>
+		<H3>Error</H3>
+		<P>Not implemented. Probably will not be implemented since it has to do with 
+			exception processing which we will probably not support.</P>
+		<H2>Translation</H2>
+		<P>A Javascript to Lua translator will be written.All aspects of the ECMAScript 3 
+			spec will be implemented except:</P>
+		<UL>
+			<LI>
+				exception handling (throw, catch, etc.)</LI>
+			<LI>
+				semicolon insertion - our need for semicolons maybe slightly different from 
+				ECMAScript 3, but probably insignificantly.</LI>
+			<LI>
+				bare expressions - like Lua, we will not allow expressions without an 
+				assignment, except for function calls. This is also an insignificant 
+				difference.</LI>
+			<LI>
+				with statement</LI>
+			<LI>
+				regexp constants</LI>
+			<LI>
+				labelled break and continue</LI>
+			<LI>
+				variable scope - there will be an option to use Lua-style local variable 
+				scoping. This means that, rather than all local variable being placed in the 
+				top-most scope of a function, they will be scoped when created and in the block 
+				in which they are created.</LI></UL>
+		<P>The translator will convert to Lua source, which will then be compiled and 
+			executed. The translator will also be able to emit a map of line numbers from 
+			lua to Javascript to aid in the display of error messages. This will be emitted 
+			as an Array object where indexes are Lua line numbers and values are Javascript 
+			line numbers.</P>
+		<P>&nbsp;</P>
+	</body>
+</html>

@@ -1,0 +1,213 @@
+<emma version="0.6">
+
+<!--
+/*#########################################################################
+#
+#   Description:
+#   Scene surface test showing a mirror
+#
+#   Author(s) : Murat Aktihanoglu	
+#
+########################################################################*/
+-->
+
+<field name="posx">3</field>
+
+<field name="inc">0.04</field>
+
+<!-- the ninja -->
+<proto class="NINJAGROUPPROTO">
+	<field class="SFVec3f" name="translation" to="G.translation"/>
+	<field class="SFRotation" name="rotation" to="G.rotation"/>
+	
+	<Group id="G" translation="-7 0 0">
+		<children>
+			<Shape id="NINJA" 
+				translation="-3 -3 0"
+				rotation="0 1 0 3.5"
+				scale="0.03 0.03 0.03" >
+				<geometry>
+					<MeshInline
+						url="../assets/ninja.mesh"
+						assetURLs="../assets/ninja.material">
+						<currentAnimations> <MeshAnimation name="Walk" /> </currentAnimations>
+						<timer> <Timer loop="true" /></timer>
+					</MeshInline>
+				</geometry>
+			</Shape>	
+		</children>
+	</Group>
+</proto>
+
+<!-- the ogre head -->
+<proto class="OGREPROTO">
+	<Shape translation="-7 0 0" scale="0.07 0.07 0.07">
+		<material> 
+			<MaterialInline name="Examples/EnvMappedRustySteel" assetURLs="../assets/EnvMapTest.material" />
+		</material>
+		<geometry>
+			<MeshInline url="../assets/ogrehead.mesh" assetURLs="../assets/Ogre.material" />
+		</geometry>
+	</Shape>
+</proto>
+
+<!-- ground -->
+<proto class="GROUNDPROTO">
+	<Shape translation="0 0 0">
+		<geometry>
+			<Mesh> {
+				<vertex>
+					-50, -10, -50,  Color.white, 0.0, 1.0,
+					50, -10, -50,  Color.white, 1.0, 1.0,
+					-50, -12, 50,   Color.white, 0.0, 0.0,
+					50, -12, 50,   Color.white, 1.0, 0.0  
+				</vertex>
+				<index value="0 3 1, 0, 2, 3" />
+				<meshType value="TRIANGLE_INDEXED"/>
+				<vertexDefinition> 
+					"VEC3F", "POSITION", "COLOR", "DIFFUSE", "VEC2F", "TEXTURE_COORDINATES"
+				</vertexDefinition>
+				<vertexType value="HBU_DYNAMIC_WRITE_ONLY_DISCARDABLE"/>
+				<indexType value="HBU_STATIC_WRITE_ONLY"/>
+			</Mesh>
+		</geometry>
+		
+		<material>
+			<MaterialInline name="Examples/Water1" assetURLs="../assets/Example-Water.material" />
+		</material>
+	</Shape>
+</proto>
+
+<proto class="WALL_LEFTPROTO">
+	<Shape translation="0 0 0">
+		<geometry>
+			<Mesh>
+				<vertex>
+					-50, 50, 50,  Color.white, 0.0, 1.0,
+					-50, 50, -50,  Color.white, 1.0, 1.0,
+					-50, -12, 50,   Color.white, 0.0, 0.0,
+					-50, -10, -50,   Color.white, 1.0, 0.0  
+				</vertex>
+				<index value="0 3 1, 0 2 3"/>
+				<meshType value="TRIANGLE_INDEXED"/>
+				<vertexDefinition>
+					"VEC3F", "POSITION", "COLOR", "DIFFUSE", "VEC2F", "TEXTURE_COORDINATES"
+				</vertexDefinition>
+				<vertexType value="HBU_DYNAMIC_WRITE_ONLY_DISCARDABLE"/>
+				<indexType value="HBU_STATIC_WRITE_ONLY"/>
+			</Mesh>
+		</geometry>
+		<material>
+			<Material ambient="1 1 1 1">
+				<texture>
+					<Texture>
+						<surface>
+							<ImageSurface url="../assets/rockwall.tga"/>
+						</surface>
+					</Texture>
+				</texture>
+			</Material>
+		</material>
+	</Shape>
+</proto>
+
+<OGREPROTO id="OGRE"/>
+<NINJAGROUPPROTO id="NINJAGROUP"/>
+<GROUNDPROTO id="GROUND"/>
+<WALL_LEFTPROTO id="DEF WALL_LEFT"/>
+
+<DirectionalLight direction="0 -1 0" color="1 1 1" specularColor="1 1 1"/>
+
+<BackgroundInline url="../assets/Skybox.material" name="Examples/CloudyNoonSkyBox" type="SKYBOX"/>
+
+<proto class="MyScene">
+	<field class="MFNode" name="kids" value="NULL" />
+	<field class="SFNode" name="environment" value="NULL"/>
+	<Group> <children from="kids"/> </Group>
+</proto>
+	
+<!-- the surface with the reflection texture -->
+<Shape id="SHAPE" scale="1.5 1.5 1"	translation="(self.posx) 0 0" rotation="0 1 0 -0.8">
+	<material>
+		<Material ambient="1 1 1 1">
+			<texture>
+				<Texture>
+					<surface>
+						<SceneSurface width="512" height="512">
+							<scene>
+								<MyScene>
+									<environment>
+										<Environment> {
+											<viewpoints>
+												<Viewpoint id="VPSCENE"
+													position="(self.posx+3) 0 0"
+													orientation="0 1 0 (Math.PI/2.0)"/>
+											</viewpoints>
+										</Environment>
+									</environment>
+									<kids>
+										<OGREPROTO id="OGRE2"/>
+										<NINJAGROUPPROTO id="NINJAGROUP2"/>
+										<GROUNDPROTO/>
+										<WALL_LEFTPROTO/>
+									</kids>
+								</MyScene>
+							</scene>
+						</SceneSurface>
+					</surface>
+				</Texture>
+				<Texture>
+					<surface>
+						<ImageSurface url="../assets/wiped.mirror2.jpg"/>
+					</surface>
+				</Texture>
+			</texture>
+		</Material>
+	</material>
+	<geometry>
+		<Mesh> {
+			<!--reverse the texture coordinates to make it look like a reflection -->
+			<vertex>
+				-2.2, 2.2, 0,  1.0, 0.0,
+				2.2, 2.2, 0,  0.0, 0.0,
+				-2.2,-2.2, 0,  1.0, 1.0,
+				2.2,-2.2, 0,  0.0, 1.0  
+			</vertex>
+			<index value="0 3 1, 0, 2, 3"/>
+			<meshType value="TRIANGLE_INDEXED"/>
+			<vertexDefinition>
+				"VEC3F", "POSITION", "VEC2F", "TEXTURE_COORDINATES"
+			</vertexDefinition>
+			<vertexType value="HBU_DYNAMIC_WRITE_ONLY_DISCARDABLE"/>
+			<indexType value="HBU_STATIC_WRITE_ONLY"/>
+		</Mesh>
+	</geometry>
+</Shape>
+
+<!--
+
+DEF T Timer {
+	interval 10
+	loop true
+	fraction DO {
+		OGRE.rotation = { 0,1,0,T.fraction*Math.PI*2 }
+		OGRE2.rotation = { 0,1,0,T.fraction*Math.PI*2 }
+		
+		if ( posx > 8 ) then
+			inc = -0.04
+		elseif ( posx < 0 ) then
+			inc = 0.04
+		end
+		posx = posx + inc
+		
+		VPSCENE.position = { posx+3, 0, 0 }
+		
+		SHAPE.translation = { posx, 0, 0 }
+		
+		NINJAGROUP.rotation = { 0, 1, 0, T.fraction*Math.PI*2 }
+		NINJAGROUP2.rotation = { 0, 1, 0, T.fraction*Math.PI*2 }
+	}
+}
+-->
+
+</emma>

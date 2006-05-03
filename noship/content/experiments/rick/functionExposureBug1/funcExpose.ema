@@ -1,0 +1,33 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+##########################################################################
+*/
+
+function initialize ( ) {
+	print("Press RETURN to call printFoo...");
+}
+
+PROTO FoopyProto [
+	field SFNode foopy []
+	field SFNode noopy []
+]
+
+DEF E Foo {}
+
+DEF F FoopyProto {
+	foopy Foo {}
+	noopy ButtonSensor {
+		buttonOfInterest [ "RETURN" ]
+		pressTime DO {
+			print("BOINGGGGGGGGGG");
+			print( self.F );
+			print( self.F.foopy );
+			self.F.foopy:printFoo();
+			self.E:printFoo();
+		}
+	}
+}

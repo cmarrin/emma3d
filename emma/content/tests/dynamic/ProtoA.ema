@@ -1,0 +1,225 @@
+#Emma V0.3 utf8 lua
+
+/*
+######################################################################
+#
+#   Description:
+#   Sample Item in the UniNav's Taxonomy
+#
+#   ProtoA test case: use SRNode mySubTaxonomy field to render subgroups
+#       do not add subTaxonomy to group children for rendering!
+#
+#   Author(s) : Rob Myers	
+#
+######################################################################
+*/
+
+	// public interface
+field SFVec3f translation 0 0 0 TO self.MyGroup.translation
+field SFFloat offset 0		
+	DO {
+		MyGroup.translation = { offset * rowSpacing, 0, 0 };
+	}
+field SFString itemID ">no itemID set<"
+field SFString image ""
+field SFString label "" DO { MyText.string = label; }
+field SFString glowUrl ""
+field SFNode mySubTaxonomy NULL
+field SFString setID ""		// ID of the subTaxonomy set which hangs off this item
+
+	// private
+field SFFloat rowSpacing		1.1		// horizontal spacing within a row
+field SFFloat locatedScale	1.19		// scale factor for located item
+field SFVec3f basisScale		0.5 0.375 1.0	// unlocated scaling
+field SFColor3f locateColor	0 1 1		// glow color when located
+field SFColor3f hoverColor	1 0 0		// glow color when hovered
+
+function addSubTaxonomy( subTaxonomy ) {
+	print("TaxItem: addSubTaxonomy sets ", subTaxonomy);
+	-- print("  dumping received subTaxonomy:");
+	-- subTaxonomy:dump("    ");
+	self.mySubTaxonomy = subTaxonomy;
+	-- self.MyGroup.children[3] = subTaxonomy;
+}
+
+function showSubTaxonomy( ) {
+	print("TaxItem: showSubTaxonomy makes its subTaxonomy visible");
+	if (self.mySubTaxonomy ~= nil) then
+			-- show existing subTaxonomy
+		self.mySubTaxonomy.visibility = true;
+	else
+			-- instantiate subTaxonomy from global TaxonomyDictionary, using setID information
+		print("---------------------------------------------------------");
+		print("TaxItem:showSubTaxonomy: dumping global TaxonomyDictionary, setID = ", setID);
+		TaxonomyDictionary:dump(setID:valueOf());
+		print("TaxItem:showSubTaxonomy: done dumping global TaxonomyDictionary");
+		print("---------------------------------------------------------");
+		local newSet = TaxonomyDictionary:getTaxSet(setID:valueOf());
+		if (newSet ~= nil) then
+			newSet.transform = { 0, 1, 0 };
+			self:addSubTaxonomy(newSet);
+			newSet:layout( );
+		else
+			print("TaxItem:showSubTaxonomy: could not retrieve setID ", setID, " from dictionary");
+		end
+	end
+}
+
+function hideSubTaxonomy( ) {
+	print("TaxItem: hideSubTaxonomy makes its subTaxonomy invisible");
+	if (self.mySubTaxonomy ~= nil) then
+			-- hide existing subTaxonomy
+		self.mySubTaxonomy.visibility = false;
+	end
+}
+
+function onHover( ) {
+	-- do something when user hovers the pointer over this item
+	print("By Jove, you have Hovered over ", self.label);
+	self:showSubTaxonomy( );
+}
+
+function locateHighlightOn ( ) {
+	self.GlowPlaneMaterial.emissive = locateColor;
+	self.GlowPlane.visible = true;
+}
+
+function locateHighlightOff ( ) {
+	self.GlowPlane.visible = false;
+}
+
+function hoverHighlightOn ( ) {
+	self.GlowPlaneMaterial.emissive = hoverColor;
+	self.GlowPlane.visible = true;
+}
+
+function hoverHighlightOff ( ) {
+	self.GlowPlaneMaterial.emissive = locateColor;
+}
+
+function initialize( ) {
+	self.HoverTimer.stopTime = eventTime;
+}
+
+
+DEF MyGroup Group {
+	children [
+		DEF ImagePlane Shape {
+			pickable true
+			pickEvent  DO { 
+				if ( ImagePlane.pickEvent == "ENTERED" ) then
+					-- print("mouse entered ", self.label);
+					self:locateHighlightOn( );				
+				elseif ( ImagePlane.pickEvent == "OVERMOVED" ) then
+					-- print("mouse moved over ", self.label);
+					self:hoverHighlightOff( );
+					self.HoverTimer.stopTime = eventTime;
+					self.HoverTimer.startTime = eventTime;
+				elseif ( ImagePlane.pickEvent == "EXITED" ) then
+					-- print("mouse exited ", self.label);
+					self:locateHighlightOff( );
+					self.HoverTimer.stopTime = eventTime;
+				else
+					print("received other mouse button event for", self.label);
+				end
+			}
+			material Material {
+				emissive 1 1 1
+				texture Texture {
+					surface ImageSurface {
+						url FROM self.image
+					}
+				}
+			}
+			geometry Mesh {
+				vertexDefinition [
+					"VEC3F", "POSITION",
+					"VEC3F", "NORMAL",
+					"VEC2F", "TEXTURE_COORDINATES"
+				]
+				vertex [ 
+					-0.5, -0.375, 0,		0, 0, 1,		0.0, 1.0,
+					  0.5, -0.375, 0,		0, 0, 1,		1.0, 1.0,
+					  0.5,   0.375, 0,		0, 0, 1,		1.0, 0.0,
+					-0.5,   0.375, 0,		0, 0, 1,		0.0, 0.0,
+				]
+				index [
+					0, 1, 2,
+					0, 2, 3,
+				]
+			}
+		}
+		DEF GlowPlane Shape {
+			translation 0 0.02 -0.01
+			visible false
+			material DEF GlowPlaneMaterial Material {
+				emissive 1 1 0
+				texture Texture {
+					surface ImageSurface {
+						url FROM self.glowUrl
+					}
+				}
+			}
+			geometry Mesh {
+				vertexDefinition [
+					"VEC3F", "POSITION",
+					"VEC3F", "NORMAL",
+					"VEC2F", "TEXTURE_COORDINATES"
+				]
+				vertex [ 
+					-0.52, -0.41, 0,		0, 0, 1,		0.0, 1.0,
+					  0.52, -0.41, 0,		0, 0, 1,		1.0, 1.0,
+					  0.52,   0.41, 0,		0, 0, 1,		1.0, 0.0,
+					-0.52,   0.41, 0,		0, 0, 1,		0.0, 0.0,
+				]
+				index [
+					0, 1, 2,
+					0, 2, 3,
+				]
+			}
+		}
+		DEF LabelText Shape {
+			translation 0 -0.42 0
+			// rotation 1 0 0 1.1
+			geometry DEF MyText Text2D {
+				string ""
+				color Color.white
+				font "verdana13"
+			}
+		}
+		// WARNING: MyGroup.children[3] gets clobbered by subTaxonomy field!
+	]
+}
+
+DEF HoverTimer Timer {
+	startTime DO {
+		-- print("HoverTimer.startTime was set for ", self.label);
+	}
+	stopTime DO {
+		-- print("HoverTimer.stopTime was set for ", self.label);
+	}
+	interval 1
+	cycleTime DO {
+		-- print("HoverTimer's cycleTime fires for ", self.label);
+		self:hoverHighlightOn( );
+		self:onHover( );
+	}
+}
+
+function dump(indent) {
+	print(indent, "TaxItem: dump of contents begins");
+	print(indent, "  itemID = ", itemID);
+	print(indent, "  image  = ", image);
+	print(indent, "  label  = ", label);
+	print(indent, "  setID  = ", setID);
+	local nestedIndent = "    " .. indent;
+	if (mySubTaxonomy ~= nil) then
+		print(nestedIndent, "subTaxonomy loaded; dump begins");
+		mySubTaxonomy:dump(nestedIndent);
+		print(nestedIndent, "subTaxonomy loaded; dump ends");
+	else
+		print(nestedIndent, "no subTaxonomy loaded");
+	end
+	print(indent, "TaxItem: dump of contents ends");
+
+}

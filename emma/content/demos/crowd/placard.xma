@@ -1,0 +1,44 @@
+<emma version="0.6">
+
+<meta name="description" content="A placard proto"/>
+<meta name="author" content="Murat Aktihanoglu"/>
+
+<field class="SFString" name="textureUrl" value=""/>
+
+<Shape translation="0 0 0" rotation="0 0 1 0" scale="1 1 1" implements="ITransform">
+	<material>
+		<Material ambient="1 1 1 1">
+			<texture>
+				<Texture>
+					<surface>
+						<ImageSurface>
+							<url from="self.textureUrl"/>
+						</ImageSurface>
+					</surface>
+				</Texture>
+			</texture>
+		</Material>
+	</material>		
+
+	<geometry>
+		<Mesh>
+			<vertex>
+				-1, -1, 0,		0, 0, 1,		0.0, 1.0,
+				1, -1, 0,		0, 0, 1,		1.0, 1.0,
+				1,   1, 0,		0, 0, 1,		1.0, 0.0,
+				-1,   1, 0,		0, 0, 1,		0.0, 0.0,
+			</vertex>
+			<index>
+				0, 1, 2,
+				0, 2, 3,
+			</index>
+			<vertexDefinition>
+	 			"VEC3F", "POSITION",
+				"VEC3F", "NORMAL",
+				"VEC2F", "TEXTURE_COORDINATES"
+			 </vertexDefinition>
+		</Mesh>
+	</geometry>
+</Shape>
+
+</emma>

@@ -1,0 +1,26 @@
+
+Steps to debug Ogre with Emma 
+
+(How to step into Ogre source code
+while debugging Emma )
+
+1 ) Get Ogre source code and place it under dependencies.
+( ogre-win32-v1-0-0.zip and OgreDependencies_VC71_1.0.0.zip
+from www.ogre3d.org ) Now you should have /dependencies/ogrenew
+
+2 ) Copy
+C:\svn\emma\dependencies\OgreSDK\bin\debug\OgreMain_d.pdb 
+To 
+C:\svn\emma\mainline\bin\debug
+
+3 ) Now when you debug Emma, you can step into Ogre functions.
+First time, Visual Studio will ask you for the location of the source files
+for Ogre. Select C:\svn\emma\dependencies\ogrenew\OgreMain\src
+
+4 ) Don't forget to set your 'Working Directory' in project debug
+settings to C:\svn\emma\mainline\bin\debug. Otherwise Ogre will not
+find resources.cfg, etc.
+
+NOTE: If you want to debug another module, such as a renderer,
+copy the .pdb file for that DLL to the C:\svn\emma\mainline\bin\debug
+directory.

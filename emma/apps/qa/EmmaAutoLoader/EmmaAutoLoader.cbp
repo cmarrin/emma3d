@@ -1,0 +1,211 @@
+<?xml version="1.0"?>
+<!DOCTYPE CodeBlocks_project_file>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="1"/>
+	<Project>
+		<Option title="EmmaAutoLoader"/>
+		<Option makefile="Makefile"/>
+		<Option makefile_is_custom="0"/>
+		<Option compiler="0"/>
+		<Build>
+			<Target title="Debug">
+				<Option output="..\..\..\bin\DebugCB\EmmaAutoLoader.exe"/>
+				<Option working_dir="."/>
+				<Option object_output="DebugCB"/>
+				<Option deps_output=".deps"/>
+				<Option external_deps="..\..\bin\debug\libEmmaWxGUI.a;..\..\bin\debug\libEmmaNodeCore.a;..\..\bin\debug\libluafusion.a;..\..\bin\debug\libEmmaOgreRenderManager.a;..\..\bin\debug\libEmmaNode2D.a;Debug\libwxLua.a;..\..\bin\debug\libEmmaNode3D.a;..\..\bin\debug\libemma.a;"/>
+				<Option type="0"/>
+				<Option compiler="0"/>
+				<Option projectResourceIncludeDirsRelation="0"/>
+				<Compiler>
+					<Add option="-DWIN32"/>
+					<Add option="-D_WINDOWS"/>
+					<Add option="-D_DEBUG"/>
+					<Add option="-DWINVER=0x0400"/>
+					<Add option="-W"/>
+					<Add option="-O0"/>
+					<Add option="-frtti"/>
+					<Add directory="..\..\..\runtime\emma"/>
+					<Add directory="..\..\..\runtime\fusion"/>
+					<Add directory="..\..\..\..\dependencies\SDL-1.2.9\include"/>
+				</Compiler>
+				<Linker>
+					<Add library="..\..\bin\debug\libEmmaWxGUI.a"/>
+					<Add library="..\..\bin\debug\libEmmaNodeCore.a"/>
+					<Add library="..\..\bin\debug\libluafusion.a"/>
+					<Add library="..\..\bin\debug\libEmmaOgreRenderManager.a"/>
+					<Add library="..\..\bin\debug\libEmmaNode2D.a"/>
+					<Add library="Debug\libwxLua.a"/>
+					<Add library="..\..\bin\debug\libEmmaNode3D.a"/>
+					<Add library="..\..\bin\debug\libemma.a"/>
+					<Add directory="..\..\..\bin\debug"/>
+				</Linker>
+			</Target>
+			<Target title="Release">
+				<Option output="..\..\..\bin\ReleaseCB\EmmaAutoLoader.exe"/>
+				<Option working_dir="."/>
+				<Option object_output="ReleaseCB"/>
+				<Option deps_output=".deps"/>
+				<Option external_deps="..\..\bin\release\libEmmaWxGUI.a;..\..\bin\release\libEmmaNodeCore.a;..\..\bin\release\libluafusion.a;..\..\bin\release\libEmmaOgreRenderManager.a;..\..\bin\release\libEmmaNode2D.a;Release\libwxLua.a;..\..\bin\release\libEmmaNode3D.a;..\..\bin\release\libemma.a;"/>
+				<Option type="0"/>
+				<Option compiler="0"/>
+				<Option projectResourceIncludeDirsRelation="0"/>
+				<Compiler>
+					<Add option="-DWIN32"/>
+					<Add option="-D_WINDOWS"/>
+					<Add option="-DNDEBUG"/>
+					<Add option="-DWINVER=0x0400"/>
+					<Add option="-W"/>
+					<Add option="-g"/>
+					<Add option="-frtti"/>
+					<Add directory="..\..\..\runtime\emma"/>
+					<Add directory="..\..\..\runtime\fusion"/>
+					<Add directory="..\..\..\..\dependencies\SDL-1.2.9\include"/>
+				</Compiler>
+				<Linker>
+					<Add library="..\..\bin\release\libEmmaWxGUI.a"/>
+					<Add library="..\..\bin\release\libEmmaNodeCore.a"/>
+					<Add library="..\..\bin\release\libluafusion.a"/>
+					<Add library="..\..\bin\release\libEmmaOgreRenderManager.a"/>
+					<Add library="..\..\bin\release\libEmmaNode2D.a"/>
+					<Add library="Release\libwxLua.a"/>
+					<Add library="..\..\bin\release\libEmmaNode3D.a"/>
+					<Add library="..\..\bin\release\libemma.a"/>
+					<Add directory="..\..\..\bin\release"/>
+				</Linker>
+			</Target>
+		</Build>
+		<Unit filename="ChildFrm.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="ChildFrm.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaAutoLoader.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaAutoLoader.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaAutoLoader.rc">
+			<Option compilerVar="WINDRES"/>
+			<Option objectName="EmmaAutoLoader.res"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaAutoLoaderDoc.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaAutoLoaderDoc.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaAutoLoaderView.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaAutoLoaderView.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaMFCContainer.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaMFCContainer.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="MainFrm.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="MainFrm.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="ReadMe.txt">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="Resource.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="res\EmmaAutoLoader.ico">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="res\EmmaAutoLoader.manifest">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="res\EmmaAutoLoader.rc2">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="res\EmmaAutoLoaderDoc.ico">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="stdafx.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="stdafx.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+	</Project>
+</CodeBlocks_project_file>

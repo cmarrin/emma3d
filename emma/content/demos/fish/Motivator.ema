@@ -1,0 +1,184 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Fish Animation
+#
+#   Author(s) : Murat Aktihanoglu	
+#
+##########################################################################
+*/
+
+// input a point in space and transform will move there
+// turning smoothly in the process
+field MFNode kids [ ]		// geometry to be moved
+field SFVec3f desiredPosition 0 0 0 DO { self:start() }
+field SFFloat speed 1
+
+eventOut SFFloat curSpeed	// current forward vector
+eventOut SFBoolean isSwimming
+
+Group {
+	translation -2 0 0
+	children DEF G Group {
+		children Group {
+			translation 0 0 0
+			children DEF G2 Group {
+				children Group {
+					translation 1 0 0
+					children FROM kids
+				}
+			}
+		}
+	}
+}
+
+DEF WIGGLE Timer {
+	interval FROM self.speed
+	loop true
+	stopTime 1
+	fraction DO { G2.rotation = { 0,1,0, math.abs(WIGGLE.fraction-0.5) / 2 } }
+}
+
+DEF TIMER Timer {
+	loop true
+	time DO { self:motivate() }
+}
+
+function initialize() {
+	self.maxSpeed = 0.25
+	self.maxDeltaAngle = math.pi/40
+	self.easeOutDistance = 1
+
+	self.easeInFraction = 0
+	self.currentSpeed = 0
+	self.duration = -1
+	self.distance = 0
+	self.lastDistance = 1e8
+	self.startVector = SFVec3f()
+	self.endVector = SFVec3f()
+	self.lastTime = -1
+}
+
+private function start() {
+	TIMER.stopTime = eventTime
+	
+	// compute time
+	self.maxSpeed = 1/(speed*40)
+	self.currentSpeed = self.maxSpeed
+	self.distance = (self.G.translation-self.desiredPosition):length()
+	self.lastDistance = 1e8
+	self.startVector = self.G.rotation * SFVec3f(1,0,0)
+	self.endVector = (self.desiredPosition - self.G.translation):normalize()
+	self.isSwimming = true;
+	WIGGLE.playTime = eventTime
+	TIMER.startTime = eventTime
+	self.lastTime = -1
+}
+
+private function motivate() {
+	local timeScale
+	
+	if (self.lastTime < 0) then
+		self.lastTime = eventTime
+		return
+	else
+		timeScale = (eventTime - self.lastTime) * 60
+		self.lastTime = eventTime
+	end
+	
+	
+	if G.translation:equals(self.desiredPosition, 1e-3) then
+		self.TIMER.stopTime = eventTime
+		return
+	end
+	
+	local t = eventTime - TIMER.startTime
+	local desiredVector = self.desiredPosition - self.G.translation
+	local currentDistance = desiredVector:length()
+	
+	if currentDistance > self.lastDistance + 1 then
+		self.TIMER.stopTime = eventTime
+		WIGGLE.stopTime = eventTime
+		return
+	end
+	
+	self.lastDistance = currentDistance
+	
+	// see if still swimming
+	if (isSwimming:valueOf()) then
+		if (currentDistance < (self.distance - self.distance / 2)) then
+			// now we're gliding
+			isSwimming = false
+			WIGGLE.stopTime = eventTime
+		end
+	end
+	
+	if (not isSwimming:valueOf()) then
+		// run out the glide
+		local d = self.distance/2
+		self.currentSpeed = (1 - (d - currentDistance) / d) * self.maxSpeed
+		if self.currentSpeed < self.maxSpeed/10 then
+			self.currentSpeed = self.maxSpeed/10
+		end
+	end
+	
+	self.curSpeed = self.currentSpeed
+	
+	// compute the current angle (all this assumes an axis of (0,1,0)
+	local r = SFRotation({1,0,0}, desiredVector)
+	local desiredAngle = r.angle
+	
+	if (r.y < 0) then
+		// angle is flipped
+		desiredAngle = -desiredAngle
+	end
+	
+	local currentAngle = G.rotation.angle
+	
+	// normalize angles
+	while desiredAngle < 0 do
+		desiredAngle = desiredAngle + math.pi*2
+	end
+	
+	while currentAngle < 0 do
+		currentAngle = currentAngle + math.pi*2
+	end
+	
+	local deltaAngle = desiredAngle - currentAngle
+	
+	if (deltaAngle > math.pi) then
+		deltaAngle = math.pi - deltaAngle
+	elseif (deltaAngle < -math.pi) then
+		deltaAngle = -(deltaAngle + math.pi)
+	end
+	
+	if deltaAngle > self.maxDeltaAngle then
+		deltaAngle = self.maxDeltaAngle
+	elseif deltaAngle < -self.maxDeltaAngle then
+		deltaAngle = -self.maxDeltaAngle
+	end
+	
+	currentAngle = currentAngle + deltaAngle
+	
+	// normalize currentAngle
+	while currentAngle < 0 do
+		currentAngle = currentAngle + 2*math.pi
+	end
+	
+	while currentAngle > math.pi*2 do
+		currentAngle = currentAngle - math.pi*2
+	end
+	
+	// move a bit
+	G.rotation = SFRotation(0,1,0, currentAngle)
+	local vec = G.rotation:inverse() * SFVec3f(1,0,0)
+	G.translation = G.translation + (vec * (self.currentSpeed * timeScale))
+	
+	//print("$$$$$$$$$$ currentAngle=", currentAngle)
+	//print("$$$$$$$$$$ desiredVector=", desiredVector)
+	//print("$$$$$$$$$$ vec=", vec)
+	//print()
+}

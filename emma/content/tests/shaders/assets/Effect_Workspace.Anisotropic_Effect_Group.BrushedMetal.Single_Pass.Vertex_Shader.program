@@ -1,0 +1,7 @@
+//DirectX 9.0 HLSL Vertex Shader vs_1_1
+vertex_program Effect_Workspace.Anisotropic_Effect_Group.BrushedMetal.Single_Pass.Vertex_Shader hlsl
+{
+	source Effect_Workspace.Anisotropic_Effect_Group.BrushedMetal.Single_Pass.Vertex_Shader.program.source
+	target vs_1_1
+	entry_point main
+}

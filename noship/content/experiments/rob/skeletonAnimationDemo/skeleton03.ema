@@ -1,0 +1,36 @@
+#Emma V0.1 utf8
+
+	// Position the camera
+Viewpoint {
+	position 100 50 100
+}
+
+	// Give it a little ambience with lights
+DEF BlueLight DirectionalLight {
+	position -200 -80 -100
+	color 0.5 0.5 1.0
+}
+
+DEF GreenLight {
+	position 0 0 100
+	color 0.5 1.0 0.5
+}
+
+	// one Walking robot not at the origin
+Transform {
+	translation -100 0 0
+	children [
+		MeshOgreBinary {
+			url "robot.mesh"
+			skeleton SkeletonOgreBinary {
+				url "robot.skeleton"
+				controller SkeletonAnimationController {
+					currentAnimationName "Walk"
+					timer Timer {
+						loop true
+					}
+				}
+			}
+		}
+	]
+}

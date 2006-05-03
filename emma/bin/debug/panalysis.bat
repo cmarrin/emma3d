@@ -1,0 +1,1 @@
+C:\"Program Files"\Compuware\"DevPartner Studio"\Analysis\DPAnalysis.exe /perf /EXCLUDE_SYSTEM_DLLS /W C:/svn/emma/mainline/emma/bin/debug /O C:/svn/emma/mainline/emma/bin/debug/EmmaMFCApp.dpprf /p EmmaMFCApp.exe

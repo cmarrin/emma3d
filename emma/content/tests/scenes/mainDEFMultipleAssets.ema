@@ -1,0 +1,54 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Multiple USEd geometry
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Multiple USEd geometry");
+	print();
+	print("You should see 3 instances of the same animating robot");
+	print();
+}
+
+PROTO ROBOT [ MeshInline {
+		url "../assets/robot.mesh"
+		currentAnimations MeshAnimation { name "Walk" }
+		assetURLs [ "../assets/Examples.program", "../assets/robot.material"]
+		timer Timer { loop true }
+	}
+]
+
+Shape {
+	translation -3 -2 0
+	rotation 0 1 0 -1
+	scale 0.07 0.07 0.07
+	
+	geometry ROBOT{}
+}
+
+Shape {
+	translation 0 -2 0
+	rotation 0 1 0 -1
+	scale 0.07 0.07 0.07
+	
+	geometry ROBOT{}
+}
+
+Shape {
+	translation 3 -2 0
+	rotation 0 1 0 -1
+	scale 0.07 0.07 0.07
+
+	geometry ROBOT{}
+}

@@ -1,0 +1,11 @@
+#Emma V0.1 utf8 lua
+
+Shape {
+	scale 0.02 0.02 0.02
+	material Material {
+		diffuse Color.maroon
+	}	
+	geometry MeshInline {
+		url "teapot.mesh"
+	}
+} 

@@ -1,0 +1,33 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+##########################################################################
+*/
+
+PROTO MyViewer [
+	field SFNode environment NULL
+	
+	function initialize() {
+		print("MyViewer initialize");
+		self:initViewpoint();
+	}
+		
+	function initViewpoint() {
+		print("Viewpoint[0]:", self.environment.viewpoint);
+	}
+]
+
+DEF MY MyViewer {
+	environment USE E
+}
+
+DEF V Viewpoint {
+	position 0 0 800
+}
+
+DEF E Environment {
+	viewpoint  USE V 
+}

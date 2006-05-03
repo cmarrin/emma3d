@@ -1,0 +1,118 @@
+
+1. Mesh node
+	- suitable for generating declarative geometry
+80%
+	- supports MeshInterpolator interface
+	- import conversion from 3DSMax
+
+2. MeshInterpolator node
+	- delivers high-speed mesh interpolation via reference
+	- import conversion from 3DSMax
+
+4. support WxLua from engineLua  CM
+
+5. basic debugging/viewing field values with the wxLua pop-up gui system MA
+
+6. SceneSurface node
+  - specify RM
+  - implement MA
+
+7 implement Timer.rate, Timer.cycleTime  CM
+
+8 http resource manager for Ogre MA
+
+9 MaterialInline MA
+
+9.1 Material MA
+
+10 .mesh handler/loader CM
+
+11 handle window resize correctly MA
+
+12 .msi installer  MA
+	- register environment variable MOZ_PLUGIN_PATH after installation
+
+13 console cleanup, usability enhancements MA
+
+13 converter from .ema to .lua CM
+50%
+
+14 serialization to .ema CM
+
+15 keyboard/mouse input handling CM
+
+16 navigation
+  - architecture RM
+  - mechanism  MA
+  - content development RM
+
+18 documentation
+  - Whitepaper CM, MA, RM
+  - SDK Architecture, Overview CM
+  - SDK Reference Manual RM
+  - CDK Overview RM
+  - CDK Reference Manual RM
+
+19 demonstration content
+  - ema scenes RM
+  - beatingHeart.mesh  RM
+    - write up demo scenario
+	- convert assets to Emma
+	- convert artwork to look compelling
+    - interactive flythrough
+	- in-scene text labels done as textures (mip-map?)
+  - authoring demo  MA
+	- fix and continue beating heart demo
+
+20 code review MA, CM, RM
+
+21 website MA, CM, RM
+  - forum
+  - wiki
+  - mailing list
+  
+-----------------------------
+0.2 Public Release
+    Emma3d project on Sourceforge.com
+    Target: pre-SIGGRAPH
+-----------------------------
+
+* blender exporter camera and lights support
+
+* hexadecimal number support in lua
+
+* overlay gui system with cegui MA
+
+* zzip support CM
+
+* converter from .ema to .xma CM
+
+* converter from .xma to .ema CM
+
+* media integration
+  - define APIs
+  - bring up audio
+  - bring up video
+
+* 2D nodes
+  - 2D marking API
+  - bring up 2D rendering
+  - 2D-3D integration
+
+* linux support CM, MA
+
+* mac support
+
+* xpt installer
+
+* cab installer
+
+* authoring support
+
+* debugging support
+
+* multi-user foundation
+
+* physics module as a proof-of-concept of 3rd party plugins
+
+

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Immersive">
+<Scene>
+
+<ProtoDeclare name='Picker'>
+ <ProtoInterface>
+	<!-- field ID: user-defined ID for a particular object -->
+	<field name='ID' type='SFInt32' accessType='initializeOnly'/>
+	<!-- field description: user-defined descriptive text for a particular object -->
+	<field name='description' type='MFString' accessType='initializeOnly'/>
+	<!-- field isOver: sent when mouse over state changes -->
+	<field name='isOver' type='SFBool' accessType='outputOnly'/>
+	<!-- field isOverID: user-defined ID sent when mouse goes to over state TRUE -->
+	<field name='isOverID' type='SFInt32' accessType='outputOnly'/>
+	<!-- field isOverDescription: user-defined descriptive text sent when mouse goes to over state TRUE -->
+	<field name='isOverDescription' type='MFString' accessType='outputOnly'/>
+	<field name='touched' type='SFInt32' accessType='outputOnly'/>
+	<!-- field touchedID: user-defined ID sent when object(s) are clicked (mouse up/down sequence) -->
+	<field name='touchedID' type='SFInt32' accessType='outputOnly'/>
+ </ProtoInterface>
+
+ <ProtoBody>
+   <TouchSensor DEF="TS" enabled="true">
+	<IS>
+		<connect nodeField='isOver' protoField='isOver' />
+	</IS>
+   </TouchSensor>
+   <Script DEF="HANDLER">
+	<![CDATA[
+	ecmascript:
+		function handleOver(over, t)
+		{
+			if (over)
+			{
+				isOverID = ID;
+				isOverDescription = description;
+				/*Browser.print("isOver: " + ID);*/
+			}
+		}
+
+		function handleTouched(touchtime, t)
+		{
+			touched = 1;
+			touchedID = ID;
+		}
+	]]>
+	<field name="ID" accessType="initializeOnly" type="SFInt32"/>
+	<field name="description" accessType="initializeOnly" type="MFString"/>
+	<field name="isOverID" accessType="outputOnly" type="SFInt32"/>
+	<field name="isOverDescription" accessType="outputOnly" type="MFString"/>
+	<field name="touched" accessType="outputOnly" type="SFInt32"/>
+	<field name="touchedID" accessType="outputOnly" type="SFInt32"/>
+	<field name="handleOver" accessType="inputOnly" type="SFBool"/>
+	<field name="handleTouched" accessType="inputOnly" type="SFTime"/>
+	<IS>
+		<connect nodeField='ID' protoField='ID' />
+		<connect nodeField='description' protoField='description' />
+		<connect nodeField='isOverID' protoField='isOverID' />
+		<connect nodeField='isOverDescription' protoField='isOverDescription' />
+		<connect nodeField='touched' protoField='touched' />
+		<connect nodeField='touchedID' protoField='touchedID' />
+	</IS>
+   </Script>
+   <ROUTE fromNode="TS" fromField="isOver" toNode="HANDLER" toField="handleOver"/>
+   <ROUTE fromNode="TS" fromField="touchTime" toNode="HANDLER" toField="handleTouched"/>
+ </ProtoBody>
+ </ProtoDeclare>
+ </Scene>
+</X3D>

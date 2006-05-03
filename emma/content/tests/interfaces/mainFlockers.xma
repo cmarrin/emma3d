@@ -1,0 +1,21 @@
+<emma version="0.6">
+
+<meta name="description" content="Test of Flocker protos"/>
+<meta name="author" content="Murat Aktihanoglu"/>
+
+<interface name="IFlock" src="IFlock.xma" />
+
+<proto class="FlockerA" src="FlockerA.xma"/>
+<!-- <proto class="FlockerB" src="FlockerB.xma"/>
+-->
+
+<Group id="G">
+	<FlockerA id="A" speed="5"/>
+	<!-- <FlockerB id="B" speed="10"/>
+	-->
+</Group>
+
+<!--put a button sensor
+	that iterates through the children of the group
+	and calls 'flock' on them without knowing what kind of proto they are !!!
+-->

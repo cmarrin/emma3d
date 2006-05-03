@@ -1,0 +1,177 @@
+
+<script language="JavaScript">
+
+<!--
+var timerID = 0;
+var tStart  = null;
+
+var index = 0; 
+var testUrls = new Array (
+"http://emma3d.org/content/tests/media/mainAutoVectorAnimatorTest.ema",
+"http://emma3d.org/content/tests/media/mainBoxTest.ema",
+"http://emma3d.org/content/tests/media/mainXMLInlineTest.ema",
+"http://emma3d.org/content/tests/nodes/item.ema",
+"http://emma3d.org/content/tests/nodes/mainDirectionalLightTest.ema",
+"http://emma3d.org/content/tests/nodes/mainEnvMapTest.ema",
+"http://emma3d.org/content/tests/nodes/mainMaterialTest.ema",
+"http://emma3d.org/content/tests/nodes/mainMeshAnimationBlend.ema",
+"http://emma3d.org/content/tests/nodes/mainMeshAnimationBlend2.ema",
+"http://emma3d.org/content/tests/nodes/mainMeshAnimationTest.ema",
+"http://emma3d.org/content/tests/nodes/mainOneTimerTest.ema",
+"http://emma3d.org/content/tests/nodes/mainParticleInline2Test.ema",
+"http://emma3d.org/content/tests/nodes/mainParticleInlineTest.ema",
+"http://emma3d.org/content/tests/nodes/mainPickingTest.ema",
+"http://emma3d.org/content/tests/nodes/mainPointLightTest.ema",
+"http://emma3d.org/content/tests/nodes/mainPointLightTest2.ema",
+"http://emma3d.org/content/tests/nodes/mainSensorTest.ema",
+"http://emma3d.org/content/tests/nodes/mainSpotLightTest.ema",
+"http://emma3d.org/content/tests/nodes/mainTextGetSetWidthAdjustAutoSize.lua",
+"http://emma3d.org/content/tests/nodes/mainTimerCycleTimeTest.ema",
+"http://emma3d.org/content/tests/nodes/mainTimerLoopTest.ema",
+"http://emma3d.org/content/tests/nodes/mainTimerTest.ema",
+"http://emma3d.org/content/tests/nodes/mainTwoTimersTest.ema",
+"http://emma3d.org/content/tests/nodes/mainVectorInterpolatorTest.ema",
+"http://emma3d.org/content/tests/nodes/mainViewpointTest.ema",
+"http://emma3d.org/content/tests/nodes/mainViewpointTest2.ema",
+"http://emma3d.org/content/tests/nodes/mainViewpointTestA.ema",
+"http://emma3d.org/content/tests/nodes/mainViewpointTestB.ema",
+"http://emma3d.org/content/tests/nodes/mainViewpointTestC.ema",
+"http://emma3d.org/content/tests/nodes/mainViewpointTestD.ema",
+"http://emma3d.org/content/tests/nodes/mainViewpointTestE.ema",
+"http://emma3d.org/content/tests/nodes/placard.ema",
+"http://emma3d.org/content/tests/text/mainTextAlignmentAutoSize.lua",
+"http://emma3d.org/content/tests/text/mainTextAutoSize.lua",
+"http://emma3d.org/content/tests/text/mainTextDiffDepths.lua",
+"http://emma3d.org/content/tests/text/mainTextDiffDepthsAutoSize.lua",
+"http://emma3d.org/content/tests/text/mainTextDynamicAutoSize.lua",
+"http://emma3d.org/content/tests/text/mainTextDynamicColorAutoSize.lua",
+"http://emma3d.org/content/tests/text/mainTextDynamicFontAutoSize.lua",
+"http://emma3d.org/content/tests/text/mainTextDynamicTimerAutoSize.lua",
+"http://emma3d.org/content/tests/text/mainTextGetSetWidthAutoSize.lua",
+"http://emma3d.org/content/tests/text/mainTextTest.ema",
+"http://emma3d.org/content/tests/performance/FireEvent.lua",
+"http://emma3d.org/content/tests/performance/NodeGetSet.lua",
+"http://emma3d.org/content/tests/performance/setGet.lua",
+"http://emma3d.org/content/tests/performance/SFVec3fGetSet.lua",
+"http://emma3d.org/content/tests/protos/mainNestedProtoTest.ema",
+"http://emma3d.org/content/tests/protos/mainOnlyNestedProtoTest.ema",
+"http://emma3d.org/content/tests/protos/mainProtolessTest.ema",
+"http://emma3d.org/content/tests/protos/mainProtoTest.ema",
+"http://emma3d.org/content/tests/protos/mainProtoTopTest.ema",
+"http://emma3d.org/content/tests/protos/placard.ema",
+"http://emma3d.org/content/tests/protos/placardNonProto.ema",
+"http://emma3d.org/content/tests/scenes/mainDEFAssetMaterialTest.ema",
+"http://emma3d.org/content/tests/scenes/mainDEFGroupGroup.ema",
+"http://emma3d.org/content/tests/scenes/mainDEFMaterialMeshTest.ema",
+"http://emma3d.org/content/tests/scenes/mainDEFMultipleAssets.ema",
+"http://emma3d.org/content/tests/scenes/mainDEFRobotMoving.ema",
+"http://emma3d.org/content/tests/scenes/mainDragonTest.ema",
+"http://emma3d.org/content/tests/scenes/mainMesh.ema",
+"http://emma3d.org/content/tests/scenes/mainMeshMaterial.ema",
+"http://emma3d.org/content/tests/scenes/mainMeshMultiTexture.ema",
+"http://emma3d.org/content/tests/scenes/mainMeshOgreTexture.ema",
+"http://emma3d.org/content/tests/scenes/mainNinjaColumnsShadow.ema",
+"http://emma3d.org/content/tests/scenes/mainNinjaHiddenRobotSmoke.ema",
+"http://emma3d.org/content/tests/scenes/mainNinjaNoViewpoint.ema",
+"http://emma3d.org/content/tests/scenes/mainNinjaRobotSmoke.ema",
+"http://emma3d.org/content/tests/scenes/mainNinjaRobotSmokeRain.ema",
+"http://emma3d.org/content/tests/scenes/mainNinjaRobotTest.ema",
+"http://emma3d.org/content/tests/scenes/mainNinjaTest.ema",
+"http://emma3d.org/content/tests/scenes/mainOgreHeadEmmaMaterial.ema",
+"http://emma3d.org/content/tests/scenes/mainRobotBackground.ema",
+"http://emma3d.org/content/tests/scenes/mainRobotBackgroundPapayaWhip.ema",
+"http://emma3d.org/content/tests/scenes/mainRobotIndividuals.ema",
+"http://emma3d.org/content/tests/scenes/mainRobotSpinTest.ema",
+"http://emma3d.org/content/tests/scenes/mainSceneSurfaceNinja.ema",
+"http://emma3d.org/content/tests/scenes/mainSceneSurfaceRobotNinjaRotating.ema",
+"http://emma3d.org/content/tests/scenes/mainTeapot.ema",
+"http://emma3d.org/content/tests/scripts/mainArrayTest.ema",
+"http://emma3d.org/content/tests/scripts/mainColorTest.ema",
+"http://emma3d.org/content/tests/scripts/mainFunctionTest.ema",
+"http://emma3d.org/content/tests/scripts/mainGlobalFunctionTest.ema",
+"http://emma3d.org/content/tests/scripts/mainInstanceNoRenderTest.ema",
+"http://emma3d.org/content/tests/scripts/mainInstantiationTest.ema",
+"http://emma3d.org/content/tests/scripts/mainLuaExpatTest.ema",
+"http://emma3d.org/content/tests/scripts/mainMathTest.ema",
+"http://emma3d.org/content/tests/scripts/myProto.ema",
+"http://emma3d.org/content/tests/fields/mainBooleanTest.ema",
+"http://emma3d.org/content/tests/fields/mainFieldAccessTest.ema",
+"http://emma3d.org/content/tests/fields/mainTypedField.ema",
+"http://emma3d.org/content/tests/simple/LoadNode.ema",
+"http://emma3d.org/content/tests/simple/mainEventTest.ema",
+"http://emma3d.org/content/tests/simple/mainExposeTest.ema",
+"http://emma3d.org/content/tests/simple/mainLoadNodeTest.ema",
+"http://emma3d.org/content/tests/simple/mainMeshTest.ema",
+"http://emma3d.org/content/tests/simple/mainMFTest.ema",
+"http://emma3d.org/content/tests/simple/mainNodeTest.ema",
+"http://emma3d.org/content/tests/simple/mainObjectTest.ema",
+"http://emma3d.org/content/tests/simple/mainRobotSpinTest.ema",
+"http://emma3d.org/content/tests/simple/mainSFVec3fTest.ema",
+"http://emma3d.org/content/tests/simple/mainSimpleTest.ema",
+"http://emma3d.org/content/tests/simple/mainSimpleTest.lua",
+"http://emma3d.org/content/tests/simple/mainStreamTest.ema",
+"http://emma3d.org/content/tests/gl/mainMeshMultiTexture.ema",
+"http://emma3d.org/content/tests/gl/robotOnlyWalk.lua"
+)
+
+function UpdateTimer() {
+
+    if(timerID) {
+        clearTimeout(timerID);
+    }
+
+    parent.lower.location.href = testUrls[index];
+    
+        //parent.lower.location.href = 'http://emma3d.org/content/tests/scenes/mainMesh.ema';
+    //}
+    //else if ( index == 1 )
+    //{
+        //parent.lower.location.href = 'http://emma3d.org/content/tests/scenes/mainMeshMaterial.ema';
+    //}
+    
+    index++;        
+
+    if ( index >= 105 )
+    {
+        Stop();
+    }
+    else
+    {
+        timerID = setTimeout("UpdateTimer()", 10000);
+    }
+}
+
+function Start() {
+   timerID  = setTimeout("UpdateTimer()", 1000);
+}
+
+function Stop() {
+   if(timerID) {
+      clearTimeout(timerID);
+      timerID  = 0;
+   }
+}
+//-->
+
+</script>
+<body onload="Start()" onunload="Stop()">
+
+<center><form name="theTimer"><table>
+   <tr>
+      <td colspan=3 align=center>
+         <input type=text name="theTime" size=5>
+      </td>
+   </tr>
+   <tr><td></td></tr>
+   <tr>
+      <td>
+         <input type=button name="start" value="Start" onclick="Start()">
+      </td>
+      <td>
+         <input type=button name="stop" value="Stop" onclick="Stop()">
+      </td>
+      <td>
+         <input type=button name="reset" value="Reset" onclick="Reset()">
+      </td>
+   </tr>
+</table></form></center>

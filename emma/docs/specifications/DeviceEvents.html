@@ -1,0 +1,150 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=iso-8859-1">
+<title>Emma Device Events interface</title>
+<link href="navSpec.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<h1>
+Emma Device Events interface
+</h1>
+<center>
+<p>
+Revised Specification<br>
+Version 0.5<br>
+Rob Myers <br>
+November 8, 2005
+</p>
+</center>
+<h2>
+Existing Interface
+</h2>
+<p>
+Up through Emma version 0.4, the following device interface has been
+documented and supported.</p>
+<h3>
+ButtonSensor
+</h3>
+<p>
+The <i>buttonOfInterest</i> MFString field is used to register kecodes of interest
+for this instance of the ButtonSensor.  This field takes key string constants as
+described under the <i>string</i> field below.  The default value for this field is [ ].</p>
+<p>
+The <i>pressTime</i> and <i>releaseTime</i> eventOuts trigger receipt of up/down events,
+for keycodes registered in the <i>buttonOfInterest</i> field and returned in
+the <i>string</i> field described below.</p>
+<p>
+The <i>string</i> SFString field returns one active keycode, corresponding to one from
+a wide range of keyboard keys.  In addition, the following set of key string constants
+are supported for mouse button events:</p>
+<p><table border="0">
+<tr><td>"MOUSELBUTTON"</td><td>Pointing device Left button has been pressed</td></tr>
+<tr><td>"MOUSEMBUTTON"</td><td>Pointing device Middle button has been pressed</td></tr>
+<tr><td>"MOUSERBUTTON"</td><td>Pointing device Right button has been pressed</td></tr>
+</table>
+</p>
+<h3>
+TransformNode
+</h3>
+<p>
+The <i>pickEvent</i> SFString field returns the following string constants,
+based upon the event condition received:</p>
+<p><table border="0">
+<tr><td>"ENTERED"</td><td>Pointing device has moved over this geometry</td></tr>
+<tr><td>"EXITED"</td><td>Pointing device has moved off of this geometry</td></tr>
+<tr><td>"OVERMOVED"</td><td>Pointing device has moved while over this geometry</td></tr>
+<tr><td>"OVERBUTTONDOWNMOVED"</td><td>Pointing device has moved while at least one of its buttons remains held down</td></tr>
+<tr><td>"OVERBUTTONDOWN"</td><td>Pointing device Left button has been pressed while over this geometry</td></tr>
+<tr><td>"OVERMBUTTONDOWN"</td><td>Pointing device Middle button has been pressed while over this geometry</td></tr>
+<tr><td>"OVERRBUTTONDOWN"</td><td>Pointing device Right button has been pressed while over this geometry</td></tr>
+<tr><td>"OVERBUTTONUP"</td><td>Pointing device Left button has been released</td></tr>
+<tr><td>"OVERMBUTTONUP"</td><td>Pointing device Middle button has been released</td></tr>
+<tr><td>"OVERRBUTTONUP"</td><td>Pointing device Right button has been released</td></tr>
+</table>
+</p>
+
+<h2>
+Proposed Interface
+</h2>
+<p>
+Effective in Emma version 0.5, the following device interface specification
+is proposed to be implemented and documented.</p>
+<h3>
+ButtonSensor
+</h3>
+<p>
+The <i>buttonOfInterest</i> MFString field is used to register keycodes of interest
+for this instance of the ButtonSensor.  This field takes device string constants as
+described under the <i>device</i> field below.   The default value for this field is [ ].</p>
+<p>
+The <i>pressTime</i> and <i>releaseTime</i> eventOuts trigger receipt of up/down events,
+for keycodes registered in the <i>ButtonOfInterest</i> field and returned in
+the <i>device</i> field described below.</p>
+<p>
+The <i>device</i> SFString field returns one active keycode, corresponding to one from
+a wide range of keyboard keys.  In addition, the following set of device string constants
+are supported for mouse button events:</p>
+<p><table border="0">
+<tr><td>"LEFTMOUSE"</td><td>Pointing device Left button has been pressed</td></tr>
+<tr><td>"MIDDLEMOUSE"</td><td>Pointing device Middle button has been pressed</td></tr>
+<tr><td>"RIGHTMOUSE"</td><td>Pointing device Right button has been pressed</td></tr>
+</table>
+</p>
+<p>
+In summary, this is just a normalization of field naming, along with a change to the
+device string constants used to refer to the default pointing device buttons.</p>
+<h3>
+TransformNode
+</h3>
+<p>
+A new <i>pickDeviceOfInterest</i> MFString field is used to register picking device codes
+of interest for this instance of the TransformNode.  This field takes device string codes
+as described under the <i>device</i> field below, as well as the entire range of
+keyboard keycodes described under <b>ButtonSensor</b> above.  "LEFTMOUSEBUTTON" is the
+default for this field.</p>
+<p>
+A new <i>device</i> MFString field is used to return one or more active device codes,
+corresponding to a range of registered devices (see "Device Extensions", below).
+When a pickDeviceOfInterest device event is received, its corresponding device string code
+is returned in this field.  The following device string constants are supported for the
+default picking device:</p>
+<p><table border="0">
+<tr><td>"LEFTMOUSE"</td><td>Pointing device Left button has been pressed</td></tr>
+<tr><td>"MIDDLEMOUSE"</td><td>Pointing device Middle button has been pressed</td></tr>
+<tr><td>"RIGHTMOUSE"</td><td>Pointing device Right button has been pressed</td></tr>
+</table>
+</p>
+<p>
+The <i>pickEvent</i> SFString field returns the following event string constants,
+based upon the event condition received:
+</p>
+<p><table border="0">
+<tr><td>"ENTERED"</td><td>Pointing device has moved over this geometry</td></tr>
+<tr><td>"EXITED"</td><td>Pointing device has moved off of this geometry</td></tr>
+<tr><td>"OVERMOVED"</td><td>Pointing device has moved while over this geometry</td></tr>
+<tr><td>"PRESSED"</td><td>The <i>pickDevice</i> has been pressed while over this geometry</td></tr>
+<tr><td>"RELEASED"</td><td>The <i>pickDevice</i> has been released</td></tr>
+<tr><td>"PRESSEDOVERMOVED"</td><td>Pointing device has moved while at least one <i>pickDevice</i>
+				remains held down</td></tr>
+</table>
+</p>
+<h3>
+Device Extensions
+</h3>
+<p>
+In addition to the default, mouse oriented device codes mentioned above,
+Emma should have a methodology to register new device codes to
+its working vocabulary.  Detailed specification of the interface for
+registering new device codes is TBD.</p>
+<p>
+For example, registering support for a new joystick or game controller
+device might add the following device string constants to the pool
+available for use in <b>ButtonSensor.buttonOfInterest</b>
+and/or <b>TransformNode.pickDeviceOfInterest</b>, and for
+subsequent reporting in <b>ButtonSensor.device</b> and/or
+<b>TransformNode.device</b>:
+<p><table border="0">
+<tr><td>"TRIGGERJOYSTICK"</td><td>Joystick Trigger button has been pressed</td></tr>
+<tr><td>"AJOYSTICK"</td><td>Joystick "A" button has been pressed</td></tr>
+<tr><td>"DOWNPS2CONTROLLER"</td><td>PS2 Game Controller Down arrow button has been pressed</td></tr>
+</table>
+</p>

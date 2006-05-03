@@ -1,0 +1,46 @@
+To make a caustics animation, first use the Caustics Generator 
+(in noship/content/experiments/murat/CausticsGenerator_v1.4). 
+Maximum animation frames is 32 to use in Ogre's material spec.
+
+This will generate bmp files which need to be renamed to work
+with Ogre's anim_texture material property. Copy rename.bat to
+the directory with the image files and double click it. This will
+rename up to 120 image sequences.
+
+Next you need to make this into a 1 channel png image. The easiest
+way to do this is to use Paint Shop Pro's batch conversion tool.
+First convert all the images to .pgm (portable greymap), which
+makes them into 1 channel. Then convert those into .png, which
+gives you 1 channel pngs. 
+
+Finally, add this line to the .material file:
+
+    anim_texture caustics/caustics.png 32  1.3
+    
+where the filename is whatever you called your images. In this case
+I am asking for a 1.3 second animation, which runs the animation at
+about 24 fps, which is pretty smooth. I also add:
+
+    scroll_anim 0.1 0.05
+    
+to give a slow scroll to the caustics over the surfaces. And I add:
+
+    wave_xform scale_x sine 0.0 0.5 0.0 0.2
+    wave_xform scale_y sine 0.0 0.3 0.0 0.1
+    
+which slowly stretches and shrinks the image as it animates. All this
+makes for a nice organic looking animation. Finally, I use this:
+
+    colour_op_ex modulate src_texture src_manual 0.3 0.3 0.5
+    
+to make the caustics dimmer and add a slight blue shade. Put all this
+in the first texture unit. Then put the real texture for the object in
+the second unit and use:
+
+    colour_op add
+    
+to combine them.
+
+
+
+

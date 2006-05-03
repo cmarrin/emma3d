@@ -1,0 +1,2 @@
+
+resource.environment.renderer = "blah";

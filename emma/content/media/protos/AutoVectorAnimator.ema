@@ -1,0 +1,98 @@
+#Emma V0.3 utf8 lua
+
+/*
+-- ######################################################################
+-- #
+-- #   Description:
+-- #   PROTO which combines a two key VectorInterpolator with a Timer. 
+-- #	It also can automatically interpolate from the current value
+-- #	to a given value.
+-- #
+-- #	To use, first set desiredValue to the starting position. The
+-- #	value output will be immediately set to this and it will be
+-- #	used as the starting point for animations. Every time a 
+-- #	desiredValue is set after that, value animates from its current
+-- #	position to the desiredValue over interval * rate seconds. 
+-- #	Sending the current time to resetTime will reset the behavior
+-- #	of desiredValue, that is, the next time a value is sent to it
+-- #	value will jump to that point and animations will start from
+-- #	there.
+-- #
+-- #	easeInFraction and easeOutFraction give the amount of the start
+-- #	or end of the animation that is eased. When animation first
+-- #	starts, when fraction goes from 0 to easeInFraction, the
+-- #	speed increases from 0 to the normal rate. When fraction goes from
+-- #	1-easeOutFraction to 1, the speed decreases from the normal
+-- #	speed to 0.
+-- #
+-- #	The type describes how the keyValues are interpreted. See
+-- #	VectorInterpolator for more info.
+-- #
+-- #   Author(s) : Chris Marrin
+-- #
+-- ######################################################################
+*/
+
+field		MFFloat		desiredValue	[ ]	DO { self:setDesiredValue() }
+field		SFFloat		interval		1
+field		SFFloat		rate			1
+field		SFFloat		easeInFraction	0
+field		SFFloat		easeOutFraction	0
+field		SFString	type			"LINEAR"
+field		SFDouble	resetTime		0	DO { self._nvals = -1 }
+
+eventOut	MFFloat		value
+eventOut	SFFloat		fraction
+eventOut	SFBoolean	isActive
+
+DEF V VectorInterpolator {
+	type FROM self.type
+	easeInFraction FROM self.easeInFraction
+	easeOutFraction FROM self.easeOutFraction
+	value TO self.value
+	key [ 0 1 ]
+	keyValue [ 0 1 ]
+}
+
+DEF T Timer {
+	interval FROM self.interval
+	rate FROM self.rate
+	fraction TO self.V.fraction
+			 TO self.fraction
+	isActive TO self.isActive
+}
+
+private field SFInt32 _nvals	-1
+
+function setDesiredValue() {
+	if self.desiredValue.length <= 0 then
+		return
+	end
+	
+	self.T.stopTime = eventTime;
+	  
+	if self._nvals == -1 then
+		-- need to initialize the start value
+		self._nvals = self.desiredValue.length;
+		for i=0,self._nvals-1 do
+			self.V.keyValue[i] = self.desiredValue[i];
+			self.V.keyValue[self._nvals+i] = self.desiredValue[i];
+			self.V.value[i] = self.desiredValue[i];
+		end
+		self.V.value = self.V.value
+	else
+		-- go from the current value to the desiredValue
+		if self.desiredValue.length ~= self._nvals then
+			log("ERROR", "base  ", "AutoVectorAnimator: length of all desiredValues must be the same.");
+			log("ERROR", "base  ", "    Length is ", desiredValue.length, ", needs to be ", _nvals, ". Use resetTime first.");
+			return;
+		end
+		
+		for i=0,self._nvals-1 do
+			self.V.keyValue[i] = self.value[i];
+			self.V.keyValue[self._nvals+i] = self.desiredValue[i];
+		end
+		self.V.keyValue = self.V.keyValue
+		self.T.startTime = eventTime;
+	end
+}

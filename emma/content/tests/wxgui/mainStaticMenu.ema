@@ -1,0 +1,80 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Test of WxGUI static popup menu capability
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+*/
+
+PROTO WxGUI "<<$SYS_DIR>>/EmmaWxGUI.emx"
+
+function initialize() {
+	print();
+	print();
+	print();
+	print("Test of WxGUI static popup menu capability");
+	print();
+	print("Right click on the Emma window and a popup menu");
+	print("will be displayed. When you select an item a message");
+	print("prints to the display describing it.");
+	print();
+	print();
+}
+
+DEF GUI WxGUI {
+	name "ID_MENU"
+	url "StaticMenu.xrc"
+	position 0 0
+	floating false
+	widgets [
+		self.WxGUI.WxWidget { name "ID_MENUITEM1" action DO { self.TEXT.string = "First Item" } }
+		self.WxGUI.WxWidget { name "ID_MENUITEM2" action DO { self.TEXT.string = "Second Item" } }
+		self.WxGUI.WxWidget { name "ID_MENUITEM3" action DO { self.TEXT.string = "Third Item" } }
+		self.WxGUI.WxWidget {
+			name "ID_MENUITEM4"
+			action DO {
+				self:getWidget():Check(not self:getWidget():IsChecked())
+				self.TEXT.string = "Fourth Item"
+			}
+		}
+		self.WxGUI.WxWidget { name "ID_SUBMENUITEM1" action DO { self.TEXT.string = "First Submenu Item" } }
+		self.WxGUI.WxWidget { name "ID_SUBMENUITEM2" action DO { self.TEXT.string = "Second Submenu Item" } }
+	]
+}
+
+DEF V ValueSensor {
+	valueOfInterest [ "MOUSEX", "MOUSEY" ]
+}
+
+
+ButtonSensor {
+	buttonOfInterest "SPACE" /*"MOUSERBUTTON"*/
+	releaseTime DO {
+		self.GUI.position = self.V.value;
+		self.GUI.show = true;
+	}
+}
+
+Shape {
+    pickable true
+   pickEvent  DO { 
+	  if ( self.pickEvent == "ENTERED" ) then
+	  elseif ( self.pickEvent == "OVERMOVED" ) then
+	  elseif ( self.pickEvent == "EXITED" ) then
+	  elseif ( self.pickEvent == "OVERBUTTONUP" ) then
+	  elseif ( self.pickEvent == "OVERRBUTTONDOWN" ) then
+			self.GUI.position = self.V.value;
+			self.GUI.show = true;
+		 else
+			print("received other mouse button event: ", self.pickEvent);
+		 end
+	  }
+	  geometry DEF TEXT Text2D {
+		 string "not set"
+	  }
+}    

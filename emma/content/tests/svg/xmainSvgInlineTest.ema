@@ -1,0 +1,30 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Text Test
+#
+#   Author(s) : Rob Myers
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("SVG Test");
+	print();
+	print("");
+	print();
+}
+
+Shape {
+	geometry SvgInline {
+		url "lion.svg"
+		width 512
+        height 512
+	}
+}

@@ -1,0 +1,52 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Test of ButtonSensor and ValueSensor
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+*/
+
+function initialize() {
+	print();
+	print();
+	print();
+	print("Test of ButtonSensor and ValueSensor");
+	print();
+	print("The ButtonSensor listens for F1-F12, a-z and SPACE.");
+	print("You should see messages printed to the console");
+	print("whenever you press or release one of these keys.");
+	print("The ValueSensor listens for MOUSEX and MOUSEY. ");
+	print("You should see these values print to the console");
+	print("whenever you move the mouse.");
+	print();
+	print();
+}
+
+DEF B1 ButtonSensor {
+	buttonOfInterest [ "F1-F12", "a-z", "SPACE" ]
+	pressTime DO { print("pressed ", B1.string, "!!!") }
+	releaseTime DO { print("released ", B1.string, "!!!") }
+}
+
+ButtonSensor {
+	buttonOfInterest "UP"
+	pressTime DO { print("Pressed uparrow!!!!!") }
+	releaseTime DO { print("Released uparrow!!!!!") }
+}
+
+DEF VS ValueSensor {
+	valueOfInterest [ "MOUSEX", "MOUSEY" ]
+	value DO { print("received mouse position(", VS.value, ")") }
+}
+
+DEF WS WindowSensor {
+	isInside DO { print("isInside fired = ", WS.isInside) }
+	hasInputFocus DO { print("hasInputFocus fired = ", WS.hasInputFocus) }
+	isIconified DO { print("isIconified fired = ", WS.isIconified) }
+	size DO { print("size fired = ", WS.size) }
+}

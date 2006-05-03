@@ -1,0 +1,24 @@
+#Emma V0.3 utf8 lua
+
+private field SFFloat urlIndex 0
+private field MFString URLs[
+	"Blue hills.jpg",
+	"Sunset.jpg", 
+	"Water lilies.jpg",
+	"Winter.jpg"
+]
+
+function initialize ( ) {
+	self:getNextUrl();
+	self:getNextUrl();
+}
+
+function getNextUrl()
+{
+	print("self.urlIndex = ", self.urlIndex);
+	local index = self.urlIndex;
+	print("index = ", index);
+	self.urlIndex = self.urlIndex + 1;
+	print("getNextUrl[" .. index .. "]: ", self.URLs[index]);
+	return self.URLs[index];
+}

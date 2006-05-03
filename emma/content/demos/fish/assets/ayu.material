@@ -1,0 +1,17 @@
+
+material ayu/Material
+{
+	technique
+	{
+		pass
+		{
+			ambient 0.2 0.2 0.2 1
+			specular 0.2 0.2 0.2 1 0.36
+
+			texture_unit
+			{
+				texture AyuT.bmp
+			}
+		}
+	}
+}

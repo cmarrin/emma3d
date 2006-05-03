@@ -1,0 +1,252 @@
+Inventory of found ogre models
+
+athene mesh:
+ <mesh>
+    <submeshes>
+        <submesh material="1 - Default" usesharedvertices="false" use32bitindexes="false" operationtype="triangle_list">
+            <faces count="6000">
+                <face v1="1" v2="2" v3="3" />
+				... (6000 of these)
+			</faces>
+            <geometry vertexcount="5338">
+                <vertexbuffer positions="true" normals="true" texture_coord_dimensions_0="2" texture_coord_dimensions_1="3" texture_coords="2">
+                    <vertex>
+                        <position x="0" y="0" z="0" />
+                        <normal x="0" y="0" z="0" />
+                        <texcoord u="0" v="1" />
+                        <texcoord u="0" v="0" w="0" />
+                    </vertex>
+					... (5338 of these)
+                </vertexbuffer>
+            </geometry>
+        </submesh>
+    </submeshes>
+</mesh>
+
+knot.mesh:
+<mesh>
+    <sharedgeometry vertexcount="1834">
+        <vertexbuffer positions="true" normals="true" texture_coord_dimensions_0="2" texture_coords="1">
+            <vertex>
+                <position x="61.4732" y="-0.00846273" z="38.8556" />
+                <normal x="0.685546" y="0.0375416" z="-0.72706" />
+                <texcoord u="0" v="1" />
+            </vertex>
+			... (1834 of these)
+        </vertexbuffer>
+    </sharedgeometry>
+    <submeshes>
+        <submesh material="2 - Default" usesharedvertices="true" use32bitindexes="false" operationtype="triangle_list">
+            <faces count="2880">
+                <face v1="0" v2="12" v3="13" />
+				... (2880 of these)
+            </faces>
+        </submesh>
+    </submeshes>
+    <levelofdetail numlevels="6" manual="false">
+        <lodgenerated fromdepthsquared="250000">
+            <lodfacelist submeshindex="0" numfaces="2304">
+                <face v1="0" v2="12" v3="13" />
+				... (2304 of these)
+            </lodfacelist>
+        </lodgenerated>
+        <lodgenerated fromdepthsquared="1e+06">
+            <lodfacelist submeshindex="0" numfaces="1844">
+			...
+        </lodgenerated>
+        <lodgenerated fromdepthsquared="2.25e+06">
+            <lodfacelist submeshindex="0" numfaces="1476">
+			...
+        </lodgenerated>
+        <lodgenerated fromdepthsquared="4e+06">
+            <lodfacelist submeshindex="0" numfaces="1182">
+			...
+        </lodgenerated>
+        <lodgenerated fromdepthsquared="6.25e+06">
+            <lodfacelist submeshindex="0" numfaces="946">
+			...
+        </lodgenerated>
+    </levelofdetail>
+</mesh>
+
+fish.mesh:
+<mesh>
+    <submeshes>
+        <submesh material="Examples/Fish" usesharedvertices="false" use32bitindexes="false" operationtype="triangle_list">
+            <faces count="815">
+                <face v1="1" v2="2" v3="3" />
+				... (815 of these)
+            </faces>
+            <geometry vertexcount="531">
+                <vertexbuffer positions="true" normals="true">
+                    <vertex>
+                        <position x="0" y="0" z="0" />
+                        <normal x="0" y="0" z="0" />
+                    </vertex>
+					... (531 of these)
+                </vertexbuffer>
+                <vertexbuffer texture_coord_dimensions_0="2" texture_coords="1">
+                    <vertex>
+                        <texcoord u="0" v="1" />
+                    </vertex>
+					... (531 of these)
+                </vertexbuffer>
+            </geometry>
+            <boneassignments>
+                <vertexboneassignment vertexindex="1" boneindex="1" weight="1" />
+				...
+				<vertexboneassignment vertexindex="8" boneindex="1" weight="1" />
+                <vertexboneassignment vertexindex="9" boneindex="1" weight="1.09461e-06" />
+                <vertexboneassignment vertexindex="9" boneindex="2" weight="0.999999" />
+                <vertexboneassignment vertexindex="10" boneindex="2" weight="0.132347" />
+                <vertexboneassignment vertexindex="10" boneindex="3" weight="0.531142" />
+                <vertexboneassignment vertexindex="10" boneindex="4" weight="0.336512" />
+				...
+                <vertexboneassignment vertexindex="530" boneindex="3" weight="0.311835" />
+				   (745 of these)
+            </boneassignments>
+        </submesh>
+    </submeshes>
+    <skeletonlink name="fish.skeleton" />
+</mesh>
+
+fish.skeleton:
+<skeleton>
+    <bones>
+        <bone id="0" name="zzwxy">
+            <position x="0" y="0" z="0" />
+            <rotation angle="0">
+                <axis x="1" y="0" z="0" />
+            </rotation>
+        </bone>
+		...
+        <bone id="4" name="Bone04">
+            <position x="1.3291" y="1.80418e-07" z="0" />
+            <rotation angle="0">
+                <axis x="1" y="0" z="0" />
+            </rotation>
+        </bone>
+		   (5 of these)
+    </bones>
+    <bonehierarchy>
+        <boneparent bone="zzwxy" parent="Bone01" />
+        <boneparent bone="Bone02" parent="Bone01" />
+        <boneparent bone="Bone03" parent="Bone02" />
+        <boneparent bone="Bone04" parent="Bone03" />
+    </bonehierarchy>
+    <animations>
+        <animation name="swim" length="2">
+            <tracks>
+                <track bone="zzwxy">
+                    <keyframes>
+                        <keyframe time="0">
+                            <translate x="0" y="0" z="0" />
+                            <rotate angle="0">
+                                <axis x="1" y="0" z="0" />
+                            </rotate>
+                            <scale x="1" y="1" z="1" />
+                        </keyframe>
+                    </keyframes>
+                </track>
+				...
+				<track bone="Bone03">
+                    <keyframes>
+                        <keyframe time="0">
+                            <translate x="0" y="0" z="0" />
+                            <rotate angle="0">
+                                <axis x="1" y="0" z="0" />
+                            </rotate>
+                            <scale x="1" y="1" z="1" />
+                        </keyframe>
+                        <keyframe time="1">
+                            <translate x="0" y="0" z="0" />
+                            <rotate angle="0.610865">
+                                <axis x="0" y="0" z="-1" />
+                            </rotate>
+                            <scale x="1" y="1" z="1" />
+                        </keyframe>
+                        <keyframe time="2">
+                            <translate x="0" y="0" z="0" />
+                            <rotate angle="0">
+                                <axis x="1" y="0" z="0" />
+                            </rotate>
+                            <scale x="1" y="1" z="1" />
+                        </keyframe>
+                    </keyframes>
+                </track>
+				... (for each of [zzwxy, Bone01, Bone02, Bone03, Bone04 ] )
+            </tracks>
+        </animation>
+    </animations>
+</skeleton>
+
+robot.mesh:
+<mesh>
+    <submeshes>
+        <submesh material="Examples/Robot" usesharedvertices="false" use32bitindexes="false" operationtype="triangle_list">
+            <faces count="308">
+                <face v1="0" v2="1" v3="2" />
+				... (308 of these)
+            </faces>
+            <geometry vertexcount="295">
+                <vertexbuffer positions="true" normals="true">
+                    <vertex>
+                        <position x="14.8357" y="42.0759" z="21.8862" />
+                        <normal x="0.712716" y="-0.694832" z="0.0961511" />
+                    </vertex>
+					... (295 of these)
+                </vertexbuffer>
+                <vertexbuffer texture_coord_dimensions_0="2" texture_coords="1">
+                    <vertex>
+                        <texcoord u="0.050098" v="0.570065" />
+                    </vertex>
+					... (295 of these)
+                </vertexbuffer>
+            </geometry>
+            <boneassignments>
+                <vertexboneassignment vertexindex="0" boneindex="17" weight="1" />
+				... (305 of these)
+            </boneassignments>
+        </submesh>
+    </submeshes>
+    <skeletonlink name="robot.skeleton" />
+</mesh>
+
+robot.skeleton
+<skeleton>
+    <bones>
+        <bone id="0" name="Joint1">
+            <position x="0" y="51.5913" z="-0.0159202" />
+            <rotation angle="0">
+                <axis x="1" y="0" z="0" />
+            </rotation>
+        </bone>
+		... (one for each of of Joint1 through Joint18)
+    </bones>
+    <bonehierarchy>
+        <boneparent bone="Joint2" parent="Joint1" />
+		... (one for each bone)
+    </bonehierarchy>
+    <animations>
+        <animation name="Die" length="0.541667">
+            <tracks>
+                <track bone="Joint1">
+                    <keyframes>
+                        <keyframe time="0">
+                            <translate x="0" y="0" z="0" />
+                            <rotate angle="0">
+                                <axis x="1" y="0" z="0" />
+                            </rotate>
+                            <scale x="1" y="1" z="1" />
+                        </keyframe>
+						... (one for each keyframe; at time 0, 0.0833333, 0.166667, 0.25, 0.291667, 0.333333, 0.5, 0.541667)
+                    </keyframes>
+                </track>
+                ... (one for each bone Joint1 through Joint18)
+            </tracks>
+        </animation>
+		... (one for each animation Die, Idle, Shoot, Slump, Walk)
+    </animations>
+</skeleton>
+
+

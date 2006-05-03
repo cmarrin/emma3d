@@ -1,0 +1,53 @@
+#Emma V0.2 utf8 lua
+EXPOSE Group { }
+
+field SFBoolean isActive false
+field SFVec2f   initialPos 0 0
+
+Environment {
+	systemEventTime DO {
+		print("$$$$$$$$ systemEventTime 1");
+		local obj = Object();
+		
+		print("$$$$$$$$ systemEventTime 1");
+		if ( self:getSystemEvent(obj) ) then
+			print("$$$$$$$$ systemEventTime 2");
+			if (obj.type == "MOUSEBUTTONDOWN") then
+				self.isActive = true
+				self.initialPos.x = obj.x
+				self.initialPos.y = obj.y
+			else
+				print("$$$$$$$$ systemEventTime 3");
+				debugBreak(0, "self.initialPos",self.children);
+				if self.isActive:valueOf() then
+					if (obj.type == "MOUSEMOTION") then
+						local curx = obj.x;
+						local cury = obj.y;
+						print("initial pos=",self.initialPos,",curx=",curx,",cury=",cury);
+						---
+					elseif (obj.type == "MOUSEBUTTONUP") then
+						self.isActive = false;
+					end
+				end
+			end
+			--[[
+			elseif (obj.type == "KEYUP") then 							
+			elseif (obj.type == "KEYDOWN") then 								
+				-- w 								
+				if ( obj.symbol == 119 or obj.symbol == 273 ) then  									
+					self.XFORM.translation = { self.XFORM.translation.x, self.XFORM.translation.y, self.XFORM.translation.z - dz }
+ 				-- s 								
+				elseif ( obj.symbol == 115 or obj.symbol == 274 ) then
+					self.XFORM.translation = { self.XFORM.translation.x, self.XFORM.translation.y, self.XFORM.translation.z + dz }
+ 				-- a
+ 				elseif ( obj.symbol == 97 or obj.symbol == 276 ) then
+ 					self.XFORM.translation = { self.XFORM.translation.x - dx, self.XFORM.translation.y, self.XFORM.translation.z }
+ 				-- d
+ 				elseif ( obj.symbol == 100 or obj.symbol == 275 ) then
+ 					self.XFORM.translation = { self.XFORM.translation.x + dx, self.XFORM.translation.y, self.XFORM.translation.z }
+ 				end
+			end
+			]]
+		end
+	}
+}

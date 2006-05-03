@@ -1,0 +1,238 @@
+<P><STRONG>Emma</STRONG>
+</P>
+<P><A href="http://www.emma3d.org">http://www.emma3d.org</A> &nbsp;</P>
+<P>
+version 0.4
+<P>
+	November 11, 2005
+</P>
+<HR>
+<P>&nbsp;<STRONG>Introduction</STRONG>:
+</P>
+<HR>
+<P>Emma (Extensible Multi Media Architecture) is an open-source, modular, 
+	extensible, dynamic framework for declarative authoring and display of 2D and 
+	3D interactive multimedia. It is targeted at a range of internet and embedded 
+	platforms. Emma currently runs on Windows, with Linux and MacOS X platforms to 
+	follow.
+</P>
+<P>Emma presents authored, high-performance interactive graphics experiences, 
+	leveraging the power of hardware-accelerated graphics using Ogre (<A href="http://ogre3d.org">http://ogre3d.org</A>
+	) as its rendering engine. Through Ogre, Emma supports advanced rendering 
+	capabilities such as skeletal animation (skin and bones), shadowing, particle 
+	systems (e.g. smoke, fire), shaders (Cg), high dynamic range rendering (HDR), 
+	multi-pass rendering, and volumetric textures. The Emma runtime dynamically 
+	extends its functionality on the fly, loading functional extensions for 
+	debugging, authoring, physics simulation, format conversion, etc. The 
+	flexibility of this framework derives from a nimble Lua (http://lua.org) 
+	interpreter embedded within the core of Emma's runtime engine.
+</P>
+<P>Emma enables declarative authoring of complex interactive scenes, using a 
+	powerful set of pre-defined multimedia objects (Nodes). Emma's tightly 
+	integrated scripting capability encourages quick and easy creation of new 
+	behavioral relationships. Authors can create new media components for reuse, 
+	applying the declarative markup, scripting functions, or any combination of the 
+	two. Programmers can create new media components natively, by using C++ or 
+	other languages with the Emma SDK, by scripting new processing capabilities 
+	into the Lua interpreter, or applying a combination of these two approaches.
+</P>
+<P>Emma is specifically designed to be extended to a wide range of media 
+	presentation and content authoring tasks easily, and is built upon strong 
+	open-source components such as Ogre, Lua, SDL, Curl, and WxWidgets. An 
+	extensible suite of scene markup files and content assets can be imported into 
+	the Emma runtime engine, and exported by Emma's authoring components.
+</P>
+<P>Emma enables high-level integration between traditionally distinct scripting, 
+	2D, 3D, image, sound, and video content assets, providing a fluid methodology 
+	for declaring both content and behavior in the scripting context. Compiled Lua 
+	files are read by the Emma runtime, enabling Emma to exploit Lua's incremental 
+	garbage-collection mechanism for dynamic scene management and binary 
+	compression for compact internet downloads.
+</P>
+<P>Emma currently runs as a Mozilla plugin, as an ActiveX control, and as 
+	standalone applications ( work has started on an Adobe Acrobat Reader Emma 
+	plugin ).
+</P>
+<P>As an internet runtime, Emma also supports internet-specific features not 
+	traditionally found in game engines, including multiple file bases for 
+	distributed content and support for multiple Emma instances running within the 
+	same application.
+</P>
+<HR>
+<P>&nbsp;Recommended minimum configuration for advanced rendering examples:
+</P>
+<P>DirectX 9.0c End-User runtime (<A href="http://www.microsoft.com/downloads/details.aspx?FamilyId=0A9B6820-BFBB-4799-9908-D418CDEAC197&amp;displaylang=en">http://www.microsoft.com/downloads/details.aspx?FamilyId=0A9B6820-BFBB-4799-9908-D418CDEAC197&amp;displaylang=en</A>&nbsp;) 
+	&nbsp;</P>
+<P>32MB nVidia GeForce2 / ATI Radeon or better video card
+</P>
+<HR>
+<P><STRONG>1 )</STRONG> Emma content examples:
+</P>
+<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+	<P><STRONG>C:\Program Files\Emma\demos</STRONG>
+	</P>
+</BLOCKQUOTE>
+<P dir="ltr">to get you started. Feel free to copy these .ema content examples and 
+	.lua scripts to your own workspace, and edit them to see what happens. To run 
+	unchanged, these examples will also need a local copy of the media assets they 
+	reference. These can be copied into your workspace from
+</P>
+<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+	<P><STRONG>C:\Program Files\Emma\demos\assets</STRONG>
+	</P>
+</BLOCKQUOTE>
+<P><STRONG>2 )</STRONG> Emma standalone applications and Emma activex control and 
+	Emma Mozilla plugin:
+</P>
+<P>The Emma demos can be run by double-clicking the standalone applications:
+</P>
+<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+	<P><STRONG>C:\Program Files\Emma\emma.exe</STRONG> ( using its "Open" file dialog )
+	</P>
+	<P><STRONG>C:\Program Files\Emma\EmmaMFCApp.exe</STRONG> ( using its "Open" file 
+		dialog, or .ema, .lua or .luc files into its window.
+	</P>
+</BLOCKQUOTE>
+<P>or opening
+</P>
+<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+	<P><STRONG>C:\Program Files\Emma\demos\scenes\mainPluginTest.html</STRONG>
+	</P>
+</BLOCKQUOTE>
+<P>in Internet Explorer (using the Emma activex control ) or Firefox ( using the 
+	Emma Mozilla plugin ).
+</P>
+<P><STRONG>3 )</STRONG> Documentation:
+</P>
+<P>To help understand these examples, and to make changes to them, access the 
+	latest Content Development Kit documentation:
+</P>
+<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+	<P><STRONG><STRONG>C:\Program Files\Emma\</STRONG>EmmaCDK.chm </STRONG>
+	</P>
+</BLOCKQUOTE>
+<P>or online, at:
+</P>
+<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+	<P><A href="http://www.emma3d.org/cdk">http://www.emma3d.org/cdk</A>
+	</P>
+</BLOCKQUOTE>
+<P><STRONG>4 )</STRONG> Keyboard shortcuts:
+</P>
+<P>The following keyboard shortcuts are available ( of course, this window should 
+	have focus to receive keyboard input ):
+</P>
+<OL dir="ltr" style="MARGIN-RIGHT: 0px">
+<OL>
+	<LI>
+		The 'h' key prints help about keyboard shortcuts.
+	</LI>
+	<LI>
+		The 'o' key brings up the "Open" dialog box, to open another content file for 
+		viewing. ( emma.exe only )
+	</LI>
+	<LI>
+		The 'r' key reloads the current content file, restarting its animation. ( 
+		emma.exe only ) This shortcut offers a handy way to continuously preview edits 
+		you are continuously making to the same .ema or .liua source file.
+	</LI>
+	<LI>
+		The 'c' key opens the console if it is closed.
+	</LI>
+	<LI>
+		The 'p' key changes the rendering mode from points to wireframe to solid.
+	</LI>
+	<LI>
+		The 'l' key swaps the headlight on/off.
+	</LI>
+	<LI>
+		The 'i' key saves a screenshot into the content source directory.
+	</LI>
+	<LI>
+		The '=' key displays Emma framerate information
+	</LI>
+	<LI>
+		The '-' key displays Ogre statistics
+	</LI>
+	<LI>
+		The '0' key ( zero key ) displays a rudimentary Emma scene graph dump
+	</LI>
+	<LI>
+		The 'ESC' key exits the Emma standalone application.
+	</LI>
+</OL>
+</OL> <BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+	<P>(Built-in navigation will be available in version 0.5.)
+	</P>
+</BLOCKQUOTE>
+<P><STRONG>5 )</STRONG> Emma FAQs :
+</P>
+<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+	<P>a ) General : <A href="http://emma3d.org/index.php?option=com_content&amp;task=view&amp;id=10&amp;Itemid=25">
+			http://emma3d.org/index.php?option=com_content&amp;task=view&amp;id=10&amp;Itemid=25</A>
+		&nbsp;</P>
+	<P>b ) Content Development Kit : <A href="http://emma3d.org/index.php?option=com_content&amp;task=view&amp;id=11&amp;Itemid=25">
+			http://emma3d.org/index.php?option=com_content&amp;task=view&amp;id=11&amp;Itemid=25</A>
+		&nbsp;</P>
+	<P>c ) Software Development Kit : <A href="http://emma3d.org/index.php?option=com_content&amp;task=view&amp;id=12&amp;Itemid=25">
+			http://emma3d.org/index.php?option=com_content&amp;task=view&amp;id=12&amp;Itemid=25</A>
+		&nbsp;</P>
+</BLOCKQUOTE>
+<P><STRONG>6 )</STRONG> For more on Lua, Emma's scripting language, see
+</P>
+<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+	<P><A href="http://www.lua.org/manual/5.0/">http://www.lua.org/manual/5.0/</A> &nbsp;</P>
+</BLOCKQUOTE>
+<P>Our content examples make a lot of use of Emma's high-level media objects, or 
+	'Nodes'. These are introduced in the online Content Developer's Kit 
+	documentation http://www.emma3d.org/cdk Browse the "Class Hierarchy" and "Class 
+	List" sections to get a sense of the Nodes which have been implemented to date; 
+	follow these links to each Node's Class Reference page to read about the Field 
+	interfaces which parameterize each Node's functionality.
+</P>
+<P><STRONG>7 )</STRONG> You can get the Emma source code from
+</P>
+<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+	<P>
+		<A href="http://emma3d.org">http://emma3d.org</A>
+	</P>
+</BLOCKQUOTE>
+<P><STRONG>8 )</STRONG> Emma employs the Ogre rendering engine for its 3D 
+	capabilities. See
+</P>
+<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+	<P><A href="http://www.ogre3d.org">http://www.ogre3d.org</A> &nbsp;
+	</P>
+</BLOCKQUOTE>
+<P>for more about Ogre. Readymade Ogre models, materials, images and other goodies 
+	suitable for use in Emma can be found under
+</P>
+<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+	<P><STRONG>C:\Program Files\Emma\demos\assets</STRONG>
+	</P>
+</BLOCKQUOTE>
+<P><STRONG>9 )</STRONG> &nbsp;Emma supports&nbsp;compiled lua binary files:
+</P>
+<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+	<P>Do "<STRONG>Luac.exe foo.lua -o foo.luc</STRONG>" and then open foo.luc in Emma.
+	</P>
+</BLOCKQUOTE>
+<P><STRONG>10 )</STRONG> If you have any questions or comments, please go to Emma's 
+	project on SourceForge
+</P>
+<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+	<P><A href="http://sourceforge.net/projects/emma3d">http://sourceforge.net/projects/emma3d</A>
+		&nbsp;&nbsp;
+	</P>
+</BLOCKQUOTE>
+<P>or visit the Emma3d website
+</P>
+<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px">
+	<P>
+		<A href="http://www.emma3d.org">http://www.emma3d.org</A> &nbsp;</P>
+</BLOCKQUOTE>
+<P>and check out the discussion forums, file bug reports, etc.
+</P>
+<HR>
+<P>
+</P>

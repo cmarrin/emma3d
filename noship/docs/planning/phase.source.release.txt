@@ -1,0 +1,41 @@
+Proposed phasing of emma source release
+
+Phase 1
+	from sourceforge. servers,
+		mainline.TOT.zip				// latest bleeding edge source for building emma
+		dependencies.TOT.zip		// latest bleeding edge source for building dependencies
+		
+		mainline_0.3.zip			// version 0.3 source for building emma
+		dependencies_0.3.zip	// version 0.3 source for building dependencies
+		
+		EmmaInstaller.msi		// Windows installer
+		TBD		// Mac installer
+		TBD		// Linux installer
+
+
+Phase 2
+	from ManyOne servers,
+		read access to svn tree	// latest bleeding edge source for emma and dependencies
+		
+		mainline_0.3.zip			// version 0.3 source for building emma
+		dependencies_0.3.zip	// version 0.3 source for building dependencies
+		
+	from sourceforge. servers,
+		mainline_0.3.zip			// version 0.3 source for building emma
+		dependencies_0.3.zip	// version 0.3 source for building dependencies
+		
+		EmmaInstaller.msi		// Windows installer
+		TBD		// Mac installer
+		TBD		// Linux installer
+
+
+Phase 3
+	from sourceforge servers,
+		read access to svn tree	// latest bleeding edge source for emma and dependencies
+		
+		mainline_0.3.zip			// version 0.3 source for building emma
+		dependencies_0.3.zip	// version 0.3 source for building dependencies
+		
+		EmmaInstaller.msi		// Windows installer
+		TBD		// Mac installer
+		TBD		// Linux installer

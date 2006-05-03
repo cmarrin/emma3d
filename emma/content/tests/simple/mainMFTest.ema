@@ -1,0 +1,33 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Test of MF field types
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+*/
+
+field MFFloat f  [ 1.5 2.5 3.5 ]
+field MFInt32 i  [ 1 2 3 ]
+field MFString s [ "hello" "goodbye" ]
+
+function initialize() {
+	print();
+	print();
+	print();
+	print("Test of MF field types");
+	print();
+	print("You should see the following printed to the console:");
+	print("    f is [ 1.5, 2.5, 3.5 ]");
+	print("    i is [ 1, 2, 3 ]");
+	print("    s is [ \"hello\", \"goodbye\" ]");
+	print();
+	print("    f is ",self.f);
+	print("    i is ",self.i);
+	print("    s is ",self.s);
+}
+    

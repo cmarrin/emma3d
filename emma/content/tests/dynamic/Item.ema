@@ -1,0 +1,39 @@
+#Emma V0.3 utf8 lua
+
+/*
+######################################################################
+#
+#   Description:
+#   Item to be placed in a multi-level hierarchy
+#
+#   Author(s) : Murat Aktihanoglu	
+#
+######################################################################
+*/
+
+// public interface
+field SFVec3f myTranslation 0 0 0 TO self.MyGroup.translation
+field MFNode  myChildren NULL TO self.MyGroup.children
+
+// add the incoming node to the children if they exist
+// if there are no children, add it as our children
+function addToChildren( node ) {
+	if ( self.MyGroup.children.length == 2 ) then
+		self.MyGroup.children[self.MyGroup.children.length-1]:addToChildren( node );
+	else
+		self.MyGroup.children[self.MyGroup.children.length] = node;
+	end
+}
+
+
+DEF MyGroup Group {
+	children [
+		Shape { 
+			geometry Text2D {
+				string "New Level!"
+				color Color.yellow
+				font "verdana18_bold"
+			}
+		}
+	]
+}

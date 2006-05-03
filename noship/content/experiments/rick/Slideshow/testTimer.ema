@@ -1,0 +1,21 @@
+#Emma V0.3 utf8 lua
+
+PROTO MyTimer "mytimer.ema"
+
+DEF T MyTimer {
+   interval 3
+   cycleTime DO { print("CYCLED"); }
+}
+
+ButtonSensor {
+   buttonOfInterest [ "SPACE" ]
+   pressTime DO {
+	  if ( self.T.isActive == false ) then
+		 print("Stopping timer");
+		 self.T:stop();
+	  else 
+		 print("Starting timer");
+		 self.T:start();
+	  end
+   }
+}

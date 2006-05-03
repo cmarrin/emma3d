@@ -1,0 +1,45 @@
+#Emma V0.3 utf8 lua
+
+PROTO Picker "Picker.ema"
+
+field SFVec3f translation 0 0 0
+field SFInt32 ID 1
+field SFInt32 choice 0
+
+eventOut SFBoolean isOver
+eventOut SFInt32 isOverID			// user-defined ID sent when mouse goes to over state TRUE
+eventOut MFString isOverDescription	// user-defined descriptive text sent when mouse goes to over state TRUE
+eventOut SFInt32 touchedID			// user-defined ID sent when object(s) are clicked (mouse up/down sequence)
+
+Group {
+	translation FROM self.translation
+	children [
+		DEF BlotSwitch PROTO "protos@Switch.ema" {
+			whichChoice FROM self.choice
+			
+			children [
+				// the default place-holder shape
+				Picker {
+					ID FROM self.ID
+					isOver TO self.isOver
+					isOverID TO self.isOverID
+					isOverDescription TO self.isOverDescription
+					touchedID TO self.touchedID
+					touched TO self.BlotSwitch.whichChoice
+					children PROTO "Blank.ema" { }
+				}
+				// the O shape
+				Group {
+					scale 2 2 2
+					children PROTO "O.ema" { }
+				}
+
+				// the X shape
+				Group {
+					scale 2 2 2
+					children PROTO "X.ema" { }
+				}
+			]
+		}
+	]
+}

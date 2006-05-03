@@ -1,0 +1,206 @@
+<h2>Emma FAQ
+</h2>
+<A HREF="http://www.emma3d.org">http://www.emma3d.org</A>
+<h3>Emma v0.2</h3>
+<p>
+	Murat Aktihanoglu<br>
+	Chris Marrin<br>
+	Rob Myers<br>
+<p>
+	<b>Q.</b> What is Emma?<br>
+	<b>A.</b>
+Emma is an open, extensible 3D multimedia runtime for the Web. EMMA stands for 
+Extensible MultiMedia Architecture.
+<p>
+	<b>Q.</b> Is it free?<br>
+	<b>A.</b> Completely. Emma is available under LGPL ( Lesser General Public 
+	License).<br>
+	<A HREF="http://www.gnu.org/copyleft/lesser.html">http://www.gnu.org/copyleft/lesser.html</A>
+<p>
+	<b>Q.</b> Who is doing this?<br>
+	<b>A.</b> The individuals above, working at Manyone Networks, Inc.<br>
+	<A HREF="http://www.manyone.net">http://www.manyone.net</A>
+<p>
+	<b>Q.</b> Why yet another runtime for the web?<br>
+	<b>A.</b>
+As principals on SGI's Cosmo team [Cosmo Player, Cosmo Worlds], we were deeply 
+involved in the architecture of VRML and its follow-on, X3D. Evolving 
+interpreted 3D content architectures for interactive television applications at 
+Sony U.S. Research Labs led to an advanced real-time video synthesis engine for 
+the PlayStation2. Given today's advances in industrial-strength open source 
+graphics solutions, we feel it is time to bring broadcast-quality, 
+high-performance interactive media compositing out from its proprietary roots 
+and in to the light of an active open source community.
+<p>
+	<b>Q.</b> What does Emma use for its interpretive scripting?<br>
+	<b>A.</b> Emma integrates a lean, flexible, high-performance lua engine into 
+	its core.<br>
+	<A HREF="http://www.lua.org">http://www.lua.org</A>
+<p>
+	<b>Q.</b> What does Emma use for its graphics?<br>
+	<b>A.</b> Emma uses Ogre, an open, state-of-the-art game graphics engine, for 
+	its 3D rendering.<br>
+	<A HREF="http://www.ogre3d.org">http://www.ogre3d.org</A>
+<p>
+	<b>Q.</b> Does Emma use OpenGL or Direct3D for its rendering?<br>
+	<b>A.</b>
+Both. Ogre supports OpenGL, DirectX7 and DirectX9 rendering libraries.
+<p>
+	<b>Q.</b> When did you start working on Emma?<br>
+	<b>A.</b>
+April 2005.
+<p>
+	<b>Q.</b> Which platforms does Emma run on?<br>
+	<b>A.</b>
+Emma targets Windows, MacOS, and Linux in its cross-platform strategy. At this 
+early date, we are only building for Windows so far.
+<p>
+	<b>Q.</b> Is Emma compatible with XYZ file format?<br>
+	<b>A.</b>
+No and yes. Emma's extensible media framework supports both lean runtime and 
+comprehensive authoring modules. At its core, Emma interprets only .lua script 
+files. We have also provided a translator which reads .ema markup files, with 
+an .xml translator slated for development soon. You can readily write a 
+translation module to read in your own favorite markup.
+<P><B>Q.</B> Is Emma compatible with VRML and/or X3D?<BR>
+	<B>A.</B>&nbsp;Emma is an application engine, intended to be used for many 
+	uses. Because of that, it is pretty node set agnostic. The core contains very 
+	few node implementations. Most of the functionality comes from node extensions. 
+	We have two basic node sets currently: nodecore contains some generally useful 
+	nodes, not really tied to a particular rendering style. For instance, it 
+	contains Timer, which is similar to TimeSensor, but is much more general 
+	purpose. In fact, it would be trivial to create a declarative PROTO for 
+	TimeSensor using the implementation of Timer.
+	<BR>
+	<BR>
+	We also have node3d, which has specific 3D nodes. For instance, this set has 
+	Mesh, which has some slight resemblance to IndexedFaceSet. We chose the 
+	specific implementation of this node because it closely matches the capability 
+	of modern graphics hardware. The main difference between Mesh and IFS is that 
+	Mesh has a single VertexBuffer which contains points, normals, texture 
+	coordinates and colors. This is because this maps directly to the highest 
+	performance interface to both OpenGL and Direct3D. Because of this we are able 
+	to render a 157,000 triangle heart model at 500fps on a moderately powered 
+	laptop. I don't think we ever got as much as 10% of this performance out of an 
+	IFS implementation in previous engines.
+	<BR>
+	<BR>
+	Of course, you can create a declarative PROTO to duplicate the functionality of 
+	IFS. In fact, we have one but it is in its infancy. But doing this at runtime 
+	has performance penalties, so we also have a VRML2Mesh converter which does the 
+	transformation offline. Mesh also takes advantage of Ogre's extremely advanced 
+	rendering model. Because of this, we can do very complex multitexturing, 
+	multipass rendering using vertex and fragment shaders with fallbacks for older 
+	hardware.
+	<BR>
+	<BR>
+	Our next step is to work on a high-quality, sub-pixel accurate screen-space 2D 
+	renderer. This will render 2D objects, including true-type based text, 
+	transformed into 3D space. This will allow great fidelity of even small point 
+	size text. It goes far beyond the text capabilty of VRML and is needed for the 
+	applications we will be writing.
+	<BR>
+	<BR>
+	The point of all this is that these first node sets are designed to serve our 
+	needs for rendering in our application area. But Emma is Open Source software. 
+	It is ready for anyone in the X3D community to create an X3D node set, along 
+	with VRML and X3D file readers and even a Javascript capability, producing a 
+	fully compatible X3D browser. Also, Emma already has some VRML import 
+	capability and we will be enhancing that in the future. This makes work done in 
+	VRML and X3D translatable to Emma, where all the features we have added, such 
+	as inline scripting, advanced prototyping and new node sets can be used.
+	<BR>
+	<BR>
+Because of all this, we feel this will be an important project for the X3D 
+community.
+<P><!--StartFragment --><B>Q.</B> Will Emma support javascript, ecmascript, or 
+	anything besides LUA?
+	<BR>
+	<B>A.</B>&nbsp;Not in the core. But Emma is completely extensible. It would be 
+	very possible to create an extension containing a Script node implementation. 
+	This could either have a hard-coded Javascript engine built into it, or could 
+	be further extensible to allow other languages to be plugged in.
+	<BR>
+	<BR>
+	With that said, let me preview an idea I am working on. Lua is an extremely 
+	compact and fast engine. I am looking at writing an extension to Lua or a 
+	translator that would allow Javascript syntax to be translated into Lua. Most 
+	of the differences are purely syntactic (e.g., Lua uses ~= rather than !=) and 
+	would be easily translated. Others would take more work (e.g., switch) but 
+	could be translated into equivalent Lua statements. A small number of features 
+	(e.g., exceptions, with) would be more difficult and could be left out.
+	<BR>
+	<BR>
+Note that this would not give you a VRML Script node, which has very specific 
+semantics, not supported in the Emma core. The best solution for that is, as 
+mentioned above, a Script node extension. But having Javascript syntactically 
+supported in the core would make it much easier to put Javscript support into 
+such an extension!
+<p>
+	<b>Q.</b> What is .lua?<br>
+	<b>A.</b>
+Emma's interpreter reads .lua scripts to instantiate a scene full of media 
+objects and the programmatic relationships between them. An extensible suite of 
+smart media objects have been predefined, allowing these scripts to focus on 
+the specifics of the interactive presentation at hand.
+<p>
+	<b>Q.</b> What is .ema?<br>
+	<b>A.</b>
+The .ema file format provides an uncluttered declarative scene markup format, 
+suitable for use by content artists and other non-programmers.
+<p>
+	<b>Q.</b> How can I create content for Emma?<br>
+	<b>A.</b>
+Today, you can look at the examples and type in content using a text editor. As 
+Emma's authoring extensions mature, a rich toolchain will evolve.
+<p>
+	<b>Q.</b> Does Emma support XYZ rendering capability?<br>
+	<b>A.</b> Yes! Thanks to Ogre, Emma supports:
+	<ul>
+		<li>
+		skinning (skeletal animation with meshes and bones)
+		<li>
+		particle systems (smoke, rain, fireworks, etc.)
+		<li>
+		volumetric textures
+		<li>
+		high dynamic range rendering
+		<li>
+		real-time shadowing
+		<li>
+			shaders</li>
+	</ul>
+<p>
+	<b>Q.</b> Is Emma fast?<br>
+	<b>A.</b>
+Quite. Emma renders a complex surface of 30,000 triangles, where every vertex 
+is being dynamically recomputed every frame using an interpreted lua script, at 
+60 frames per second on a 3GHz CPU high-end machine. Performance does vary 
+across different machines, but this example is an interesting indicator of 
+Emma's speed potential.
+<p>
+	<b>Q.</b> What if I want to try it out?<br>
+	<b>A.</b> The very early Emma 0.2 version installer is available from<br>
+	<A HREF="http://www.emma3d.org">http://www.emma3d.org</A>
+<p>
+	<b>Q.</b> What if I want the source?<br>
+	<b>A.</b> Access the Emma source code soon, from<br>
+	<A HREF="http://www.sourceforge.net/projects/emma3d">http://www.sourceforge.net/projects/emma3d</A>
+<p>
+	<b>Q.</b> What if I want to contribute to the development?<br>
+	<b>A.</b>
+Welcome. Please start by downloading the source, building and running it. As 
+you make changes to the code, you can submit PATCHES that the Emma team can 
+integrate into the Emma source.
+<p>
+	<b>Q.</b> There is a bug! Where do I file it?<br>
+	<b>A.</b> Please submit bug reports at<br>
+	<A HREF="http://www.sourceforge.net/projects/emma3d">http://www.sourceforge.net/projects/emma3d</A>
+<p>
+	<b>Q.</b> I want to get involved more!<br>
+	<b>A.</b> Please feel free to email us at<br>
+	<A HREF="mailto:emma@emma3D.org">emma@emma3D.org</A>
+<p>
+	<b>Q.</b> Is there a forum?<br>
+	<b>A.</b> Yes, at<br>
+	<A HREF="http://www.emma3d.org">http://www.emma3d.org</A></p>

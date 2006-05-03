@@ -1,0 +1,23 @@
+On Windows XP, to test EmmaAutoLoader.exe:
+
+1 ) start -> accessories -> system tools -> scheduled tasks
+
+2 ) add scheduled task
+
+3 ) select C:\svn\emma\mainline\emma\ReleaseRebuild.bat
+
+4 ) make it daily, select a time ( 6:00 am ? )
+
+5 ) Click on 'run only if logged in'
+
+6 ) Finish.
+
+This will run the automated Emma qa tests and build the log file : emma_qa.log.
+
+
+To test the Emma Mozilla plugin:
+
+1 ) Open emma\mainline\emmatestEmma.html in Firefox.
+
+2 ) The test will automatically load all specified files.
+

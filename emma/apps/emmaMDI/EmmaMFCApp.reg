@@ -1,0 +1,13 @@
+REGEDIT
+; This .REG file may be used by your SETUP program.
+;   If a SETUP program is not available, the entries below will be
+;   registered in your InitInstance automatically with a call to
+;   CWinApp::RegisterShellFileTypes and COleObjectFactory::UpdateRegistryAll.
+
+HKEY_CLASSES_ROOT\EmmaMFCApp.Document = EmmaMFCApp.Document
+HKEY_CLASSES_ROOT\EmmaMFCApp.Document\CLSID = {888ABDCC-7351-4DF6-A7FD-E5EC17D9775B}
+
+HKEY_CLASSES_ROOT\CLSID\{888ABDCC-7351-4DF6-A7FD-E5EC17D9775B} = EmmaMFCApp.Document
+HKEY_CLASSES_ROOT\CLSID\{888ABDCC-7351-4DF6-A7FD-E5EC17D9775B}\ProgId = EmmaMFCApp.Document
+
+HKEY_CLASSES_ROOT\CLSID\{888ABDCC-7351-4DF6-A7FD-E5EC17D9775B}\LocalServer32 = EmmaMFCApp.EXE

@@ -1,0 +1,97 @@
+#Emma V0.3 utf8 lua
+
+/*
+######################################################################
+#
+#   Description:
+#   Exercise ProtoB rendering test
+#
+#   Author(s) : Rob Myers
+#
+######################################################################
+*/
+
+PROTO ProtoB "ProtoB.ema"
+
+function initialize ( ) {
+	print();
+	print("Exercise a Proto using a top-level SFNode field for access");
+	print("    and a children field for rendering");
+	print();
+	print("Initially, the scene is empty");
+	print( );
+	print("Hit the '1' key to create an initial Proto instance");
+	print("  and add it to the Root.");
+	print("  If new item appears in the middle of the screen, this is working");
+	print();
+	print("Hit the '2' key to create another Proto instance");
+	print("  and add it as a sub-item of the first.");
+	print("  If new item appears above the first, this is working");
+	print();
+	print("Hit the '3' key to create a third Proto instance");
+	print("  and add it as a sub-item of the second.");
+	print("  If new item appears above the second, this is working");
+	print();
+	print("Hit the '4' key to hide the third Group and its Proto instance");
+	print("  If the top row disappears from above the second row, this is working");
+}
+
+DEF TaxonomyRoot Group {
+}
+
+ButtonSensor {
+	buttonOfInterest "1"
+	pressTime DO {
+		print("Hit [1]: adding home item to scene");
+		local newSet = Group {
+			children = ProtoB {
+				label = "Home Row Item"
+			}
+		};
+		TaxonomyRoot.children = newSet;
+	}
+}
+
+ButtonSensor {
+	buttonOfInterest "2"
+	pressTime DO {
+		print("Hit [2]: adding second sub-item to scene");
+		local newSet = Group {
+			translation = { 1, 1, 0 },
+			children = ProtoB {
+				label = "Second Row Item"
+			}
+		};
+		TaxonomyRoot.children[0].children[0]:addSubTaxonomy(newSet);
+	}
+}
+
+ButtonSensor {
+	buttonOfInterest "3"
+	pressTime DO {
+		print("Hit [3]: adding third sub-item to scene");
+		local newSet = Group {
+			translation = { 1, 1, 0 },
+			visible = true,
+			children = ProtoB {
+				label = "Third Row Item"
+			}
+		};
+		TaxonomyRoot.children[0].children[0].mySubTaxonomy.children[0]:addSubTaxonomy(newSet);
+		thirdSet = newSet;
+	}
+}
+
+ButtonSensor {
+	buttonOfInterest "4"
+	pressTime DO {
+		print("Hit [4]: hiding third sub-item in scene");
+		print("before: printing third row properties");
+		print("  Group.visible = ", thirdSet.visible);
+		print("  Group.translation = ", thirdSet.translation);
+		self.TaxonomyRoot.children[0].children[0].mySubTaxonomy.children[0].mySubTaxonomy.visible = false;
+		print("after: printing third row properties");
+		print("  Group.visible = ", thirdSet.visible);
+		print("  Group.translation = ", thirdSet.translation);
+	}
+}

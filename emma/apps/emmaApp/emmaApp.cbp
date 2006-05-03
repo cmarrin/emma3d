@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<!DOCTYPE CodeBlocks_project_file>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="1"/>
+	<Project>
+		<Option title="emmaApp"/>
+		<Option makefile="Makefile"/>
+		<Option makefile_is_custom="0"/>
+		<Option compiler="0"/>
+		<Build>
+			<Target title="Release">
+				<Option output="..\..\bin\releaseCB\emma.exe"/>
+				<Option working_dir="."/>
+				<Option object_output="ReleaseCB"/>
+				<Option deps_output=".deps"/>
+				<Option external_deps="..\..\bin\release\libluafusion.a;..\..\bin\release\libemma.a;"/>
+				<Option type="0"/>
+				<Option compiler="0"/>
+				<Option projectResourceIncludeDirsRelation="0"/>
+				<Compiler>
+					<Add option="-O2"/>
+					<Add option="-W"/>
+					<Add option="-g"/>
+					<Add option="-frtti"/>
+					<Add option="-DWIN32"/>
+					<Add option="-DNDEBUG"/>
+					<Add option="-D_CONSOLE"/>
+					<Add option="-DWINVER=0x0400"/>
+					<Add directory="..\..\runtime\emma"/>
+					<Add directory="..\..\runtime\fusion"/>
+					<Add directory="..\..\..\dependencies\src\SDL-1.2.9\include"/>
+				</Compiler>
+				<Linker>
+					<Add library="sdl"/>
+					<Add library="..\..\bin\releaseCB\libluafusion.a"/>
+					<Add library="..\..\bin\releaseCB\libemma.a"/>
+					<Add directory="..\..\libs\release"/>
+				</Linker>
+				<ExtraCommands>
+					<Add after="copy ..\..\bin\release\ $(TargetDir)emmalua.exe"/>
+				</ExtraCommands>
+			</Target>
+			<Target title="Debug">
+				<Option output="..\..\bin\debugCB\emma.exe"/>
+				<Option working_dir="."/>
+				<Option object_output="DebugCB"/>
+				<Option deps_output=".deps"/>
+				<Option external_deps="..\..\bin\debug\libluafusion.a;..\..\bin\debug\libemma.a;"/>
+				<Option type="1"/>
+				<Option compiler="0"/>
+				<Option projectResourceIncludeDirsRelation="1"/>
+				<Compiler>
+					<Add option="-W"/>
+					<Add option="-g"/>
+					<Add option="-O0"/>
+					<Add option="-frtti"/>
+					<Add option="-DWIN32"/>
+					<Add option="-D_DEBUG"/>
+					<Add option="-D_CONSOLE"/>
+					<Add option="-DWINVER=0x0400"/>
+					<Add directory="..\..\runtime\emma"/>
+					<Add directory="..\..\runtime\fusion"/>
+					<Add directory="..\..\..\dependencies\src\SDL-1.2.9\include"/>
+				</Compiler>
+				<Linker>
+					<Add library="sdl_d"/>
+					<Add library="..\..\bin\debugCB\libluafusion.a"/>
+					<Add library="..\..\bin\debugCB\libemma.a"/>
+					<Add directory="..\..\libs\debug"/>
+				</Linker>
+				<ExtraCommands>
+					<Add after="copy ..\..\bin\debug\ $(TargetDir)emmalua.exe"/>
+				</ExtraCommands>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="-fpermissive"/>
+			<Add option="-DCYGWIN_BUILD"/>
+		</Compiler>
+		<Unit filename="emma.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Release"/>
+			<Option target="Debug"/>
+		</Unit>
+	</Project>
+</CodeBlocks_project_file>

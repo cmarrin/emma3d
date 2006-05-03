@@ -1,0 +1,4 @@
+LIBRARY		"wxLuaDLL.dll"
+
+EXPORTS
+	wxLua

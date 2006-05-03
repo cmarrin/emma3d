@@ -1,0 +1,69 @@
+<!DOCTYPE XDML SYSTEM "emma.dtd">
+<html>
+	<head>
+	</head>
+	<body>
+		@section Emma User Tips
+		<p>
+			Emma content can be run in standalone player applications
+			(emma.exe, EmmaMFCApp.exe), in a Mozilla-based browser such as
+			FireFox (using the Emma Mozilla plugin), or in Internet Explorer (using the
+			Emma ActiveX Control on an html page). </p>
+		<h4>
+		Tip for viewing Emma content in Internet Explorer:</h4>
+		<p>
+			If you try to view an html page with Emma content on it, you may get
+			Microsoft's zealous security warning, which blocks that content from
+			being displayed.  This blockage appears as an Information Bar across
+			the top of the html page, stating:
+		<div class="groupText">
+			To help protect your security, Internet Explorer has restricted this
+			file from showing active content that could access your computer.
+			Click here for options...
+			</div>
+		<p>
+			In order to get past this blockage and run the Emma content, you must
+			<ol>
+				<li>click on this warning bar to bring up the Information Bar menu
+				<li>choose Allow Blocked Content...
+				<li>choose [Yes] in the Security Warning Dialog presented
+			</ol>
+			At this point, your Emma content will be displayed this one time.
+			Obviously, this manual acceptance sequence can become an excedingly
+			tiresome ordeal to endure every time you try to look at your
+			Emma content. </p>
+		<p>
+			To bypass this ordeal, you may wish to make the following durable setting
+			in Internet Explorer:
+			<ol>
+				<li>select Tools>Internet Options... to bring up the Internet Options Dialog
+				<li>choose the Advanced tab
+				<li>scroll down to the Security settings, and check to enable<br>
+					[ ] Allow active content to run in files on My Computer
+			</ol>
+			At this point, your Emma content will be displayed every time, without
+			blockage.
+		</p>
+		<h4>
+		Tip for viewing Emma content in FireFox, Mozilla, or Netscape:</h4>
+		<p>
+			If you try to view an html page with Emma content on it, and the
+			Emma plugin cannot be found, be sure the Mozilla environment variable
+			is set correctly:
+			<ol>
+				<li>Open My Computer>View system information to bring up the
+					System Properties Dialog.
+				<li>choose the Advanced tab
+				<li>click on [Environment Variables] to bring up the Environment Variables Dialog
+				<li>in the "System variables" panel, scroll down to find the entry for
+					"MOZ_PLUGIN_PATH"
+				<li>this entry should have the value "C:\Program Files\Emma\",
+					or the correct path to your Emma installation directory.
+					If "MOZ_PLUGIN_PATH" does not exist,
+					create a new System variable with this name and value.
+				<li>completely close down your Mozilla-based browser, and restart it.
+			</ol>
+			At this point, your Emma Mozilla plugin should be found, to display Emma content.
+			Note: this should be correctly set up for you by the Emma installer.</p>
+	</body>
+</html>

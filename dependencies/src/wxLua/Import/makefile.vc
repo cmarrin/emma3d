@@ -1,0 +1,13 @@
+!include wrappers.lst
+
+all: wxLuaWrap.cpp
+
+wxLuaWrap.cpp: wxLuaWrap.lua wxLuaWrap.i Overrides.hpp luasetup.h $(WRAPPERS)
+	..\lua-5.0.2\lua -e"isWindows=1" -e"outputFile='wxLuaWrap.cpp'" wxLuaWrap.lua
+    copy wxLuaWrap.cpp ..\Standalone\wxLuaWrap.cpp
+
+clean:
+    -del wxLuaWrap.cpp
+
+rebuild: clean wxLuaWrap.cpp
+

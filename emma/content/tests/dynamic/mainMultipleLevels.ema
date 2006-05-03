@@ -1,0 +1,64 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Test harness for dynamic node creation
+#
+#   Author(s) : Murat Aktihanoglu
+#
+##########################################################################
+*/
+
+PROTO Item "Item.ema"
+
+field SFNode lastItem NULL
+
+DEF Root Group {
+	translation 0 -3.5 0
+	children [ Shape { geometry Text2D {
+							string "ROOT"
+							color Color.yellow
+							font "verdana18_bold"
+						}
+					 }
+			 ]
+}
+
+function initialize ( ) {
+	print();
+	print("Sample instantiated items hierarchy");
+	print();
+	print("Hit 1 key back to back to add more levels to the Item hierarchy");
+	print("each new level in the Item hierarchy should appear above the previous");
+	print( );
+}
+
+ButtonSensor {
+	buttonOfInterest [ "1" ]
+	pressTime DO {
+		print("Creating another level of hierarchy to the scene");
+
+		local newItem = Item {}
+		
+		// verify Item was created properly
+		--print("created Item = ",newItem);
+		--print("Item # children = ",newItem.myChildren.length);
+		--print("last children of Item = ",newItem.myChildren[ newItem.myChildren.length-1 ] );
+
+		// offset the item up		
+		newItem.myTranslation = {0,1,0}
+
+		// add this item to the root group to display it
+		
+		if ( lastItem ~= nil ) then
+			lastItem:addToChildren(newItem);
+		else
+			Root.children[1] = newItem;
+		end
+		
+		lastItem = newItem;
+		
+	}
+}

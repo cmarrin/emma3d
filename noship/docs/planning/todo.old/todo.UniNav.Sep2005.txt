@@ -1,0 +1,72 @@
+UniNav Support Features
+X	- Complete Animation Basics - CM for Sep. 2
+X		- Complete Timer functionality
+			(test cases needed to verify mediaTime features)
+X		- VectorInterpolator
+X	- Baseline Input event interfaces
+X		- ButtonSensor
+X			- sufficient for mouse buttons, keyboard and meta-keys
+X		- ValueSensor
+X			- sufficient for mouse, joystick, game controller inputs
+X		- Window events in on Environment
+		- PlaneSensor for UniNav support  - CM for Sep 27
+	- Production path for lua compiled modules  - CM for Sep 30
+		- .ema, .lua to .luc compiled files
+		- runtime reader for .luc compiled files
+X	- Picking support from Ogre
+		- refine Text2D picking for inked-area method  - MA for Sep 23
+		- support transparent pixel method for Text2D and Mesh  - MA for Sep 30
+X	- Baseline 2D Rendering
+X		- 2D type rendering
+X			- at least bitmapped screen text
+X			- adjust scaling; 18-point type should fit within 18 pixels tall on the display
+			- investigate what it would take to support outline fonts screen aligned  - MA 
+X		- integrate 2D rendering with Ogre
+	- Communication handlers
+X		- specifically, XMLInline  - CM in Sep
+		- communicate to and from other ManyOne browser elements
+	- WxGUI panels support
+X		- free-floating dialog boxes
+		- durable panels embedded in the Emma window
+			- specify a window-relative position - MA for Sep 23
+			- embed a fully-functional text-edit widget for Search - RM as needed
+		- pop-up menus over the Emma window
+		- pop-up panels at a content-relative position
+			- worldToScreen( ) function on TransformNode  - MA for Sep 30
+				returns local, post-xform origin projected to screen space
+				for positioning dialogs in a content-relative manner
+	
+Content Support Features
+	- MeshInterpolator for beating heart demo - CM post UniNav
+	- features for "ply"-> .mesh work; Sandy Ressler? - MA ongoing
+	- pdf Emma plugin - MA
+	- features/documentation for rawkee integration? - MA ongoing
+	- 3D Nav API implementation for Emma - CM post UniNav
+
+Ogre infrastructure - MA for Sep. 30 release
+	- handle ogre asset loading via http:
+	- interface for notification about underlying graphic hardware profiles
+		- for graceful degradation around lack of platform support
+	- Emma plugin returns failure back to its containing page
+
+CDK documentation - RM for Sep. 30 release
+	- flesh out node documentation
+	- tutorial based on complete animation basics
+	- invest in architectural overview
+
+SDK documentation - CM for Sep. 30 release
+	- document import extension APIs
+		- ema syntax parser import extension -> raw scene graph
+			- rawgraph-to-Lua module -> runtime scene graph in core
+	- document export extension APIs
+		- runtime scene graph in core -> serialize-to-rawgraph module
+			- rawgraph to ema export extension
+
+Whitepaper/Block Diagram Revisions
+	- Emma import/export/toolchain diagram  - RM for Sep. 2
+
+Cross-Platform development
+	- Mac build - CM for Sep. 30
+	- Linux build - MA for Sep. 30
+
+	- ActiveX investment for embedding Emma within Powerpoint

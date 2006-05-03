@@ -1,0 +1,22 @@
+<emma version="0.6">
+    <n class="Shape" id="ninja">
+      <f name="translation">0.000000, 0.000000, 0.000000</f>
+      <f name="rotation">0.000000, 0.000000, 0.000000, 1.000000</f>
+      <f name="scale">1.000000, 1.000000, 1.000000</f>
+      <f name="geometry">
+        <n class="MeshInline" id="ninjaMesh" url="Mesh.001.mesh">
+          <f name="assetURLs">"ninja.material"</f>
+        </n>
+      </f>
+    </n>
+    <n class="Shape" id="robot">
+      <f name="translation">-2.969318, -4.588368, -1.925824</f>
+      <f name="rotation">0.000000, 0.000000, 0.000000, 1.000000</f>
+      <f name="scale">1.000000, 1.000000, 1.000000</f>
+      <f name="geometry">
+        <n class="MeshInline" id="robotMesh" url="Mesh.mesh">
+          <f name="assetURLs">"robot.material"</f>
+        </n>
+      </f>
+    </n>
+</emma>

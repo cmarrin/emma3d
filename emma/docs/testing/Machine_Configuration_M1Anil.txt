@@ -1,0 +1,26 @@
+Machine Info - M1Anil
+-----------------------------------------
+HW Make     :	KSC	
+HW Model    :	M1Anil
+CPU         :	Pentium 4 3.2 GHz
+Main Memory :	1GB 
+
+OS          :	Windows XP Home
+Service Pack:	2
+
+Gfx Make    :	ATI	
+Gfx Model   :	Radeon 9200
+Gfx Bus     :	
+Gfx Memory  :	128 MB
+
+DirectX     :	9.0c (4.09.0000.0904)
+Gfx Driver  :	ati2dvag.dll 6.14.10.6360
+
+DirectDraw Acceleration:	Enabled
+Direct3D Acceleration:		Enabled
+AGP Texture Acceleration:	Not Available
+
+Location: ManyOne QA Lab
+-----------------------------------------
+
+=========================================

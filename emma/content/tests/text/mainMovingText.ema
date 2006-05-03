@@ -1,0 +1,88 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Test harness for dynamic node creation
+#
+#   Author(s) : Murat Aktihanoglu
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print("Exercise xforms on text");
+	print();
+	print( );
+	print("Hit the '1' key to move the Text farther");
+	print("it should still look screen-aligned");
+	print();
+	print("Hit the '2' key to move the Text closer");
+	print("it should still look screen-aligned");
+	print();
+}
+
+DEF G1 Group {
+	translation 0 0 -10
+	children [
+		DEF G2 Group {
+			translation 0 0 0 
+			children [ 
+				Shape {
+						geometry Text2D {
+							string "Hit arrows or F1/F2 to watch me move!"
+							color Color.yellow
+							font "verdana13"
+						}
+				}
+			]
+		}
+	]
+}
+
+ButtonSensor {
+	buttonOfInterest "UP"
+	pressTime DO {
+		G1.translation = { G1.translation.x, G1.translation.y+0.03, G1.translation.z }
+	}
+}
+
+ButtonSensor {
+	buttonOfInterest "DOWN"
+	pressTime DO {
+		G1.translation = { G1.translation.x, G1.translation.y-0.03, G1.translation.z }
+	}
+}
+
+ButtonSensor {
+	buttonOfInterest "RIGHT"
+	pressTime DO {
+		G1.translation = { G1.translation.x+0.01, G1.translation.y, G1.translation.z }
+		print("$$$$ value=", G1.translation)
+	}
+}
+
+ButtonSensor {
+	buttonOfInterest "LEFT"
+	pressTime DO {
+		G1.translation = { G1.translation.x-0.03, G1.translation.y, G1.translation.z }
+	}
+}
+
+ButtonSensor {
+	buttonOfInterest "F1"
+	pressTime DO {
+		G1.translation = { G1.translation.x, G1.translation.y, G1.translation.z+1 }
+		print("$$$$ value=", G1.translation)
+	}
+}
+
+ButtonSensor {
+	buttonOfInterest "F2"
+	pressTime DO {
+		G1.translation = { G1.translation.x, G1.translation.y, G1.translation.z-1 }
+	}
+}
+

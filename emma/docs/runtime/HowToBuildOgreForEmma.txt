@@ -1,0 +1,39 @@
+
+1 ) Get Ogre source code and place it under dependencies.
+( ogre-win32-v1-0-0.zip and OgreDependencies_VC71_1.0.0.zip
+from www.ogre3d.org ) Now you should have /dependencies/ogrenew
+
+2 ) Open ogre.sln.
+
+3 ) Make the following changes in OgreConfig.h
+//EMMA
+#define OGRE_STACK_UNWINDING 0 //1
+//EMMA
+#define OGRE_WCHAR_T_STRINGS 1 //0
+//EMMA 
+#define OGRE_DEBUG_MEMORY_MANAGER 0 //1
+
+4 ) Build Ogre.
+
+( You can use BatchCopyOgreDebugToEmma.bat to copy all the debug DLLs and PDBs
+to the Emma bin debug directory. )
+
+5 ) Copy
+C:\svn\emma\dependencies\ogrenew\Samples\Common\bin\Debug\OgreMain_d.dll 
+To 
+C:\svn\emma\mainline\bin\debug
+
+6 ) Copy
+C:\svn\emma\dependencies\ogrenew\OgreMain\lib\Debug\OgreMain_d.lib 
+To 
+C:\svn\emma\mainline\libs\debug
+
+7 ) Copy
+C:\svn\emma\dependencies\ogrenew\Samples\Common\bin\Release\OgreMain.dll 
+To 
+C:\svn\emma\mainline\bin\release
+
+8 ) Copy
+C:\svn\emma\dependencies\ogrenew\OgreMain\lib\Release\OgreMain.lib 
+To 
+C:\svn\emma\mainline\libs\release

@@ -1,0 +1,132 @@
+#Blendo V0.9 utf8
+
+Transform {
+    children [
+        Shape {
+			appearance Appearance {
+				material Material {
+					diffuseColor 0.8 0.5 0.5
+				}
+				texture Texture {
+					modulateColor true
+					surface ImageSurface {
+						url "fadeH.png"
+					}
+				}
+			}
+			geometry DEF Ribbon IndexedFaceSet {
+				coordIndex [ ]
+				coord DEF CO Coordinate { }
+				normal DEF NO Normal { }
+				texCoord DEF TC TextureCoordinate { }
+				solid false
+			}
+		}
+    ]
+} 
+DirectionalLight {
+	direction -1 0 -1
+	color 1 1 0
+}
+DirectionalLight {
+	direction 1 0 -1
+	color 1 0 1
+}
+NavigationInfo {
+	headlight false
+}
+
+	// ribbon control parameters
+field SFFloat radius 3		// maximum reach of ribbon travel is +- radius in x, y, and z
+field SFFloat width 0.5		// constant width of ribbon in spatial units
+field SFFloat length 200	// number of segments in the ribbon
+
+private field SFFloat h 0.0				// precompute half-width
+private field SFTime startTime 0	// used reduce global time to local time
+
+function initialize( ) {
+	startTime = eventTime;
+		// precompute half-width of ribbon
+	h = width/2.0;
+		// precompute textureCoordinate incremental advance for each segment
+		// would be 1/length; tweaked to eliminate leading edge texture falloff
+	var to = 0.1;
+	var ti =(1.0 - to)/length;
+		// iterate through each ribbon segment, generating data arrays
+	var ci = 0;
+	var face = 0;
+	for (var segment = 0; segment < length; segment++) {
+			// build coordIndexes for each segment
+		Ribbon.coordIndex[ ci     ] = face;
+		Ribbon.coordIndex[ ci+1 ] = face+1;
+		Ribbon.coordIndex[ ci+2 ] = face+3;
+		Ribbon.coordIndex[ ci+3 ] = -1;
+		Ribbon.coordIndex[ ci+4 ] = face+3;
+		Ribbon.coordIndex[ ci+5 ] = face+2;
+		Ribbon.coordIndex[ ci+6 ] = face;
+		Ribbon.coordIndex[ ci+7 ] = -1;
+		ci += 8;
+		
+			// build coordinates for each segment's leading edge
+		CO.point[face    ] = SFVec3f( 0, h, 0);
+		CO.point[face+1] = SFVec3f( 0, -h, 0);
+			// build normals for each segment's leading edge
+		NO.vector[face    ] = SFVec3f( 0, 1, 0);
+		NO.vector[face+1] = SFVec3f( 0, -1, 0);
+			// build texture coordinates for each segment's leading edge
+		TC.point[face    ] = SFVec2f( (1.0 - to) - segment * ti, 1.0);
+		TC.point[face+1] = SFVec2f( (1.0 - to) - segment * ti, 0.0);
+		face += 2;
+	}
+		// build coordinates for final segment's trailing edge
+	CO.point[face    ] = SFVec3f( 0, h, 0);
+	CO.point[face+1] = SFVec3f( 0, -h, 0);
+		// build normals for final segment's trailing edge
+	NO.vector[face    ] = SFVec3f( 0, h, 0);
+	NO.vector[face+1] = SFVec3f( 0, -h, 0);
+		// build texture coordinates for final segment's trailing edge
+	TC.point[face    ] = SFVec2f( 0.0, 1.0);
+	TC.point[face+1] = SFVec2f( 0.0, 0.0);
+}
+
+	// working variables for normal calculation
+private field SFVec3f n1	0 0 0
+private field SFVec3f n2	0 0 0
+private field SFVec3f n		0 0 0
+
+IntervalSensor {
+	timeBase TimeBase { loop true }
+	fraction DO {
+			// shuffle old edges back
+		for ( var i = CO.point.length - 1; i > 1; i--) {
+			CO.point[ i ]   = CO.point[ i - 2 ];
+			NO.vector[ i ] = NO.vector[ i - 2 ];
+				// leave texture coordinates unchanged as ribbon unfolds
+		}
+			// plot new leading edge coordinates
+		var time = eventTime - startTime;
+		CO.point[0].x = radius * Math.sin(time/7 * Math.PI * 2);
+		CO.point[0].y = radius * Math.sin(time/23 * Math.PI * 2) + width/2;
+		CO.point[0].z = radius * Math.cos(time/6 * Math.PI * 2);
+		CO.point[1].x = CO.point[0].x;
+		CO.point[1].y = CO.point[0].y - width;
+		CO.point[1].z = CO.point[0].z;
+		
+			// plot new leading edge normals
+//~ 		n1 = (CO.point[0] - CO.point[1]);
+		n1.x = CO.point[0].x - CO.point[1].x;
+		n1.y = CO.point[0].y - CO.point[1].y;
+		n1.z = CO.point[0].z - CO.point[1].z;
+		
+//~ 		n2 = (CO.point[1] - CO.point[3]);
+		n2.x = CO.point[1].x - CO.point[3].x;
+		n2.y = CO.point[1].y - CO.point[3].y;
+		n2.z = CO.point[1].z - CO.point[3].z;
+		
+		n = n1.cross(n2);
+		NO.vector[0] = n.normalize( );
+		NO.vector[1] = NO.vector[0];
+		
+			// leave texture coordinates constant
+	}
+}

@@ -1,0 +1,91 @@
+#Emma V0.3 utf8 lua
+
+/*
+-- ##########################################################################
+-- #
+-- #   Description:
+-- #
+-- #   Basic test to make sure Environment and Viewers are working
+-- #
+-- ##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print("***************************************************");
+	print();
+	print("Viewer test");
+	print();
+	print("You should see a ninja walking in place facing diagonally to the");
+	print("left and towards the camera.");
+	print();
+	print("Press up/down to move the camera towards/away from the ninja");
+	print("Press left/right to orbit around him");
+	print();
+	print("You should see a camera dump like this each time:");
+	print("Camera before: [ Emma node:Camera (0x1be9d00 )]");
+	print("Camera position: 0 0 500");
+	print("Camera direction: 0 0 -1");
+	print("Camera up vector: 0 1 0");
+	print("Camera right vector: 1 0 0");
+	print("Camera orientation: 1 0 0  0");
+	print("move: 0 0 -100");
+	print("...");
+	print("Camera after: [ Emma node:Camera (0x1be9d00 )]");
+	print("Camera position: 0 0 400");
+	print("Camera direction: 0 0 -1");
+	print("Camera up vector: 0 1 0");
+	print("Camera right vector: 1 0 0");
+	print("Camera orientation: 1 0 0  0");
+	print();
+	print("You should also see something like :");
+	print("\"*** Camera changed at 1130964569.99\"");
+	print();
+	print("***************************************************");
+ }
+
+DEF SHAPE Shape {
+	//translation 0 -65 0
+	//rotation 1 0 0 -0.5708
+	//scale 500 500 500
+	//scale 100 100 1
+	material Material {
+		ambient 1 1 1 1
+		texture Texture {
+			surface ImageSurface {
+				url "../assets/wall_stone.jpg"
+				//url "../assets/grass_1024.jpg"
+			}
+		}
+	}	
+	geometry DEF MESH Mesh {
+		vertex [
+			-2, 2, 0,  0,0,1,   0.0, 0.0,
+			  2, 2, 0,  0,0,1,  1.0, 0.0,
+			-2,-2, 0,  0,0,1,   0.0, 1.0,
+			  2,-2, 0,  0,0,1,  1.0, 1.0,
+		]
+		index [
+			0, 3, 1,
+			0, 2, 3,
+		]
+		meshType "TRIANGLE_INDEXED"
+		vertexDefinition [ "VEC3F", "POSITION", "VEC3F", "NORMAL", "VEC2F", "TEXTURE_COORDINATES" ]
+		vertexType "HBU_DYNAMIC_WRITE_ONLY_DISCARDABLE"
+		indexType "HBU_STATIC_WRITE_ONLY"
+	}
+}
+
+PROTO MyViewer "myviewer.ema"
+
+DEF V Viewpoint {
+	position 0 0 100
+}
+
+DEF E Environment {
+	viewer MyViewer {
+		stepSize 10
+	}
+	viewpoint  USE V 
+}

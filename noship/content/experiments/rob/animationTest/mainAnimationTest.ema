@@ -1,0 +1,87 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Incremental Animation Continuity Test
+#
+#   Author(s) : Rob Myers
+#
+##########################################################################
+*/
+
+function initialize() {
+	print();
+	print();
+	print();
+	print("Incremental Animation Continuity Test");
+	print();
+	print("You should see a box in the center of the screen.");
+	print("Press RIGHT arrow key to make the box move to that side.");
+	print("The press LEFT arrow repeatedly to step to the left.");
+	print();
+	print();
+}
+
+field SFFloat leftDestination 0
+
+PROTO AutoVectorAnimator "protos@AutoVectorAnimator.ema"
+
+DEF Animator AutoVectorAnimator {
+    interval 0.3
+    easeOutFraction 0.9
+	value DO { self:getTop().S.translation = self.value }
+	// value DO { self.S.translation = self.value }
+    desiredValue 0 0 0
+}
+
+ButtonSensor {
+	buttonOfInterest "UP"
+	pressTime DO { self.Animator.desiredValue = { 0,3,0 } }
+}
+
+ButtonSensor {
+	buttonOfInterest "DOWN"
+	pressTime DO { self.Animator.desiredValue = { 0,-3,0 } }
+}
+
+ButtonSensor {
+	buttonOfInterest "RIGHT"
+	pressTime DO {
+		self.Animator.desiredValue = { 4,0,0 };
+		self.leftDestination = 4;
+	}
+}
+
+ButtonSensor {
+	buttonOfInterest "LEFT"
+	pressTime DO {
+		self.leftDestination = self.leftDestination - 1;
+		if (self.leftDestination < -4) then
+			self.leftDestination = -4;
+			print("I'm already all of the way to the left");
+		end
+		self.Animator.desiredValue = { self.leftDestination, 0, 0 };
+	}
+}
+
+DEF S Shape {
+	geometry DEF M Mesh {
+		vertexDefinition [
+			"VEC3F", "POSITION",
+			"VEC3F", "NORMAL",
+			"COLOR", "DIFFUSE",
+		]
+		vertex [ 
+			-1, -1, 0,		0, 0, 1,		Color.red,
+			  1, -1, 0,		0, 0, 1,		Color.red,
+			  1,   1, 0,		0, 0, 1,		Color.blue,
+			-1,   1, 0,		0, 0, 1,		Color.blue,
+		]
+		index [
+			0, 1, 2,
+			0, 2, 3,
+		]
+	}
+}

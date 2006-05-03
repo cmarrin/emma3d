@@ -1,0 +1,67 @@
+#Emma V0.5 utf8 lua
+
+/*
+-- ######################################################################
+-- #
+-- #   Description:
+-- #     Zoom highlighter
+-- #
+-- #   Author(s) : Rick Pasetto
+-- #
+-- ######################################################################
+*/
+
+field SFFloat zoomFactor 1.0
+field SFFloat zoomSpeed 0.1 
+field SFFloat unZoomSpeed 0.3
+field SFBoolean enabled true
+field SFNode target NULL DO {
+	if ( nil ~= self.target ) then
+		print("Zoom Highlighter[",self,": Attaching to ", target, " t=",
+			  target.translation );
+		self.myOriginalTranslation = SFVec3f(target.translation.x,
+											 target.translation.y,
+											 target.translation.z);
+		ZoomAnimator.desiredValue = target.translation:valueOf()
+		ZoomAnimator.resetTime = eventTime
+	end
+}
+	
+private function makefunc( self, func ) {
+       return function()
+				 func(self);
+			  end
+}
+
+function highlightOn() {
+	if ( nil ~= TOP.target and true == TOP.enabled ) then
+		local v = SFVec3f(
+			TOP.myOriginalTranslation.x,
+			TOP.myOriginalTranslation.y,
+			TOP.myOriginalTranslation.z + zoomFactor
+					  )
+		
+--		print("Highlight On: ", v);
+		ZoomAnimator.interval = zoomSpeed
+		ZoomAnimator.desiredValue = v;
+	end
+}
+
+function highlightOff() {
+	if ( nil ~= TOP.target and true == TOP.enabled ) then
+--		print("Highlight Off: ", TOP.myOriginalTranslation);
+		ZoomAnimator.interval = unZoomSpeed;
+		ZoomAnimator.desiredValue = TOP.myOriginalTranslation;
+	end
+}
+
+PROTO AutoVectorAnimator "protos@AutoVectorAnimator.ema"
+
+DEF ZoomAnimator AutoVectorAnimator {
+	interval 0.1
+	easeInFraction 0.3
+	easeOutFraction 0.3
+	value DO {
+		target.translation = value;
+	}
+}

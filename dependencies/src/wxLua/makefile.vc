@@ -1,0 +1,71 @@
+
+PARAMS = 
+
+!IF "$(FINAL)" == "1"
+PARAMS = FINAL=1
+!ENDIF
+
+all: lua wxLibrary wxLua wxModule wxLuaEditor
+
+lua:
+    cd lua-5.0.2
+    $(MAKE) -nologo -f makefile.vc $(PARAMS)
+    copy lua502.dll ..
+    copy luac.exe ..
+    copy lua.exe ..
+    cd ..
+
+wxImport: 
+    cd import
+    $(MAKE) -nologo -f makefile.vc $(PARAMS)
+    cd ..
+
+wxLibrary:
+    cd library
+    $(MAKE) -nologo -f makefile.vc $(PARAMS)
+    cd ..
+
+wxLua:
+    cd standalone
+    $(MAKE) -nologo -f makefile.vc $(PARAMS)
+    cd ..
+
+wxModule:
+    cd module
+    $(MAKE) -nologo -f makefile.vc $(PARAMS)
+    cd ..
+
+wxLuaEditor:
+    cd embedded
+    $(MAKE) -nologo -f makefile.vc $(PARAMS)
+    cd ..
+
+clean:
+    cd lua-5.0.2
+    $(MAKE) -nologo -f makefile.vc clean
+    cd ..
+    cd import
+    $(MAKE) -nologo -f makefile.vc clean
+    cd ..
+    cd library
+    $(MAKE) -nologo -f makefile.vc clean
+    cd ..
+    cd standalone
+    $(MAKE) -nologo -f makefile.vc clean
+    cd ..
+    cd module
+    $(MAKE) -nologo -f makefile.vc clean
+    cd ..
+    cd embedded
+    $(MAKE) -nologo -f makefile.vc clean
+    cd ..
+    -erase wxLua.exe
+    -erase wxLuaDLL.dll
+    -erase wxLuaEditor.exe
+    -erase lua502.dll
+    -erase luac.exe
+    -erase lua.exe
+    
+rebuild: clean lua wxImport wxLibrary wxLua wxModule
+
+default: all

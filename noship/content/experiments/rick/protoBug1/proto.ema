@@ -1,0 +1,20 @@
+#Emma V0.3 utf8 lua
+
+field SFFloat i	50
+field SFNode  n []
+
+function initialize ( ) {
+	print();
+	print();
+	print("initialize PROTO");
+	print( self.i );
+	print( self.n );
+	print();
+}
+
+ButtonSensor {
+	buttonOfInterest [ "RETURN" ]
+	pressTime DO {
+		print( "<<RETURN pressed>> (self.i= ", self.i, "   self.n= ", self.n);
+	}
+}

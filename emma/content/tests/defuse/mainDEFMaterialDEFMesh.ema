@@ -1,0 +1,52 @@
+#Emma V0.4 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Mesh with named vertex colors test
+#
+#   Author(s) : Murat Aktihanoglu
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Mesh with named vertex colors test");
+	print();
+	print("You should see two meshes: both blue");
+}
+
+PROTO MAT [
+	EXPOSE Material {
+		ambient 0 0 1 1
+	}
+]
+
+PROTO MESH [
+	EXPOSE Mesh {
+		vertex [
+			-2, 2, 0,  Color.white,
+			-2, -2, 0,  Color.red,
+			2,2, 0,  Color.white,
+			2,-2, 0,  Color.green,   
+			0,-4, 0,  Color.blue   
+		]
+		index [	0 1 2, 1 3 2, 1 4 3 ]
+		vertexDefinition [ "VEC3F", "POSITION", "COLOR", "DIFFUSE"]
+    }
+   ]
+   
+Shape {
+    translation -5 0 0
+	material MAT { }
+    geometry MESH { }
+} 
+
+Shape {
+	material MAT { }
+    geometry MESH { }
+}

@@ -1,0 +1,75 @@
+#Emma V0.5 utf8 lua
+
+/*
+-- ######################################################################
+-- #
+-- #   Description:
+-- #     Scale highlighter
+-- #
+-- #   Author(s) : Rick Pasetto
+-- #
+-- ######################################################################
+*/
+
+field SFFloat scaleFactor 1.5
+field SFFloat scaleSpeed 0.1
+field SFFloat unScaleSpeed 0.5
+field SFBoolean enabled true
+field SFNode target NULL DO {
+	if ( nil ~= self.target ) then
+		print("Scale Highlighter[",self,": Attaching to ", target, " t=",
+			  target.translation, " s=", target.scale  );
+		self.myOriginalScale = SFVec3f(target.scale.x,
+									   target.scale.y,
+									   target.scale.z);
+		ScaleAnimator.desiredValue = self.myOriginalScale
+		ScaleAnimator.resetTime = eventTime
+	end
+}
+	
+private function makefunc( self, func ) {
+       return function()
+				 func(self);
+			  end
+}
+
+function highlightOn() {
+	if ( nil ~= TOP.target and true == TOP.enabled ) then
+		local v = SFVec3f(
+			TOP.myOriginalScale.x * scaleFactor,
+			TOP.myOriginalScale.y * scaleFactor,
+			TOP.myOriginalScale.z 
+					  )
+
+-- 		-- bump image a TEENSY bit in z
+-- 		target.translation = { target.translation.x, target.translation.y,
+-- 			target.translation.z + 0.1 }
+--		print("Highlight On: ", v);
+		ScaleAnimator.interval = scaleSpeed;
+		ScaleAnimator.desiredValue = v;
+	end
+}
+
+function highlightOff() {
+	if ( nil ~= TOP.target and true == TOP.enabled ) then
+--		print("Highlight Off: ", TOP.myOriginalScale);
+		ScaleAnimator.interval = unScaleSpeed;
+
+-- 		target.translation = { target.translation.x, target.translation.y,
+-- 			target.translation.z - 0.1 }
+
+		ScaleAnimator.desiredValue = TOP.myOriginalScale;
+	end
+}
+
+PROTO AutoVectorAnimator "protos@AutoVectorAnimator.ema"
+
+DEF ScaleAnimator AutoVectorAnimator {
+	interval 0.1
+	easeInFraction 0.3
+	easeOutFraction 0.3
+	value DO {
+		TOP.target.scale = ScaleAnimator.value;
+	}
+}
+

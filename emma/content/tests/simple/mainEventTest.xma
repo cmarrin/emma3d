@@ -1,0 +1,36 @@
+<emma version="0.6">
+
+<meta name="description" content="Simple event firing test"/>
+<meta name="author" content="Chris Marrin"/>
+
+<script>
+		<![CDATA[
+			function initialize (self)
+				print();
+				print();
+				print();
+				print("Simple event firing sanity test");
+				print();
+				print("You should see the following printed to the console:");
+				print("    set b to 7 8 9");
+				print("    set b to 10 11 12");
+				print();
+				
+				_G.v1 = Node();
+				
+				_G.v1:registerField("a", "SFVec3f", SFVec3f(1,2,3))
+				
+				_G.v1:registerField("b", "SFVec3f", SFVec3f(4,5,6))
+				
+				_G.v1:addEvent(v1,"a", function(self) _G.v1.b = _G.v1.a; end);
+
+				_G.v1:addEvent(v1,"b", function(self) print('    set b to '.._G.v1.b); end);
+				
+				_G.v1.a = { 7,8,9 };
+				_G.v1.a = SFVec3f(10,11,12);
+				
+			end
+		]]>
+</script>
+
+</emma>			

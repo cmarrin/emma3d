@@ -1,0 +1,17 @@
+;
+; Definition file for the DLL version of node3D
+;
+
+LIBRARY		emmanode3d
+
+EXPORTS
+?parentChanged@Mesh@Emma@@UAEXPAVNode@2@_N@Z							@100 NONAME
+?fieldFiring@Mesh@Emma@@UAE_NPAVField@2@AAVArgs@2@@Z					@101 NONAME
+?finalizeClass@Mesh@Emma@@UAE?AW4ResultType@2@XZ						@102 NONAME
+?initializeClass@Mesh@Emma@@UAE?AW4ResultType@2@XZ						@103 NONAME
+?initialize@Mesh@Emma@@UAE?AW4ResultType@2@PAVArgs@2@@Z					@104 NONAME
+?parentChanged@GeometryNode@Emma@@UAEXPAVNode@2@_N@Z					@105 NONAME
+?finalizeClass@GeometryNode@Emma@@UAE?AW4ResultType@2@XZ				@106 NONAME
+?initializeClass@GeometryNode@Emma@@UAE?AW4ResultType@2@XZ				@107 NONAME
+
+

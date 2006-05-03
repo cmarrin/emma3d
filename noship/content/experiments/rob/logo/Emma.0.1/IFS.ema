@@ -1,0 +1,169 @@
+#Emma V0.1 utf8 lua
+
+/*######################################################################
+# Copyright (C) 2005		Chris Marrin	
+##########################################################################
+#
+#   Description:
+#   IndexedFaceSet related nodes
+#
+#   Author(s) : Chris Marrin
+#
+########################################################################*/
+
+function initialize() {
+	Coordinate = TOP.Coordinate;
+	_Color = Color
+	Color = TOP.Color;
+	TextureCoordinate = TOP.TextureCoordinate;
+	Normal = TOP.Normal;
+	IndexedFaceSet = TOP.IndexedFaceSet;
+}
+
+PROTO Coordinate [
+    field MFVec3f point [ ]
+]
+
+PROTO Color [
+	field MFColor3f color [ ]
+]
+
+PROTO TextureCoordinate [
+	field MFVec2f point [ ]
+]
+
+PROTO Normal [
+	field MFVec3f vector [ ]
+]
+
+PROTO IndexedFaceSet [
+	EXPOSE Mesh { }
+	
+	field	SFNode  coord             DO { self.setCoordNode(coord) }
+	field	SFNode  color             DO { self.setColorNode(color) }
+	field	SFNode  texCoord          DO { self.setTexCoordNode(texCoord) }
+	field	SFNode  normal            DO { self.setNormalNode(normal) }
+	
+	field	MFInt32 coordIndex        []
+	field	MFInt32 colorIndex        []
+	field	MFInt32 texCoordIndex     []
+	field	MFInt32 normalIndex       []
+	
+	field	SFBoolean  colorPerVertex    TRUE
+	field	SFBoolean  normalPerVertex   TRUE
+	
+	field	SFBoolean  ccw               TRUE
+	field	SFBoolean  convex            TRUE
+	field	SFBoolean  solid             TRUE
+	
+	field	SFFloat creaseAngle       0
+	
+	// Do these later, for now assume nodes are there at init	
+	function setCoordNode(n) { }
+	function setColorNode(n) { }
+	function setTexCoordNode(n) { }
+	function setNormalNode(n) { }
+	
+	function initialize() {
+		print("$$$$$$$$ on entry self.index.length=",self.index.length);
+		-- we need to generate a vertex and index for the Mesh node
+		-- The vertices will contain at least coord points.
+		
+		-- Must have coords
+		if not self.coord then
+			log("WARNING", "IFS   ", "coord must not be NULL during initialize");
+			return
+		end
+		
+		-- figure out what we have
+		local haveColor = self.color ~= nil
+		local haveTexCoord = self.texCoord ~= nil
+		local haveNormal = self.normal ~= nil
+		
+		local stride = 3;
+		local colorOffset = 3;
+		local texCoordOffset = 3;
+		local normalOffset = 3;
+		
+		local vd = MFString("VEC3F", "POSITION");
+		if haveColor then
+			vd:push("COLOR", "DIFFUSE");
+			stride = stride + 1;
+			texCoordOffset = 4;
+			normalOffset = 4;
+		end
+		
+		if haveTexCoord then
+			vd:push("VEC2F", "TEXTURE_COORDINATES");
+			stride = stride + 2;
+			normalOffset = normalOffset + 2;
+		end
+		if haveNormal then
+			vd:push("VEC3F", "NORMAL");
+			stride = stride + 3;
+		end
+		
+		-- for now, set the vertexDefinition to only coords
+		print("$$$$$$$$vertexDefinition = ",vd);
+		self.vertexDefinition = vd
+		
+		local n = self.coord.point.length;
+		local vertex = MFFloat();
+		vertex.length = n*stride;
+		
+		for i = 0,n-1 do
+			vertex[i*stride] = self.coord.point[i].x
+			vertex[i*stride+1] = self.coord.point[i].y
+			vertex[i*stride+2] = self.coord.point[i].z
+			
+			if haveColor then
+				vertex[i*stride+colorOffset] = 
+								_Color:fRGB(self.color.color[i].r,
+											 self.color.color[i].g,
+											 self.color.color[i].b);
+			end
+			
+			if haveTexCoord then
+				vertex[i*stride+texCoordOffset] = self.texCoord.point[i].x
+				vertex[i*stride+texCoordOffset+1] = self.texCoord.point[i].y
+			end
+			
+			if haveNormal then
+				vertex[i*stride+normalOffset] = self.normal.vector[i].x
+				vertex[i*stride+normalOffset+1] = self.normal.vector[i].y
+				vertex[i*stride+normalOffset+2] = self.normal.vector[i].z
+			end
+		end
+		
+		-- for now we only support already triangulated index lists
+		local nindex = self.coordIndex.length
+		local nverts = 0;
+		local outindex = 0;
+		local index = MFInt32();
+		
+		for i = 0, nindex-1 do
+			local cindex = self.coordIndex[i]
+			if (cindex == -1) then
+				if (nverts < 3) then
+					log("WARNING", "IFS   ", "too few edges (currently only support triangles)")
+					return;
+				end
+				nverts = 0
+			else
+				if (nverts == 3) then
+					log("WARNING", "IFS   ", "too many edges (currently only support triangles)")
+					return;
+				end
+				nverts = nverts + 1
+				index[outindex] = cindex
+				outindex = outindex + 1
+			end
+		end
+		
+		self.vertex = vertex;
+		self.index = index;
+		print("$$$$$$$$ outindex=",outindex);
+		print("vertex = ",self.vertex);
+		print("index = ",self.index);
+	}
+]

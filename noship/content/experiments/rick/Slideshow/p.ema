@@ -1,0 +1,22 @@
+#Emma V0.5 utf8 lua
+
+PROTO FOO [
+	field SFDouble startTime TO Timer1.startTime
+							 TO Timer2.startTime
+
+	DEF Timer1 Timer {
+		startTime DO { print("Timer1 started"); }
+	}
+	
+	DEF Timer2 Timer {
+		startTime DO { print("Timer2 started"); }
+	}
+]
+
+
+DEF P FOO {} 
+
+ButtonSensor {
+   buttonOfInterest [ "SPACE" ]
+   pressTime TO P.startTime
+}

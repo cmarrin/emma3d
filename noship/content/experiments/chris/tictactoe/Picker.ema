@@ -1,0 +1,27 @@
+#Emma V0.3 utf8 lua
+
+EXPOSE Group {
+	pickable true
+	pickEvent DO {
+		if self.pickEvent == "ENTERED" then
+			self.isOver = true
+			self.isOverID = self.ID;
+			self.isOverDescription = self.description;
+		elseif self.pickEvent == "EXITED" then
+			self.isOver = false
+		end
+	}
+	clickTime DO {
+		self.touched = 1;
+		self.touchedID = self.ID;
+	}	
+}
+
+field SFInt32 ID 0				// user-defined ID for a particular object
+field MFString description [ ]	// user-defined descriptive text for a particular object
+
+eventOut SFBoolean isOver		// sent when mouse over state changes
+eventOut SFInt32 isOverID		// user-defined ID sent when mouse goes to over state TRUE
+eventOut MFString isOverDescription // user-defined descriptive text sent when mouse goes to over state TRUE
+eventOut SFInt32  touched
+eventOut SFInt32 touchedID		// user-defined ID sent when object(s) are clicked (mouse up/down sequence)

@@ -1,0 +1,136 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Test access to the ManyOne browser cache
+#
+#   Author(s) : Rob Myers
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Test access to the ManyOne browser cache");
+	print("  This test will only work correctly when run in the ManyOne browser");
+	print();
+	print("You should see 4 overlapping squares with the same night sky image");
+	print();
+}
+
+Shape {
+	translation -3 0 0
+	material Material {
+		ambient 0.2 0.2 0.2 1
+		texture Texture {
+			surface ImageSurface {
+				url "http://cache.manyone.net:8910/UniNavRedux/backgrounds/Sky_Water2.jpg"
+			}
+		}
+	}	
+	geometry Mesh {
+		vertex [
+			-2, 2, 0,  0, 0, 1, 0.0, 0.0,
+			  2, 2, 0,  0, 0, 1, 1.0, 0.0,
+			-2,-2, 0,  0, 0, 1, 0.0, 1.0,
+			  2,-2, 0,  0, 0, 1, 1.0, 1.0,
+		]
+		index [
+			0, 3, 1,
+			0, 2, 3,
+		]
+		meshType "TRIANGLE_INDEXED"
+		vertexDefinition [ "VEC3F", "POSITION", "VEC3F", "NORMAL","VEC2F", "TEXTURE_COORDINATES" ]
+		vertexType "HBU_DYNAMIC_WRITE_ONLY_DISCARDABLE"
+		indexType "HBU_STATIC_WRITE_ONLY"
+	}
+}
+
+Shape {
+	translation -1 0 0
+	material Material {
+		ambient 0.2 0.2 0.2 1
+		texture Texture {
+			surface ImageSurface {
+				url "http://cache.manyone.net:8910/UniNavRedux/backgrounds/Sky_Water2.jpg"
+			}
+		}
+	}	
+	geometry Mesh {
+		vertex [
+			-2, 2, 0,  0, 0, 1, 0.0, 0.0,
+			  2, 2, 0,  0, 0, 1, 1.0, 0.0,
+			-2,-2, 0,  0, 0, 1, 0.0, 1.0,
+			  2,-2, 0,  0, 0, 1, 1.0, 1.0,
+		]
+		index [
+			0, 3, 1,
+			0, 2, 3,
+		]
+		meshType "TRIANGLE_INDEXED"
+		vertexDefinition [ "VEC3F", "POSITION", "VEC3F", "NORMAL","VEC2F", "TEXTURE_COORDINATES" ]
+		vertexType "HBU_DYNAMIC_WRITE_ONLY_DISCARDABLE"
+		indexType "HBU_STATIC_WRITE_ONLY"
+	}
+}
+
+Shape {
+	translation 1 0 0
+	material Material {
+		ambient 0.2 0.2 0.2 1
+		texture Texture {
+			surface ImageSurface {
+				url "http://cache.manyone.net:8910/UniNavRedux/backgrounds/Sky_Water2.jpg"
+			}
+		}
+	}	
+	geometry Mesh {
+		vertex [
+			-2, 2, 0,  0, 0, 1, 0.0, 0.0,
+			  2, 2, 0,  0, 0, 1, 1.0, 0.0,
+			-2,-2, 0,  0, 0, 1, 0.0, 1.0,
+			  2,-2, 0,  0, 0, 1, 1.0, 1.0,
+		]
+		index [
+			0, 3, 1,
+			0, 2, 3,
+		]
+		meshType "TRIANGLE_INDEXED"
+		vertexDefinition [ "VEC3F", "POSITION", "VEC3F", "NORMAL","VEC2F", "TEXTURE_COORDINATES" ]
+		vertexType "HBU_DYNAMIC_WRITE_ONLY_DISCARDABLE"
+		indexType "HBU_STATIC_WRITE_ONLY"
+	}
+}
+
+
+Shape {
+	translation 3 0 0
+	material Material {
+		ambient 0.2 0.2 0.2 1
+		texture Texture {
+			surface ImageSurface {
+				url "http://cache.manyone.net:8910/UniNavRedux/backgrounds/Sky_Water2.jpg"
+			}
+		}
+	}	
+	geometry Mesh {
+		vertex [
+			-2, 2, 0,  0, 0, 1, 0.0, 0.0,
+			  2, 2, 0,  0, 0, 1, 1.0, 0.0,
+			-2,-2, 0,  0, 0, 1, 0.0, 1.0,
+			  2,-2, 0,  0, 0, 1, 1.0, 1.0,
+		]
+		index [
+			0, 3, 1,
+			0, 2, 3,
+		]
+		meshType "TRIANGLE_INDEXED"
+		vertexDefinition [ "VEC3F", "POSITION", "VEC3F", "NORMAL","VEC2F", "TEXTURE_COORDINATES" ]
+		vertexType "HBU_DYNAMIC_WRITE_ONLY_DISCARDABLE"
+		indexType "HBU_STATIC_WRITE_ONLY"
+	}
+}

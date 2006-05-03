@@ -1,0 +1,173 @@
+<?xml version="1.0"?>
+<!DOCTYPE CodeBlocks_project_file>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="1"/>
+	<Project>
+		<Option title="emmaplugin"/>
+		<Option makefile="Makefile"/>
+		<Option makefile_is_custom="0"/>
+		<Option default_target="-1"/>
+		<Option compiler="0"/>
+		<Build>
+			<Target title="Debug">
+				<Option output="..\..\bin\DebugCB\npemma.dll"/>
+				<Option working_dir="."/>
+				<Option object_output="DebugCB"/>
+				<Option deps_output=".deps"/>
+				<Option external_deps="..\..\bin\debug\libEmmaMeshTranslator.a;..\..\bin\debug\libluafusion.a;..\..\bin\debug\libEmmaOgreRenderManager.a;..\..\bin\debug\libemma.a;"/>
+				<Option type="3"/>
+				<Option compiler="0"/>
+				<Option createDefFile="1"/>
+				<Option createStaticLib="1"/>
+				<Compiler>
+					<Add option="-W"/>
+					<Add option="-g"/>
+					<Add option="-O0"/>
+					<Add option="-frtti"/>
+					<Add option="-DXP_WIN"/>
+					<Add option="-DNPSCRIPTABLE_EXPORTS"/>
+					<Add option="-D_WINDOWS"/>
+					<Add option="-DXP_WIN32"/>
+					<Add option="-DMOZILLA_STRICT_API"/>
+					<Add option="-DXPCOM_GLUE"/>
+					<Add option="-DNPSIMPLE_EXPORTS"/>
+					<Add option="-D_X86_"/>
+					<Add option="-DWIN32;WINVER=0x0400;"/>
+					<Add directory="..\..\runtime\emma"/>
+					<Add directory="..\..\runtime\fusion"/>
+					<Add directory="..\..\..\dependencies\lib\win32\gecko-sdk-1.7.12\include"/>
+					<Add directory="..\..\..\dependencies\src\SDL-1.2.9\include"/>
+				</Compiler>
+				<Linker>
+					<Add library="sdl_d"/>
+					<Add library="..\..\bin\debug\libEmmaMeshTranslator.a"/>
+					<Add library="..\..\bin\debug\libluafusion.a"/>
+					<Add library="..\..\bin\debug\libEmmaOgreRenderManager.a"/>
+					<Add library="..\..\bin\debug\libemma.a"/>
+					<Add directory="..\..\libs\debug"/>
+				</Linker>
+				<ExtraCommands>
+					<Add after="copy nsIScriptableEmma.xpt ..\..\bin\debug"/>
+					<Add after="copy nsIScriptableEmma.xpt ..\..\bin\release"/>
+				</ExtraCommands>
+			</Target>
+			<Target title="Release">
+				<Option output="..\..\bin\ReleaseCB\npemma.dll"/>
+				<Option working_dir="."/>
+				<Option object_output="ReleaseCB"/>
+				<Option deps_output=".deps"/>
+				<Option external_deps="..\..\bin\release\libEmmaMeshTranslator.a;..\..\bin\release\libluafusion.a;..\..\bin\release\libEmmaOgreRenderManager.a;..\..\bin\release\libemma.a;"/>
+				<Option type="3"/>
+				<Option compiler="0"/>
+				<Option createDefFile="1"/>
+				<Option createStaticLib="1"/>
+				<Compiler>
+					<Add option="-W"/>
+					<Add option="-g"/>
+					<Add option="-frtti"/>
+					<Add option="-DNDEBUG"/>
+					<Add option="-DXP_WIN"/>
+					<Add option="-DNPSCRIPTABLE_EXPORTS"/>
+					<Add option="-D_WINDOWS"/>
+					<Add option="-DXP_WIN32"/>
+					<Add option="-DMOZILLA_STRICT_API"/>
+					<Add option="-DXPCOM_GLUE"/>
+					<Add option="-DNPSIMPLE_EXPORTS"/>
+					<Add option="-D_X86_"/>
+					<Add option="-DWIN32;WINVER=0x0400;"/>
+					<Add directory="..\..\runtime\emma"/>
+					<Add directory="..\..\runtime\fusion"/>
+					<Add directory="..\..\..\dependencies\lib\win32\gecko-sdk-1.7.12\include"/>
+					<Add directory="..\..\..\dependencies\src\SDL-1.2.9\include"/>
+				</Compiler>
+				<Linker>
+					<Add library="sdl"/>
+					<Add library="..\..\bin\release\libEmmaMeshTranslator.a"/>
+					<Add library="..\..\bin\release\libluafusion.a"/>
+					<Add library="..\..\bin\release\libEmmaOgreRenderManager.a"/>
+					<Add library="..\..\bin\release\libemma.a"/>
+					<Add directory="..\..\libs\release"/>
+				</Linker>
+				<ExtraCommands>
+					<Add after="copy nsIScriptableEmma.xpt ..\..\bin\debug"/>
+					<Add after="copy nsIScriptableEmma.xpt ..\..\bin\release"/>
+				</ExtraCommands>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="-fpermissive"/>
+			<Add option="-DCYGWIN_BUILD"/>
+		</Compiler>
+		<Unit filename="EmmaAppHttp.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaAppHttp.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="np_entry.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="npn_gate.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="npp_gate.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="npscriptable.def">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="npscriptable.rc">
+			<Option compilerVar="WINDRES"/>
+			<Option objectName="npscriptable.res"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="nsScriptablePeer.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="nsScriptablePeer.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="plugin.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="plugin.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="resource.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+	</Project>
+</CodeBlocks_project_file>

@@ -1,0 +1,151 @@
+<?xml version="1.0"?>
+<!DOCTYPE CodeBlocks_project_file>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="1"/>
+	<Project>
+		<Option title="wxgui"/>
+		<Option makefile="Makefile"/>
+		<Option makefile_is_custom="0"/>
+		<Option default_target="-1"/>
+		<Option compiler="0"/>
+		<Build>
+			<Target title="Debug">
+				<Option output="..\..\bin\debugCB\EmmaWxGUI.dll"/>
+				<Option working_dir="."/>
+				<Option object_output="DebugCB"/>
+				<Option deps_output=".deps"/>
+				<Option external_deps="..\..\bin\debug\libluafusion.a;Debug\libwxLua.a;..\..\emma\bin\debug\libliblua.a;..\..\bin\debug\libemma.a;"/>
+				<Option type="3"/>
+				<Option compiler="0"/>
+				<Option createDefFile="1"/>
+				<Option createStaticLib="1"/>
+				<Compiler>
+					<Add option="-W"/>
+					<Add option="-O0"/>
+					<Add option="-frtti"/>
+					<Add option="-DwxUSE_UNICODE"/>
+					<Add directory="..\..\..\dependencies\src\SDL-1.2.9\include"/>
+					<Add directory="..\..\..\dependencies\src\lua-5.1-alpha\src"/>
+					<Add directory="..\emma"/>
+					<Add directory="..\fusion"/>
+					<Add directory="..\..\..\dependencies\src\wxLua\Library"/>
+					<Add directory="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\include"/>
+					<Add directory="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\mswud"/>
+				</Compiler>
+				<Linker>
+					<Add library="sdl_d"/>
+					<Add library="Rpcrt4"/>
+					<Add library="comctl32"/>
+					<Add library="User32"/>
+					<Add library="Winmm"/>
+					<Add library="Ws2_32"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxbase26ud.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxbase26ud_net.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxbase26ud_odbc.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxbase26ud_xml.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxexpatd.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxjpegd.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxmsw26ud_adv.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxmsw26ud_core.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxmsw26ud_dbgrid.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxmsw26ud_html.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxmsw26ud_media.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxmsw26ud_qa.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxmsw26ud_xrc.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxpngd.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxregexud.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxtiffd.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxzlibd.lib"/>
+					<Add library="..\..\bin\debugCB\libluafusion.a"/>
+					<Add library="DebugCB\libwxLua.a"/>
+					<Add library="..\..\emma\bin\debugCB\libliblua.a"/>
+					<Add library="..\..\bin\debugCB\libemma.a"/>
+					<Add directory="..\..\lib\debug"/>
+				</Linker>
+			</Target>
+			<Target title="Release">
+				<Option output="..\..\bin\releaseCB\EmmaWxGUI.dll"/>
+				<Option working_dir="."/>
+				<Option object_output="ReleaseCB"/>
+				<Option deps_output=".deps"/>
+				<Option external_deps="..\..\bin\release\libluafusion.a;Release\libwxLua.a;..\..\emma\bin\release\libliblua.a;..\..\bin\release\libemma.a;"/>
+				<Option type="3"/>
+				<Option compiler="0"/>
+				<Option createDefFile="1"/>
+				<Option createStaticLib="1"/>
+				<Compiler>
+					<Add option="-W"/>
+					<Add option="-g"/>
+					<Add option="-frtti"/>
+					<Add option="-DwxUSE_UNICODE"/>
+					<Add option="-DNDEBUG"/>
+					<Add directory="..\..\..\dependencies\src\SDL-1.2.9\include"/>
+					<Add directory="..\..\..\dependencies\src\lua-5.1-alpha\src"/>
+					<Add directory="..\emma"/>
+					<Add directory="..\fusion"/>
+					<Add directory="..\..\..\dependencies\src\wxLua\Library"/>
+					<Add directory="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\include"/>
+					<Add directory="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\mswu"/>
+				</Compiler>
+				<Linker>
+					<Add library="sdl"/>
+					<Add library="Rpcrt4"/>
+					<Add library="comctl32"/>
+					<Add library="User32"/>
+					<Add library="Winmm"/>
+					<Add library="Ws2_32"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxbase26u.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxbase26u_net.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxbase26u_odbc.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxbase26u_xml.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxexpat.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxjpeg.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxmsw26u_adv.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxmsw26u_core.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxmsw26u_dbgrid.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxmsw26u_html.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxmsw26u_media.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxmsw26u_qa.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxmsw26u_xrc.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxpng.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxregexu.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxtiff.lib"/>
+					<Add library="..\..\..\dependencies\lib\win32\wxWidgets-2.6.2\lib\vc_lib\wxzlib.lib"/>
+					<Add library="..\..\bin\releaseCB\libluafusion.a"/>
+					<Add library="ReleaseCB\libwxLua.a"/>
+					<Add library="..\..\emma\bin\releaseCB\libliblua.a"/>
+					<Add library="..\..\bin\releaseCB\libemma.a"/>
+					<Add directory="..\..\lib\release"/>
+				</Linker>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="-fpermissive"/>
+			<Add option="-DCYGWIN_BUILD"/>
+		</Compiler>
+		<Unit filename="EmmaWxGUI.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaWxGUI.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaWxWidget.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaWxWidget.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+	</Project>
+</CodeBlocks_project_file>

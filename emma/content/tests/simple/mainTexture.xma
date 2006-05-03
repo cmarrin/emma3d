@@ -1,0 +1,52 @@
+<emma version="0.6">
+
+<!--
+######################################################################
+#
+#   Description:
+#   Basic PROTO test: proto-less equivalent
+#
+#   Author(s) : Rob Myers
+#
+######################################################################
+-->
+<script>
+	<![CDATA[
+	function initialize ( self)
+		print();
+		print();
+		print();
+		print("Basic PROTO test: proto-less equivalent");
+		print();
+		print("You should see a textured square below the middle of the scene");
+		print();
+	end
+	]]>
+</script>
+
+<Shape translation="0 -1 0">
+	<material> <Material ambient="1 1 1 1">
+		<texture> <Texture>
+			<surface> <ImageSurface url="../assets/grass_1024.jpg" /> </surface>
+		</Texture> </texture>
+	</Material> </material>
+	<geometry> <Mesh>
+		<vertexDefinition>
+			"VEC3F", "POSITION",
+			"VEC3F", "NORMAL",
+			"VEC2F", "TEXTURE_COORDINATES"
+		</vertexDefinition>
+		<vertex>
+			-1, -1, 0,		0, 0, 1,		0.0, 1.0,
+			 1, -1, 0,		0, 0, 1,		1.0, 1.0,
+			 1,   1, 0,		0, 0, 1,		1.0, 0.0,
+			-1,   1, 0,		0, 0, 1,		0.0, 0.0,
+		</vertex>
+		<index>
+			0, 1, 2,
+			0, 2, 3,
+		</index>
+	</Mesh> </geometry>
+</Shape>
+
+</emma>

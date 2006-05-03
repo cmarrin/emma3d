@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<!DOCTYPE CodeBlocks_project_file>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="1"/>
+	<Project>
+		<Option title="viewers"/>
+		<Option makefile="Makefile"/>
+		<Option makefile_is_custom="0"/>
+		<Option default_target="-1"/>
+		<Option compiler="0"/>
+		<Build>
+			<Target title="Debug">
+				<Option output="..\..\bin\debugCB\EmmaViewers.dll"/>
+				<Option working_dir="."/>
+				<Option object_output="DebugCB"/>
+				<Option deps_output=".deps"/>
+				<Option type="3"/>
+				<Option compiler="0"/>
+				<Option createDefFile="1"/>
+				<Option createStaticLib="1"/>
+				<Compiler>
+					<Add option="-DEMMA_SELF_BUILD"/>
+					<Add option="-W"/>
+					<Add option="-O0"/>
+					<Add option="-frtti"/>
+					<Add directory="..\nodecore"/>
+					<Add directory="..\node3D"/>
+					<Add directory="..\emma"/>
+					<Add directory="..\fusion"/>
+					<Add directory="..\geometryutils"/>
+					<Add directory="..\..\..\dependencies\SDL-1.2.9\include"/>
+				</Compiler>
+			</Target>
+			<Target title="Release">
+				<Option output="..\..\bin\releaseCB\EmmaViewers.dll"/>
+				<Option working_dir="."/>
+				<Option object_output="ReleaseCB"/>
+				<Option deps_output=".deps"/>
+				<Option type="3"/>
+				<Option compiler="0"/>
+				<Option createDefFile="1"/>
+				<Option createStaticLib="1"/>
+				<Compiler>
+					<Add option="-DEMMA_SELF_BUILD"/>
+					<Add option="-W"/>
+					<Add option="-g"/>
+					<Add option="-frtti"/>
+					<Add directory="..\nodecore"/>
+					<Add directory="..\node3D"/>
+					<Add directory="..\emma"/>
+					<Add directory="..\fusion"/>
+					<Add directory="..\geometryutils"/>
+					<Add directory="..\..\..\dependencies\SDL-1.2.9\include"/>
+				</Compiler>
+			</Target>
+		</Build>
+		<Unit filename="EmmaExamineNavigator.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaExamineNavigator.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaNavigatorNode.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaNavigatorNode.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaViewers.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaViewers.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+	</Project>
+</CodeBlocks_project_file>

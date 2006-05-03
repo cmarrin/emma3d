@@ -1,0 +1,52 @@
+#Emma V0.5 utf8 lua
+
+/*
+-- ######################################################################
+-- #
+-- #   Description:
+-- #   Pan/Zoom Slide Effect
+-- #
+-- #   Author: Rick Pasetto
+-- #
+-- ######################################################################
+*/
+
+field SFFloat motionRange 5
+field SFVec3f motionVector 0 0 0 
+field SFDouble startTime DO {
+	self:reset();
+}
+field SFFloat fraction DO {
+	if ( nil ~= self.target ) then
+		self.target.translation = {
+			self.fraction * self.motionVector.x,
+			self.fraction * self.motionVector.y,
+			self.fraction * self.motionVector.z 
+		}
+	end
+}
+field SFNode target NULL 
+
+function initialize() { 
+	self:reset();
+}
+function reset() {
+	self.motionVector = self:generateRandomMotionVector(); 
+	if ( nil ~= self.target ) then
+		self.target.translation = {
+			-0.5 * self.motionVector.x,
+			-0.5 * self.motionVector.y,
+			-0.5 * self.motionVector.z
+		}
+	end
+	print("PanZoomSlideEffect Vector: ", self.motionVector);
+}
+function generateRandomMotionVector() {
+ 	return { self.motionRange * math.random(), 
+		self.motionRange * math.random(), 
+		self.motionRange * math.random()
+	}
+--	return { 1.2, -1.2, .8 }
+}
+	
+DEF MyGroup Group {}

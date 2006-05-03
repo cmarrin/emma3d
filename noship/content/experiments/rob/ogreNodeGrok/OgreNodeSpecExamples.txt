@@ -1,0 +1,160 @@
+
+PROTO MeshOgreBinary [
+	SFURL url ""							// reads in an Ogre .mesh file
+	SFSkeleton skeleton NULL		// filled in from the .mesh file
+]
+
+PROTO Mesh_V01 [
+	SFVertexPool sharedVertexPool NULL	// describes per-vertex data (refers to Ogre's sharedgeometry)
+	MFSubMesh subMeshes [ ]					// skins vertices, one material per subMesh
+	SFMeshLOD meshLOD NULL					// skins vertices at reduced levels of detail
+	SFSkeleton skeleton NULL						// associates a skeleton with this mesh
+]
+
+	PROTO VertexPool_V01 [						// (refers to Ogre's submesh.geometry)
+		SFCoordinate coord NULL
+		SFNormal normal NULL
+		MFTextureCoordinate texCoord [ ]		// array of texCoords for use with multiTexturing
+	]
+
+		PROTO Coordinate [
+			MFVec3f point [ ]			// an indexable list of 3D coordinate points
+		]
+		
+		PROTO Normal [
+			MFVec3f vector [ ]			// an indexable list of 3D vectors
+		]
+		
+		PROTO TextureCoordinate [
+			MFVec2f point [ ]			// an indexable list of 2D texture coordinates ( 0.0 to 1.0)
+												//   for use with 2D textures
+		]
+		
+		PROTO TextureCoordinate3D [
+			MFVec3f point [ ]			// an indexable list of 3D texture coordinates ( 0.0 to 1.0)
+												//   for use with 3D textures
+		]
+
+	PROTO SubMesh_V01 [
+		SFRichMaterial material NULL
+		SFEnumeration type "TRIANGLE_LIST"
+			// "TRIANGLE_LIST"		// every 3 coordIndices adds an independent face
+			// "TRIANGLE_STRIP"	// after 1st  coordIndex, each 2 new coordIndices adds a face to the strip, -1 delimits)
+			// "TRIANGLE_FAN"		// after 1st  2 coordIndices, each 1 new coordIndex adds a face to the fan, -1 delimits)
+		MFInt32 coordIndex [ ]					// skins vertices by their VertexPool index  (refers to Ogre's submesh.faces)
+		SFVertexPool vertexPool NULL		// pool of per-vertex data; can USE sharedVertexPool (refers to Ogre's geometry)
+		SFBoneAssignment boneAssignment NULL
+	]
+		
+		PROTO RichMaterialOgreBinary [
+			SFURL url ""					// reads in an Ogre .material file
+		]
+		
+		PROTO RichMaterial [
+			// specification to come
+		]
+		
+		PROTO BoneAssignment [
+			MFInt32 coordIndex [ ]		// vertex influenced by bone (refers to Ogre's vertexboneassignment.vertexindex)
+			MFInt32 boneIndex [ ]		// bone influencing that vertex (refers to Ogre's vertexboneassignment.boneindex)
+			MFFloat weight [ ]				// weight of bone influence; 0.0->1.0 (refers to Ogre's vertexboneassignment.weight)
+		]
+		
+	PROTO MeshLOD_V01 [
+		MFFloat range [ ]		// encodes level switching distance (from each of Ogre's MeshLODGenerated.fromdepthsquared)
+		MFMeshLODGenerated levels [ ]
+	]
+		
+		PROTO MeshLODGenerated [
+			SFSubMesh_V01 subMeshBasis NULL	// USE the SubMesh instance from which this LOD was generated
+			MFInt32 coordIndex [	]										// (refers to Ogre's MeshLODGenerated.lodfacelist)
+		]
+
+
+PROTO SkeletonOgreBinary [
+	SFURL url ""														// reads in an Ogre .skeleton file
+	SFSkeletonAnimationController controller NULL		// filled in on initialization; attaches to internals for animation control
+]
+
+PROTO Skeleton_V01 [
+	MFBone bones [ ]
+	SFSkeletonAnimationController controller NULL
+	MFSkeletonAnimation animations [ ]
+]
+
+	PROTO Bone_V01 [
+		SFString name ""
+		SFString parentName ""
+		SFVec3f translation 0 0 0
+		SFRotation rotation 0 1 0 0
+		SFVec3f scale 1 1 1
+	]
+	
+	PROTO SkeletonAnimationController [
+		SFString animationNames [ ]				// filled in from SkeletonAnimation names at initialization
+		SFString currentAnimationName ""		// sets up current animation by name
+		SFInt32  currentAnimationIndex -1		// sets up current animation by index
+		SFTimer timer NULL							// automatically hooked up to current animation
+	]
+	
+	PROTO SkeletonAnimation [
+		SFString name ""			// name of each animation in a family of animations
+		SFFloat length 0			// interval of this named bone animation
+		MFAnimationTrack tracks [ ]
+	]
+	
+		PROTO AnimationTrack [
+			SFString boneTarget ""
+			SFTransformInterpolator poses NULL
+		]
+		
+			PROTO TransformInterpolator [
+				MFFloat key [ ]
+				MFVec3f translationValue [ ]
+				MFRotation rotationValue [ ]
+				MFVec3f scaleValue [ ]
+			]
+
+
+	// a skeleton example (robot.skeleton), using the above syntax
+DEF MySkeleton Skeleton_V01 {
+    bones [
+        DEF BoneJoint1 Bone_V01 {
+			name "Joint1"
+			parentName "root"
+            translation 0 51.5913 -0.0159202
+            rotation 1 0 0 0
+        }
+		... (one for each of Joint1 through Joint18)
+    ]
+    animations [
+        SkeletonAnimation {
+			name "Die"
+			length 0.541667
+            tracks [
+                AnimationTrack {
+					// boneTarget "Joint1"
+					bone USE BoneJoint1
+                    poses TransformInterpolator {
+						key [ 0, 0.0833333, 0.166667, 0.25, 0.291667, 0.333333, 0.5, 0.541667, 1 ]
+						translationValue [ 0 0 0, ... ]
+						rotationValue [ 1 0 0 0, ... ]
+						scaleValue [ 1 1 1, ... ]
+					}
+                }
+                ... (one for each boneTarget "Joint1" through "Joint18")
+            ]
+        }
+		... (one for each animation name "Die", "Idle", "Shoot", "Slump", "Walk")
+    ]
+}
+
+function switchToAnimation( name ) {
+	for (var i=0; i<MySkeleton.controller.animationNames.length; i++) {
+		if (MySkeleton.controller.animationNames[ i ] == name)
+			MySkeleton.controller.currentAnimationIndex = i;
+	}
+}
+
+MySkeleton.controller.currentAnimationName = "Die";
+MySkeleton.controller.timer.startTime = now();		// starts a new animation cycle

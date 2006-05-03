@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE X3D PUBLIC "ISO//Web3D//DTD X3D 3.0//EN" "http://www.web3d.org/specifications/x3d-3.0.dtd">
+<X3D profile='Immersive' >
+<Scene>
+<WorldInfo
+ title="X"
+ info='"This Web3D World was created with Vizx3D, a Web3D authoring tool"
+ "www.vizx3d.com"'
+/>
+<Transform DEF='dad_GROUND'
+>
+
+ <Group DEF='GROUND'>
+  <Transform DEF='dad_Wizard_Group'
+   scale='.5 .5 .5'>
+   <Group DEF='Wizard_Group'>
+    <Transform DEF='dad_Group2'>
+     <Group DEF='Group2'>
+      <Transform DEF='dad_Wizard_Group0'>
+       <Group DEF='Wizard_Group0'>
+        <Transform DEF='dad_Box1'>
+         <Shape DEF='Box1'>
+          <Appearance>
+           <Material DEF='Red_mat'
+            ambientIntensity='0.200'
+            shininess='0.200'
+            transparency='0.300'
+            diffuseColor='1 0 0'
+           />
+          </Appearance>
+          <Box
+           size='3 .5 .5'
+          />
+         </Shape>
+        </Transform>
+        <Transform DEF='dad_Box2'>
+         <Shape DEF='Box2'>
+          <Appearance>
+           <Material USE='Red_mat'/>
+          </Appearance>
+          <Box
+           size='.5 3 .5'
+          />
+         </Shape>
+        </Transform>
+        <Transform DEF='dad_Box3'>
+         <Shape DEF='Box3'>
+          <Appearance>
+           <Material USE='Red_mat'/>
+          </Appearance>
+          <Box
+           size='.5 .5 3'
+          />
+         </Shape>
+        </Transform>
+       </Group>
+      </Transform>
+     </Group>
+    </Transform>
+   </Group>
+  </Transform>
+ </Group>
+</Transform>
+<TimeSensor DEF='Wizard0'
+ cycleInterval='10.000'
+ loop='true'
+ startTime='-1.000'
+/>
+<OrientationInterpolator DEF='Wizard0_rot0'
+ key='
+  0 .25 .5 .75 1
+ '
+ keyValue='
+  0 1 0 0
+  0 1 0 1.571
+  0 1 0 3.142
+  0 1 0 4.712
+  0 1 0 6.283
+ '
+/>
+<TimeSensor DEF='Wizard'
+ cycleInterval='10.000'
+ loop='true'
+ startTime='-1.000'
+/>
+<OrientationInterpolator DEF='Wizard_rot0'
+ key='
+  0 .25 .5 .75 1
+ '
+ keyValue='
+  1 0 0 0
+  1 0 0 1.571
+  1 0 0 3.142
+  1 0 0 4.712
+  1 0 0 6.283
+ '
+/>
+<TimeSensor DEF='vizx_init'
+ cycleInterval='0.100'
+ loop='true'
+/>
+<ROUTE fromNode='vizx_init' fromField='cycleTime' toNode='Wizard0' toField='startTime'/>
+<ROUTE fromNode='vizx_init' fromField='cycleTime' toNode='Wizard' toField='startTime'/>
+<ROUTE fromNode='vizx_init' fromField='cycleTime' toNode='vizx_init' toField='stopTime'/>
+<ROUTE fromNode='Wizard0' fromField='fraction_changed' toNode='Wizard0_rot0' toField='set_fraction'/>
+<ROUTE fromNode='Wizard0_rot0' fromField='value_changed' toNode='dad_Wizard_Group0' toField='set_rotation'/>
+<ROUTE fromNode='Wizard' fromField='fraction_changed' toNode='Wizard_rot0' toField='set_fraction'/>
+<ROUTE fromNode='Wizard_rot0' fromField='value_changed' toNode='dad_Group2' toField='set_rotation'/>
+</Scene>
+</X3D>

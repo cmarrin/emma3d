@@ -1,0 +1,37 @@
+<emma version="0.5">
+
+<!--
+##########################################################################
+#
+#   Description:
+#   Simple fundamental engine test
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+-->
+	<script>
+		<![CDATA[
+		print();
+		print();
+		print();
+		print("Simple fundamental engine test");
+		print();
+		print("You should see the following printed to the console:");
+		print("    value is 'Something cool' ");
+		print();
+		print();
+		]]>
+	</script>
+	
+    <proto class="VP">
+
+        <field class="SFString" name="value">
+            <do> print("value is '", value, "'") </do>
+        </field>
+    </proto>
+
+    <n class="VP">
+        <f name="value"> "Something cool" </f>
+    </n>
+</emma>

@@ -1,0 +1,57 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Test one Timer for interference
+#
+#
+#   Author(s) : Rob Myers
+#
+##########################################################################
+*/
+
+function initialize() {
+	print();
+	print();
+	print();
+	print("Test one Timer for interference");
+	print();
+	print("You should see a static teapot in the scene");
+	print("Hit the LEFT arrow key to spin it around once");
+	print();
+	print();
+}
+
+DEF ClockA Timer {
+	interval 2
+	startTime DO { print("starting A"); }
+	stopTime DO { print("stopping A"); }
+	isActive DO { print("isActive=", self.isActive) }
+	fraction DO {
+		print("   tic A");
+		self.RotorA.rotation = { 0, 1, 0, self.fraction*Math.PI*2};
+	}
+	cycleTime DO { print("completed A"); }
+}
+
+DEF RotorA Shape {
+	translation -2 0 0
+	scale 0.02 0.02 0.02
+	material MaterialInline {
+		name "Examples/EnvMappedRustySteel"
+		assetURLs "../assets/EnvMapTest.material"
+	}	
+	geometry MeshInline {
+		url "../assets/teapot.mesh"
+	}
+}
+
+ButtonSensor {
+	buttonOfInterest [ "LEFT" ]
+	pressTime DO {
+		print("start Clock A for 2 seconds");
+		self.ClockA.startTime = eventTime;
+	}
+}

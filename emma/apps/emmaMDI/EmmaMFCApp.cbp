@@ -1,0 +1,256 @@
+<?xml version="1.0"?>
+<!DOCTYPE CodeBlocks_project_file>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="1"/>
+	<Project>
+		<Option title="EmmaMFCApp"/>
+		<Option makefile="Makefile"/>
+		<Option makefile_is_custom="0"/>
+		<Option compiler="0"/>
+		<Build>
+			<Target title="Debug">
+				<Option output="..\..\bin\DebugCB\EmmaMFCApp.exe"/>
+				<Option working_dir="."/>
+				<Option object_output="DebugCB"/>
+				<Option deps_output=".deps"/>
+				<Option external_deps="..\..\bin\debug\libEmmaWxGUI.a;..\..\bin\debug\libEmmaNodeCore.a;..\..\bin\debug\libEmmaMeshTranslator.a;..\..\bin\debug\libluafusion.a;..\..\bin\debug\libEmmaOgreRenderManager.a;..\..\bin\debug\libEmmaNode2D.a;Debug\libwxLua.a;..\..\bin\debug\libEmmaEmaTranslator.a;..\..\bin\debug\libEmmaNode3D.a;..\..\bin\debug\libEmmaAggRenderManager.a;..\..\bin\debug\libemma.a;"/>
+				<Option type="0"/>
+				<Option compiler="0"/>
+				<Option projectResourceIncludeDirsRelation="0"/>
+				<Compiler>
+					<Add option="-DWIN32"/>
+					<Add option="-D_WINDOWS"/>
+					<Add option="-D_DEBUG"/>
+					<Add option="-DWINVER=0x0400"/>
+					<Add option="-W"/>
+					<Add option="-g"/>
+					<Add option="-O0"/>
+					<Add option="-frtti"/>
+					<Add directory="..\..\runtime\emma"/>
+					<Add directory="..\..\runtime\fusion"/>
+					<Add directory="..\..\..\dependencies\SDL-1.2.9\include"/>
+				</Compiler>
+				<Linker>
+					<Add library="..\..\bin\debug\libEmmaWxGUI.a"/>
+					<Add library="..\..\bin\debug\libEmmaNodeCore.a"/>
+					<Add library="..\..\bin\debug\libEmmaMeshTranslator.a"/>
+					<Add library="..\..\bin\debug\libluafusion.a"/>
+					<Add library="..\..\bin\debug\libEmmaOgreRenderManager.a"/>
+					<Add library="..\..\bin\debug\libEmmaNode2D.a"/>
+					<Add library="Debug\libwxLua.a"/>
+					<Add library="..\..\bin\debug\libEmmaEmaTranslator.a"/>
+					<Add library="..\..\bin\debug\libEmmaNode3D.a"/>
+					<Add library="..\..\bin\debug\libEmmaAggRenderManager.a"/>
+					<Add library="..\..\bin\debug\libemma.a"/>
+					<Add directory="..\..\bin\debug"/>
+				</Linker>
+				<ExtraCommands>
+					<Add after="..\..\bin\Debug\ /RegServer"/>
+				</ExtraCommands>
+			</Target>
+			<Target title="Release">
+				<Option output="..\..\bin\ReleaseCB\EmmaMFCApp.exe"/>
+				<Option working_dir="."/>
+				<Option object_output="ReleaseCB"/>
+				<Option deps_output=".deps"/>
+				<Option external_deps="..\..\bin\release\libEmmaWxGUI.a;..\..\bin\release\libEmmaNodeCore.a;..\..\bin\release\libEmmaMeshTranslator.a;..\..\bin\release\libluafusion.a;..\..\bin\release\libEmmaOgreRenderManager.a;..\..\bin\release\libEmmaNode2D.a;Release\libwxLua.a;..\..\bin\release\libEmmaEmaTranslator.a;..\..\bin\release\libEmmaNode3D.a;..\..\bin\release\libEmmaAggRenderManager.a;..\..\bin\release\libemma.a;"/>
+				<Option type="0"/>
+				<Option compiler="0"/>
+				<Option projectResourceIncludeDirsRelation="0"/>
+				<Compiler>
+					<Add option="-DWIN32"/>
+					<Add option="-D_WINDOWS"/>
+					<Add option="-DNDEBUG"/>
+					<Add option="-DWINVER=0x0400"/>
+					<Add option="-W"/>
+					<Add option="-g"/>
+					<Add option="-frtti"/>
+					<Add directory="..\..\runtime\emma"/>
+					<Add directory="..\..\runtime\fusion"/>
+					<Add directory="..\..\..\dependencies\SDL-1.2.9\include"/>
+				</Compiler>
+				<Linker>
+					<Add library="..\..\bin\release\libEmmaWxGUI.a"/>
+					<Add library="..\..\bin\release\libEmmaNodeCore.a"/>
+					<Add library="..\..\bin\release\libEmmaMeshTranslator.a"/>
+					<Add library="..\..\bin\release\libluafusion.a"/>
+					<Add library="..\..\bin\release\libEmmaOgreRenderManager.a"/>
+					<Add library="..\..\bin\release\libEmmaNode2D.a"/>
+					<Add library="Release\libwxLua.a"/>
+					<Add library="..\..\bin\release\libEmmaEmaTranslator.a"/>
+					<Add library="..\..\bin\release\libEmmaNode3D.a"/>
+					<Add library="..\..\bin\release\libEmmaAggRenderManager.a"/>
+					<Add library="..\..\bin\release\libemma.a"/>
+					<Add directory="..\..\..\..\bin\Release"/>
+				</Linker>
+				<ExtraCommands>
+					<Add after="..\..\bin\Release\ /RegServer"/>
+				</ExtraCommands>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="-fpermissive"/>
+			<Add option="-DCYGWIN_BUILD"/>
+		</Compiler>
+		<Unit filename="ChildFrm.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="ChildFrm.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaMFCApp.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaMFCApp.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaMFCApp.idl">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaMFCApp.rc">
+			<Option compilerVar="WINDRES"/>
+			<Option objectName="EmmaMFCApp.res"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaMFCApp.reg">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaMFCAppDoc.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaMFCAppDoc.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaMFCAppView.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaMFCAppView.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaMFCContainer.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaMFCContainer.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="MainFrm.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="MainFrm.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="ReadMe.txt">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="Resource.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="res\EmmaMFCApp.ico">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="res\EmmaMFCApp.manifest">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="res\EmmaMFCApp.rc2">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="res\EmmaMFCAppDoc.ico">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="res\Toolbar.bmp">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="res\icon1.ico">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="stdafx.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="stdafx.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+	</Project>
+</CodeBlocks_project_file>

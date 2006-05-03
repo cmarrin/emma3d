@@ -1,0 +1,6 @@
+#Emma V0.1 utf8
+
+	// one static robot
+MeshOgreBinary {
+	url "robot.mesh"
+}

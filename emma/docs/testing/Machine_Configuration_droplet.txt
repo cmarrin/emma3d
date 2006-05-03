@@ -1,0 +1,22 @@
+Machine Info - droplet
+-----------------------------------------
+
+HW Make     :	Dell
+HW Model    :	Latitude X300
+CPU         :	Pentium M 1.4 GHz
+Main Memory :	632 MB 
+
+OS          :	Windows XP Pro
+Service Pack:	2
+
+Gfx Make    :	Intel Extreme Graphics 2 for Mobile
+Gfx Model   :	82852/82855 GM/GME Graphics Controller
+Gfx Bus     :	PCI Bus
+Gfx Memory  :	64 MB
+
+DirectX     :	9.0c (4.09.0000.0904)
+Gfx Driver  :	ialmrnt5.dll 6.14.0010.3889
+
+DirectDraw Acceleration:	Enabled
+Direct3D Acceleration:		Enabled
+AGP Texture Acceleration:	Not Available

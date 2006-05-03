@@ -1,0 +1,90 @@
+January 20, 2006
+Plasm: Reef Encounter
+A Proposal for Installation in Emerging Technologies, SIGGRAPH 2006
+
+Primary contact:
+Rob Myers
+580 35th Avenue
+Santa Cruz, CA  95062
+831 475-9587
+rob@plasm.com
+
+1. Summary
+"Plasm: Reef Encounter"
+50 word abstract describing the innovations that make this project
+unique, with a focus on technology innovation
+
+2. Vision
+Explain your vision for the future.
+How is your innovation going to change us?
+What are the larger implications for this project?
+How does this work blur the boundaries between art and science?
+What is the message you would like to leave for SIGGRAPH 2006 attendees?
+Vision statement will be printed on signage for this project at the conference.
+
+3. Technical Innovations
+Describe the technical innovations in significant depth.
+What have your developed that is brand new?
+What are the critical pieces that you have designed?
+What pieces of commercially available hardware and software are incorporated?
+Is it a new technology or a creative use of an existing one?
+System diagrams are encouraged.
+
+4. Context
+It is essential to place your work in context.
+How is this approach different from previous related work?
+Include references to previous work (critical).
+
+5. Logistics
+What are the logistics for presenting this project at Emerging Technologies?
+This is a hands-on exhibition of completed work.
+You must convince the jury that the work is viable at the time of submission
+and can withstand the abuse of thousands of SIGGRAPH 2006 attendees.
+Is your submission viable at the time of submission?
+If your submission is not complete at the time of submission,
+explain what percentage is complete and what needs to be completed.
+
+6. How long to set up this exhibition?
+How much space is needed?
+Diagram with measurements, including
+overhead requirements.
+What technical infrastructure is needed,
+suspensions, floor space, power requirements?
+
+7. Internet connection?  Wireless networking?
+Does your work use radio frequencies?  Specify.
+
+8. Detailed explanation of what a participant will experience.
+How many people can participate at once?
+How long is their experience?
+Is the audience throughput going to be a problem?
+
+9. Credits
+Founders of the Plasm series, Rob Myers and Peter Broadwell have been prying at the edges of art
+and technology for the past 25 years.
+
+Rob Myers has led the design and development of a wide range of real time interfaces at Silicon
+Graphics and Sony's US Research Labs. He specializes in the shaping of 3D and rich media
+environments from teleconferencing to interactive television. Rob's background includes over 30
+years of commercial graphic design experience in print, film, video, and computer graphic media. He
+received his degree in Architecture from the School of Architecture and Fine Arts at the University of
+Southern California.
+
+Peter Broadwell holds a degree in Applied Mathematics from University of California Santa Cruz.
+Presently a Thinker at Sony's US Research Laboratory's Distributed Systems Lab he has also
+participated in a few Silicon Valley start-ups including Haptek, 3DO, and Silicon Graphics.
+
+Give appropriate credit to any academic institution or company who contributed to your work.
+This information will be presented in SIGGRAPH 2006 publications.
+
+10. Supplemental Materials
+Include the online submission ID on any supplemental materials sent via postal or courier service.
+Video is strongly encouraged, and high-quality images are required for publication.
+Please submit videos or .mov and .mpeg movies online.
+For publication and high-resolution images, please submit on a zip or CD-ROM.
+No DVDs, VHS videotapes, or JAZ formats will be accepted.
+If your submission is accepted, high-resolution video and audio will be required for
+publication purposes.
+The jury is not guaranteed to watch more than three minutes, so be concise.
+Recommended movie size should not exceed 200 MB.
+Digital image at least 300 dpi 4"x5", at least 1500x1200, TIFF or EPS.

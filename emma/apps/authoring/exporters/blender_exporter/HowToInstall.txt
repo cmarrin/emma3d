@@ -1,0 +1,15 @@
+Emma Exporter for Blender
+Version 0.1
+Murat Aktihanoglu
+
+1 ) Install Blender
+
+2 ) Install the version of python required by Blender
+
+3 ) Set PYTHON environment variable to enable Python in Blender
+
+4 ) Copy emmaxma.py and ogre_import.py to C:\Program Files\Blender Foundation\Blender\.blender\scripts\
+
+5 ) From Scripts window, choose export 'Emma XMA'
+
+6 ) Camera, Cube and Lamp etc are not exported yet. Only meshes are exported.

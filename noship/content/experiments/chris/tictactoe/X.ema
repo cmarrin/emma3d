@@ -1,0 +1,43 @@
+#Emma V0.3 utf8 lua
+
+PROTO Box "protos@Box.ema"
+
+DEF dad_Group2 Group {
+	children DEF dad_Wizard_Group0 Group {
+		children [
+			Shape {
+				material DEF Red_mat Material {
+					ambient 0.2 0.2 0.2
+					shininess 0.200
+					diffuse 1 0 0 0.7
+				}
+				geometry self.Box {
+					size 3 .5 .5
+				}
+			}
+			Shape {
+				material USE Red_mat
+				geometry self.Box {
+					size .5 3 .5
+				}
+			}
+			Shape {
+				material USE Red_mat
+				geometry self.Box {
+					size .5 .5 3
+				}
+			}
+		]
+	}
+}
+
+Timer {
+	interval 10.000 
+	loop true 
+	fraction DO {
+		local rot = { 0,1,0,self.fraction*2*Math.PI }
+		self.dad_Wizard_Group0.rotation = rot;
+		self.dad_Group2.rotation = rot;
+	}
+}
+

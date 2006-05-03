@@ -1,0 +1,190 @@
+#Emma V0.5 utf8 lua
+
+/*
+-- ######################################################################
+-- #
+-- #   Description:
+-- #      Proto for laying out a row of images
+-- #
+-- #   Author: Rick Pasetto
+-- #
+-- ######################################################################
+*/
+
+field SFFloat horizontalSpace 0.1
+field SFFloat layoutSpeed 0.2
+field MRNode images NULL 
+field SFNode highlighter NULL
+field SRNode dragger NULL
+field SFBoolean debug true
+function debugPrint( ... ) {
+	if ( debug == true ) then
+		print("DEBUG:ImageRow: ", ... );
+	end
+}
+
+function initialize() {
+	TOP:debugPrint("initialize(): ", images.length, " images");
+	myAnimators = {};
+	myHighlighters = {};
+	myLocateOnTimeEventIndex = {};
+	myLocateOffTimeEventIndex = {};
+	
+	self:reset();
+}
+
+function reset() {
+	myAnimators.length = images.length;
+	myHighlighters.length = images.length;
+	myAnimators = {};
+	for i = 0, images.length-1 do
+		myAnimators[i] = self.PositionAnimator.prototype {}
+		myAnimators[i].value:addEvent(false,
+									  self:makefunc(self,setPos,i));
+	end
+	self:layout()
+
+	for i = 0, images.length-1 do
+		if ( nil ~= highlighter ) then
+			myHighlighters[i] = highlighter:valueOf().prototype {}
+			myHighlighters[i].target = images[i]
+		end
+
+		if ( nil ~= myLocateOnTimeEventIndex[i] ) then
+			images[i].locateOnTime:removeEvent(myLocateOnTimeEventIndex[i])
+		end
+		if ( nil ~= myLocateOffTimeEventIndex[i] ) then
+			images[i].locateOffTime:removeEvent(myLocateOffTimeEventIndex[i])
+		end
+		
+		myLocateOnTimeEventIndex[i] = images[i].locateOnTime:addEvent(false,
+										 self:makefunc(self,mouseOver,true,i))
+		myLocateOffTimeEventIndex[i] = images[i].locateOffTime:addEvent(false,
+										 self:makefunc(self,mouseOver,false,i))
+	end
+	myfDragging = false;
+}
+
+private function makefunc( self, func, a, b ) {
+       return function()
+				 func(self, a, b);
+			  end
+}
+private function setPos(i) {
+	images[i].translation = myAnimators[i].value
+}
+private function mouseOver(flag, i) {
+	local node = images[i]
+	if ( nil ~= dragger ) then 
+		if ( flag == true and nil ~= TOP.mySelectedNode or 
+			 flag == false and node == TOP.mySelectedNode and not TOP.myfDragging) then
+			--print("UNSELECT: ", TOP.mySelectedNodeIndex);
+			
+			-- Turn highlighter off
+			myHighlighters[TOP.mySelectedNodeIndex]:highlightOff()
+			
+			-- Detach from dragger
+			dragger.target = nil
+			
+			-- Un-Route from dragger translation
+			if ( nil ~= TOP.myDragEventIndex ) then
+				dragger.translation:removeEvent(TOP.myDragEventIndex);
+			end
+			
+			TOP.mySelectedNode = nil;
+		end
+		if ( flag == true ) then
+			--print("  SELECT: ", i);
+			
+			-- Turn highligher on
+			myHighlighters[i]:highlightOn()
+			
+			-- Attach to dragger
+			local node = images[i]
+			dragger.target = node
+			TOP.mySelectedNode = node
+			TOP.mySelectedNodeIndex = i
+			
+			-- Route to dragger translation
+			TOP.myDragEventIndex = dragger.translation:addEvent(false,
+																self:makefunc(self,dragNode,node));
+			TOP.myDragStartTimeEventIndex = dragger.dragStartTime:addEvent(false,
+																		   self:makefunc(self,drag,true));
+			TOP.myDragStopTimeEventIndex = dragger.dragStopTime:addEvent(false,
+																		 self:makefunc(self,drag,false));
+		end
+	end
+}
+private function drag(flag) {
+	TOP.myfDragging = flag
+	for j=0, myHighlighters.length-1 do
+		myHighlighters[j].enabled = not flag
+	end
+}
+private function dragNode(node) {				
+	node.translation = dragger.translation
+}
+			
+function getSize() {
+	if (images.length == 0) then
+		return SFVec2f(0,0)
+	end
+
+	local size = images[0]:getSize()
+	size.x = (images.length-1) * horizontalSpace + images.length * size.x
+	return size
+}
+
+function layout() {
+	if (images.length == 0) then
+		return;
+	end
+
+	TOP:debugPrint("Laying out ", images.length, " children" );
+	
+	-- for now we assume all images are the same size
+	local tisize = images[0]:getSize()
+	local size = TOP:getSize()
+	
+	local horizontalSpacing = tisize.x + horizontalSpace;
+--	local offset = -size.x/2 + tisize.x/2;
+	local offset = 0;
+	for i = 0, images.length-1 do
+		if ( images[i] ~= nil ) then
+			local v = SFVec3f( offset, 0, 0 );
+			assert( myAnimators[i] ~= nil );
+			myAnimators[i].desiredValue = v
+			--images[i].translation = v
+		end
+
+		offset = offset + horizontalSpacing;
+	end
+}
+
+function move( fromIndices, toIndex ) {
+	local fromNodes = {};
+	for i,v in ipairs( fromIndices ) do 
+		fromNodes[i] = images[v]
+		images:remove(v);
+	end
+--	images:insert( fromNodes, toIndex )
+	
+	self:reset();
+}
+
+function relayout() {
+	for i = 0, myAnimators.length-1 do
+		myAnimators[i].resetTime = eventTime
+		myAnimators[i].desiredValue = { 0, 0, 0 }
+	end
+	
+	TOP:layout();
+}
+
+PROTO AutoVectorAnimator "protos@AutoVectorAnimator.ema"
+
+DEF PositionAnimator AutoVectorAnimator {
+	interval FROM layoutSpeed
+	easeInFraction 0.3
+	easeOutFraction 0.3
+}

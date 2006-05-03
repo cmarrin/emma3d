@@ -1,0 +1,27 @@
+float4x4 view_proj_matrix: register(c0);
+float scale: register(c4);
+float4x4 view_matrix: register(c5);
+struct VS_OUTPUT {
+   float4 Pos:     POSITION;
+   float3 pos:     TEXCOORD0;
+   float3 normal:  TEXCOORD1;
+   float3 viewVec: TEXCOORD2;
+};
+
+VS_OUTPUT main(float4 Pos: POSITION, float3 normal: NORMAL){
+   VS_OUTPUT Out;
+
+   Out.Pos = mul(view_proj_matrix, Pos);
+   // Pass position to fragment shader
+   Out.pos = Pos.xyz * scale;
+   // Eye-space lighting
+   Out.normal = mul(view_matrix, normal);
+   Out.viewVec = -mul(view_matrix, Pos);
+
+   return Out;
+}
+
+
+
+
+

@@ -1,0 +1,130 @@
+#Emma V0.6 utf8 lua
+
+/*
+-- ######################################################################
+-- #
+-- #   Description:  Basic Explore Viewer, for moving around a scene
+-- #
+-- #   * "WALK" - a walkthrough interface, where terrain following keeps the camera position at ground level. This variant is achieved by setting Explore.gravity to TRUE.
+-- #   * "FLY" - a hovercraft interface, where the camera is maintained at a constant height throughout the scene. This variant is achieved by setting Explore.gravity to FALSE. 
+-- #
+-- #
+-- #   Author(s) : Murat Aktihanoglu
+-- #
+-- ######################################################################
+*/
+
+//-- Modes can be WALK and FLY currently
+field SFString mode "FLY"
+
+field SFFloat stepDistance 10
+
+//field SFFloat dollyStepFactor 500
+field SFFloat sensitivity 5e-5
+   
+function initialize() {
+	log("INFO", "explore", "initialize()");
+	if ( HL.on == true ) then 
+		log("INFO", "explor", "Headlight on");
+	else
+		log("INFO", "explor", "Headlight off");
+	end
+	
+	if root.scene == nil then
+		sceneLoadedRef = emma.registerEventHandler(self, "SCENELOADED", sceneLoaded)
+	else
+		sceneLoadedRef = -1
+		sceneLoaded(self)
+	end	
+}
+
+function finalize() {
+	if sceneLoadedRef >= 0 then
+		emma.unregisterEventHandler(sceneLoadedRef)
+		sceneLoadedRef = -1
+	end
+}
+
+function sceneLoaded() {
+	//-- make a Route to root
+	self.headlightOn = root.scene.environment.headlight;
+	self.myHeadlightFlagIndex = 
+		root.scene.environment:addEvent(self, "headlight",
+										function( self, node )
+											headlightOn =
+												root.scene.environment.headlight
+										end
+											  );
+}
+
+PROTO Viewers "extensions@EmmaViewers.emx"
+
+//--
+//-- Our Navigator, which does most of the heavy lifting
+//--
+DEF N Viewers.ExploreNavigator { }
+
+//-- Headlight
+PROTO Headlight "protos@Headlight.ema"
+
+DEF HL Headlight {
+	on true
+}
+
+//--
+//-- The remaining nodes here constitute the "GestureMap", mapping mouse
+//-- movement to Navigator operations.
+//--
+DEF BS ButtonSensor {
+	buttonOfInterest [ "UP", "DOWN", "RIGHT", "LEFT", "w", "s", "a", "d", "q",
+		"e", "MOUSELBUTTON", "l" ]
+	pressTime DO {
+		if ( BS.string == "UP" or BS.string == "w" )then
+			N:forward(-stepDistance);
+			log("DEBUG", "explore", "forward");
+		elseif ( BS.string == "DOWN" or BS.string == "s"  )then
+			N:forward(stepDistance);
+			log("DEBUG", "explore", "backwards");
+		elseif ( BS.string == "LEFT" or BS.string == "a"  )then
+			N:sideways(-stepDistance);
+			log("DEBUG", "explore", "left");
+		elseif ( BS.string == "RIGHT" or BS.string == "d"  )then
+			N:sideways(stepDistance);
+			log("DEBUG", "explore", "right");
+		elseif ( BS.string == "q"  )then
+			N:upward(stepDistance);
+			log("DEBUG", "explore", "up");
+		elseif ( BS.string == "e"  )then
+			N:upward(-stepDistance);
+			log("DEBUG", "explore", "down");
+		elseif	( BS.string == "MOUSELBUTTON" ) then
+			log("DEBUG", "explore", "active");
+			active = true; 
+		elseif ( BS.string == "l" ) then
+			root.scene.environment.headlight = 
+				not root.scene.environment.headlight;
+			if ( root.scene.environment.headlight == true ) then 
+				log("INFO", "explor", "Headlight on");
+			else
+				log("INFO", "explor", "Headlight off");
+			end
+		end
+	}
+	releaseTime DO {
+		if ( BS.string == "MOUSELBUTTON" ) then
+			log("DEBUG", "explore", "inactive.");
+			active = false;
+		end
+	}
+}
+
+DEF W WindowSensor { }
+
+DEF V ValueSensor {
+	valueOfInterest [ "MOUSEX", "MOUSEY" ]
+	value DO {
+		if ( active == true ) then
+			local ndc = SFVec2f(V.value[0] / W.size[0],( W.size[1] - V.value[1] ) / W.size[1]);
+		end
+	}
+}

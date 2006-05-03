@@ -1,0 +1,281 @@
+#Emma V0.3 utf8 lua
+
+/*
+-- ##########################################################################
+-- #
+-- #   Description:
+-- #   Author(s) : Rick Pasetto
+-- #
+-- ##########################################################################
+*/
+
+PROTO Manipulators "extensions@EmmaManipulators.emx"
+
+function initialize ( ) {
+	  print();
+	  print("*************************************");
+	  print("PlaneSensor / SphereSensor testbed");
+	  print("Click-drag to translate");
+	  print("Shift-click-drag to translate constrained in X");
+	  print("Ctrl-click-drag to rotate");
+	  print("*************************************");
+	  print();
+	  self:layout();
+	  myobj = nil;
+	  gTOP = self;
+}
+
+  function remove() {
+		for i = 0, root.scene.G.children.length-1 do
+		   if ( root.scene.G.children[i] == myobj ) then
+			  print("removing ", myobj.name, " (", myobj, ")");
+			  root.scene.G.children:remove(i);
+			  self:layout()
+			  return;
+		   end
+		end
+  }
+  function moveLeft() {
+		for i = 0, root.scene.G.children.length-1 do
+		   if ( root.scene.G.children[i] == myobj and i ~= 0 ) then
+			  print("moving left: ", myobj.name, " (", myobj, ") (remove ", i,
+					", insert into ", i-1, ")");
+			  root.scene.G.children:remove(i);
+			  root.scene.G.children:insert(myobj, i-1);
+			  -- swap i,i-1
+-- 			  root.scene.G.children[i] = root.scene.G.children[i-1];
+-- 			  root.scene.G.children[i-1] = myobj;
+			  self:layout()
+			  return;
+		   end
+		end
+  }
+  function moveRight() {
+		for i = 0, root.scene.G.children.length-1 do
+		   if ( root.scene.G.children[i] == myobj and i ~= root.scene.G.children.length-1 ) then
+			  print("moving right: ", myobj.name, " (", myobj, ") (remove ", i,
+					", insert into ", i+1, ")");
+			  root.scene.G.children:remove(i);
+			  root.scene.G.children:insert(myobj, i+1);
+			  -- swap i,i+1
+-- 			  root.scene.G.children[i] = root.scene.G.children[i+1];
+-- 			  root.scene.G.children[i+1] = myobj;
+			  self:layout()
+			  return;
+		   end
+		end
+  }
+
+  function layout() {
+	n = -4;
+	step = 1;
+	print("Laying out ", root.scene.G.children.length, " children" );
+	
+	for i = 0, root.scene.G.children.length - 1 do 
+	   if ( root.scene.G.children[i] == nil ) then
+		  print("ERROR: child ", i, " is nil!!!!");
+	   else
+		  root.scene.G.children[i]:layoutPosition( n );
+	   end
+	   n = n + step;
+	end
+ }
+
+
+PROTO Pot [
+   field SFVec3f translation 0 0 0 TO S.translation
+   field SFRotation rotation 0 1 0 0 TO S.rotation
+   //XXX???---field SFVec3f scale 1 1 1 TO S.scale DO { self:_updateSphere(); }
+   //field SFColor color Color.black TO MMM.diffuse
+   field SFMaterial mat NULL TO S.material
+   field SFString name ""
+   
+   function initialize() {
+		 self.fButtonDown = false;
+		 self.myRotation = self.rotation;
+		 self.myPos = self.translation.x;
+	  }
+   function layoutPosition(x) {
+		 self.translation = { x, self.translation.y, self.translation.z }
+		 self.myPos = self.translation.x;
+		 self:_updateSphere();
+   }
+
+   function _updateSphere() {
+		 local box = self:getWorldBBox();
+		 local r = 0.5 * math.sqrt( (box[0] - box[3])^2, 
+								   (box[1] - box[4])^2,
+								   (box[2] - box[5])^2 );
+		 self.SS.sphere = SFVec4f( self.translation[0], 
+								 self.translation[1], 
+								 self.translation[2], r*2);
+   }			
+	 
+   function _doSlide( trans ) {
+		 if ( self.fShiftDown ) then
+			-- constrain to x:
+			self.translation = {self.translation.x + trans.x, self.translation.y,
+			   self.translation.z };
+		 else
+			-- Full translation:
+			self.translation = self.translation + trans
+		 end
+
+		 local delta = self.translation.x - self.myPos;
+		 --print("delta=", delta);
+		 if ( delta < -0.5 and fButtonDown ) then
+			print("MOVE LEFT");
+			myobj = self;
+			gTOP:moveLeft();
+		 elseif ( delta > 0.5 and fButtonDown ) then
+			print("MOVE RIGHT");
+			myobj = self;
+			gTOP:moveRight();
+		 end
+		 
+	  }		 
+   
+   DEF PS Manipulators.PlaneSensor {
+	  plane 0 0 1 0
+	  transOut DO {
+		 self:_doSlide( self.transOut );
+		 --print("transOut = ", self.transOut);
+	  }
+	  worldOut DO {
+		 --self.translation = self.worldOut;
+		 -- constrain to x:
+-- 		 self.translation = {self.worldOut.x, self.translation.y,
+-- 			self.translation.z };
+		 --print("worldOut = ", self.worldOut);
+	  }
+   }
+   DEF SS SphereSensor {
+	  type "PLANE"
+	  rotOut DO { 
+--		 self.rotation = self.myRotation + self.rotOut;
+		 self.rotation = self.rotOut;
+--		 print("rotOut = ", self.rotOut);
+	  }
+	  radialFactor 1.0
+   }
+   DEF V ValueSensor {
+	  value DO { 
+		 if ( self.fButtonDown ) then 
+			if ( self.fCtrlDown ) then
+			   SS.ndcIn = self:_getMousePos();
+			else
+			   PS.ndcIn = self:_getMousePos(); 
+			end 
+		 end
+		 }
+	  valueOfInterest [ "MOUSEX", "MOUSEY" ]
+   }
+   DEF W WindowSensor {}
+   
+   DEF B ButtonSensor {
+	  buttonOfInterest [ "MOUSELBUTTON", "LSHIFT", "LCTRL" ]
+	  pressTime DO {
+		 if ( self.string == "LSHIFT" ) then
+			self.fShiftDown = true;
+		 elseif (self.string == "LCTRL" ) then
+			self.fCtrlDown = true;
+		 end
+	  }
+	  releaseTime DO {
+		 if ( self.string == "LSHIFT" ) then
+			self.fShiftDown = false;
+		 elseif (self.string == "LCTRL" ) then
+			self.fCtrlDown = false;
+		 elseif ( self.string == "MOUSELBUTTON" ) then
+			self.fButtonDown = false; 
+			self.myRotation = self.rotation;
+		 end
+	  }
+   }
+   
+   function _getMousePos() {
+		 return SFVec2f( V.value[0] / W.size[0],
+						( W.size[1] - V.value[1] ) / W.size[1]);
+	  }
+   
+   DEF S Shape {
+	  scale 0.008 0.008 0.008
+	  geometry MeshInline {
+		 url "../assets/teapot.mesh"
+	  }
+	  pickable true
+	  pickEvent  DO { 
+		 if ( self.pickEvent == "OVERRBUTTONDOWN" ) then
+			root.scene.MyMenu:popup(self);
+		 elseif ( self.pickEvent == "OVERBUTTONDOWN" ) then
+			self.fButtonDown = true;
+			local p = self:_getMousePos();
+			print("Start pos: ", p);
+			PS.startPosIn = p;
+			SS.startPosIn = p;
+		 elseif ( self.pickEvent == "OVERBUTTONUP" ) then
+			self.fButtonDown = false;
+		 elseif ( self.pickEvent == "OVERBUTTONDOWNMOVED" ) then
+			-- OVERBUTTONDOWNMOVED IS BROKEN
+-- 			if ( fButtonDown ) then
+-- 			    P.ndcIn = self:_getMousePos();
+-- 			end
+		 end
+	  }
+   }
+]
+
+PROTO Menu [
+   PROTO WxGUI "<<$SYS_DIR>>/EmmaWxGUI.emx"
+   
+   DEF V ValueSensor {
+	  valueOfInterest [ "MOUSEX", "MOUSEY" ]
+   }
+   DEF GUI WxGUI {
+	  position 0 0
+	  floating false
+	  action DO {
+		 print("action: ", action);
+		 if action == 1 then
+			gTOP:remove();
+		 elseif action == 2 then
+			gTOP:moveLeft();
+		 elseif action == 3 then
+			gTOP:moveRight();
+		 end
+	  }
+   }
+   function initialize() {
+		 local menu = self.GUI:createMenu();
+		 menu:Append(1, "remove");
+		 self.GUI:addMenuEvent(1);
+		 menu:Append(2, "move left");
+		 self.GUI:addMenuEvent(2);
+		 menu:Append(3, "move right");
+		 self.GUI:addMenuEvent(3);
+  }
+  function popup(obj) {
+		print("popup: ", obj.name, "[", obj, "]");
+		 self.GUI.position = self.V.value;
+		 self.GUI.show = true;
+		 myobj = obj;
+  }
+]
+
+
+
+DEF MyMenu Menu {}
+
+DEF G Group {
+	children [
+	   Pot { name "red" mat Material { diffuse Color.red } }
+	   Pot { name "orange" mat Material { diffuse Color.orange } }
+	   Pot { name "yellow" mat Material { diffuse Color.yellow }}
+	   Pot { name "green" mat Material { diffuse Color.green } }
+	   Pot { name "blue" mat Material { diffuse Color.blue } }
+	   Pot { name "indigo" mat Material { diffuse Color.indigo }}
+	   Pot { name "violet" mat Material { diffuse Color.violet } }
+	   Pot { name "white" mat Material { diffuse Color.white } }
+	   Pot { name "black" mat Material { diffuse Color.black }}
+	]
+}

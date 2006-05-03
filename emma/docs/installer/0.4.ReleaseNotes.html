@@ -1,0 +1,60 @@
+<H2>Emma </H2>
+</P>
+<P><A href="http://www.emma3d.org">http://www.emma3d.org</A></P>
+<P>Release Notes
+</P>
+<P>version 0.4
+</P>
+<P>
+	November 11, 2005
+</P>
+<HR>
+<P>&nbsp;<STRONG>Release Notes :</STRONG>
+</P>
+<HR>
+<P><STRONG>1 ) Fusion</STRONG>, Emma's Lua-C++ integration package,
+has been split out into its own module.</P>
+<P>You can now get Fusion separately from Emma, and use it in your projects where you 
+	need efficient integration between C++ and Lua.</P>
+<P><STRONG>2 ) Text2D</STRONG> node is now implemented.</P>
+<P>Emma can now display "screen-aligned text" using the AntiGrain Geometry library 
+	(<A href="http://www.antigrain.com/">http://www.antigrain.com/</A>). A much broader range of
+	high-quality 2D rendering elements is scheduled to be implemented using this library.</P>
+<P>A suite of input sensors have been implemented; these include:</P>
+<P><STRONG>3 ) ButtonSensor</STRONG> node provides keyboard and mouse button input from the user.</P>
+<P><STRONG>4 ) ValueSensor</STRONG> node provides valuator input (such as mouse position) from the user.</P>
+<P><STRONG>5 ) WindowSensor</STRONG> node provides an interface to the presentation window
+and its window system events.</P>
+<P><STRONG>6 ) VectorInterpolator</STRONG> node provides a powerful, efficient animation interpolator.</P>
+<P>This can be used to import keyframed animation poses from modeling and animation tools,
+and interactively generate continuous inbetweens across these sampled poses.</P>
+<P><STRONG>7 ) Overloaded SFVec3f operators</STRONG> are now implemented:</P>
+<P>The API for operator overloading has been improved to simplify its use. The operators 
+	+,-,*,/, unary minus and equals have been implemented for SFVec3f. For example,
+	given that <i>eye</i>, <i>center</i> and <i>up</i> are SFVec3fs and stepSize is a float,
+	the author can now write:
+<PRE><BLOCKQUOTE>
+result = eye + (((eye - center):normalize()) * -stepSize)
+</BLOCKQUOTE></PRE>
+You can also perform equality comparisons against tables like this:
+<PRE><BLOCKQUOTE>
+f (result == {900,0,0}) then
+    s = "Passed"
+else
+    s = "FAILED"
+end
+</BLOCKQUOTE></PRE>
+This approach can be applied to the other vector classes and where ever else
+	it seems called for. See mainOperatorTest.ema to see the test in action...
+</P>
+<P><STRONG>8) WxGUI</STRONG> node has a greatly improved implementation.</P>
+<P>A 'floating' field has been added to the WxGUI node. If 
+	this is true, the dialog floats as a modeless dialog. If this is false, the 
+	dialog is placed within the Emma window like an overlay and moves as part of the Emma 
+	window, whenever the Emma window moves.</P>
+<P><STRONG>WxWidgets</STRONG> node has been implemented to enable easy connection
+of GUI events and Emma objects.</P>
+<P><STRONG>9) Shape</STRONG> node now has a 'pickable' field.<P>
+<P>This field supports a comprehensive interface for picking contained geometry
+	and for adding content logic to the resultant picking events.
+	See the CDK and sample content for examples of this new interface.</P>

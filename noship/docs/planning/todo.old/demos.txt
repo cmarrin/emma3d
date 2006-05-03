@@ -1,0 +1,10 @@
+
+1 ) Rob's ribbon demo ( meshes needed ) - showing tight lua integration and efficient mesh implementation 
+2 ) A rectangular mesh animated procedurally, showing emma's speed.
+3 ) Debugging demo ( wxLua needed ) 
+4 ) A proto that pops-up a GUI to take input from the user to generate/modify its output accordingly.
+5 ) Some visually-impressive content to display advanced Ogre features using Emma markup ( particles, scenesurface, fog, skeleton animation, shaders ) 
+- cartoon shading 
+- smoke, fire, etc 
+- mirror, shiny surface reflection demo 
+- dynamic animation blending

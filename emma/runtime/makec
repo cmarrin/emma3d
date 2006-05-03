@@ -1,0 +1,36 @@
+#! /bin/bash
+#
+# makec
+#
+# usage: makec <name> <filename> [-o <outfile>]
+#
+# This script takes a filename which can be any text and wraps it in a C string
+# with the given name. The string will be of the form:
+#
+#     const char* name = " ... \n"
+#                        " ... \n"
+#     ;
+#
+# Each line of the file is placed on a separate line in the output string with
+# '\n' chars at the end of each.
+#
+# Output is to stdout. This can be stored to a file and included in a .c or .cpp
+# file and then the text will be available as a string with the given name.
+#
+outfile=/dev/stdout
+if [ "$3" == "-o" ] ; then
+	outfile=$4;
+fi
+
+echo "const char* " $1 " = " > $outfile
+cat $2 | sed -n '
+s/"/\\"/g
+s/^/"/
+s/$/\\n"/
+p
+' >> $outfile
+echo ";" >> $outfile
+
+echo "$0: wrote $outfile" >> /dev/stderr
+
+

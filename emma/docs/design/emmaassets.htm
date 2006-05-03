@@ -1,0 +1,113 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title></title>
+</head>
+
+<body>
+
+<p>Emma Design Documents<br>
+  <br>March 25, 2005 Rob Myers - Revise import pipeline, add export pipeline
+  <br>March 7, 2005 Rob Myers - Convert to table, add format import diagram
+  <br>March 7, 2005 Murat Aktihanoglu - First Draft
+</p>
+<hr>
+
+<p><strong>Emma Assets Structure and File Formats</strong></p>
+
+<hr>
+
+<p>Emma supports the following file formats :</p>
+<table width="500">
+  <tr> 
+    <td><b>file format</b></td>
+    <td><b>suffix</b></td>
+    <td><b>example (in content/tests/simple)</b></td>
+  </tr>
+  <tr> 
+    <td>1) JavaScript</td>
+    <td>.js</td>
+    <td>mainSimpleTest.js</td>
+  </tr>
+  <tr> 
+    <td>2) Emma for humans</td>
+    <td>.ema</td>
+    <td>mainSimpleTest.ema</td>
+  </tr>
+  <tr> 
+    <td>3) Emma in XML</td>
+    <td>.xma</td>
+    <td>mainSimpleTest.xma</td>
+  </tr>
+  <tr> 
+    <td>4) Native extensions</td>
+    <td>.xma</td>
+    <td>component.dll [no example]</td>
+  </tr>
+</table>
+
+<h2>Description</h2>
+<p>
+1) JavaScript (.js) Emma's dialect of its core JavaScript
+interpreter (see design.txt). Script files can be
+used as top level, stand alone programs, to load a
+declarative node for use in a scene graph, or as a
+script or function to be used in processing another
+scene graph.</p>
+<p>
+2) Emma for humans (.ema) Emma's human readable
+scene description format. Using markup conventions
+similar to VRML97 (VRML Classic), Emma human-authored
+files can be used as a top level scene description,
+loaded as a reusable declarative PROTO definition,
+or loaded as a sub-scene graph.</p>
+<p>
+3) Emma in XML (.xma) Emma's XML-based scene description
+format. This can be used anywhere format (2) can be used,
+and is handy for XML processing in the authoring pipeline,
+server-side pre-processing, content generation, and/or
+validation using XML tools and techniques.</p>
+<p>
+4) Native extensions (.emx) The .emx suffix provides a
+cross-platform reference to native extensions designed
+to be dynamically loaded into the Emma runtime. For
+example, on Windows platforms, &quot;foo.emx&quot; would refer
+to the corresponding windows object &quot;foo.dll&quot;.</p>
+<p>
+In addition to the above-mentioned Emma Core Formats,
+the Emma runtime system will enable addition of import
+and export extensions, used to input and output a wider
+range of file formats. Primary candidates here include:</p>
+<p>
+5) VRML97 (.wrl) VRML Classic scene description format.</p>
+<p>
+6) X3D (.x3d) XML-based scene description format.</p>
+<p>
+7) Collada (.xml) XML-based 3D data exchange format</p>
+<p>
+Emma import translators may use different parsers,
+as shown in the import diagram below.  Ultimately, the
+Emma scene graph will be instantiated using JavaScript
+statements to describe the desired nodes and their fields.</p>
+<p><img src="emma.imports.jpg"></p>
+<p>
+Emma export translators will convert from the Emma's
+standardized serialization format (.xma's minimal DTD format)
+into their target format of choice. </p>
+<p><img src="emma.exports.jpg"></p>
+
+<hr>
+
+<p>Emma enables advanced capabilities, for example :</p>
+
+<blockquote>
+    <p><a href="skeletalanimation.htm">Skeletal Animation</a></p>
+    <p>Particle Systems</p>
+</blockquote>
+
+<hr>
+</body>
+</html>

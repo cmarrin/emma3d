@@ -1,0 +1,76 @@
+Emma Release Notes
+
+version 0.1
+
+June 22, 2005
+
+Welcome to Emma's early, early, early adopter release!
+
+1 ) Unfortunately, we are still tracking down a crash regression in
+Emma's ActiveX and Mozilla plugins; these are known to crash.
+For V0.1, you won't get much out of running these plugins, so don't.
+
+2 ) Emma's authoring language (.ema) is not slated for development
+until V0.2.  Until then, people who want to play with Emma are
+limited to working directly with Emma's underlying Lua interpreter.
+Hopefully, the Lua scripting examples provided in
+
+	C:\Program Files\Emma\media\emma
+	
+will be clear enough to get you started.  These .lua files
+can be run by double-clicking the standalone application,
+
+	emma.exe
+
+and loading them via its "Open" file dialog.  Feel free to copy
+these .lua scripts to your own workspace, and edit them
+to see what happens.  Here's a couple of handy keyboard
+file loading shortcuts available in the Emma standalone;
+naturally, this window must be top (click it) to receive keyboard input:
+	The 'o' key brings up the "Open" dialog box, to view another file.
+	The 'r' key reloads the current file, restarting its animation.
+		This shortcut offers a handy way to continuously preview
+		edits you are continuously making to the same source .lua file.
+	The 'ESC' key exits the Emma standalone application.
+Sorry, kids, no navigation functions have been built in to the viewer yet,
+so keep your action in front of the camera!
+
+3 ) As an alternative, you can also run these script files by double-clicking
+
+	EmmaMFCApp.exe
+	
+and dropping the .lua files into its window.  This demonstrates the
+Emma runtime running within an application framework, and will serve
+as the foundation for future authoring tool development.
+
+4 ) For more on Lua, the language, see http://www.lua.org/manual/5.0/
+You will see our examples making a lot of use of Emma's
+high-level media objects (Nodes).  These are introduced
+in the nascent Content Developer's Kit documentation.
+
+To access this documentation, double-click on
+
+	C:\Program Files\Emma\EmmaCDKdoc.zip
+	
+and extract the archive into this directory.
+To read this documentation, double-click on the resultant
+
+	C:\Program Files\Emma\EmmaCDKdoc\index.html
+	
+Browse the "Class Hierarchy" and "Class List" sections
+to get a sense of what nodes are currently implemented;
+follow these links to each node's Class Reference page
+to understand how they are parameterized.
+
+5 ) Emma employs the Ogre rendering engine for its 3D
+(see http://www.ogre3d.org for more about Ogre); a pile of
+readymade Ogre models, materials, and other goodies
+suitable for use in Emma can be found under
+
+	C:\Program Files\Emma\media\ogre
+
+6 ) If you have any questions or comments, please email me at the
+Emma User's mailing list
+
+	m1-emma@corp.manyone.net
+

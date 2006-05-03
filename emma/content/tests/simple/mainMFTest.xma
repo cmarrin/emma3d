@@ -1,0 +1,31 @@
+<emma version="0.6">
+
+<meta name="description" content="Test of MF field types"/>
+<meta name="author" content="Chris Marrin"/>
+
+<field class="MFFloat" name="f" value="1.5 2.5 3.5"/>
+<field class="MFInt32" name="i" value="1 2 3"/>
+<field class="MFString" name="s">"hello" "goodbye"
+</field>
+
+<script>
+		<![CDATA[
+			function initialize(self)
+				print();
+				print();
+				print();
+				print("Test of MF field types");
+				print();
+				print("You should see the following printed to the console:");
+				print("    f is [ 1.5, 2.5, 3.5 ]");
+				print("    i is [ 1, 2, 3 ]");
+				print("    s is [ \"hello\", \"goodbye\" ]");
+				print();
+				print("    f is ",self.f);
+				print("    i is ",self.i);
+				print("    s is ",self.s);
+			end
+		]]>
+</script>
+
+</emma>    

@@ -1,0 +1,53 @@
+Jupiter
+
+Intel 845GV Chipset IDE System: 
+Intel D845GVSRL Motherboard - 
+http://www.intel.com/products/motherboard/d845gvsr/index.htm 
+Intel Pentium 4 2.4ghz 1MB cache 
+Intel Pentium 4 Processor Fan + Heatsink 
+512MB PC2700 DDR RAM 
+Integrated AC'97 Audio 
+Integrated Intel Extreme Graphics Controller 
+Integrated Intel 82562ET LAN Controller 
+Seagate 40GB 7200RPM IDE Hard Disk 
+Samsung 52X CD-ROM Drive Black 
+Mitsumi 1.44MB Floppy Drive Black 
+Windows XP Pro 
+Mid-Tower Case Black w/ 300watts Power Supply 
+
+
+Saturn
+
+ASUS VIA P4M800 Chipset System: 
+ASUS P4V8X-MX Motherboard - 
+http://usa.asus.com/products.aspx?l1=3&l2=12&l3=221&model=682&modelmenu=1 
+Intel Celeron D 325 2.53GHz 533MHz 256K Boxed Processor 
+Intel Celeron D Processor Fan + Heatsink 
+512MB PC2700 DDR RAM 
+Integrated Cmedia CMI9761A, 6-Channel CODEC 
+Integrated UniChrome Pro 3D / 2D Graphics & Video Controller 
+Integrated 10/100 LAN 
+Seagate 40GB 7200RPM IDE Hard Disk 
+Samsung 52X CD-ROM Drive Black 
+Mitsumi 1.44MB Floppy Drive Black 
+Windows XP Pro 
+Mid-Tower Case Black w/ 300watts Power Supply 
+
+ 
+Mars
+
+Intel 910GL Chipset SATA System: 
+Intel D910GLDW Motherboard - 
+http://www.intel.com/products/motherboard/d910gldw/index.htm 
+Intel Celeron D LGA775 2.53GHz 533MHz 256K Processor 
+Intel Celeron D LGA Processor Fan + Heatsink 
+12MB PC3200 DDR RAM 
+Integrated Intel High Definition Audio Realtek ALC860 audio codec 
+Integrated Intel Graphics Media Accelerator 900 
+Integrated Intel 82562EZ 10/100 LAN Connect 
+Seagate 80GB 7200RPM SATA Hard Disk 
+Samsung 52X CD-ROM Drive Black 
+Mitsumi 1.44MB Floppy Drive Black 
+Windows XP Pro 
+Mid-Tower Case Black w/ 300watts Power Supply 
+

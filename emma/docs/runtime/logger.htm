@@ -1,0 +1,70 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title></title>
+</head>
+
+<body>
+
+<p><strong>Emma Design Documents</strong></p>
+
+<p>March 4, 2005</p>
+
+<p>Murat Aktihanoglu</p>
+
+<hr>
+
+<p><strong>Logger</strong></p>
+
+<hr>
+
+<p><strong>Levels</strong> :</p>
+
+<blockquote>
+    <p>0 - off</p>
+    <p>1- Errors only ( &quot;foo.mesh not found&quot; )</p>
+    <p>2- 1+Warnings ( &quot;file version 1.2, please convert to
+    1.5 for faster loading&quot; )</p>
+    <p>3- 2+Informational messages ( &quot;opened foo.mesh&quot;,
+    &quot;loaded animation 'WALK'&quot;,...etc )</p>
+    <p>4- 3+Debugging messages ( &quot;Running script
+    HEARTLEFT&quot; )</p>
+    <p>5- 4+Report memory leaks and memory usage ( &quot;node
+    manager : 3 nodes were not released on shutdown&quot;,
+    &quot;foo.js peak memory use: 7.2MB&quot; )</p>
+</blockquote>
+
+<hr>
+
+<p><strong>Options :</strong></p>
+
+<blockquote>
+    <p>These options are checkboxes, more than one of them can be
+    active at the same time:</p>
+    <p>* The user can choose to save everything in a log file and
+    specify the log file.<br>
+    * The user can pop up a window to see the logger in
+    real-time.<br>
+    * The user can choose to send logging info to another
+    computer on the network.</p>
+</blockquote>
+
+<hr>
+
+<p><strong>Usage :</strong></p>
+
+<blockquote>
+    <p>All code should call static function Emma::Log( levelType,
+    moduleType, String, ... ) as necessary, such as :</p>
+    <p>Emma::Log( LEVEL0, EMMA_PLATFORM, _T(&quot;%s not
+    found.&quot;), fileName ));</p>
+    <p>In Debug mode, Log may also include __FILE__ and __LINE__
+    to specify exactly where the statement is.</p>
+</blockquote>
+
+<hr>
+</body>
+</html>

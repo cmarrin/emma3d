@@ -1,0 +1,253 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<title>
+Emma Functional Requirements
+</title>
+</head>
+
+<body>
+<h1>
+Emma Functional Requirements
+</h1>
+<p>
+Version 0.2  April 22, 2005  Rob Myers
+</p>
+
+<hr>
+<h2>
+Emma Functional Architecture
+</h2>
+<p>
+Requirements for a next-generation
+Extensible Multi-Media Architecture (EMMA) are described.
+The mission for Emma is to establish an extensible
+architecture, suitable for delivering a wide range of
+interactive media presentation experiences on contemporary
+graphics capable, web connected devices.  Emma will
+be developed to run across mainstream web platforms,
+including Windows, Mac, and Linux.  Portability to a wider range
+of target platforms will be a consideration in the design
+of the core architecture.
+</p>
+<p>
+It is expected that this architecture and its run-time core
+will host a suite of diverse rich media capabilities and extensions.
+Sets of these extensions are to be dynamically loaded and unloaded
+from the core, in order to configure the capabilities of the
+presentation platform to suit the descriptive content markup
+as it is downloaded and encountered on the fly.  Caching and preloading
+techniques may be used to enhance the quality of the user
+experience as new capabilities are delivered.
+</p>
+<p>
+This core extensibility architecture will be designed
+to serve a range of distributed applications, characterized
+by the highly interactive, rich media experience they
+present to the end user on the client platform.
+These content-driven applications will be delivered
+using a coordinated suite of one or more of the following components:
+<ul>
+<li>declarative content markup, describing the user presentation,
+<li>native, application-specific extensions to the client-side platform,
+<li>services, applications, and/or infrastructure residing on backend server(s).
+</ul>
+</p>
+<p>
+The ability to author these content-driven applications will also be
+enabled by this architecture. Emma's common core
+extensibility architecture will be designed to support
+development of a range of content authoring capabilities, including:
+<ul>
+<li>rapid content assembly and development applications,
+aimed at a web authoring audience,
+<li>specific vertical content editing tools, as part of a
+professional content development toolchain,
+<li>end-user content creation/editing capabilities, to be embedded
+directly within the content presentation interface where appropriate.
+</ul>
+</p>
+<p>
+To facilitate discussion of Emma's functional requirements,
+several central features of this architecture will be outlined.
+Emma's built-in core provides a lean, extensible execution framework.
+The capabilities of this core will be routinely extended in order to:
+<ul>
+<li>describe and implement new kinds of interactive media vocabularies,
+<li>describe reusable application components for regularly updated
+or episodic content,
+<li>describe and implement content authoring frameworks and
+components for interactive editing of the target presentation.
+</ul>
+</p>
+<p>
+This execution framework supports native code extensions, allowing
+programmers to develop custom components via Emma's <b>SDK</b>.
+This framework also supports flexible scripting extensions,
+allowing web-skilled authors to assemble new content elements using
+declarative logic, via Emma's built-in scripting <b>Engine</b>.
+Both kinds of components interoperate freely and
+efficiently, delivering realtime media execution
+within a common declarative description framework.
+</p>
+<p>
+In Emma's core content description language, <b>Nodes</b> are the elements
+used to define and deliver specific functional components
+within the multimedia experience.  Every Node presents an interface
+to its capabilities, exposing a set of named <b>Fields</b> which parameterize
+control of that Node's internal functionality.
+A value can be statically assigned to a Field, offering a simple option-setting interface.
+A Field can also be linked to the changing values in another Field,
+propagating results dynamically throughout the content.
+Furthermore, a Script can be assigned to a Field, which executes
+the author's logic whenever that Field's value changes.
+</p>
+<p>
+Using this standardized system of "pluggable" Field interfaces,
+content authors can use GUI tools to lay out specific media Nodes,
+and establish behavioral relationships between those Nodes.
+The Node configurations can be saved and transmitted as a
+declarative content markup file, to establish a content-driven
+experience on the target platform.  Furthermore, the resultant
+XML-based markup file can be used as a presentation template, to
+give graphical shape to generated content driven from backend
+servers, databases, and services.
+</p>
+
+<hr>
+<h2>
+Media Handlers
+</h2>
+<p>
+The Emma architecture will provide for an extensible
+<b>Media Handler</b> abstraction, used to handle
+the reading and processing of media files and streams.
+New Media Handler extensions can be registered
+to handle mime-types or filename extensions as they
+are encountered in the content markup stream.
+</p>
+<p>
+The Emma core will provide one bootstrap Declarative Content Media Handler,
+which will be used to evaluate the declarative content file streams
+mentioned previously.  This intrinsic Media Handler is tied to the
+core scripting Engine, which reads, parses, and loads Lua script
+statements.
+<ul>
+<li>.lua - Lua script calls can create, modify, and delete elements in the runtime execution framework.
+</ul>
+</p>
+<p>
+Building on the services of the bootstrap Declarative Content Handler,
+an extensible set of <b>Importers</b> will be provided with the typical
+runtime configuration, to handle a central set of declarative
+content file formats.
+<ul>
+<li>.js - a Javascript dialect maps to Lua syntax, providing web-familiar scripting syntax
+<li>.ema - Emma's simple, compact, human-readable declarative markup format
+<li>.xma - Emma's XML-based syntax; equivalent to .ema's descriptive power
+</ul>
+</p>
+<p>
+In support of Emma's authoring tool mission, further Importer
+specializations will be considered to handle a wider range
+of interesting structured content description dialects.
+Such Importers may only be provided under authoring tool
+configurations, in support of off-line content development
+toolchains.
+<ul>
+<li>.xml - Collada is a game-oriented 3D content description format
+<li>.x3d - X3D is an ISO standard 3D scene description format
+<li>.material - Ogre3D's advanced textual material description format
+</ul>
+</p>
+<p>
+Beyond declarative content Importers, a much broader range of
+Media Handler extensions will be provided to incorporate binary
+model, audio, image, and video stream formats
+into the core's multimedia presentation vocabulary.
+<ul>
+<li>.mesh - Ogre3D's very efficient binary mesh description format
+<li>.wav - audio
+<li>.jpg - image
+<li>.png - image with alpha channel
+<li>.mpg - video
+</ul>
+</p>
+<p>
+In addition, Emma application-specific components can provide their
+own custom Media Handler extensions, developed using Emma's
+Software Development Kit (SDK).  Once implemented, these Media
+Handlers can be registered to handle their own stream and/or file protocols
+as needed.  This new media type can then be incorporated freely
+into new or recurring content markup as needed, without requiring
+custom programming for each new application of this capability.
+</p>
+<p>
+For example, this kind of component-oriented Media Handler
+could be used to parse and feed GeoMatrix tile streams to a custom
+GeoPlayer presentation component, used for interactive globe viewing.
+</p>
+
+
+<hr>
+<h2>
+Node Sets
+</h2>
+<p>
+As previously described, Nodes are used within Emma to define and deliver
+specific functional components.   Different sets of Nodes can be used
+to establish new kinds of interactive media vocabularies within Emma's
+common execution framework.  Such diverse <b>Node Sets</b>
+interoperate together in the context of a unified multimedia scene graph,
+describing content features, interactivity, and simulation
+using a common markup language.
+</p>
+<p>
+No concrete Nodes will be built in to the Emma core.  This allows
+for maximum configurability of the run-time engine, ranging from
+a lean micro-vocabulary tailored to very thin platforms, out to a
+full-featured, extended application suite on more capable iron.
+However, on mainstream platforms, a multifunctional suite of
+common Node Sets will be provided, including:
+<ul>
+<li>2D - anti-aliased vector graphics
+<li>3D - models, lighting, and cameras
+<li>Media - images, video and audio playback
+<li>Animation - keyframe playback and interpolation
+<li>Behavior - user interaction and simulation
+</ul>
+</p>
+<p>
+In addition, Emma application-specific components can provide their
+own custom, native Node extensions, developed using Emma's SDK.
+These native Nodes can offer their own new media vocabulary,
+encapsulate complexity behind a standardized domain-appropriate interface,
+or provide reusable modules delivering high-quality implementation
+of computationally expensive algorithms and/or graphically demanding
+rendering solutions.  For example, a custom GeoPlayer Node Set could
+encapsulate this specialized globe presentation engine as a reusable
+component for embedded use with other general purpose media elements.
+</p>
+<p>
+Going beyond the programmer's use of the SDK to develop new native Nodes,
+Emma's extensibility architecture also supports a much more accessable
+approach to content encapsulation and reuse.  Emma's markup language
+allows a declarative author to take one of their existing multimedia creations,
+composed of a layout of Nodes and the functional relationships between them,
+and convert this into a Prototype for ready reuse. This Prototype
+forms the definition of a new Node in the system, encapsulating
+all of its inner complexity for ease of use, and parameterized as desired
+for flexible variation.  Prototyping brings the virtues of an object-oriented
+approach to rapid content construction.
+</p>
+
+<hr>
+<h2>
+Authoring Core
+</h2>
+
+<p>
+</p>
+</body>

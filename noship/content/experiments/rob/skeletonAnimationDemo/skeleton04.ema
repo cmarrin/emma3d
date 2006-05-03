@@ -1,0 +1,55 @@
+#Emma V0.1 utf8
+
+	// Position the camera
+Viewpoint {
+	position 100 50 100
+}
+
+	// Give it a little ambience with lights
+DEF BlueLight DirectionalLight {
+	position -200 -80 -100
+	color 0.5 0.5 1.0
+}
+
+DEF GreenLight DirectionalLight {
+	position 0 0 100
+	color 0.5 1.0 0.5
+}
+
+DEF Root Transform { }
+
+	// an array of Walking robots
+function initialize ( ) {
+	MeshOgreBinary robot;
+	Transform xform;
+	Timer timer;
+	
+	var numRobots = 10;
+	var rowCount = 10;
+	
+	var row = 0;
+	var column = 0;
+	
+	for (var i = 0; i < numRobots; ++i, ++column) {
+		if (column > rowCount) {
+			++row;
+			column = 0;
+		}
+		robot = new MeshOgreBinary( );
+		robot.url = "robot.mesh";
+		if (robot.skeleton) {
+			timer = new Timer( );
+			timer.rate = 1.0 - 0.5 * Math.random( );
+			robot.skeleton.controller.timer = timer;
+			robot.skeleton.controller.currentAnimationName = "Walk";
+		}
+        
+		xform = new Transform( );
+		xform.translation.x = -row * 100;
+		xform.translation.y = column * 50;
+		xform.children[0] = robot;
+		
+		Root.children[ i ] = xform;
+		
+	}
+}

@@ -1,0 +1,149 @@
+#Emma V0.5 utf8 lua
+
+/*
+-- ######################################################################
+-- #
+-- #   Description:
+-- #   Runs a slide show with Pan/Zoom effect
+-- #
+-- # TODO: bring up GUI to point at files
+-- #
+-- #   Author: Rick Pasetto
+-- #
+-- ######################################################################
+*/
+
+field SFDouble transitionInterval 1
+field SFDouble slideInterval 4
+
+private field MFString URLs [	
+	"Blue hills.jpg"
+	"Sunset.jpg"
+	"Water lilies.jpg"
+	"Winter.jpg"
+	"Grand Canyon.jpg"
+]
+
+PROTO Slide "slide.ema"
+
+function initialize ( ) {
+	self.urlIndex = 0
+	local url = self:getNextUrl()
+ 	self.SlideA.url = url
+ 	self.SlideA.name = url
+	self.SlideA.visible = false
+	url = self:getNextUrl()	
+ 	self.SlideB.url = url
+ 	self.SlideB.name = url
+	self.SlideB.visible = false
+	self.currentSlide = self.SlideA
+	self.nextSlide = nil
+	self.isA = true;
+}	
+	
+function getNextUrl() {
+	print("getNextUrl[" .. self.urlIndex .. "]: ", self.URLs[self.urlIndex]);
+	local nextUrl = self.URLs[self.urlIndex];
+	self.urlIndex = ( self.urlIndex + 1 ) % self.URLs.length;
+	return nextUrl;
+}
+
+PROTO PanZoomSlideEffect "panZoomSlideEffect.ema"
+
+PROTO NullSlideEffect [
+	field SFFloat fraction 1.0
+	field SFNode slide NULL TO self.MyGroup.children
+	
+	DEF MyGroup Group {}
+]
+
+PROTO FadeSlideTransition [
+	field SFFloat leadIn DO {
+		if ( nil ~= self.target ) then
+			self.target.opacity = self.leadIn
+		end
+	}
+	field SFFloat leadOut DO {
+		if ( nil ~= self.target ) then
+			self.target.opacity = 1.0 - self.leadOut
+		end
+	}
+	field SFNode target NULL
+]
+
+
+Group {
+	scale 2 2 2
+	children [
+		DEF SlideA Slide {
+			transitionInterval 1 FROM self.transitionInterval
+			slideInterval 4 FROM self.slideInterval
+			transition FadeSlideTransition {}
+ 			slideEffect PanZoomSlideEffect {
+ 				motionRange 1.333333
+ 			}
+			
+			leadOutBeginTime DO {
+				self:swapSlides()
+				self:showCurrentSlide();
+			}
+			leadOutEndTime DO {
+				self:hideOtherSlide()
+				self:nextSlideUrl();
+			}
+		}
+		DEF SlideB Slide {
+			transitionInterval 1 FROM self.transitionInterval
+			slideInterval 4 FROM self.slideInterval
+			transition FadeSlideTransition {}
+			slideEffect PanZoomSlideEffect {
+				motionRange 2
+			}
+
+			leadOutBeginTime DO {
+				self:swapSlides()
+				self:showCurrentSlide();
+			}
+			leadOutEndTime DO {
+				self:hideOtherSlide()
+				self:nextSlideUrl();
+			}
+		}
+	]
+}
+
+function showCurrentSlide() {
+	currentSlide.visible = true;
+	currentSlide.startTime = eventTime
+}
+
+function nextSlideUrl() {
+	local nextUrl = self:getNextUrl()
+	nextSlide.url = nextUrl
+	nextSlide.name = nextUrl
+}
+
+function hideOtherSlide() {
+	nextSlide.visible = true;
+}
+
+function swapSlides() {
+	-- Swap
+	if ( isA ) then
+		currentSlide = SlideB
+		nextSlide = SlideA
+		isA = false
+	else
+		currentSlide = SlideA
+		nextSlide = SlideB
+		isA = true
+	end
+}
+	
+ButtonSensor {
+   buttonOfInterest [ "SPACE" ]
+   pressTime DO {
+	   //-- Start!!
+	   self:showCurrentSlide();
+   }
+}

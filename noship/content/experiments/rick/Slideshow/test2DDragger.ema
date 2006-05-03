@@ -1,0 +1,18 @@
+#Emma V0.5 utf8 lua
+
+
+PROTO Dragger "2DDragger.ema"
+PROTO Placard "placard.ema"
+
+
+DEF D Dragger {
+//-- 		TOP.D.translation = TOP.D.translation
+//-- 		TOP.D.translation:addEvent(false,
+//-- 			function(self) TOP.P.translation = TOP.D.translation end
+//-- 		)
+//--	translation TO TOP.P.translation
+	target DEF P Placard {
+		url "Sunset.jpg"
+	}
+
+}

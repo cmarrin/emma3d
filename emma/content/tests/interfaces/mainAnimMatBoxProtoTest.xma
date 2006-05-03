@@ -1,0 +1,44 @@
+<emma version="0.6">
+
+	<meta name="description" content="Animated material test"/>
+	<meta name="author" content="Murat Aktihanoglu"/>
+
+	<script>
+	<![CDATA[
+	function initialize (self )
+		print();
+		print();
+		print();
+		print("PROTO interfaces test");
+		print();
+		print("You should see a rotating box with a changing material");
+		print();
+	end
+	]]>
+	</script>
+	
+	<proto class="Box" src="protos@Box.xma"/>
+
+	<proto class="AnimMat">
+		<Material id="M" implements="IMaterial" />
+		<Timer loop="true" interval="5">
+			<fraction do="M.diffuse = { 2*math.abs(node.fraction-0.5), 0.1, 0.1 }" />
+		</Timer>
+	</proto>
+
+	<Shape id="S">
+		<material><AnimMat/></material>
+		<geometry>
+			<Box size="4 4 4"/>
+		</geometry>
+	</Shape>
+	
+	<Timer id="T" loop="true" interval="5">
+		<fraction>
+			<do>
+				self.S.rotation = { 0,1,0,Math.PI*2*T.fraction }
+			</do>
+		</fraction>
+	</Timer>
+
+</emma>

@@ -1,0 +1,124 @@
+//**************************************
+
+PROTO GeometryNode [
+	EXPOSE Node
+]
+
+PROTO Mesh [
+	EXPOSE GeometryNode
+	
+	field    SFURL				url					""
+	field    MFAnimation		currentAnimations	[ ]
+	field    SFTimerNode		timer				NULL
+	eventOut SFEnumeration		loadStatus
+	eventOut SFTime				loadTime
+	eventOut MFAnimationInfo	animations
+]
+
+PROTO AnimationInfo [
+	EXPOSE Node
+	
+	eventOut SFDouble			length
+	eventOut SFBool				loop
+	eventOut SFString			name
+]
+
+PROTO AnimationNode [
+	EXPOSE Node
+]
+
+PROTO Animation [
+	EXPOSE AnimationNode
+	
+	field    SFBool				enabled				true
+	field    SFFloat			weight				1.0
+	field    SFDouble			length				-1.0
+	eventOut SFString			name
+]
+
+// From Chris's proposal :
+PROTO Timer [
+	EXPOSE Node
+	field    SFDouble			startTime 0
+	field    SFDouble			stopTime 0
+	field    SFDouble			playTime 0
+	field    SFDouble			mediaTime 0
+	field    SFDouble			mediaStartTime 0
+	field    SFDouble			mediaStopTime 0
+	field    SFBool				loop false
+	field    SFFloat			rate 0
+	field    SFDouble			interval 0
+
+	eventOut SFDouble			duration
+	eventOut SFBool				isActive
+	eventOut SFDouble			cycleTime
+	eventOut SFDouble			time
+	eventOut SFFloat			fraction
+]
+
+PROTO TransformNode [
+	EXPOSE Node
+	
+	field SFVec3f				translation			0 0 0
+	field SFRotation			rotation			0 1 0 0
+	field SFVec3f				center				0 0 0
+	field SFVec3f				scale				1 1 1
+	field SFRotation			scaleOrientation	0 1 0 0
+]
+
+PROTO Group [
+    EXPOSE TransformNode
+    
+    field MFNode				children			[ ]
+]
+
+PROTO Shape [
+	EXPOSE TransformNode
+	
+	field SFGeometryNode		geometry			NULL
+	field SFMaterialNode		material			NULL
+]
+
+//*********************
+
+// Position the camera
+//Viewpoint {
+//	position	0 0 200
+//	lookAt		0 0 -200
+//	nearClip	5	
+//}
+
+// Give it a little ambience with lights
+//DEF BlueLight PointLight {
+//	location	-200 -80 -100
+//	color		0.5 0.5 1.0
+//}
+
+//DEF GreenLight PointLight {
+//	location	0 0 100
+//	color		0.5 1.0 0.5
+//}
+
+function initialize() {
+	var s;
+	var spacing = 100;
+	var start = -3 * spacing;
+	
+	for (var i = 0, i < 10, i++) {
+	    s = Shape( );
+		s.geometry = top.robot;
+		s.translation.x =  start + (i * spacing);
+		top.G.children[ i ] = s;
+	}
+}
+
+field SFNode robot Mesh {
+	url "robot.mesh"
+	currentAnimations [
+		AnimationState { name "Walk" }
+		AnimationState { name "Shoot" }   
+	]
+	timer Timer ( loop true }
+}
+
+DEF G Group { }

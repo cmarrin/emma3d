@@ -1,0 +1,52 @@
+#Emma V0.1 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Simple test of Stream handling
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+*/
+
+function initializeStream(f) {
+	self.file = f
+}
+
+function renderStreamObject() {
+	local obj = Object();
+	obj.text = Array();
+	for line in self.file:lines() do
+		obj.text:append(line)
+	end
+	
+	return obj;
+}
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Simple stream handling test");
+	print();
+	print("You should see the following printed to the console:");
+	print("    stream = [ Fusion object:Stream (0xXXXXXXX )]")
+	print("    obj = [ Fusion object:Object (0xXXXXXXX )]")
+	print("    obj.text = \"This is some data\" \"in a file\"")
+	print();
+	print("Start test...");
+	print();
+	
+	local MyStream = Stream();
+	MyStream.initialize = self.initializeStream;
+	MyStream.renderObject = self.renderStreamObject;
+	
+	addStream("xxx", "application/x-xxx", MyStream);
+	local stream = getStream("streamTest.xxx");
+	print("    stream = ",stream);
+	local obj = stream:renderObject()
+	print("    obj = ", obj);
+	print("    obj.text = ", obj.text:join(" "))
+}

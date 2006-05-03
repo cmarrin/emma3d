@@ -1,0 +1,69 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Scene test with handmade mesh plus texturing
+#
+#   Author(s) : Murat Aktihanoglu	
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Scene test with handmade mesh plus texturing over http");
+	print();
+	print("You should see a square mesh with a galaxy texture");
+	print("  fetched from http://stewards.manyone.net/hosted/portalimgs/1/Thm.jpg");
+	print();
+}
+
+
+field SFNode environment Environment {
+	headlight false
+}
+
+
+DEF SHAPE Shape {
+	material Material {
+		ambient 1 1 1 1
+		texture Texture {
+			surface ImageSurface {
+				url "http://stewards.manyone.net/hosted/portalimgs/1/Thm.jpg"
+			}
+		}
+	}	
+	geometry DEF MESH Mesh {
+		vertex [
+			-2, 2, 0,  0, 0, 1,	0.0, 0.0,
+			  2, 2, 0,  0, 0, 1,	1.0, 0.0,
+			-2,-2, 0,  0, 0, 1,	0.0, 1.0,
+			  2,-2, 0,  0, 0, 1,	1.0, 1.0,
+		]
+		index [
+			0, 3, 1,
+			0, 2, 3,
+		]
+		meshType "TRIANGLE_INDEXED"
+		vertexDefinition [ "VEC3F", "POSITION", "VEC3F", "NORMAL", "VEC2F", "TEXTURE_COORDINATES" ]
+		vertexType "HBU_DYNAMIC_WRITE_ONLY_DISCARDABLE"
+		indexType "HBU_STATIC_WRITE_ONLY"
+	}
+}
+
+Timer {
+	interval 30
+	loop true
+}
+
+PointLight{
+	location 0 0 10
+	color 1 1 1
+	specularColor 1 1 1
+	attenuation 1 0 0
+	radius 1000
+}

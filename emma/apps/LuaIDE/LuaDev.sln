@@ -1,0 +1,37 @@
+Microsoft Visual Studio Solution File, Format Version 8.00
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CJ60StaticLib", "source\CJ60Lib\CJ60StaticLib.vcproj", "{8AE2C730-C1AF-480C-A9DA-4676C568777C}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SciLexer", "source\scintilla\SciLexer.vcproj", "{B1BC26A9-B9E4-4828-A7D8-607D7065BCA1}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "LuaIDE", "source\LuaIDE\LuaIDE.vcproj", "{233CA50E-64E2-4B6F-A30D-606F1661501F}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfiguration) = preSolution
+		Debug = Debug
+		Release = Release
+	EndGlobalSection
+	GlobalSection(ProjectConfiguration) = postSolution
+		{8AE2C730-C1AF-480C-A9DA-4676C568777C}.Debug.ActiveCfg = Debug|Win32
+		{8AE2C730-C1AF-480C-A9DA-4676C568777C}.Debug.Build.0 = Debug|Win32
+		{8AE2C730-C1AF-480C-A9DA-4676C568777C}.Release.ActiveCfg = Release|Win32
+		{8AE2C730-C1AF-480C-A9DA-4676C568777C}.Release.Build.0 = Release|Win32
+		{B1BC26A9-B9E4-4828-A7D8-607D7065BCA1}.Debug.ActiveCfg = Debug|Win32
+		{B1BC26A9-B9E4-4828-A7D8-607D7065BCA1}.Debug.Build.0 = Debug|Win32
+		{B1BC26A9-B9E4-4828-A7D8-607D7065BCA1}.Release.ActiveCfg = Release|Win32
+		{B1BC26A9-B9E4-4828-A7D8-607D7065BCA1}.Release.Build.0 = Release|Win32
+		{233CA50E-64E2-4B6F-A30D-606F1661501F}.Debug.ActiveCfg = Debug|Win32
+		{233CA50E-64E2-4B6F-A30D-606F1661501F}.Debug.Build.0 = Debug|Win32
+		{233CA50E-64E2-4B6F-A30D-606F1661501F}.Release.ActiveCfg = Release|Win32
+		{233CA50E-64E2-4B6F-A30D-606F1661501F}.Release.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+	EndGlobalSection
+	GlobalSection(ExtensibilityAddIns) = postSolution
+	EndGlobalSection
+EndGlobal

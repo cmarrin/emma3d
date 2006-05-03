@@ -1,0 +1,144 @@
+#Emma V0.5 utf8 lua
+
+/*
+-- ######################################################################
+-- #
+-- #   Description:
+-- #   Main Slide proto
+-- #
+-- #   Author: Rick Pasetto
+-- #
+-- ######################################################################
+*/
+
+//--
+//--  Slide time line:
+//--  Tli=Transition leadIn
+//--  Tlo=Transition leadOut
+//--  SS =ShowSlide
+//--
+//--  A: ---------- SS ---------->           ---------- SS ----------> 
+//--  A: ->Tli->           ->Tlo->           ->Tli->           ->Tlo->
+//--  B:                   ---------- SS ---------->
+//--  B:                   ->Tli->           ->Tlo->
+//--    1^    2^          3^    4^
+//--
+//--Time events:
+//--  1 = leadInBeginTime
+//--  2 = leadInEndTime
+//--  3 = leadOutBeginTime
+//--  4 = leadOutEndTime
+
+field SFURL url "" TO MyPlacard.url
+field SFDouble transitionInterval 1 TO TransitionInTimer.interval
+                                    TO TransitionOutTimer.interval
+field SFDouble slideInterval 4
+field SFBoolean visible true TO MyPlacard.visible
+
+field SFNode transition NULL		DO {
+	-- Wire up placard
+	if ( nil ~= self.transition ) then 
+		self.transition.target = self.MyPlacard
+	end
+}
+field SFNode slideEffect NULL		DO {
+	-- Wire up placard
+	if ( nil ~= self.slideEffect ) then 
+		self.slideEffect.target = self.MyPlacard
+	end
+}
+
+//-- field SFDouble startTime TO TransitionInTimer.startTime
+//--                          TO ShowSlideTimer.startTime
+
+field SFDouble startTime DO {
+	TransitionInTimer.startTime = startTime
+	ShowSlideTimer.startTime = startTime
+}
+
+field SFFloat leadIn 0
+field SFFloat leadOut 0
+
+eventOut SFDouble leadInBeginTime
+eventOut SFDouble leadInEndTime
+eventOut SFDouble leadOutBeginTime
+eventOut SFDouble leadOutEndTime
+
+
+PROTO Placard "placard.ema"
+
+function initialize() {
+	self:reset();
+}
+
+function reset() {
+	self.transitioningOut = false;
+}
+
+DEF TransitionInTimer Timer {
+	interval 1
+	startTime DO {
+		print("Transition in  start: ", eventTime, ": ", name); 
+		leadInBeginTime = eventTime
+	}
+	fraction DO {
+		if ( nil ~= transition ) then
+			transition.leadIn = TransitionInTimer.fraction
+		end
+	}
+	cycleTime DO { 
+		print("Transition in  done : ", eventTime, ": ", name);
+		leadInEndTime = eventTime
+	}
+}
+
+DEF TransitionOutTimer Timer {
+	interval 1
+	startTime DO {
+		print("Transition out start: ", eventTime, ": ", name); 
+		leadOutBeginTime = eventTime
+		self.transitioningOut = true
+	}
+	fraction DO {
+		if ( nil ~= transition:valueOf() ) then
+			transition.leadOut = TransitionOutTimer.fraction
+		end
+	}
+	cycleTime DO { 
+		print("Transition out done : ", eventTime, ": ", name);
+		leadOutEndTime = eventTime;
+	}
+}
+
+DEF ShowSlideTimer Timer {
+	interval 4
+	mediaStartTime 0
+	mediaStopTime FROM ShowSlideTimer.interval
+	mediaTime DO {
+		if ( self.transitioningOut == false and
+			ShowSlideTimer.mediaTime >= (ShowSlideTimer.interval -
+						  TransitionOutTimer.interval) ) then
+			TransitionOutTimer.startTime = eventTime
+		end
+	}
+	fraction DO {
+		if ( nil ~= slideEffect:valueOf() ) then
+			slideEffect.fraction = ShowSlideTimer.fraction
+		end
+	}
+	startTime DO { 
+		print("Show Slide     start: ", eventTime, ": ", name); 
+		self.transitioningOut = false
+		
+		if ( nil ~= slideEffect ) then
+			slideEffect.startTime = eventTime
+		end
+	}
+	cycleTime DO {
+		print("Show Slide     done : ", eventTime, ": ", name);
+	}
+}
+
+DEF MyPlacard Placard {
+	scale 4 3 1
+}

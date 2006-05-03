@@ -1,0 +1,194 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title></title>
+</head>
+
+<body>
+
+<p><strong>Emma Design Documents</strong><br>
+<br>
+</p>
+
+<p>March 8, 2005 Murat Aktihanoglu<br>
+Added EmmaInstance class.</p>
+
+<p>March 7, 2005 Murat Aktihanoglu<br>
+Added links to other documents</p>
+
+<p>March 4, 2005 Murat Aktihanoglu<br>
+First Draft</p>
+
+<hr>
+
+<p><strong>High Level Design</strong><br>
+</p>
+
+<hr>
+
+<p><img src="highleveldesign.gif" width="964" height="1134"></p>
+
+<hr>
+
+<p><strong>Emma</strong>::<strong>IContainer : </strong>The
+container applications implement this to provide streaming
+support to EmmaInstance. Emma::Instance can ask for a stream from
+the container application and this interface is used to return
+the data to Emma::Instance.</p>
+
+<p><strong>EmmaMozilla</strong> : Emma Mozilla plugin.</p>
+
+<p><strong>EmmaApp</strong> : Standalone Emma application.</p>
+
+<p><strong>EmmaActiveX</strong> : Emma ActiveX control.</p>
+
+<p>These three applications use Emma::IBaseApp and
+Emma::IInstance to instantiate and use Emma.</p>
+
+<hr>
+
+<p><strong>Emma</strong>::<strong>IEngine : </strong>provides
+methods to create, query, manipulate Emma nodes and register
+callbacks. External modules can register callbacks for certain
+operations, so Emma calls them when an event happens or at a
+certain stage in scene traversal.</p>
+
+<p><a href="emmanode.htm"><strong>Emma</strong>::Engine</a><strong>:
+</strong>This module implements Emma::IEngine and is very tightly
+integrated with Lua.</p>
+
+<p>&nbsp;</p>
+
+<hr>
+
+<p><strong>Emma</strong>::<strong>StreamManager : </strong>keeps
+a list of registered handlers and instantiates them when needed.</p>
+
+<p><strong>Emma</strong>::<strong>IStream : </strong>provides
+methods to instantiate a new stream( can be a data file such as
+xma, ema or js or an image or a movie, etc), set its data source
+and target and initialize a translation.</p>
+
+<p><strong>Emma</strong>::<strong>XMATranslator : </strong>sample
+translator that converts XMA to JS ( or instantiates the nodes
+directly). Many different translators can be written and
+registered with Emma::Instance.</p>
+
+<p><strong>Emma</strong>::<strong>JpegStreamHandler : </strong>sample
+handles that knows how to load jpeg images.</p>
+
+<p>&nbsp;</p>
+
+<hr>
+
+<p><strong>Emma</strong>::<strong>IRender : </strong>provides the
+renderer interface for Emma.</p>
+
+<p><strong>Emma</strong>::<strong>RenderManager : </strong>This
+module inherits from OgreBasicSceneManager and implements
+Emma::IRender. Contains :</p>
+
+<blockquote>
+    <p>Cameras</p>
+    <p>Lights</p>
+    <p>Assets</p>
+    <p>Nodes</p>
+    <p>Render state params</p>
+</blockquote>
+
+<hr>
+
+<p><strong>Emma</strong>::<strong>IBaseApp</strong> : provides
+methods to instantiate Emma and create an Emma instance.</p>
+
+<p><strong>Emma</strong>::<strong>IInstance</strong> : provides
+methods to set the window handle for an instance, pass events
+from the application to the Emma instance, register a translator
+and send stream data.</p>
+
+<blockquote>
+    <p><font size="2" face="Courier"><strong>Sample use of
+    IBaseApp and IInstance :</strong></font></p>
+    <p><font size="2" face="Courier">IBaseApp* app =
+    IBaseApp::createBaseApp();</font></p>
+    <p><font size="2" face="Courier">IInstance* inst =
+    app-&gt;createInstance();</font></p>
+    <p><font size="2" face="Courier">...</font></p>
+    <p><font size="2" face="Courier">app-&gt;destroyInstance(inst);</font></p>
+    <p><font size="2" face="Courier">app-&gt;destroyBaseApp();</font></p>
+    <p><font size="2" face="Courier">app = NULL;</font></p>
+    <p>&nbsp;</p>
+</blockquote>
+
+<p><strong>Emma</strong>::<strong>IAccess</strong> : provides
+methods to enable access to other interfaces in the system and
+the debugging/interactive authoring mode.</p>
+
+<p>&nbsp;</p>
+
+<p><strong>Emma</strong>::<strong>BaseApp</strong> : Implements
+Emma::IBaseApp and creates new instances of Emma.</p>
+
+<p><strong>Emma</strong>::<strong>Instance :</strong> is the core
+component of Emma, implements Emma::IInstance and
+Emma::IAuthoring. It creates and loads all other modules and
+controls them.</p>
+
+<p>&nbsp;</p>
+
+<p><strong>Emma</strong>::<strong>Basic</strong> : contains
+cross-platform utility classes such as :</p>
+
+<blockquote>
+    <p>Emma::UTF8String - see below</p>
+    <p>Emma::String - deals with strings as wchar_t types. The
+    system mostly maintains strings in unicode. But when
+    something need a char* string, you simply go:</p>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp; FILE* f =
+    fopen(EbUTF8String(filename).getString, &quot;rb&quot;);</p>
+    <p>This does the conversion and manages all the memory
+    issues. Chris has also added a few other nice things like
+    converting to and from numbers, splitting strings by a
+    separator character, and twiddling strings to deal with
+    filename oddities. STL does not handle UTF8 strings so we
+    needed to write this wrapper.</p>
+    <p>Emma::Array :</p>
+    <p>Emma::Vec3f </p>
+</blockquote>
+
+<blockquote dir="ltr" style="MARGIN-RIGHT: 0px">
+    <p>Emma::File</p>
+</blockquote>
+
+<blockquote>
+    <p>Emma::Stream</p>
+    <p>Emma::ModuleLoader</p>
+    <p>Emma::Registry</p>
+    <p>Emma::Logger</p>
+    <p>Emma::Timer</p>
+    <p>Emma::ShowErrorDialog</p>
+</blockquote>
+
+<p>&nbsp;</p>
+
+<hr>
+
+<p><strong>Extensibility :</strong></p>
+
+<p>Emma will enable other modules ( authoring, debugging, physics
+etc ) to connect to the scene graph dynamically through a
+register/callback mechanism.</p>
+
+<p>Modules can register to be called back when :</p>
+
+<p>* a certain event occurs ( e.g. key press 'a' )</p>
+
+<p>* at a certain stage in scene traversal ( e.g. before update,
+before running a script, etc )</p>
+
+<hr>
+</body>
+</html>

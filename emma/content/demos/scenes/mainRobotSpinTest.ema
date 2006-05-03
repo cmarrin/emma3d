@@ -1,0 +1,42 @@
+#Emma V0.23 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Spinning robot test
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Spinning robot test");
+	print();
+	print("You should see a spinning robot in the display");
+	print();
+}
+
+DEF Rotor Shape {
+	translation  0 -2 0
+	rotation 0 1 0 0
+	scale 0.05 0.05 0.05
+	geometry MeshInline {
+		url "../assets/robot.mesh"
+		assetURLs [ "../assets/Examples.program", "../assets/robot.material" ]
+		currentAnimations MeshAnimation { name "Walk" }
+		timer Timer { loop true }
+	}
+}
+
+DEF T Timer {
+	interval 30
+	loop true
+	fraction DO {
+		self.Rotor.rotation = { 0, 1, 0, T.fraction*Math.PI*2 }
+	}
+}

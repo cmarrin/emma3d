@@ -1,0 +1,30 @@
+#
+# File:		makefile_import.vc
+# Author:	J Winwood
+# Created:	2005
+# Updated:	
+# Copyright: (c) 2005. J Winwood
+#
+#
+# Makefile for wxLua library, Windows
+
+WXLUA = ..
+LUA=$(WXLUA)\lua-5.0.2
+
+WXDIR = $(WXWIN)
+
+!include $(WXLUA)\Import\wrappers.lst
+
+THEWRAPPERS=$(WRAPPERS)
+
+all: wxLuaWrap.cpp
+
+DEPFILES = wrap.lua luasetup.h.in $(WXLUA)\Import\wxLuaWrap.lua $(WXLUA)\Import\Overrides.hpp #$(THEWRAPPERS)
+
+wxLuaWrap.cpp: $(DEPFILES)
+	$(LUA)\lua -e"target='msw'; wxWinDir='$(WXDIR:\=/)'" wrap.lua
+
+clean:
+	-erase wxLuaWrap.cpp 
+	
+

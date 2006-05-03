@@ -1,0 +1,74 @@
+#Emma V0.1 utf8 lua
+
+/* ######################################################################
+# Copyright (C) 2005		Rob Myers
+##########################################################################
+#
+#   Description:
+#   Ninja Rover Glitch; the Ninja walks around a circle
+#
+#   Author(s) : Rob Myers
+#
+######################################################################## */
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Ninja Rover Glitch");
+	print();
+	print("You should see the Ninja walking around a circle, with rotation glitches");
+	print();
+}
+
+	// public properties to modify character behavior
+field SFFloat radius					8			// radius of lissajous figure
+
+Group {
+	translation 0 0 -15
+	children DEF Mover Group {
+		translation 0 0 0
+		rotation 0 1 0 0
+		children [
+			Shape {
+				translation 0 -4 0
+				scale 0.04 0.04 0.04
+				geometry DEF Ninja MeshInline {
+					url "../assets/ninja.mesh"
+					assetURLs "../assets/ninja.material"				
+					currentAnimations [
+						DEF Walk MeshAnimation { name "Walk" enabled true weight 1.0 }
+					]
+					timer Timer { loop true }
+				}
+			}
+			Timer {
+				loop true
+				fraction DO {
+						--[[
+								character behavior:
+								compute walk path
+						    ]]
+					local time = eventTime;
+					
+						-- move to next position on lissajous path
+					local lastx = self.Mover.translation.x;
+					local lastz = self.Mover.translation.z;
+					
+					self.Mover.translation = {	self.radius * Math:sin(time/13 * Math.PI * 2),	-- 19
+															0,
+															self.radius * Math:cos(time/13 * Math.PI * 2)};	-- 13
+					
+						-- turn to face in the direction of travel
+					local dx = lastx - self.Mover.translation.x;
+					local dz = lastz - self.Mover.translation.z;
+					
+					local angle = Math:atan2(dx, dz);					
+					self.Mover.rotation = { 0, 1, 0, angle };
+					
+					print(" angle = ",angle,"   dx/dz= ",dx,"/",dz," = ",dx/dz);
+				}
+			}
+		]
+	}
+}

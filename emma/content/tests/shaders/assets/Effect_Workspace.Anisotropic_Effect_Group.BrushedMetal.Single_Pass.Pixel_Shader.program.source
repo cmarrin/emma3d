@@ -1,0 +1,77 @@
+float4 ringAmbientColor;
+float4 ringColor;
+float4 lightColor;
+sampler ring_gradient;
+sampler strand;
+struct StrandPair
+{
+   float Diffuse;
+   float Specular;
+};
+
+//----------------------------------------------------------------------------------------------//
+// Pixel shader input struct                                                                    //
+//----------------------------------------------------------------------------------------------//
+struct PS_INPUT
+{
+   float4 ProjPos  : POSITION;    
+   float4 Normal   : COLOR0;      // Normal vector, w component stores ambient contribution coefficient
+   float3 View     : TEXCOORD0;   // View vector
+   float3 DirAniso : COLOR1;      // Direction of anisotropy
+   float4 TexPos   : TEXCOORD1;   // Lookup texture coordinate, w component stores light intensity coefficient
+   float3 Light1   : TEXCOORD2;   // Direction vector for light 1
+   float3 Light2   : TEXCOORD3;   // Direction vector for light 2
+};
+
+//----------------------------------------------------------------------------------------------//
+StrandPair StrandLight( float3 normal, float3 light, float3 view, float3 dirAniso )
+{
+   StrandPair o;
+
+   float  LdA        = dot( light, dirAniso );
+   float  VdA        = dot( view,  dirAniso );
+   float2 fnLookup   = tex2D( strand, float2( LdA, VdA ) * 0.5 + (float2)0.5 );
+   float  spec       = fnLookup.y * fnLookup.y;
+   float  diff       = fnLookup.x; 
+   float  selfShadow = saturate( dot( normal, light ) );
+
+   o.Diffuse  = diff * selfShadow;
+   o.Specular = spec * selfShadow;
+   return o;
+}
+
+
+//----------------------------------------------------------------------------------------------//
+// Pixel shader                                                                                 //
+//----------------------------------------------------------------------------------------------//
+float4 main( PS_INPUT i ) : COLOR
+{
+   // Extract components from inputs //
+   float3 dirAniso = i.DirAniso * 2 - (float3)1;
+   float3 normal   = i.Normal * 2 - (float3)1;
+   float3 view     = (float3) i.View;
+   float3 light[2] = { (float3) i.Light1, (float3)i.Light2 };
+   float  shadow   = i.TexPos.w;
+   float  ambient  = i.Normal.w;
+
+   // Strand Lighting //
+   float3   color = 0;
+   for (int l = 0; l < 2; l++)
+   {
+      StrandPair strand = StrandLight(normal, light[l], view, dirAniso);
+      color += (strand.Diffuse + strand.Specular) * lightColor;
+   }
+
+   float3 ringNewColor = tex1D(ring_gradient, length(i.TexPos)) * ringColor + ringAmbientColor;
+
+   color = (color*shadow + ambient) * ringNewColor;
+   
+   return float4( color, 1);
+
+}
+
+
+
+
+
+

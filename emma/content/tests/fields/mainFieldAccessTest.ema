@@ -1,0 +1,78 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Field Access test
+#
+#   Author(s) : Rob Myers
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Field Access test");
+	print();
+	print("You should see the following string values printed out:");
+	print("Value[0] is Attack1");
+	print("Value[1] is Attack2");
+	print("Value[2] is Attack3");
+	print("Value[3] is Backflip");
+	print("Value[4] is Block");
+	print("Value[5] is Climb");
+	print("Value[6] is Crouch");
+	print("Value[7] is Death1");
+	print("Value[8] is Death2");
+	print("Value[9] is Idle1");
+	print("Value[10] is Idle2");
+	print("Value[11] is Idle3");
+	print("Value[12] is Jump");
+	print("Value[13] is JumpNoHeight");
+	print("Value[14] is HighJump");
+	print("Value[15] is Kick");
+	print("Value[16] is SideKick");
+	print("Value[17] is Spin");
+	print("Value[18] is Stealth");
+	print("Value[19] is Walk");
+	print();
+}
+
+field MFString action [
+	"Attack1",
+	"Attack2",
+	"Attack3",
+	"Backflip",
+	"Block",
+	"Climb",
+	"Crouch",
+	"Death1",
+	"Death2",
+	"Idle1",
+	"Idle2",
+	"Idle3",
+	"Jump",
+	"JumpNoHeight",
+	"HighJump",
+	"Kick",
+	"SideKick",
+	"Spin",
+	"Stealth",
+	"Walk",
+]
+field SFInt32 actionIndex 0
+
+Timer {
+	loop true
+	interval 0.2
+	cycleTime DO {
+		print("Value[",self.actionIndex,"] is ", self.action[ self.actionIndex ] );
+		self.actionIndex = self.actionIndex + 1;
+		if (self.actionIndex >= self.action.length) then
+			self.actionIndex = 0;
+		end
+	}
+}

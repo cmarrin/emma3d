@@ -1,0 +1,23 @@
+#Emma V0.3 utf8 lua
+
+PROTO Placard "placard.ema"
+PROTO Transition "switchTransition.ema"
+
+DEF Switch Transition {
+	nodeA DEF SlideA Placard {
+		scale 4 3 1
+	    textureUrl "Winter.jpg"
+	}
+	nodeB DEF SlideB Placard {
+		scale 4 3 1
+	    textureUrl "Water lilies.jpg"
+	}
+}
+
+ButtonSensor {
+   buttonOfInterest [ "SPACE" ]
+   pressTime DO {
+	  self.Switch.fraction = ( self.Switch.fraction + 0.5 ) % 1.0;
+	  print("fraction = ", self.Switch.fraction);
+   }
+}

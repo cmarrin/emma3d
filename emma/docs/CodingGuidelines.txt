@@ -1,0 +1,128 @@
+Coding Guidelines
+Chris Marrin
+3/10/2005
+
+- All filenames are of the form EmmaXXX.cpp and .h.
+
+- All header files should have "#pragma once" at the top.
+
+- All classes are in the namespace Emma::
+
+- Do not use subdirs in #include filenames
+
+- Never put a "using namespace" declaration into a .h file
+
+- Classnames should start with upper case and use the hungarian style (FooBar rather than Foo_bar).
+
+- Member functions should start with lower case and use hungarian style (fooBar rather than foo_bar).
+
+_ Private member functions should have a '_' prefix, such as "_initializeInternal()".
+
+- Member variables should start with "my" and use hungarian style (myFooBar rather than my_foo_bar).
+
+- Member variables should always be private with public or protected access functions (there are rare exceptions to this).
+
+- Static member variables should start with "myg" and use hungarian style (mygFooBar rather than myg_foo_bar).
+
+- Access functions should start with "get" or "set" and then name the member variable (for myFooBar, getFooBar and setFooBar). There is an exception (listed next for boolean variables).
+- If a member variable is bool it should start with "myIs" (myIsFoo). The get function should start with "is" (for myIsFoo, isFoo).
+
+- get functions can either return the type of the variable or can return the variable in a passed reference param. If a reference param is passed the function can return void or bool, if an error return is needed.
+
+- 'const' should be used as much as possible. Get functions should always be const, and set functions should always pass const params (unless the params are simple variables).
+
+- Class instance params should usually be passed by reference (const if they are not to be changed). If they are naturally maintained as pointers (like object instances), they can be passed by pointer.
+
+- Private member variables should always be returned as const references or as a new variable which is a copy.
+
+- Always use basic data types defined in EbBasic.h: int8_t, uint8_t, int16_t, uint16_t, int32_t, uint32_t, int64_t, uint64_t.
+
+- Use NULL for testing pointers against a null value.
+
+- Use system level interfaces defined in the Emma::Basic class rather than any direct platform APIs (e.g. Basic::getenv).
+
+- For floating point constants use 'F' (e.g., 1.0F). For 64 bit integer constants use INT64 or UINT64 (e.g., INT64(0x1234567887654321)).
+
+- To test a floating point number (double or float) to see if it is NAN or INF, use IS_NAN(n) or IS_INF(n).
+
+- Use M_NAN, M_INF and M_MINUS_INF for constants of these values. These are doubles and can be cast down into floats.
+
+- If you define a static class member variable, the accessor for it (get or set) MUST NOT BE INLINE. For instance, if you have this in your class: "static bool mygIsSomething", the you must make that variable private and create accessors for it (typically "static bool isSomething();"). Then you MUST put the implementation for this into the .cpp file:
+
+    bool MyClass::isSomething() { return mygIsSomething; }
+
+This is to avoid a problem in the win32 compiler, which cannot deal with static variables across dll boundaries.
+
+- Use STL classes whenever possible. STL headers should be included as needed.
+
+- Use the new style C runtime includes, e.g., <cstdio> rather than <stdio.h>
+
+- Avoid the use of <cstring>, Whereever possible use the Emma String class, which supports Unicode. If you are reading a string from a file, understand its encoding and translate it as needed. For instance, if it is in UTF8, read it into a UTF8String() instance and then put that into a String. It will automatically convert to unicode. Emma does not currently have any translators from other encodings, but one day it may.
+
+- Emum typedefs should have names that start with upper case, use hungarian notation, and end with 'Type'. Enum type names should preceed the enum list. For instance:
+
+    enum FooType { FIRST, SECOND, THIRD };
+
+- Avoid macros. Use macros ONLY if it is an obvious macro like MAX(A,B).
+
+- For SDK and CDK documentation, use :
+	/** this goes to both the SDK and CDK documentation
+	*/
+- For CDK documentation, use :
+	//! this goes to only the CDK documentation
+- For SDK documentation, use :
+	/// this goes to only the SDK documentation
+
+- Do not have one line blocks without {}.
+	bad :
+		if ( bla )
+		   doBla();
+	
+	good :
+		if ( bla ) {
+		   doBla();
+		}
+
+		or
+
+		if ( bla ) 
+		{
+		   doBla();
+		}
+
+- Never ever memcpy classes, structs, etc.
+
+- Never ever check-in code that does not build or that does not pass the QA tests.
+
+- Asserts and return codes: Loosely follow the following structure:
+
+	ResultType update( Bar* bar)
+	{
+		ResultType retValue = FAILED;
+
+		// semantically if bar should not be NULL, leave the assert
+		// if it can be NULL, take out the assert
+		assert( NULL != bar );
+
+		// guard against 'release' config crash. Emma should never ever crash under any circumstances
+		if ( NULL != bar )
+		{
+			retValue = bar->update();
+		}
+
+		return retValue;
+	}
+
+- Put RELNOTE as the first word of a TAKE message for changes that has to go into Release Notes.
+
+- avoid putting an intermediate class declaration between the doxygen documentation directives
+  (e.g. #ifdef CDK ... @param ... ) and the actual class definition being documented.  If you do, doxygen
+  will *not* include either this class or its documentation in the generated document output.
+  Any preceding class declarations required to support types used within the actual class definition
+  should be placed *before* the CDK and SDK doxygen directives begin.
+
+- when commenting native functions in the .h file, use // convention instead of /* ... */, or else
+   the CDK doxygen pass will pick up the following native function declaration and include it in
+   the CDK document.  If this function documentation is desired for inclusion in the SDK document,
+   the use doxygen's /// or /* ... */ commenting conventions instead, and surround these documenting
+   comments by #ifndef CDK ... #endif // CDK to avoid including these in the end user documentation.

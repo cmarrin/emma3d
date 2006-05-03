@@ -1,0 +1,18 @@
+
+1 ) svn update from \emma
+
+2 ) Run emma\mainline\InstallDependencies.bat
+
+3 ) open emma\mainline\emma.sln, 'BUILD SOLUTION' in Release mode
+
+4 ) run emma\mainline\docs\doxygen\CDK\doxygen.bat
+
+5 ) run emma\mainline\docs\doxygen\SDK\doxygen.bat
+
+6 ) open emma\mainline\emmaInstaller.sln.
+
+7 ) If you want to add files, open File View, drag and drop files to the 'Program Directory' under the appropriate directory.
+
+8 ) build emmaInstaller. It will create emmaInstaller.msi.
+
+9 ) test it on a clean computer and ship it.

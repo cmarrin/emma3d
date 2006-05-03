@@ -1,0 +1,270 @@
+#Emma V0.3 utf8 lua
+
+/*
+######################################################################
+#
+#   Description:
+#   Test framework for UniNav prototyping
+#
+#   Author(s) : Rob Myers
+#
+######################################################################
+*/
+
+PROTO Placard "placard.ema"
+PROTO Item "../nodes/item.ema"
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Test framework for UniNav prototyping");
+	print();
+	print("You should see three rows of textured items");
+	print("These items should grow as the mouse locates them");
+	print();
+	print("Hit the '1' key to make the upper left item invisible and unpickable");
+	print("  If this item disappears, visiblity=false is working");
+	print("  If this item stops reporting picking to the console, pickability=false is working");
+	print();
+	print("Hit the '2' key to make the upper left item visible and pickable again");
+	print("  If this item reappears, visiblity=true is working");
+	print("  If this item again reports picking to the console, pickability=true is working");
+	print();
+
+}
+
+	// private
+field SFFloat locatedScale	1.19	// scale factor for located item
+field SFVec3f basisScale		0.5 0.375 1.0	// unlocated scaling
+
+Group {
+	rotation 1 0 0 -1.1
+	// scale 4 4 4
+	children [
+		Group {		// top row
+			translation -1.5 1 0
+			children [
+				DEF TopLeft Item {
+					offset 0
+					textureUrl "../assets/MarsThm.jpg"
+					name "MarsItem"
+				}
+				Item {
+					offset 1
+					textureUrl "../assets/JupiterThm.jpg"
+					name "JupiterItem"
+				}
+				Item {
+					offset 2
+					textureUrl "../assets/SaturnThm.jpg"
+					name "SaturnItem"
+				}
+			]
+		}
+		Group {		// middle row
+			translation -1.5 0 0
+			children [
+				Placard {
+					translation 0 0 0
+					scale 0.5 0.375 1.0
+					textureUrl "../assets/MarsThm.jpg"
+					name "MarsPlacard"
+				}
+				Placard {
+					translation 1.1 0 0
+					scale 0.5 0.375 1.0
+					textureUrl "../assets/JupiterThm.jpg"
+					name "JupiterPlacard"
+				}
+				Placard {
+					translation 2.2 0 0
+					scale 0.5 0.375 1.0
+					textureUrl "../assets/SaturnThm.jpg"
+					name "SaturnPlacard"
+				}
+			]
+		}
+		Group {		// bottom row
+			translation -1.5 -1 0
+			children [
+				DEF Uno Shape {
+					translation 0 0 0
+					scale 0.5 0.375 1.0
+					pickable true
+					pickTransparent false
+					pickEvent  DO { 
+						if ( self.pickEvent == "ENTERED" ) then
+							print("mouse entered ", "MarsUno");
+							self.Uno.scale = {
+								self.basisScale.x * self.locatedScale,
+								self.basisScale.y * self.locatedScale,
+								self.basisScale.z * self.locatedScale,
+							}
+						elseif ( self.pickEvent == "OVERMOVED" ) then
+							print("mouse moved over ", "MarsUno");
+						elseif ( self.pickEvent == "EXITED" ) then
+							print("mouse exited ", "MarsUno");
+							self.Uno.scale = {
+								self.basisScale.x,
+								self.basisScale.y,
+								self.basisScale.z,
+							}
+						else
+							-- print("other mouse button event for", "MarsUno");
+						end
+					}
+					material Material {
+						emissive 1 1 1
+						texture Texture {
+							surface ImageSurface {
+								url "../assets/MarsThm.jpg"
+							}
+						}
+					}
+					geometry Mesh {
+						vertexDefinition [
+							"VEC3F", "POSITION",
+							"VEC3F", "NORMAL",
+							"VEC2F", "TEXTURE_COORDINATES"
+						]
+						vertex [ 
+							-1, -1, 0,		0, 0, 1,		0.0, 1.0,
+							  1, -1, 0,		0, 0, 1,		1.0, 1.0,
+							  1,   1, 0,		0, 0, 1,		1.0, 0.0,
+							-1,   1, 0,		0, 0, 1,		0.0, 0.0,
+						]
+						index [
+							0, 1, 2,
+							0, 2, 3,
+						]
+					}
+				}
+				DEF Dos Shape {
+					translation 0.2 0 -0.1
+					scale 0.5 0.375 1.0
+					pickable true
+					pickEvent  DO { 
+						if ( self.pickEvent == "ENTERED" ) then
+							print("mouse entered ", "JupiterDos");
+							self.Dos.scale = {
+								self.basisScale.x * self.locatedScale,
+								self.basisScale.y * self.locatedScale,
+								self.basisScale.z * self.locatedScale,
+							}
+						elseif ( self.pickEvent == "OVERMOVED" ) then
+							print("mouse moved over ", "JupiterDos");
+						elseif ( self.pickEvent == "EXITED" ) then
+							print("mouse exited ", "JupiterDos");
+							self.Dos.scale = {
+								self.basisScale.x,
+								self.basisScale.y,
+								self.basisScale.z,
+							}
+						else
+							-- print("other mouse button event for", "JupiterDos");
+						end
+					}
+					material Material {
+						emissive 1 1 1
+						texture Texture {
+							surface ImageSurface {
+								url "../assets/JupiterThm.jpg"
+							}
+						}
+					}
+					geometry Mesh {
+						vertexDefinition [
+							"VEC3F", "POSITION",
+							"VEC3F", "NORMAL",
+							"VEC2F", "TEXTURE_COORDINATES"
+						]
+						vertex [ 
+							-1, -1, 0,		0, 0, 1,		0.0, 1.0,
+							  1, -1, 0,		0, 0, 1,		1.0, 1.0,
+							  1,   1, 0,		0, 0, 1,		1.0, 0.0,
+							-1,   1, 0,		0, 0, 1,		0.0, 0.0,
+						]
+						index [
+							0, 1, 2,
+							0, 2, 3,
+						]
+					}
+				}
+				DEF Tres Shape {
+					translation 2.2 0 0
+					scale 0.5 0.375 1.0
+					pickable true
+					pickEvent  DO { 
+						if ( self.pickEvent == "ENTERED" ) then
+							print("mouse entered ", "SaturnTres");
+							self.Tres.scale = {
+								self.basisScale.x * self.locatedScale,
+								self.basisScale.y * self.locatedScale,
+								self.basisScale.z * self.locatedScale,
+							}
+						elseif ( self.pickEvent == "OVERMOVED" ) then
+							print("mouse moved over ", "SaturnTres");
+						elseif ( self.pickEvent == "EXITED" ) then
+							print("mouse exited ", "SaturnTres");
+							self.Tres.scale = {
+								self.basisScale.x,
+								self.basisScale.y,
+								self.basisScale.z,
+							}
+						else
+							-- print("other mouse button event for", "SaturnTres");
+						end
+					}
+					material Material {
+						emissive 1 1 1
+						texture Texture {
+							surface ImageSurface {
+								url "../assets/SaturnThm.jpg"
+							}
+						}
+					}
+					geometry Mesh {
+						vertexDefinition [
+							"VEC3F", "POSITION",
+							"VEC3F", "NORMAL",
+							"VEC2F", "TEXTURE_COORDINATES"
+						]
+						vertex [ 
+							-1, -1, 0,		0, 0, 1,		0.0, 1.0,
+							  1, -1, 0,		0, 0, 1,		1.0, 1.0,
+							  1,   1, 0,		0, 0, 1,		1.0, 0.0,
+							-1,   1, 0,		0, 0, 1,		0.0, 0.0,
+						]
+						index [
+							0, 1, 2,
+							0, 2, 3,
+						]
+					}
+				}
+			]
+		}
+	]
+}
+
+BackgroundInline{
+	url "../assets/Skybox.material"
+	name "Examples/CloudyNoonSkyBox"
+	type "SKYBOX"
+}
+
+ButtonSensor {
+	buttonOfInterest "1"
+	pressTime DO {
+		TopLeft.visible = false;
+		TopLeft.pickable = false;
+	}
+}
+
+ButtonSensor {
+	buttonOfInterest "2"
+	pressTime DO {
+		TopLeft.visible = true;
+		TopLeft.pickable = true;
+	}
+}

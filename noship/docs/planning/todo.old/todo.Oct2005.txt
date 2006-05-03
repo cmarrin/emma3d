@@ -1,0 +1,99 @@
+Focus on Emma 0.4 Release "Pre-Fusion" - for Oct 31?
+	- TOP eradication - CM
+	- stabilization
+		- no new features
+	- testing
+	- bug fixing
+	- documentation
+		- release notes
+
+Candidates for Emma 0.5 Release "Fusion" - for Dec 15?
+	- class syntax for lua - CM
+	- package Fusion for release into the lua community - CM
+	- navigation - RP
+		- nav architecture complete
+		- simple Examine Viewer for release with Ogre .mesh viewer
+		- progress towards 3DNavAPI implementation
+	- package Emma as Ogre .mesh viewer, for release into the Ogre community - MA
+	- compiling several lua files into one luc and being able to load this in Emma - CM
+	- Scite syntax support for .ema and .lua formats - RM
+		- function to launch emma standalone on the content file
+		- function to compile the content file[s?] to .luc
+		- support for block comments, ...
+	- QA
+		- add precision-timing and image-comparison support to auto-loader - MA
+
+	- UniNav Support
+		- Application development - RM
+			- interactive tree construction via XML description
+			- implement alternate layout policies
+		- Emma failover handling - MA
+			- detect Emma's failure to render on the current platform
+			- Emma plugin returns failure back to its containing page
+				- support a page-based strategy for handling this failure
+					by falling back to an alternate application
+		- PlaneSensor for UniNav interaction support - CM
+		- Finish implementation of http - MA
+			- loading for IE, test Mozilla and standalone http support
+		- Communication handlers - CM
+			- communicate to and from other ManyOne browser elements
+				- e.g. load a new url into an external panel in the browser
+				- requires specification from M1 developers
+
+	- Cross-Platform development
+		- Mac build - CM
+		- Linux build - RP
+
+Content Support Features
+	- MeshInterpolator for beating heart demo - CM post UniNav
+	- pdf Emma plugin - MA post UniNav
+	- features for "ply"-> .mesh work; enhance vrml2mesh; Sandy Ressler? - MA ongoing
+	- features/documentation for rawkee integration? - MA ongoing
+	- ActiveX investment for embedding Emma within Powerpoint - MA post UniNav
+	- ActiveX investment to display Emma full page in IE - MA post UniNav
+	- 3D Nav API implementation for Emma - RP post UniNav
+
+Emma completeness
+	- Develop test cases needed to verify Timer.mediaTime features - RM
+	- Picking support from Ogre - MA
+		- refine Text2D picking for inked-area method
+		- support transparent pixel method for Text2D and Mesh
+	- Extend 2D support - MA
+		- investigate what it would take to support outline fonts screen aligned
+		- add an SVGInline node, to pass .svg files in to antigrain
+	- WxGUI panels support - MA
+		- flesh out support for exotic cases
+	- Making Emma work anywhere no matter what:
+		- installer should run a one-time init to figure out the best renderer and set it in local.lua.
+
+Authoring demonstration - RP
+	- import assets and Proto instances into scene assembler
+		- drag 'n drop in from Windows Explorer
+	- first draft manipulator; position objects on a ground plane
+	- generic node property sheet
+	- basic wiring editor for field relationships
+	- basic script editor for logic relationships
+	- Basic goal: the ability to assemble the Rain and Smoke demo
+	
+Extending Emma's media reach
+	- Audio/Video
+		- core audio support: the ability to hand audio samples to the engine for mixing and playback
+		- audio and video node support
+		- codec support: the growable list of audio and video file formats
+	- 2D markup and rendering
+
+CDK documentation - RM
+	- flesh out node documentation
+	- tutorial based on complete animation basics
+	- invest in architectural overview
+		- Emma import/export/toolchain diagram
+		- update whitepaper with this updated diagram
+
+SDK documentation - CM
+	- document import extension APIs
+		- ema syntax parser import extension -> raw scene graph
+			- rawgraph-to-Lua module -> runtime scene graph in core
+	- document export extension APIs
+		- runtime scene graph in core -> serialize-to-rawgraph module
+			- rawgraph to ema export extension
+

@@ -1,0 +1,61 @@
+Initial Schedule: Emma Development
+
+May 1
+
+RM - Add Authoring core items to Functional Requirements doc.
+
+MA - Investigate use of Ogre for immediate mode rendering.
+
+CM - Lua Interpreter integration proof of concept;
+		run all previous Javascript integration tests in Lua.
+
+RM - Update Node set proposed for Robot Scene,
+		write .ema for Robot Scene.
+		
+CM - Write .lua for Robot Scene.
+
+CM - Add framework for Emma instanced and rendered
+		Ogre nodes.
+
+MA - Implement Ogre-based Nodes required for Robot Scene
+		- MeshOgreBinary
+		- RichMaterialOgreBinary
+		- SkeletonOgreBinary
+		- SkeletonAnimationController
+		- Transform
+		- Shape
+		- DirectionalLight
+		- Viewpoint
+
+CM- Implement supporting nodes required for Robot Scene
+		- Timer
+		- ChildNode
+		- GroupNode
+		- TransformNode
+		- FadeNode
+		- LoadStatusNode
+		- LightNode
+		- GeometryNode
+
+May 31
+Run Robot Scene Demo written in Lua
+
+CM - Implement Javascript-to-Lua converter
+
+CM - Implement .ema-to-Javascript importer
+
+Run Robot Scene Demo written in .ema
+
+CM - Serialize scene graph to .ema (sans comments)
+
+MA - Authoring core framework
+		- maintain initial scene graph alongside current scene graph
+		- pick and maintain current selection
+		- introspection to produce a simple Property Sheet interface
+			for currently selected Node correspondent in initial graph
+		- update fields in initial Node from Property Sheet
+		- serialize initial graph to save modified content
+		- serialize current graph to save generated content
+
+June 30
+Modify and Save Robot Scene Demo in .ema

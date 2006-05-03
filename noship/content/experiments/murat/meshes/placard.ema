@@ -1,0 +1,48 @@
+#Emma V0.3 utf8 lua
+
+/*
+######################################################################
+#
+#   Description:
+#   Textured Placard
+#
+#   Author(s) : Rob Myers	
+#
+######################################################################
+*/
+
+field SFVec3f translation	0 0 0
+field SFRotation rotation	0 0 1 0
+field SFVec3f scale			1 1 1
+field SFString textureUrl ""
+
+Shape {
+	translation FROM self.translation
+	rotation FROM self.rotation
+	scale FROM self.scale
+	material Material {
+		ambient 1 1 1 1
+		texture Texture {
+			surface ImageSurface {
+				url FROM self.textureUrl
+			}
+		}
+	}
+	geometry Mesh {
+		vertexDefinition [
+			"VEC3F", "POSITION",
+			"VEC3F", "NORMAL",
+			"VEC2F", "TEXTURE_COORDINATES"
+		]
+		vertex [ 
+			-1, -1, 0,		0, 0, 1,		0.0, 1.0,
+			  1, -1, 0,		0, 0, 1,		1.0, 1.0,
+			  1,   1, 0,		0, 0, 1,		1.0, 0.0,
+			-1,   1, 0,		0, 0, 1,		0.0, 0.0,
+		]
+		index [
+			0, 1, 2,
+			0, 2, 3,
+		]
+	}
+}

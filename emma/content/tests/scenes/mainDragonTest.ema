@@ -1,0 +1,33 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Scene test with Dragon mesh
+#
+#   Author(s) : Murat Aktihanoglu	
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Scene test with Dragon mesh");
+	print();
+	print("You should see the Dragon mesh just sitting there");
+	print();
+}
+
+Shape {
+	translation 0 0 0
+	scale 0.02 0.02 0.02
+	rotation 0 1 0 3.1418
+	geometry MeshInline {
+		url "../assets/dragon.mesh"
+		assetURLs "../assets/Dragon.material"
+		timer Timer { loop true }
+	}
+}

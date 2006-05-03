@@ -1,0 +1,38 @@
+<emma version="0.6">
+
+<meta name="description" content="Test of Box"/>
+<meta name="author" content="Chris Marrin"/>
+
+<script>
+	<![CDATA[
+		function initialize(self)
+			print();
+			print();
+			print();
+			print("Test of Box");
+			print();
+			print("You should see a rotating red box");
+			print();
+			print();
+		end
+		]]>
+</script>
+
+<proto class="Box" src="protos@Box.xma"/>
+
+<Shape id="S">
+	<material>
+		<Material diffuse="1 0 0"/>
+	</material>
+	<geometry>
+		<Box size="3 4 5"/>
+	</geometry>
+</Shape>
+
+<Timer id="T" loop="true" interval="5">
+	<fraction>
+		<do>
+			self.S.rotation = { 0,1,0,Math.PI*2*T.fraction }
+		</do>
+	</fraction>
+</Timer>

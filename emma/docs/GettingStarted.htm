@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML>
+<HEAD>
+	<META HTTP-EQUIV="CONTENT-TYPE" CONTENT="text/html; charset=windows-1252">
+	<TITLE></TITLE>
+	<META NAME="GENERATOR" CONTENT="OpenOffice.org 2.0  (Win32)">
+	<META NAME="CREATED" CONTENT="20051120;23201570">
+	<META NAME="CHANGEDBY" CONTENT="Murat Aktihanoglu">
+	<META NAME="CHANGED" CONTENT="20051121;22576">
+</HEAD>
+<BODY LANG="en-US" DIR="LTR">
+<P><STRONG>Emma Development &ndash; Getting Started :</STRONG></P>
+<P>November 20, 2005 Murat Aktihanoglu</P>
+<HR>
+<P><B>Get the source code :</B></P>
+<P STYLE="margin-left: 0.79in"><A HREF="http://emma3d.org/index.php?option=com_content&amp;task=view&amp;id=14&amp;Itemid=37">http://emma3d.org/index.php?option=com_content&amp;task=view&amp;id=14&amp;Itemid=37</A></P>
+<P>We will just assume that you get mainline and put it under 
+</P>
+<P STYLE="margin-left: 0.79in">c:\svn\emma.</P>
+<HR>
+<P><B>Build :</B></P>
+<P STYLE="margin-left: 0.79in"><A HREF="http://www.emma3d.org/svn/emma/mainline/emma/docs/HowToBuild.txt">http://www.emma3d.org/svn/emma/mainline/emma/docs/HowToBuild.txt</A>
+</P>
+<HR>
+<P><B>Emma executables :</B></P>
+<P>When you build the 'debug' configuration of emma.sln solution, it
+will create executables in</P>
+<P STYLE="margin-left: 0.79in"><A HREF="http://www.emma3d.org/svn/emma/mainline/emma/docs/HowToBuild.txt">c:\svn\emma\mainline\emma\bin\debug</A></P>
+<P>Some important components:</P>
+<P STYLE="margin-left: 0.79in"><B>emma.exe</B> : a standalone
+application that uses SDL to create a window, this is cross-platform
+and can compile on all platforms.</P>
+<P STYLE="margin-left: 0.79in"><B>EmmaMFCApp.exe</B> : this is an MDI
+MFC application. You can open multiple windows at the same time by
+File-&gt;Open or by simply drag-and-dropping .ema, .lua or .luc files
+into its main window.</P>
+<P STYLE="margin-left: 0.79in"><B>EmmaAutoLoader.exe</B> : this is
+the main QA application for Emma. 
+</P>
+<P STYLE="margin-left: 1.58in"><A HREF="http://emma3d.org/svn/emma/mainline/emma/docs/HowToQA.txt">http://emma3d.org/svn/emma/mainline/emma/docs/HowToQA.txt</A>
+</P>
+<P STYLE="margin-left: 0.79in"><B>emmaConfigManager.exe</B> : when
+you run this program, it tests the current machine and picks the best
+renderer for Emma to use:</P>
+<P STYLE="margin-left: 1.58in"><A HREF="http://emma3d.org/svn/emma/mainline/emma/docs/installer/EmmaConfigManager.html">http://emma3d.org/svn/emma/mainline/emma/docs/installer/EmmaConfigManager.html</A>
+</P>
+<P STYLE="margin-left: 0.79in"><B>VRML2mesh.exe </B>: converts
+IndexFaceSet's in a VRML file into Ogre .mesh files.</P>
+<P STYLE="margin-left: 0.79in"><B>Luac.exe</B> : Lua compiler.</P>
+<P STYLE="margin-left: 0.79in"><B>Lua.exe </B>: Lua runtime.</P>
+<P STYLE="margin-left: 0.79in"><B>Scite.exe</B> : an editor, copied
+from the dependencies folder.</P>
+<HR>
+<P><B>Emma core components :</B></P>
+<P STYLE="margin-left: 0.79in"><B>luafusion.dll </B>: bridge between
+Emma's  C++ and Lua objects.</P>
+<P STYLE="margin-left: 0.79in"><B>emma.dll</B> : contains core Emma
+functionality. Creates a BaseApp object and Instance object. Also
+contains the logger.</P>
+<P STYLE="margin-left: 0.79in"><B>emmaactivex.dll : </B><SPAN STYLE="font-weight: medium">Emma
+activex control.</SPAN></P>
+<P STYLE="margin-left: 0.79in"><B>npemma.dll : </B><SPAN STYLE="font-weight: medium">Emma
+mozilla plugin.</SPAN></P>
+<HR>
+<P><B>Emma extensions :</B></P>
+<P STYLE="margin-left: 0.79in"><B>EmmaEmaTranslator.dll </B>:
+Translates an .ema file into a .lua file and loads it to the core.</P>
+<P STYLE="margin-left: 0.79in"><B>EmmaMeshTranslator.dll </B>:
+Creates an automatically sized wrapper around an Ogre .mesh file and
+displays the mesh in correct size and position.</P>
+<P STYLE="margin-left: 0.79in"><B>EmmaNode2D.dll </B>: Contains
+implementations of Text2D, SvgInline and other 2D nodes.</P>
+<P STYLE="margin-left: 0.79in"><B>EmmaNode3D.dll </B>: Contains
+implementations of 3D nodes.</P>
+<P STYLE="margin-left: 0.79in"><B>EmmaNodeCore.dll </B>: Contains
+implementations of core nodes.</P>
+<P STYLE="margin-left: 0.79in"><B>EmmaOgreRenderManager.dll </B>:
+Renders 3D Emma nodes in Ogre.</P>
+<P STYLE="margin-left: 0.79in"><B>EmmaAggRenderManager.dll</B> :
+Renders 2D Emma nodes in AntiGrain.</P>
+<P STYLE="margin-left: 0.79in"><B>EmmaViewers.dll </B>: Contains
+implementations of default Emma viewers such as Navigate or Explore.</P>
+<P STYLE="margin-left: 0.79in"><B>EmmaWxGUI.dll </B>: Implements
+WxGUI node as cross-platform GUI elements such as dialog boxes and
+menus in wxLua and wxWidgets.</P>
+<P STYLE="margin-left: 0.79in"><B>EmmaMultiUserManager.dll </B>: will
+implement client module for Emma to communicate with a server.</P>
+<P STYLE="margin-left: 0.79in"><B>lxp.dll </B>: Lua expat component.</P>
+<P>Other components belong to Ogre and other supporting libraries.</P>
+<HR>
+<P><B>A step-through the code :</B></P>
+<UL>
+	<LI><P>Select <B>emmaApp</B> and make it the startup project.</P>
+	<LI><P>Put breakpoints at : 
+	</P>
+	<LI><P>C:\svn\emma\mainline\emma\runtime\emma\EmmaBaseApp.cpp :
+	function <FONT SIZE=4>createInstance</FONT></P>
+	<LI><P><FONT SIZE=3>C:\svn\emma\mainline\emma\runtime\emma\EmmaInstance.cpp
+	: function <FONT SIZE=4>_initialize</FONT></FONT></P>
+	<P><FONT SIZE=3>and start debugging. When prompted, open :</FONT></P>
+	<LI><P><FONT SIZE=3>C:\svn\emma\mainline\emma\content\tests\simple\mainRobotSpinTest.ema
+	</FONT>
+	</P>
+	<LI><P><FONT SIZE=3>Trace through the code to see how instance is
+	created,  extensions are loaded, and threads created.</FONT></P>
+</UL>
+<P><BR><BR>
+</P>
+<P><BR><BR>
+</P>
+<P><BR><BR>
+</P>
+<P STYLE="margin-left: 0.79in"><BR><BR>
+</P>
+</BODY>
+</HTML>

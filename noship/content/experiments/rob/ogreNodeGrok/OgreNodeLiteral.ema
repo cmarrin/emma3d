@@ -1,0 +1,128 @@
+	// [version A], a very, very literal transcription  of athene.mesh
+OgreMesh {
+	subMeshes [
+		OgreSubMesh {
+			material OgreMaterial { }
+			usesharedvertices false
+			use32bitindexes false
+			operationtype "TRIANGLE_LIST"	// every 3 coordIndices = 1 independent face
+								// "TRIANGLE_STRIP"	// after 1st  coordinate, each 2 new coords add a face to the strip, -1 delimits)
+								// "TRIANGLE_FAN"		// after 1st  2coordinate, each 1 new coord adds a face to the fan, -1 delimits)
+			faces [
+				Face { coordIndices [ 1 2 3 ] }
+				Face { coordIndices [ 4 5 6 ] }
+				... ... (6000 of these)
+			]
+			geometry OgreVertexBuffer {
+				positions true
+				normals true
+				texture_coord_dimensions_0 2		// this is bogus; Jim's array of texCoords was much cooler for multiTexturing
+				texture_coord_dimensions_1 3		// ogre defines a maximum of 7 texture coordinates for 7 textures
+				texture_coords 2							// how many texture coordinates per vertex
+				vertices [
+					Vertex {
+						position 0 0 0
+						normal 0 0 0
+						texcoord 0 1
+						texcoord 0 0 0
+					}
+					Vertex {
+						position 1 0 0
+						normal 1 0 0
+						texcoord 1 0
+						texcoord 0 1 0
+					}
+					...(5338 of these)
+			}
+		}
+	]
+}
+
+	// [version A], a very, very literal transcription of robot.mesh
+OgreMesh {
+    submeshes [
+		OgreSubMesh {
+            <faces count="308">
+                <face v1="0" v2="1" v3="2" />
+			material OgreMaterial {  url "Examples/Robot" }
+			usesharedvertices false
+			use32bitindexes false
+			operationtype "TRIANGLE_LIST"	// every 3 coordIndices = 1 independent face
+								// "TRIANGLE_STRIP"	// after 1st  coordinate, each 2 new coords add a face to the strip, -1 delimits)
+								// "TRIANGLE_FAN"		// after 1st  2coordinate, each 1 new coord adds a face to the fan, -1 delimits)
+			faces [
+				Face { coords [ 0 1 2 ] }
+				... (308 of these)
+			]
+            geometry OgreVertexBuffer {
+                positions true
+				normals true
+				texture_coord_dimensions_0 2
+				texture_coords 1
+				vertices [
+					Vertex {
+						position 14.8357 42.0759 21.8862
+						normal 0.712716 -0.694832 0.0961511
+						texcoord 0.050098 0.570065
+					}
+					... (295 of these)
+				]
+            }
+            boneAssignments [
+                OgreVertexBoneAssignment { vertexindex 0  boneindex 17   weight 1  }
+                OgreVertexBoneAssignment { vertexindex 1  boneindex 17   weight 1  }
+				... (295 of these)
+				OgreVertexBoneAssignment { vertexindex 294  boneindex 17   weight 1  }
+            ]
+        }
+    ]
+    skeletonLink "robot.skeleton"
+}
+
+	// [version A], a very, very literal transcription of robot.skeleton
+OgreSkeleton {
+	bones[
+        OgreBone {
+			id 0
+			name "Joint1"
+            position 0  51.5913 -0.0159202
+            rotation 1 0 0 0
+        }
+        OgreBone {
+			id 1
+			name "Joint2"
+            position 1.25659 -6.37357 -3.36696
+            rotation 1 0 0 0
+        }
+		... (18 of these)
+	]
+    bonehierarchy [
+        OgreBoneParent { bone "Joint2"   parent "Joint1" }
+        OgreBoneParent { bone "Joint3"   parent "Joint2" }
+		... (17 of these)
+	]
+    animations [
+        OgreAnimation {
+			name "Die"
+			length 0.541667
+            tracks [
+                OgreAnimationTrack {
+					bone "Joint1"
+                    keyframes [
+                        OgreKeyframe {
+							time 0
+                            translation 0 0 0
+                            rotation 1 0 0 0
+                            scale 1 1 1
+                        }
+						... (one for each keyframe time 0, 0.0833333, 0.166667, 0.25, 0.291667, 0.333333, 0.5, 0.541667)
+                    ]
+                }
+                ... (one for each bone "Joint1" through "Joint18")
+            ]
+        }
+		... (one for each animation name "Die", "Idle", "Shoot", "Slump", "Walk")
+    ]
+}
+
+

@@ -1,0 +1,319 @@
+material acanthops
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+				scale 2 2				
+				anim_texture caustics/caustics.png 32  1.3
+            	scroll_anim 0.1 0.05
+            	wave_xform scale_x sine 0.0 0.5 0.0 0.2
+            	wave_xform scale_y sine 0.0 0.3 0.0 0.1
+            	colour_op_ex modulate src_texture src_manual 0.4 0.4 0.7
+            }
+            texture_unit
+            {
+                texture fish19_0.png
+                colour_op add
+            }
+        }
+    }
+}
+
+material aurantia
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+				scale 2 2				
+				anim_texture caustics/caustics.png 32  1.3
+            	scroll_anim 0.1 0.05
+            	wave_xform scale_x sine 0.0 0.5 0.0 0.2
+            	wave_xform scale_y sine 0.0 0.3 0.0 0.1
+            	colour_op_ex modulate src_texture src_manual 0.4 0.4 0.7
+            }
+            texture_unit
+            {
+                texture fish19_1.png
+                colour_op add
+            }
+        }
+    }
+}
+
+material bicolor
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+				scale 2 2				
+				anim_texture caustics/caustics.png 32  1.3
+            	scroll_anim 0.1 0.05
+            	wave_xform scale_x sine 0.0 0.5 0.0 0.2
+            	wave_xform scale_y sine 0.0 0.3 0.0 0.1
+            	colour_op_ex modulate src_texture src_manual 0.4 0.4 0.7
+            }
+            texture_unit
+            {
+                texture fish19_2.png
+                colour_op add
+            }
+        }
+    }
+}
+
+material bispinosa
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+				scale 2 2				
+				anim_texture caustics/caustics.png 32  1.3
+            	scroll_anim 0.1 0.05
+            	wave_xform scale_x sine 0.0 0.5 0.0 0.2
+            	wave_xform scale_y sine 0.0 0.3 0.0 0.1
+            	colour_op_ex modulate src_texture src_manual 0.4 0.4 0.7
+            }
+            texture_unit
+            {
+                colour_op add
+                texture fish19_3.png
+            }
+        }
+    }
+}
+
+material boylei
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+				scale 2 2				
+				anim_texture caustics/caustics.png 32  1.3
+            	scroll_anim 0.1 0.05
+            	wave_xform scale_x sine 0.0 0.5 0.0 0.2
+            	wave_xform scale_y sine 0.0 0.3 0.0 0.1
+            	colour_op_ex modulate src_texture src_manual 0.4 0.4 0.7
+            }
+            texture_unit
+            {
+                texture fish19_4.png
+                colour_op add
+            }
+        }
+    }
+}
+
+material eibli
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+				scale 2 2				
+				anim_texture caustics/caustics.png 32  1.3
+            	scroll_anim 0.1 0.05
+            	wave_xform scale_x sine 0.0 0.5 0.0 0.2
+            	wave_xform scale_y sine 0.0 0.3 0.0 0.1
+            	colour_op_ex modulate src_texture src_manual 0.4 0.4 0.7
+            }
+            texture_unit
+            {
+                texture fish19_5.png
+                colour_op add
+            }
+        }
+    }
+}
+
+material flavissima
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+				scale 2 2				
+				anim_texture caustics/caustics.png 32  1.3
+            	scroll_anim 0.1 0.05
+            	wave_xform scale_x sine 0.0 0.5 0.0 0.2
+            	wave_xform scale_y sine 0.0 0.3 0.0 0.1
+            	colour_op_ex modulate src_texture src_manual 0.4 0.4 0.7
+            }
+            texture_unit
+            {
+                texture fish19_6.png
+                colour_op add
+            }
+        }
+    }
+}
+
+material heraldi
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+				scale 2 2				
+				anim_texture caustics/caustics.png 32  1.3
+            	scroll_anim 0.1 0.05
+            	wave_xform scale_x sine 0.0 0.5 0.0 0.2
+            	wave_xform scale_y sine 0.0 0.3 0.0 0.1
+            	colour_op_ex modulate src_texture src_manual 0.4 0.4 0.7
+            }
+            texture_unit
+            {
+                texture fish19_7.png
+                colour_op add
+            }
+        }
+    }
+}
+
+material interruptus
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+				scale 2 2				
+				anim_texture caustics/caustics.png 32  1.3
+            	scroll_anim 0.1 0.05
+            	wave_xform scale_x sine 0.0 0.5 0.0 0.2
+            	wave_xform scale_y sine 0.0 0.3 0.0 0.1
+            	colour_op_ex modulate src_texture src_manual 0.4 0.4 0.7
+            }
+            texture_unit
+            {
+                texture fish19_8.png
+                colour_op add
+            }
+        }
+    }
+}
+
+material multifasciata
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+				scale 2 2				
+				anim_texture caustics/caustics.png 32  1.3
+            	scroll_anim 0.1 0.05
+            	wave_xform scale_x sine 0.0 0.5 0.0 0.2
+            	wave_xform scale_y sine 0.0 0.3 0.0 0.1
+            	colour_op_ex modulate src_texture src_manual 0.4 0.4 0.7
+            }
+            texture_unit
+            {
+                texture fish19_9.png
+                colour_op add
+            }
+        }
+    }
+}
+
+material venustus
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+				scale 2 2				
+				anim_texture caustics/caustics.png 32  1.3
+            	scroll_anim 0.1 0.05
+            	wave_xform scale_x sine 0.0 0.5 0.0 0.2
+            	wave_xform scale_y sine 0.0 0.3 0.0 0.1
+            	colour_op_ex modulate src_texture src_manual 0.4 0.4 0.7
+            }
+            texture_unit
+            {
+                texture fish19_10.png
+                colour_op add
+            }
+        }
+    }
+}
+

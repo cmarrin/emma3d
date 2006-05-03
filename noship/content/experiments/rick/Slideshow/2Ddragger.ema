@@ -1,0 +1,168 @@
+#Emma V0.5 utf8 lua
+
+/*
+-- ######################################################################
+-- #
+-- #   Description:
+-- #   Simple 2D Plane Dragger
+-- #
+-- #   Author(s) : Rick Pasetto
+-- #
+-- ######################################################################
+*/
+
+PROTO Manipulators "extensions@EmmaManipulators.emx"
+
+field SFBoolean visible false TO DragPlane.visible
+field SFNode target NULL DO {
+--	TargetGroup.children = self.target
+	if ( nil ~= self.target ) then
+		MyGroup.scale = { 1, 1, 1 };
+		if ( self.target.getSize ~= nil ) then
+			local s = self.target:getSize();
+			MyGroup.scale = { s[0], s[1], 1 };
+		end
+		MyGroup.scale = {
+			MyGroup.scale.x * self.target.scale.x,
+			MyGroup.scale.y * self.target.scale.y,
+			MyGroup.scale.z * self.target.scale.z,
+		}			
+		MyGroup.translation = self.target.translation
+-- 		print("MyGroup.translation = ", MyGroup.translation);
+-- 		print("MyGroup.scale = ", MyGroup.scale);
+	else
+		MyGroup.translation = { 0, 0, 0 }
+		MyGroup.scale = { 1, 1, 1 }
+	end
+}
+
+eventOut SFVec3f translation
+eventOut SFBoolean dragStartTime
+eventOut SFBoolean dragStopTime
+
+field SFBoolean debug false
+
+function initialize() {
+	self.fDragging = false
+	self.fLMouseDown = false
+	self.fShiftDown = false
+	self.moveThreshold = 1
+}
+
+DEF P Manipulators.PlaneSensor {
+   plane 0 0 1 0
+	transOut DO {
+	  TOP:doSlide( self.transOut );
+   }
+}
+DEF W WindowSensor {}
+DEF V ValueSensor {
+	valueOfInterest [ "MOUSEX", "MOUSEY" ]
+	value DO { 
+	   if ( TOP.fDragging ) then
+		  P.ndcIn = TOP:getMousePos(); 
+	   elseif ( TOP.fLMouseDown ) then
+		  local tmp = SFVec2f( self.value[0], self.value[1] );
+		  local tmp2 = SFVec2f(tmp.x - TOP.clickPoint.x, tmp.y - TOP.clickPoint.y);
+		  local d = TOP:vectorLength2D( tmp2 );
+		  if ( d > TOP.moveThreshold ) then 
+			 TOP:debugPrint("START DRAGGING");
+			 local pos = TOP:getMousePos();
+			 P.startPosIn = pos;
+			 TOP:enableDragging(true);
+		  end
+	   end
+	}
+}
+DEF B ButtonSensor {
+   buttonOfInterest [ "LSHIFT", "RSHIFT", "MOUSELBUTTON" ]
+   pressTime DO {
+	  if ( self.string == "LSHIFT" or self.string == "RSHIFT" ) then
+		 TOP.fShiftDown = true;
+	  end
+   }
+   releaseTime DO { 
+	  if ( self.string == "LSHIFT" or self.string == "RSHIFT" ) then
+		 TOP.fShiftDown = false;
+	  elseif ( self.string == "MOUSELBUTTON" ) then
+		 TOP.fLMouseDown = false;
+		 if ( TOP.fDragging ) then
+			TOP:enableDragging(false);
+		 end
+	  end
+   }
+}
+
+DEF MyGroup Group {
+   children [ 
+	  DEF TargetGroup Group {}
+	  DEF DragPlane Shape {
+		  translation 0 0 -0.01
+		 pickable true
+		 pickTransparent true
+		 pickEvent  DO { 
+			if ( self.pickEvent == "ENTERED" ) then
+			   TOP:locate( true );
+			elseif ( self.pickEvent == "EXITED" ) then
+			   TOP:locate( false );
+			elseif ( self.pickEvent == "OVERBUTTONUP" ) then
+			   TOP:enableDragging(false);
+			elseif ( self.pickEvent == "OVERBUTTONDOWN" ) then
+			   TOP.fLMouseDown = true;
+			   TOP.clickPoint = SFVec2f( V.value[0], V.value[1] );
+			end
+		 }
+		 material Material {
+			emissive 1 1 1 1
+		 }
+		 geometry Mesh {
+			vertexDefinition [
+			   "VEC3F", "POSITION",
+			]
+			vertex [ 
+				-1, -1, 0,	
+				1, -1, 0,	
+				1,   1, 0,
+				-1,   1, 0,	
+			]
+			index [
+			   0, 1, 2,
+			   0, 2, 3,
+			]
+		 }
+	  }
+  ]
+}
+
+private function locate( flag ) {
+   if ( TOP.fDragging == false ) then
+   end
+}
+private function enableDragging( flag ) {
+	print("DRAGGING: ", flag);
+	TOP.fDragging = flag;
+	if ( flag ) then
+		dragStartTime = eventTime
+	else
+		dragStopTime = eventTime
+	end
+}
+private function doSlide( trans ) {
+	if ( TOP.fDragging ) then
+		MyGroup.translation = MyGroup.translation + trans;
+		TOP.translation = MyGroup.translation
+	end
+}
+private function getMousePos() {
+	return SFVec2f( V.value[0] / W.size[0],
+				   ( W.size[1] - V.value[1] ) / W.size[1]);
+}
+private function vectorLength2D( vec ) {
+	return math.sqrt( vec.x ^ 2 + vec.y ^ 2 );
+}
+private function debugPrint( ... )
+{
+   if ( debug == true ) then
+	  print("DEBUG: ", ... );
+   end
+}

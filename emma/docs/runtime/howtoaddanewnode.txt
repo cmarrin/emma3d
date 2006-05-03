@@ -1,0 +1,76 @@
+1 ) Pure Lua Prototype :
+
+A.lua
+-----
+local _proto = Node();
+_proto.MyProto = Node();
+return _proto;
+
+Now you can load this and use it:
+
+PROTO A "A.lua"
+DEF MYTHING A.MyProto { }
+
+or from Lua directly:
+
+local A = Node("A.lua");
+MYTHING = A.MyProto();
+
+2 ) Native Prototype
+
+- In the extension to which you are adding it (nodecore in this case) 
+add the .cpp and .h files.
+
+- In Emmaxxx.cpp (EmmaNodeCore.cpp in this case) add the .h file to the 
+list of includes.
+
+- Instantiate the class, like this:
+
+getEngine()->setProperty("GeometryNode",
+GeometryNode::newClassObject());
+
+The above adds the node class to the global list so it can be 
+instantiated. It also makes the automatic parenting logic work, because 
+this node can be found in the global table by name. If you want your 
+node to not be in the global list then you would instead:
+
+setProperty("GeometryNode",
+GeometryNode::newClassObject());
+
+Now the node will be a proto in the library. You would instantiate it 
+like this:
+
+PROTO lib "EmmaNodeCore.emx"
+lib.GeometryNode { }
+
+But you must also remember that if this node is not in the global table 
+the DECLARE_CLASS macro won't work. Every class has and entry that looks 
+something like this:
+
+DECLARE_CLASS(MeshInline, GeometryNode);
+
+This adds the static methods that know how to instantiate a class for 
+this node type. It also sets the prototype for this class to the second 
+param. It does this by doing this:
+
+setPrototype(getClassPrototype("GeometryNode"))
+
+which works fine if the base node is in the global table, which is 
+almost always the case. But if and when we do extensions where the 
+parent is not in the global table, we will have to do something 
+different. We could do this with another macro like this:
+
+DECLARE_CLASS_EXT(MeshInline, "EmmaNodeCore.emx", GeometryNode)
+
+This would go load the extension and pick the proto out of it. Or we 
+could just do it manually:
+
+DECLARE_BARE_CLASS(MeshInline);
+
+and then for example where we instantiate the class:
+
+IObject* node1 = GeometryNode::newClassObject();
+IObject* node2 = MeshInline::newClassObject();
+node2->setPrototype(node1);
+setProperty("GeometryNode", node1);
+setProperty("MeshInline", node2);

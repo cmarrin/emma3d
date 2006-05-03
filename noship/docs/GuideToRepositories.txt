@@ -1,0 +1,29 @@
+Emma source tree
+	Location:
+		svn+ssh://www.marrin.com/home/svn/emma
+	Public [read only] location:
+		https://emma3d.org/svn/emma
+
+ManyOne source tree
+	Location:
+		https://svn.corp.manyone.net/svn/Applications
+		https://svn.corp.manyone.net/svn/Browser
+		
+	Of interest in the ManyOne source tree:
+		Emma-based UniNav application files in
+			/svn/ManyOne/Applications/trunk/content/dswmedia/UniNavRedux/*.ema
+				copied from development source in
+			/svn/emma/branches/b-exp-uninav/emma/content/applications/UniNav/*.ema
+		Emma-based UniNav page wrapper in
+			/svn/ManyOne/Applications/trunk/content/dswmedia/bottombar.html
+				edit to handle UniNav communication protocols, fallback
+		Emma plugin distribution in
+			/svn/ManyOne/Applications/trunk/client/emma/emma0.4.zip
+				copied from development build in
+			/svn/emma/branches/b-exp-uninav/emma/bin/release/emma0.4.zip
+		Emma plugin installation files in
+			/svn/ManyOne/Browser/manyone/current/xpinstall/packager/packages-win
+				edit [Emma] section to identify Emma installation files
+			/svn/ManyOne/Browser/manyone/current/xpinstall/packager/windows/emma.jst
+				edit to handle Emma installation process
+		

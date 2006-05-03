@@ -1,0 +1,176 @@
+#Emma V0.6 utf8 lua
+
+/*
+-- ######################################################################
+-- #
+-- #   Description:  Basic Examine Viewer, for moving around a scene by means
+-- #	of a "virtual trackball".  This viewer has two modes currently:
+-- #    "EXAMINE" and "DOLLY".  EXAMINE tumbles the camera around the center of
+-- #    the scene.  DOLLY moves the camera towards and away from the center of
+-- #    the scene.  Pressing either "shift" key will engage DOLLY mode,
+-- #    otherwise the viewer is in EXAMINE mode.  
+-- #
+-- #   dollyStepFactor adjusts the proportion of mouse movement that moves the
+-- #    camera when dollying.  The higher the number, the greater the dolly
+-- #    amount for a given mouse delta.
+-- #   
+-- #   sensitivity adjusts how sensitive the trackball "spin" is.  A higher
+-- #    number will make cause spinning to be more sensitive (i.e. you will
+-- #    cause a spin "throw" more easily).  
+-- #   
+-- #   Author(s) : Rick Pasetto
+-- #
+-- ######################################################################
+*/
+
+//-- Mode can only be EXAMINE or DOLLY, currently
+field SFString mode "EXAMINE"
+field SFFloat dollyStepFactor 500
+field SFFloat sensitivity 5e-5
+field SFBoolean headlightOn true TO HL.on 
+
+function initialize() {
+	self.lastNDC = SFVec2f(-1,-1);
+	self.lastMotionTime = 0;
+	log("INFO", "examin", "initialize()");
+	if ( HL.on == true ) then 
+		log("INFO", "examin", "Headlight on");
+	else
+		log("INFO", "examin", "Headlight off");
+	end
+	
+	if root.scene == nil then
+		sceneLoadedRef = emma.registerEventHandler(self, "SCENELOADED", sceneLoaded)
+	else
+		sceneLoadedRef = -1
+		sceneLoaded(self)
+	end	
+}
+
+function sceneLoaded() {
+	//-- make a Route to root
+	self.headlightOn = root.scene.environment.headlight;
+	self.myHeadlightFlagIndex = 
+		root.scene.environment:addEvent(self, "headlight",
+										function( self, node )
+											headlightOn =
+												root.scene.environment.headlight
+										end
+											  );
+}
+
+function finalize() {
+	if sceneLoadedRef >= 0 then
+		emma.unregisterEventHandler(sceneLoadedRef)
+		sceneLoadedRef = -1
+	end
+}
+
+//--
+//-- Our Navigator, which does most of the heavy lifting
+//--
+PROTO Viewers "extensions@EmmaViewers.emx"
+
+DEF N Viewers.ExamineNavigator { }
+
+//--
+//-- Timer for spinning ("throw")
+//--
+DEF TT Timer {
+	loop true
+//	-- 	   startTime DO { print("startTime = ", TT.startTime, "  stopTime = ",
+//	-- 							TT.stopTime); }
+//	-- 	   stopTime DO { print("startTime = ", TT.startTime, "  stopTime = ",
+//	-- 						   TT.stopTime); }
+	time DO { N:doSpin();  }
+}
+
+//-- Headlight
+PROTO Headlight "protos@Headlight.ema"
+
+DEF HL Headlight {
+	on true
+}
+
+//--
+//-- The remaining nodes here constitute the "GestureMap", mapping mouse
+//-- movement to Navigator operations.
+//--
+DEF BS ButtonSensor {
+	buttonOfInterest [ "LSHIFT", "RSHIFT", "MOUSELBUTTON", "l" ]
+	pressTime DO {
+		if ( BS.string == "LSHIFT" or BS.string == "RSHIFT" ) then
+			mode = "DOLLY";
+			log("DEBUG", "examin", "mode = ", mode);
+		elseif ( BS.string == "MOUSELBUTTON" ) then
+			log("DEBUG", "examin", "active: pos=(", V.value[0], ",",
+				V.value[1], ") size=", W.size );
+			
+			if ( mode == "EXAMINE" ) then
+				log("DEBUG", "examin", "STOP SPINNING");
+				N:stopSpinning();
+				TT.stopTime = eventTime;
+				N:startTrackball();
+			elseif ( mode == "DOLLY" ) then
+				self.lastNDC = SFVec2f(-1,-1);
+			end
+
+			active = true;
+		elseif ( BS.string == "l" ) then
+			root.scene.environment.headlight = 
+				not root.scene.environment.headlight;
+			if ( root.scene.environment.headlight == true ) then 
+				log("INFO", "examin", "Headlight on");
+			else
+				log("INFO", "examin", "Headlight off");
+			end
+		end
+	}
+	releaseTime DO {
+		if ( BS.string == "LSHIFT" ) then
+			mode = "EXAMINE"
+			log("DEBUG", "examin", "mode = ", mode);
+		elseif ( BS.string == "MOUSELBUTTON" ) then
+			log("DEBUG", "examin", "inactive.");
+			active = false;
+			
+			if ( mode == "EXAMINE" ) then
+				local d = Math:abs(self.lastMotionTime - eventTime);
+				//--print("d=", d);
+				if ( d < sensitivity ) then
+					-- start spinning
+					log("DEBUG", "examin", "START SPINNING");
+					TT.startTime = eventTime;
+					N:startSpinning();
+				else
+					log("DEBUG", "examin", "NOT SPINNING");
+				end
+			end
+		end
+	}
+}
+
+DEF W WindowSensor { }
+
+DEF V ValueSensor {
+	valueOfInterest [ "MOUSEX", "MOUSEY" ]
+	value DO {
+		if ( active == true ) then
+			local ndc = SFVec2f(V.value[0] / W.size[0],
+								( W.size[1] - V.value[1] ) / W.size[1]);
+			if ( mode == "DOLLY" ) then
+				if ( self.lastNDC[0] ~= -1 ) then
+					local delta = ndc[1] - self.lastNDC[1];
+					
+					log("DEBUG", "examin", "dollying camera by ", delta*dollyStepFactor);
+					N:dollyCamera( delta * dollyStepFactor );
+				end
+				self.lastNDC = ndc;
+			elseif ( mode == "EXAMINE" ) then
+				self.lastMotionTime = eventTime;
+				--print("spinning camera to ", ndc);
+				N:trackballRotateCamera( ndc );
+			end
+		end
+	}
+}

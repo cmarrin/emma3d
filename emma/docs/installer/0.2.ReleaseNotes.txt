@@ -1,0 +1,100 @@
+Emma Release Notes
+
+version 0.2
+
+July 24, 2005
+
+Welcome to Emma's very early adopter release!
+
+-----------------------------------------------------------
+Recommended minimum configuration for advanced rendering examples:
+
+DirectX 9.0c End-User runtime
+(http://www.microsoft.com/downloads/details.aspx?FamilyId=0A9B6820-BFBB-4799-9908-D418CDEAC197&displaylang=en)
+32MB nVidia GeForce2 / ATI Radeon or better video card 
+-----------------------------------------------------------
+
+Notes :
+-----------------------------------------------------------
+1 ) Emma examples are provided in
+
+	C:\Program Files\Emma\demos
+	
+to get you started.  These can be run by double-clicking the
+standalone application,
+
+	C:\Program Files\Emma\emma.exe
+
+and loading them via its "Open" file dialog.  Feel free to copy
+these .ema content examples and .lua scripts to your own workspace,
+and edit them to see what happens. To run unchanged, these examples
+will also need a local copy of the media assets they reference.  These can
+be copied into your workspace from
+
+	C:\Program Files\Emma\demos\assets
+
+To help understand these examples, and to make changes to them,
+access the latest Content Development Kit documentation at
+
+	http://www.emma3d.org/cdk
+
+
+2 ) Handy keyboard file loading shortcuts are available in the Emma standalone;
+naturally, this window must be top (click it) to receive keyboard input:
+	The 'o' key brings up the "Open" dialog box, to open another content file for viewing.
+	The 'r' key reloads the current content file, restarting its animation.
+		This shortcut offers a handy way to continuously preview
+		edits you are continuously making to the same .ema or .liua source file.
+	The 'c' key opens the console if it is closed.
+	The 'i' key saves a screenshot into the content source directory.
+	The 'ESC' key exits the Emma standalone application.
+Sorry, no navigation functions have been built in to the viewer yet,
+so keep your action in front of the camera!
+
+
+3 ) As an alternative, you can also run these script files by double-clicking
+
+	EmmaMFCApp.exe
+	
+and dropping .ema and .lua content files into its window.  This demonstrates the
+Emma runtime running within an application framework, and will serve
+as the foundation for future authoring tool development.
+
+4 ) For more on Lua, Emma's scripting language, see
+
+	http://www.lua.org/manual/5.0/
+	
+Our content examples make a lot of use of Emma's
+high-level media objects, or 'Nodes'.  These are introduced
+in the online Content Developer's Kit documentation
+
+	http://www.emma3d.org/cdk
+	
+Browse the "Class Hierarchy" and "Class List" sections
+to get a sense of the Nodes which have been implemented to date;
+follow these links to each Node's Class Reference page to read
+about the Field interfaces which parameterize each Node's functionality.
+
+5 ) Emma employs the Ogre rendering engine for its 3D capabilities (see
+
+	http://www.ogre3d.org
+	
+for more about Ogre).  A pile of readymade Ogre models, materials, images
+and other goodies suitable for use in Emma can be found under
+
+	C:\Program Files\Emma\demos\assets
+
+6 ) If you have any questions or comments, please go to
+Emma's project on SourceForge
+
+	http://sourceforge.net/projects/emma3d
+
+or visit the Emma3d website
+
+	http://www.emma3d.org
+	
+and check out the discussion forums, file bug reports, etc.
+
+
+	
+

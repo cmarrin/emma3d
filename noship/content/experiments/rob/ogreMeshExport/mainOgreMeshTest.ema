@@ -1,0 +1,38 @@
+#Emma V0.1 utf8 lua
+
+/***********************************************
+/* 
+/*  test mesh exporting from 3DSMax 7, using Ogre Export
+/* 
+/*  Author: Rob Myers
+/* 
+/* 
+/* ***********************************************/
+
+function initialize ( ) {
+	print ( );
+	print ( );
+	print ( );
+	print ("Ogre Mesh Export Test Previewer" );
+	print ("You should see your exported file, test.mesh" );
+	print ( );
+}
+
+DEF Rotor Shape {
+	scale 0.05 0.05 0.05
+	material MaterialInline {
+		name "Examples/EnvMappedRustySteel"
+		assetURLs "../assets/EnvMapTest.material"
+	}
+	geometry MeshInline {
+		url "test.mesh"
+	}
+}
+
+Timer {
+	loop true
+	interval 10
+	fraction DO {
+		self.Rotor.rotation = { 0.1, 0.94868, 0, self.fraction * Math.PI * 2 };
+	}
+}

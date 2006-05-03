@@ -1,0 +1,19 @@
+<emma version="0.6">
+
+<n class="Shape" translation="0.007023 -1.299079 -0.008862" scale="0.484196 0.484196 0.484196">
+	<f name="geometry">
+		<n class="MeshInline">
+			<f name="url">"assets/PeasantBird.mesh"</f>
+			<f name="assetURLs">"assets/PeasantBird.material"</f>
+			<f name="currentAnimations">
+				<n class="MeshAnimation" enabled="false" name="Idle1"/>
+				<n class="MeshAnimation" enabled="false" name="Walk"/>
+			</f>
+			<f name="timer">
+			<n class="Timer" loop="true"/>
+			</f>
+		</n>
+	</f>
+</n>
+
+</emma>

@@ -1,0 +1,145 @@
+X = done
+
+Release Emma 0.5 to web
+	- Documentation cleanup
+X		- remove "I" entries from doxygen coverage - MA
+		- document Protos via doxygen - CM
+		- update old promises in website text - RM
+	- Develop compelling demonstration "looks" for website
+		- Garret Moore
+		- Michael Kroll
+		- Charley Manske
+X	- Bug fixes; pri 8 & 9
+X	- Security feature - CM
+X		- prevent Emma plugins from changing the local filesystem via lua scripts
+
+Emma 0.6 Release "Fusion" - for end of March
+	- Emma Syntax and Semantics changes - CM
+X		- lose USE-based cloning mechanism CM/MA
+1		- xma format by March 10
+		- convert ema content to xma
+no	- ema-> xma translator
+		- session-relative time base, frame count
+		- lightweight fields
+		- new event firing mechanism
+		- get rid of TOP
+		- get rid of overloaded operators
+		- simplify initialization sequence
+		- improve Emma's crash resolution process - MA
+		- support "interface" syntaxes and methodology as required - CM
+		- release this new syntax for Emma 0.6 by end of March
+	- Fusion - CM
+		- class syntax for lua
+		- use stock lua interpreter
+		- get rid of standalone; use Lua script instead
+			- automatic SDL window creation
+		- get rid of implicit global access
+		- get rid of distinction between protoype and object
+		- package Fusion for release into the Lua community
+		- release Fusion by end of March
+	- Navigation - RP
+X		- nav architecture document, review
+		- complete and exercise nav architecture
+X		- simple Examine Viewer for release with Ogre .mesh viewer
+			- convert current Examine Viewer to use final nav architecture
+X		- implement new "root" structure, integrate viewers into this structure
+X		- merge Examine Viewer and new root structure back into mainline
+		- Explore Viewer design 
+	- Scene Management
+		- Asynchronous scene loading
+			- implement LoadStatus interface and returns for all existing LoadableNodes
+	- Rendering
+		- Material reuse via an Ogre "name" field - MA
+		- Alpha on TransformNode interface, accumulate alpha and attenuate subtrees - MA
+		- Extend 2D support - MA
+			- include support for TrueType fonts on windows
+			- support Text2D usage of outline fonts
+			- add an SVGInline node, to pass .svg files in to antigrain
+			- screen-aligned support only, in this release
+	- Content Support Features
+		- release an Emma Ogre .mesh viewer to the Ogre community, by end of March - MA
+	- Plugins
+		- develop and release a cab installer for auto-loading Emma content in IE - MA
+		- develop and release an XPI installer for auto-loading Emma content in FireFox - RP
+		- provide auto-loading examples on emma3d.org using this technology - RM
+			- signed certificates - RM
+	- Content development environment
+		- flag on emma.exe, EmmaMFCApp.exe to come up with console open - CM
+		- Emma installer (invoking render failure testing and reaction) - RP
+			to be called by ManyOne installer.  Meet M1's "stealthy" specification
+			for minimizing Emma-specific interface during installation.
+		- restructure tree for dependency libs - RP
+	- QA
+		- add precision-timing and image-comparison support to auto-loader - MA
+		- develop test cases needed to verify Timer.mediaTime features - RM
+	- update documentation, website
+	- Cross-Platform development
+		- investigate cross-platform build using CodeBlocks - CM
+	- Authoring system
+		- authoring proposal - RP
+
+Candidates for Emma 0.7 Release "PreSIGGRAPH" - for end of May
+	- Cross-Platform development
+		- Mac build - CM
+		- Linux build - RP
+
+Candidates for Emma 0.8 Release "SIGGRAPH" - for end of July
+	- Plasm: Reef Encounter
+		simulation
+		multi-user server w/ rendezvous mechanism
+		runs well on at least Windows and Mac laptops
+
+Emma completeness
+	- Engine - CM
+		- Compiling several lua files into one luc and being able to load this in Emma
+	- Navigation - RP
+		- progress towards 3DNavAPI implementation
+			- Complete Examine Viewer to 3D Nav API spec
+		- Explore Viewer, Collision detection, Terrain following
+	- Rendering - MA
+		- Picking support from Ogre
+			- completely implement and test visible and pickable semantics
+				for both Shape and Group nodes
+			- refine Text2D picking for inked-area method
+			- support transparent pixel method for Text2D and Mesh
+		- Extend 2D support
+			- add projection support for Text2D and SVGInline
+		- windowless application for running on the desktop
+		- investigate an alternative 3D renderer (Irrlicht)
+		- prove 2D-only rendering model
+	- Streaming
+		- IE http cache integration
+	- Media
+		- Audio/Video - CM
+			- core audio support: the ability to hand audio samples to the engine for mixing and playback
+			- audio and video node support
+			- codec support: the growable list of audio and video file formats
+	- Content Debugger - MA, CM
+		- Emma .lua file debugging using RemDebug ( very close with this ) - MA, CM
+		- reporting accurate .xma line numbers - CM
+	- WXGui on top of new WxLua - CM
+		- WxGUI fixed panel support bug fixes - MA
+	- Content Support Features
+		- MeshInterpolator for beating heart demo - CM
+		- pdf Emma plugin - MA
+		- features for "ply"-> .mesh work; enhance vrml2mesh; Sandy Ressler? - MA ongoing
+		- features/documentation for rawkee integration? - MA ongoing
+		- ActiveX investment for embedding Emma within Powerpoint - MA
+		- ActiveX investment to display Emma full page in IE - MA
+		- Collada loader - MA
+		- U3D loader - MA
+		- Physics integration using Gangsta Wrapper with a default Newton engine. - MA
+	- CDK documentation - RM
+		- flesh out node documentation
+		- tutorial based on complete animation basics
+		- invest in architectural overview
+			- Emma import/export/toolchain diagram
+			- update whitepaper with this updated diagram
+	- SDK documentation - CM
+		- document import extension APIs
+			- ema syntax parser import extension -> raw scene graph
+				- rawgraph-to-Lua module -> runtime scene graph in core
+		- document export extension APIs
+			- runtime scene graph in core -> serialize-to-rawgraph module
+				- rawgraph to ema export extension
+

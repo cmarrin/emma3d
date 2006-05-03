@@ -1,0 +1,29 @@
+<emma version="0.6">
+
+<meta name="description" content="A Flocker proto that extends FlockerA"/>
+<meta name="author" content="Murat Aktihanoglu"/>
+
+<!-- declare the interface -->
+<interface class="IFlocker" src="IFlocker.xma" />
+
+<!-- implementation indicator for the interface -->
+<implement class="IFlocker"/>
+
+<!-- implementation of the interface -->
+<field name="speed">
+	1.0
+</field>
+
+<script>
+	<![CDATA[
+		function flockTo(target)
+			-- call FlockerA's implementation
+			self.FlockerA:flockTo(target)
+		end
+	]]>
+</script>
+<!-- end of implementation of the interface -->
+
+<proto class="FlockerA" src="FlockerA.xma"/>
+
+<FlockerA id="FlockerA" speed="5"/>

@@ -1,0 +1,29 @@
+// EmmaMFCApp.idl : type library source for EmmaMFCApp.exe
+
+// This file will be processed by the MIDL compiler to produce the
+// type library (EmmaMFCApp.tlb).
+
+[ uuid(511B5093-1203-46F0-9117-DFF11098C7C9), version(1.0) ]
+library EmmaMFCApp
+{
+	importlib("stdole32.tlb");
+	importlib("stdole2.tlb");
+
+	//  Primary dispatch interface for CEmmaMFCAppDoc
+	
+	[ uuid(032689BF-45A0-48EE-B1FE-04D159EE2892) ]
+	dispinterface IEmmaMFCApp
+	{
+		properties:
+			
+		methods:
+	};
+
+	//  Class information for CEmmaMFCAppDoc
+	
+	[ uuid(888ABDCC-7351-4DF6-A7FD-E5EC17D9775B) ]
+	coclass CEmmaMFCAppDoc
+	{
+		[default] dispinterface IEmmaMFCApp;
+	};
+};

@@ -1,0 +1,796 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=iso-8859-1">
+<title>ManyOne's Interface for 3D Navigation</title>
+<link href="navSpec.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<h1>
+ManyOne's Interface for 3D Navigation<br>
+[3DNavAPI]
+</h1>
+<center>
+<p>
+Preliminary Design Specification<br>
+Version 1.3<br>
+Rob Myers <br>
+July 5, 2005
+</p>
+</center>
+<p>
+The ManyOne browser employs a diverse array of plug-in components
+in the presentation of its various diorama contents.  Several of these components
+currently embed their own specific methods for 3D spatial navigation.
+From a usability, training, and documentation point of view,
+ManyOne considers it a high priority to normalize these different
+user navigational interfaces into a common look and feel.
+</p>
+<h2>
+Goals
+</h2>
+<p>
+Specifically, the highest priority issues to be addressed in this
+initiative include:
+<ul>
+<li>
+Allow users of the ManyOne browser to transfer their
+ability to recognize and exercise 3D navigational skills across
+current and future components, transparently.
+<li>
+Provide a self-prompting interface, which teaches the novice user
+when and how they can navigate through the presentation
+simply and easily.  This item is especially important, given that
+most everyday internet users will have had little or no exposure
+to interactive 3D content which they can navigate themselves.
+<li>
+Define a common set of 3D navigational techniques, suitable
+to support the diverse capabilities found in the various plug-in
+components, which maps these capabilities into a common look and feel.
+Accommodate an extended range of specialized navigational techniques,
+where required to exploit the advanced abilities of specific components.
+</ul>
+</p>
+<h2>
+Methodology
+</h2>
+<p>
+While there are a number of ways to approach this problem, this document
+advocates a content-driven solution.  That is, rather than modify the
+various components' embedded navigation code directly, that navigation
+code's mechanism should be revealed as an external API.  Using this API,
+one or more navigational user interfaces can be readily written and
+modified as content elements which get loaded into the plug-ins.
+</p>
+<p>
+Several primary advantages accrue from this approach.
+<ul>
+<li>
+Codification and specification of a baseline navigational mechanism
+across the various plug-ins is a straightforward task, which is easier
+when isolated from the business of recoding the intimate details of
+plug-in-specific implementations which encompass <u>both</u> mechanism
+<u>and</u> the subtleties of policy bindings.
+<li>
+An iterative approach can be pursued in developing the concrete navigational
+interface for each plug-in.  Given the sensitive nature of immersive
+spatial navigation, significant tuning and refinement of the interface
+should be expected during development and usability testing.  The
+content-driven methodology proposed here significantly reduces the
+engineering overhead required to support this process.
+<li>
+Hard-coding the new style guidelines directly into each respective engine
+reduces future flexibility in refining and evolving a common UI style.
+As a key element in the ManyOne user experience, 3D navigation should
+be expected to respond to future requirements, as the scope of the
+ManyOne browser grows over time.
+</ul>
+</p>
+<h2>
+Deliverables
+</h2>
+<p>
+Three distinct deliverables are required to achieve the goals outlined
+above.  These include:
+<ul>
+<li> Definition of a 3D navigational control API (3DNavAPI) for each
+plug-in component to be targeted by this initiative.  Each 3DNavAPI
+will deliver control, parameterization, and input device bindings for
+its plug-in component's internal navigational mechanism.  While there
+is some interest in evolving a common 3DNavAPI across all plug-ins,
+a uniform API is not a requirement for an initial release of this
+capability.
+<li>
+Development of standard 3D Navigation Style Guidelines, defining the
+common look and feel policy to be implemented across plug-in components.
+These Style Guidelines are the subject of a separate document.
+<li>
+Implementation of specific 3D Navigational interface content solutions
+for each plug-in component.  Each of these interfaces will exercise
+the specific 3DNavAPI provided by its component, to implement a
+look and feel consistent with the standard 3D Navigation Style Guidelines.
+</ul>
+</p>
+<h2>
+API Requirements
+</h2>
+<p>
+A 3DNavAPI is to be specified and provided by each 3D-capable component
+in the ManyOne browser.  The capabilities of this API shall encompass
+a number of distinct functional areas, as described below.
+<h4>
+Navigation Objects
+</h4>
+<p>
+Each plug-in component shall provide a common Navigation Object interface,
+which provides top level access to all navigation commands and parameters.
+Through this top level Navigation Object, access can be made to one or more
+standard Navigation Model Objects.  Each of these Navigation Model Objects
+embodies a specific navigational paradigm, and presents a normalized interface
+for controlling and exercising that navigational paradigm.
+</p>
+<p>
+A given plug-in following the ManyOne 3DNavAPI may implement one or more
+of these standard Navigation Model Objects, as appropriate for the class of
+content and user experience each plug-in presents.  In addition, a plug-in may
+chose to implement further specialized Navigation Model Objects of its own.
+</p>
+<p>
+Internally, each Navigation Model Object will implement its standardized
+interface in terms of the plug-in's own internal navigational mechanics.
+A detailed specification of these standard Navigational Model Object interfaces
+can be found below.
+</p>
+<h4>
+Device Input Bindings
+</h4>
+<p>
+The intent of the Device Input Binding Interface is to specify direct manipulation
+of 3D navigation controls, using the pointing device and buttons directly
+over the plug-in's rendering area.
+</p>
+<p>
+Each plug-in component shall provide an interface which is capable of binding
+and mapping input device events received by that component into
+calls to its Navigation Model Objects.  At a minimum, these bindings shall
+support keyboard and mouse events; alternative devices, such as
+joysticks, game controllers will be considered in future releases.
+</p>
+<p>
+This device binding interface shall be capable of mapping device coordinates
+(e.g. deltaX, deltaY mouse motions in screen coordinates) into the
+world coordinate system used by the Navigation Model Objects.
+Preferably, this mapping can be specified as a simple script expression,
+provided by the navigational content (inside or outside of the plug-in),
+which gets evaluated inside the plug-in's device binding module upon
+each input event.  However, parameterized scaling and offset coefficients
+can be used for this purpose, in lieu of a script evaluation capability.
+</p>
+<p>
+The device binding interface shall also include the ability to bind
+the cursor shape associated with the pointing device.  This interface
+shall support the ability to provide new cursor artwork for use by
+the plug-in, and to set that cursor shape by identifier upon demand.
+See <b>Annex: Cursor Definition</b> below for more details.
+</p>
+<p>
+The cursor binding implementation shall be integrated to
+work closely with the plug-in's internal scene management.
+Specifically, objects within the scene which can be activated by
+the pointer, including click-to-activate objects and drag-to-manipulate
+objects, supersede the use of the pointer for navigation processing.
+When the pointer passes over (locates) such pointer-activated objects, the
+cursor shape shall change to a separate pointer-activation cursor shape,
+to notify the user that activation, not navigation, will occur upon
+button functions.  Once a pointer activation event occurs (button down),
+all pointer processing will continue to be handled by the initial recipient
+of that event (either scene object activation or in-scene navigation)
+until all buttons are once again released.
+</p>
+<p>
+The device binding interface shall also include the ability to invoke
+an in-scene, context-sensitive pop-up menu over the plug-in.
+Implementation of this pop-up menu is not required for compliance
+with the 3DNavAPI, but if a pop-up menu is provided by the plug-in,
+its invocation must be controlled via the device binding interface.
+This function requires a "press-and-hold" event in the device binding
+vocabulary, to avoid conflicting with other "press-and-drag" navigation
+bindings.  A "press-and-hold" event is triggered when a button is
+pressed, held for a parameterized time threshold, and released
+without moving the pointer beyond a parameterized distance threshold.
+</p>
+<h4>
+Scene Interface
+</h4>
+<p>
+Each plug-in component may provide access to Navigation Objects and
+Device Input Binding APIs from its own scene description interface.  This
+capability would allow navigation-oriented scene elements to be
+developed by that plug-in's content authoring community.
+</p>
+<p>
+From ManyOne's perspective, the only requirement for this capability
+involves re-use and maintainability of common navigation elements
+across multiple subject scene content.  Navigation-oriented scene elements
+must be capable of being loaded into the plug-in independently from
+other scene content.  This approach allows common in-scene navigation
+controls (e.g. HUD fixtures) to be re-used across alternate subject contents,
+rather than having to be embedded explicitly into each scene's content description.
+In this scheme, navigation elements embedded directly in a specific
+subject scene content file should override the independently loaded,
+common default navigation controls, allowing content-specific navigation
+techniques to be used where required.
+</p>
+<h4>
+External Interface
+</h4>
+<p>
+Each plug-in component must provide access to Navigation Objects and
+Device Input Binding APIs from outside the plug-in object.  This must be provided
+by all plug-ins, whether the optional Scene Interface is provided or not.
+The External Interface allows another page control to manage the
+plug-in's navigational interface, providing a lowest-common-denominator
+solution across all plug-in components.
+</p>
+<p>
+The intent of the External Interface is to support a page-based companion
+Dashboard component, which delivers a prompting navigational interface for
+new users learning how to navigate in 3D.  As users gain familiarity with
+the navigational interface, they can rely more heavily on direct-manipulation
+techniques, and dismiss the explicit Dashboard until they need to fall back
+upon it.
+</p>
+<p>
+However, beyond the intent of delivering an overt Dashboard fixture, the
+External Interface should be sufficient to provide complete navigational
+control over a given plug-in from its containing html page, whether
+that control presents any visual manifestation to the user or not.
+</p>
+
+<h2>
+Proposed Navigation Object APIs
+</h2>
+<p>
+Three common Navigation Objects are proposed for the initial release of
+ManyOne's common 3D navigational interface.  These object interfaces
+are suitable to be bound to the plug-in's Device Input Bindings
+(subject to an appropriate device-to-world-space mapping) and to be called
+directly from the plug-in's Scene Interface and/or External Interface,
+providing the user interface developer with standardized control of the
+plug-in component's navigation.
+</p>
+<p>
+A top-level Navigation Object provides access to the navigational interface.
+This includes access to a range of navigational hints which may have
+been provided by the author of the currently loaded content.  The navigation
+developer can use these hints to parameterize their response to scene
+navigation, as appropriate.  Details of this interface are described
+in the section <b>Top Level Navigation Object</b>, below.
+</p>
+<p>
+Under the top level Navigation Object, each plug-in presents one or more
+of the standard Navigation Model Objects.  Each of these
+Navigation Model Objects presents its own navigational model,
+each suitable for a different viewing task.
+In the future, additional Navigation Model Objects may be called for, in order
+to support alternative or more specialized viewing interfaces.
+</p>
+<p>
+While each of these Navigation Model Objects presents its own control interface,
+it is required that these objects all maintain a common navigational state,
+shared internally, such that calls to these object interfaces can be
+interleaved and interchanged, with coherent navigational results.  The
+navigational model for each Navigation Model Object below is described in terms
+of such a common navigational state.  It should be understood that this
+description is used to define the navigational paradigm in common terms,
+but is not intended as a literal specification of the internal mechanics
+used to implement the plug-ins.
+</p>
+<h4>
+Common Underlying Navigation Model
+</h4>
+<p>
+For purposes of establishing ManyOne's common interface for 3D Navigation,
+the camera's view within the scene is managed using the following concepts:
+<ul>
+<li>
+eyePoint - a three-space coordinate which defines the
+position of the observer in the scene.
+<li>
+lookAtPoint - a three-space coordinate which defines
+the center of view within the scene.
+<li>
+viewVector - defines the direction of view; viewVector = eyePoint - lookAtPoint.
+<li>
+viewDistance - the scalar distance from eyePoint to lookAtPoint,
+measured along the viewVector.
+<li>
+upVector - defines the up direction for the observer.  In a Cartesian coordinate system,
+this defaults to the Y axis of the model.  In a spherical coordinate system,
+this can be continuously defined as the inverse of the vector from the point of
+interest (eyePoint or lookAtPoint) to the center of the sphere.
+<li>
+eyePlane - establishes the default plane for travel in the scene.  In a Cartesian
+coordinate system, this can be defined as a plane perpendicular to the upVector,
+which passes through the eyePoint.  In a spherical coordinate system,
+this can be defined as a concentric sphere which passes through the eyePoint.
+<li>
+right - in the coordinate system proposed by these interfaces, the "right vector"
+is defined as the cross product of the forward vector and the up vector.  The
+camera matrix can be composed as:
+<pre>
+right(x)	right(y)	right(z)	0
+up(x)		up(y)		up(z)		0
+forward(x)	forward(y)	forward(z)	0
+eyePoint(x)	eyePoint(y)	eyePoint(z)	1
+</pre>
+derived directly from the eyePoint, lookAtPoint, and upVector!  Note: these vectors
+must all be normalized and perpendicular to each other for this to work.
+Since the world's upVector is not necessarily perpendicular to the forward vector,
+compute the right vector as the cross product of the forward vector
+and the world upVector. This is, by definition, perpendicular to the forward vector.
+Then, recompute the local up vector as the cross product of forward and right.
+Now you have 3 perpendicular vectors, which can be plugged directly into the
+camera matrix as shown above.
+<li>
+ray pick - in a navigational context, this refers to the process of projecting
+a vector into the scene, for the purpose of intersecting it with the first
+scene geometry encountered along that ray.  This process is used to update
+various points of interest during navigation.
+<li>
+collision detection - in a navigational context, this refers to the process of
+constraining movement of the eyePoint into a new location.  Collision detection
+during movement of the eyePoint is required to prevent the camera
+from penetrating "opaque" scene geometry, which introduces disorienting
+and distracting side effects that interfere with the user's interactive navigation.
+See discussion under <b>Annex: Collision Following</b>, below.
+<li>
+terrain following - in a navigational context, this refers to the process of
+adjusting elevation of the eyePoint as it moves into a new location.
+Terrain following during movement of the eyePoint adds considerable
+ease-of-use and immersion value for ground-level walkthrough navigation.
+See discussion under <b>Annex: Collision Following</b>, below.
+<li>
+flyHeight - absolute height of eyePoint to be maintained during "fly"
+navigation, when navigating without constant terrain following.
+See discussion under the <b>Explore</b> interface, below.
+<li>
+zoomDistance - ideal viewDistance to be used while orbiting the lookAtPoint.
+This value is maintained, even when the current viewDistance has been
+constrained by collision detection.  See discussion under the <b>Examine</b>
+interface, below.
+<li>
+lookAtCenter - center of the bounding box of the object ray picked during
+lookAtPoint updates.
+<li>
+lookAtHit - point on the surface of the object ray picked during lookAtPoint
+updates.
+<li>
+inspectionNormal - surface normal at the lookAtHit point.  See discussion
+under the <b>Examine</b> interface, below.
+</ul>
+</p>
+<h4>
+Explore
+</h4>
+<p>
+An Explore Navigation Model Object is proposed, providing a suite
+of control interfaces which support a common "walkthrough"
+navigational paradigm.  This interface offers two related variants:
+<ul>
+<li>
+"WALK" - a walkthrough interface, where terrain following keeps the
+camera position at ground level.  This variant is achieved by setting
+Explore.gravity to TRUE.
+<li>
+"FLY" - a hovercraft interface, where the camera is maintained
+at a constant height throughout the scene.  This variant is achieved
+by setting Explore.gravity to FALSE.
+</ul>
+</p>
+<p>
+The Explore object presents a suite of Go interfaces, used to move the eyePoint
+to a new location, along axes relative to the current viewVector, projected onto
+the eyePlane:
+<pre>
+Explore.Go.forward(step)   +step = move eyePoint forward [+z], -step = move eyePoint back [-z]
+Explore.Go.sideways(step)  +step = move eyePoint right [+x],   -step = move eyePoint left [-x]
+Explore.Go.upward(step)    +step = move eyePoint up [+y],      -step = move eyePoint down [-y]
+</pre>
+<p>
+These requests to move the eyePoint along all three axes will be constrained by collision detection.
+A feedback event will be returned by Explore.collide if the resultant constrained eyePoint has
+not reached the position requested, allowing the navigation content to provide suitable
+feedback to the user.  At this constrained location, the eyePoint will be further adjusted vertically
+to Accommodate terrain following, if Explore.gravity is TRUE. 
+When Explore.gravity is FALSE, the eyePoint will only be adjusted vertically while 
+terrain height + Navigation.AvatarSize.eyeHeight > flyHeight, where flyHeight is the eyePoint.z
+value set using Explore.Go.upward( ).  See discussion under <b>Annex: Collision Following</b>
+</p>
+<p>
+Note that movement into the scene will always be orthogonal to the eyePlane in this
+model; Go does not introduce banking, climbing or diving into its navigation model.
+Even if the user has introduced a tilt to the camera (e.g. inspecting the ceiling or
+floor), Explore.Go.forward will move forward in the eyePlane, in the direction of
+Explore.Look.turn.
+</p>
+<p>
+The Explore object also presents a suite of Look interfaces, used to turn the viewVector
+to a new orientation, rotating around axes relative to the current viewVector:
+<pre>
+Explore.Look.tilt(angle)  +angle = look up [+ around x],         -angle = look down [-x]
+Explore.Look.turn(angle)  +angle = look right [+ around y],      -angle = look left [-y]
+Explore.Look.twist(angle) +angle = twist clockwise [+ around z], -angle = twist counterclockwise [-z]
+</pre>
+<p>
+After the eyePoint and viewVector have been updated, the Explore interface updates
+the lookAtPoint using these new values.  A ray pick is performed into the scene, from
+the new eyePoint, along the new viewVector.  If scene geometry is picked by this ray,
+it will yield a new lookAtCenter and a new lookAtHit; two candidates for assigning a new
+lookAtPoint.  In the context of Explore, the lookAtPoint will be set to lookAtCenter.  If no
+scene geometry is picked by this ray, the lookAtPoint is reset to a position
+Explore.idealViewDistance away along the new viewVector.
+Note that resetting the lookAtPoint has no immediate effect on the camera's view itself.
+This update is performed to allow subsequent Examine operations to take place
+seamlessly, if they should occur.
+</p>
+<p>
+Finally, a suite of utility interfaces completes the Explore object.
+<pre>
+Explore.gravity(on)
+Explore.seek( )
+Explore.straighten( )
+Explore.collide
+Explore.idealViewDistance( )
+</pre>
+<p>
+Explore.gravity(TRUE) applies gravity to the eyePoint, yielding the terrain following
+"WALK" variation for movement.  If eyePoint.z > Navigation.AvatarSize.eyeHeight + terrain height
+when Explore.gravity turns TRUE, the eyePoint will immediately drop down to the terrain.
+Explore.gravity(FALSE) releases gravity on the eyePoint, yielding the hovercraft
+"FLY" variation for movement.  Turning Explore.gravity from TRUE to FALSE leaves
+eyePoint.z unchanged.
+</p>
+<p>
+Explore.seek( ) moves the camera up close to the scene geometry picked by a ray
+projected into the scene from the pointing device, at the cursor.  If no object is hit with the
+ray pick, the seek operation causes no change.  Otherwise, a heuristic sets the lookAtPoint
+on the object picked by the ray, and moves the eyePoint to approach that lookAtPoint.
+Repeated Explore.seeks continue to approach the picked object closer and closer,
+in asymptotic fashion. See <b>Annex: Seek</b>.  Note that Explore.seek should
+reset both lookAtCenter and lookAtHit for use in subsequent Examine operations.
+</p>
+<p>
+Explore.straighten( ) straightens out any twist in the camera view, restoring twist
+to align with the world upVector.  Also resets any tilt in the camera view, restoring tilt
+to align with the eyePlane.
+</p>
+<p>
+Explore.collide provides feedback when movement due to an Explore operator has
+been constrained due to collision detection.  There are two possible return values:
+"ADJUSTED" and "STUCK". See <b>Annex: Collision Following</b>.
+</p>
+<p>
+Explore.idealViewDistance sets the basis for heuristics which determine the
+assigned viewDistance in edge cases for Explore.seek and Explore.Look
+</p>
+<h4>
+Examine
+</h4>
+<p>
+An Examine Navigation Model Object is proposed, providing a suite
+of control interfaces which support a common "examination" navigational paradigm. 
+This interface offers two related variants:
+<ul>
+<li>
+"EXAMINE" - an object examination interface, where an object of interest can
+be inspected by spinning it around as the center of view.  This variant is achieved by setting
+Examine.detail to FALSE.
+<li>
+"EXAMINE_DETAIL" - a feature examination interface, where a surface feature of interest
+can be inspected by orbiting the camera around this center of view.  This variant is achieved
+by setting Examine.detail to TRUE.
+</ul>
+</p>
+<p>
+The Examine object presents a suite of Spin interfaces, used to orbit the eyePoint
+around a constant lookAtPoint, maintaining a constant viewDistance.
+<pre>
+Examine.Spin.tip(angle)   +angle = counterRotate up [+ around x],    -angle = counterRotate down [-x]
+Examine.Spin.turn(angle)  +angle = counterRotate right [+ around y], -angle = counterRotate left [-y]
+Examine.Spin.twist(angle) +angle = twist clockwise [+ around z],     -angle = twist counterclockwise [-z]
+</pre>
+<p>
+These requests to orbit the eyePoint around the lookAtPoint will be constrained by
+Collision detection.  That is, as the eyePoint travels to a new position along the requested
+orbit, collision with scene geometry may constrain the eyePoint from actually reaching the
+ideal position.  For instance, in a confined interior space, the ideal viewDistance may be
+restricted by scene geometry, as when examining an object close to one corner of a room.
+In this case, the original viewDistance is preserved in the variable zoomDistance, and the
+current viewDistance is shortened to avoid the collision.  As the geometry collision allows,
+the viewDistance will lengthen back to its original radius, zoomDistance.
+A feedback event will be returned by Examine.collide if the resultant constrained eyePoint
+has not reached the position requested, allowing the navigation content to provide suitable
+feedback to the user.  See discussion under <b>Annex: Collision Following</b>.
+</p>
+<p>
+If Explore.detail is TRUE, the angle of Examine.Spin.tip will be constrained by
+the inspectionNormal, to prevent tumbling over the top with its attendant "upside down viewing"
+of the detail [e.g. Inventor "ROOM" viewer].  If Explore.detail is FALSE, Examine.Spin.tip remains
+unconstrained, allowing freeform tumbling of the object being inspected.
+</p>
+<p>
+The Examine object presents a Zoom interface, used to move the eyePoint towards
+and away from the lookAtPoint along a constant viewVector, changing viewDistance.
+<pre>
+Examine.Zoom.forward(step)  +step = move eyePoint forward [+z],  -step = move eyePoint back [-z]
+</pre>
+<p>
+Unlike the Explore.Go interface, Examine.Zoom can only move forward into the scene
+as far as the lookAtPoint.  Requests to move the eyePoint back and forth along the viewVector
+may be constrained by collision detection.  If so, again, Examine.collide will provide a feedback
+event.
+</p>
+<p>
+The Examine object also presents a Pan interface, used to move the eyePoint in the
+plane of the view (perpendicular to the established viewVector).
+<pre>
+Examine.Pan.sideways(step)  +step = move eyePoint right [+x], -step = move eyePoint left [-x]
+Examine.Pan.upward(step)    +step = move eyePoint up [+y],    -step = move eyePoint up [-y]
+</pre>
+<p>
+Requests to pan the eyePoint around may be constrained by collision detection. 
+If so, again, Examine.collide will provide a feedback event.
+</p>
+<p>
+After the eyePoint has been updated, the Examine.Pan interface updates the
+lookAtPoint using the established viewVector. A ray pick is performed into the scene,
+from the new eyePoint, along the existing viewVector. If scene geometry is picked by this ray,
+it will yield a new lookAtCenter and a new lookAtHit; two candidates for assigning a new
+lookAtPoint.  If Examine.detail is FALSE, the lookAtPoint will be set to lookAtCenter;
+if Examine.detail is TRUE, the lookAtPoint will be set to lookAtHit.
+If no scene geometry is picked by this ray, the lookAtPoint is reset to a position
+Examine.idealViewDistance away along the new viewVector. Note that resetting the
+lookAtPoint has no immediate effect on the camera's view itself.
+This update is performed to allow subsequent Examine operations to take place seamlessly.
+</p>
+<p>
+Finally, a suite of utility interfaces completes the Examine object.
+<pre>
+Examine.detail(on)
+Examine.seek( )
+Examine.straighten( )
+Examine.collide
+Examine.idealViewDistance
+</pre>
+<p>
+Examine.detail(TRUE) adjusts the lookAtPoint from lookAtCenter to lookAtHit,
+leaving the eyePoint unchanged.  Examine.detail(FALSE) adjusts the lookAtPoint from
+lookAtHit to lookAtCenter, leaving the eyePoint unchanged.
+</p>
+<p>
+Examine.seek( ) moves the camera up close to the scene geometry picked by a ray
+projected into the scene from the pointing device cursor.  If no object is hit with the
+ray pick, the seek operation causes no change.  Otherwise, a heuristic sets the lookAtPoint
+on the object picked by the ray, and moves the eyePoint to approach that lookAtPoint.
+Repeated Examine.seeks continue to approach the picked object closer and closer,
+in asymptotic fashion. See <b>Annex: Seek</b>.  Note that Examine.seek should
+reset both lookAtCenter and lookAtHit for use in subsequent Examine operations.
+</p>
+<p>
+Examine.straighten( ) straightens out any twist in the camera view,
+restoring twist to align with the world upVector.
+</p>
+<p>
+Examine.collide provides feedback when movement due to an Examine operator
+has been constrained due to collision detection.   There are two possible return values:
+"ADJUSTED" and "STUCK". See <b>Annex: Collision Following</b>.
+</p>
+<p>
+Examine.idealViewDistance sets the basis for heuristics which determine the assigned
+viewDistance in edge cases for Examine.seek and Examine.Pan
+</p>
+<h4>
+Top Level Navigation Object
+</h4>
+<p>
+The top level Navigation Object provides access to the specific
+Navigation Model Objects, as well as a set of navigational hints which may have
+been provided by the author of the currently loaded content.  The navigation
+developer can use these hints to parameterize their response to scene
+navigation, as appropriate.
+</p>
+<pre>
+Navigation.models [ Explore, Examine, ... ]
+Navigation.type [ "WALK", "FLY", "EXAMINE", "EXAMINE_DETAIL", "NONE" ]
+Navigation.AvatarSize.radius
+Navigation.AvatarSize.eyeHeight
+Navigation.AvatarSize.stepHeight
+Navigation.speed
+Navigation.Viewpoint.descriptions [ ... ]
+Navigation.Viewpoint.ids [ ... ]
+Navigation.Viewpoint.moveTo(id)
+</pre>
+<p>
+Navigation.models provides access to all of the Navigation Model Objects
+currently supported by this plug-in.  The navigation developer can walk this
+list of objects to obtain access to all supported command objects, and their
+navigation command interfaces.
+<p>
+Navigation.type enumerates all of the navigation styles which can be supported
+by both the currently loaded scene content <i>and</i> the plug-in viewer component.
+For instance, in Flux's VRML/X3D content interface, the content developer
+can specify NavigationInfo { type [ "WALK, "FLY", "EXAMINE" ] } to indicate
+that all of these navigation styles are supported for the currently loaded scene.
+In turn, the navigation designer can query the Navigation.type interface
+to discover these criteria, and enable or disable various options in his/her
+navigational user interface accordingly.
+</p>
+<p>
+Navigation.AvatarSize establishes three parameters for the application of
+collision detection and terrain following.  These values are:
+<ul>
+<li>
+radius establishes the allowable distance between the eyePoint
+and any scene geometry before a collision is detected.  Default value: 0.25 meters.
+<li>
+eyeHeight establishes the height of the eyePoint above the terrain
+which will be maintained by terrain following.  Default value: 1.6 meters.
+<li>
+stepHeight establishes the height of the tallest object over which the viewer
+can move seamlessly during terrain following.  A terrain detail (e.g. cliff or
+stair step) taller than stepHeight will be encountered as a collision
+which obstructs further navigation, rather than an elevation which will be
+climbed during terrain following.  Default value: 0.75 meters.
+</ul>
+Notice that these parameters will be used directly by the plug-in to conduct
+collision detection and terrain following.  However, they are published here,
+to allow the navigation developer to employ these values in their own
+navigational logic, if desired.  Once again, these avatar size parameters
+have been passed along from the content developer's declaration thereof.
+<p>
+Navigation.speed establishes the rate of movement per step during navigation,
+as originally specified by this scene's content developer.
+It is the responsibility of the navigation developer to multiply the step size
+they use with the Navigation Model Objects by this speed factor.  Note that
+the speed factor should not be used when specifying angles of rotation.
+Default value: 1 meter.
+<p>
+<p>
+Navigation.Viewpoint exposes a set of pre-authored Viewpoints within the scene,
+as defined by the content.
+<ul>
+<li>
+descriptions lists a set of descriptive strings, one for each Viewpoint in the scene.
+These strings have been provided by the content author, offering a descriptive
+label suitable for presentation to the user.  A list box or similar choice fixture
+may be presented by the navigation designer, to allow the user to select one
+of these descriptive strings as an immediate destination.
+<li>
+ids lists a set of identifying strings, one for each Viewpoint in the scene.
+These strings have been provided by the content author, as a concise,
+unique identifier for each Viewpoint.  When a Viewpoint has been selected
+by the user, the navigation designer should send its corresponding identifier
+to Navigation.move.
+<li>
+Navigation.moveTo(id) requests the plug-in to take the camera from the
+current eyePoint and orientation, and bring it to the new eyePoint and
+orientation described in the Viewpoint matching the given id.  The plug-in
+should smoothly interpolate the camera transition over a brief interval,
+to give the user an understandable relocation experience.  After the eyePoint
+and viewVector have been updated, the lookAtPoint and related variables are
+updated in the manner described in the section on <b>Explore</b>, above.
+</ul>
+
+<h4>
+Annex: Collision Following
+</h4>
+<p>
+For the best navigational results, collision detection and terrain following should be
+integrated into a single "collision following" process. This involves more than
+a mere ray pick down and in the direction of movement.  Such a meager approach
+can provide very misleading encounters with the terrain and surrounding geometry,
+such as passing through a small window in a closed door.  Much higher quality
+results can be achieved by starting with an "avatar volume", with dimensions
+described by the parameters of Navigation.AvatarSize.  This volume is then extruded
+along the direction of motion, adjusted vertically by the terrain elevation at the
+destination, to produce a stepwise collision volume.  Intersection of this (approximate)
+volume with scene geometry is used to process adjustments to the final position.
+Considerations here include:
+<ul>
+<li>intersection with geometry taller than stepHeight impedes forward progress.
+<li>intersection with geometry at a horizontal angle displaces the motion path
+along that angle, sliding the avatar along the obstruction and introducing a sideways
+component to the resultant direction.
+<li>intersection with geometry into a containing angle prevents any forward progress,
+at least until the user turns outwards from the containing angle.
+<li>collision following during Explore. The camera's viewVector should always remain
+unaffected by any relocation due to collision following, as this helps the user
+maintain their bearing.  Only the user's explicit turning actions should influence the
+viewVector.
+<li>when the final position of the step is achieved, test for downward clearance,
+you may have stepped off a cliff, and should come to rest much lower.  In freefall,
+a downward step rate based on gravity is appropriate.
+<li>terrain following during "FLY".  Under normal conditions, the hovercraft maintains
+its desired elevation at flyHeight.  However, when terrain or obstacles are lofty
+enough to intrude on that elevation, collision following will be undertaken until
+such time as the geometry falls away below the preferred flyHeight; the hovercraft
+will not sink below this level unless the user directs it downwards explicitly.
+<li>collision following during Examine.Spin.  As Spin orbits the eyePoint around
+a static lookAtPoint, a collision volume is extruded in the direction of travel,
+along the orbit.  Here, sideways movement to avoid a collision is always towards
+the lookAtPoint, effectively shortening the viewDistance temporarily, until the
+obstacle is past.  If the path's step distance isn't sufficient to clear the obstacle,
+forward progress is prevented.
+<li>collision following during Examine.Zoom.  As the user dollies away from the lookAtPoint,
+a collision volume is extruded in the direction of travel. Here, sideways movement to
+avoid a collision is orbital, changing the viewVector temporarily until it can resume
+its previous bearing.  The camera tracks the unchanging lookAtPoint.
+<li>collision notification.  In all cases, collision following heuristics will try preserve
+the user's intended direction, but may alter this direction slightly to Accommodate
+obstacles.  When such an alteration is performed, the collide() event is called with
+the return code "ADJUSTED".  In those cases where no progress can be made
+(e.g. corners in Explore.Go, hallways in Examine.Spin, ...), the return code is "STUCK".
+The navigation designer can produce differing feedback for the user in response to
+these conditions.
+</ul>
+</p>
+<h4>
+Annex: Seek
+</h4>
+<p>
+The seek function's intent is to focus the view around a particular scene object.
+This is done by moving the camera up to an ideal viewing distance from the object
+picked by the seek.  Continued seeks on that same object approach it closer and
+closer, allowing inspection of finer details close up.
+</p>
+<p>
+A practical heuristic for seek begins with a ray pick into the scene.
+This ray pick identifies not only the leaf-most geometric object hit in the scene,
+but also the hierarchy of containing group objects above it.  Starting with the
+topmost object, the bounding box of that object is compared with the current
+eyePoint.  If the bounding box contains the eyePoint, or is "too close" to it,
+the next object down the hierarchy is used as the seek target.  Once an
+appropriately visible target object is chosen down the hierarchy, a new eyePoint
+is chosen at a distance where the target object fills the middle of the view.
+Subsequent seeks continue this approach down the hierarchy of detail,
+until the leaf-most geometry has been reached.  From here, the eyePoint is
+moved a percentage of the distance remaining to the target object, allowing
+closer inspection of surface details.
+</p>
+<p>
+Note that the shift from the bounding-box selection solution to the
+percentage closer solution provides a strong hint about where to switch
+from "EXAMINE" object examination to "EXAMINE_DETAIL" surface detail
+inspection.
+</p>
+<h4>
+Annex: Cursor Definition
+</h4>
+<p>
+Preferably, cursor artwork should be defined in a cross-platform manner,
+to avoid requiring the navigation content developer to produce and
+distribute this artwork in several different platform-specific formats.
+For instance, XPM bitmaps provide a typical cross-platform solution.
+However, plug-ins may also choose to use win32 resources for icons and cursors
+as an alternative method, if desired.
+</p>
+
+<h2>
+Open Issues
+</h2>
+<ul>
+<li>Examine.Spin.trackball(dx, dy) to manage mouse dx, dy input directly?
+<li>navigation speed; explicit authoring hint vs. derived from world extent?
+<li>idealViewDistance; different for Explore and Examine objects?
+<li>idealViewDistance set by object extent or content-specific heuristic?
+<li>design variations on Examine.detail(TRUE)
+<ul>
+<li>use inspectionNormal as upVector?
+<li>Examine.Pan in the plane of lookAtHit, rather than plane of screen?
+</ul>
+<li>visual feedback in scene as to detail vs. object Spin [blue axis Pushpin intersects surface at hitPoint]
+<li>visual feedback in scene on mouse-down point [cross tics overlay at mouse-down point]
+<li>cross-platform spec for loading cursor shapes into viewer
+<li>provide seek detail feedback, telling the scale of the seek performed?
+<li>introspection on Navigation Model Objects?
+</ul>
+</p>

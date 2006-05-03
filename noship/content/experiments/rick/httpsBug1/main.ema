@@ -1,0 +1,39 @@
+#Emma V0.5 utf8 lua
+
+PROTO Placard "placard.ema"
+
+function initialize() {
+	  print();
+	  print("********************************");
+	  print("Test showing https urls failing")
+	  print();
+	  print("Press <SPACE> to switch from local file, to HTTP image, to HTTPS image");
+	  print();
+	  print("********************************");
+	  
+	  curImage = 0;
+	  images = { 
+		 "FungiThm.jpg", 
+		 "http://www.emma3d.org/content/demos/assets/Chrome.jpg",
+		 "https://stewards-cache.manyone.net/release/MediaCache/dswmedia/Dioramas/defaultThm.jpg"
+	  }
+	  P.url = images[curImage+1];
+   }
+
+function rotateImage() {
+	  curImage = math.mod( curImage + 1, table.getn(images) );
+	  print("curImage = ", curImage);
+	  P.url = images[curImage+1]
+   }
+   
+   
+DEF P Placard {
+//   url "https://stewards-cache.manyone.net/release/MediaCache/dswmedia/Dioramas/defaultThm.jpg"
+//   url "FungiThm.jpg"
+}
+
+
+ButtonSensor {
+   buttonOfInterest "SPACE"
+   pressTime DO { self:rotateImage(); }
+}

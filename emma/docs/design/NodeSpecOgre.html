@@ -1,0 +1,1198 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<title>
+Emma Node Specification: Ogre Nodes
+</title>
+</head>
+
+<body>
+<h1>
+Emma Node Specification:
+Ogre Nodes
+</h1>
+<p>
+Version 0.1  April 1, 2005  Rob Myers
+</p>
+
+<hr>
+<h2>
+Ogre Scene nodes
+</h2>
+<p>
+</p>
+A core set of Ogre scene management nodes is specified as follows:
+Note: this is a minimal set for now, sufficient to reproduce the
+scene for Ogre's Skeletal Animation demo;
+<code>".../ogrenew/Samples/SkeletalAnimation/include/SkeletalAnimation.h"</code>.
+
+<h3>
+Transform { }
+</h3>
+<pre>
+PROTO Transform [
+	field    SFVec3f translation 0 0 0
+	field    SFRotation rotation 0 0 1 0
+	field    SFVec3f scale 1 1 1
+	field    SFRotation scaleOrientation 0 0 1 0
+	field    SFVec3f center 0 0 0
+	
+	field    SFFloat alpha 1.0
+
+	field    SFVec3f bboxCenter 0 0 0
+	field    SFVec3f bboxSize -1 -1 -1
+	field    MFChildNode children [ ]
+	
+	function addChildren (MFChildNode) { }		// from Group
+	function removeChildren (MFChildNode) { }	// from Group
+]
+</pre>
+<h4>
+Fields
+</h4>
+<ul>
+<li>
+<b><code>translation</code></b> - specifies a translation of the coordinate system.
+Inherited from the <b>TransformNode</b> interface.  
+Default value: <code>0 0 0</code>
+<li>
+<b><code>rotation</code></b> - specifies a rotation of the coordinate system.
+Inherited from the <b>TransformNode</b> interface.  
+Default value: <code>0 0 1 0</code>
+<li>
+<b><code>scale</code></b> - specifies a non-uniform scale of the coordinate system.
+Inherited from the <b>TransformNode</b> interface.
+Default value: <code>1 1 1</code>
+<li>
+<b><code>scaleOrientation</code></b> - specifies a rotation of the coordinate system
+before the scale (in order introduce scales in arbitrary orientations).
+<code>scaleOrientation</code> applies only to the scale operation.
+Inherited from the <b>TransformNode</b> interface.  
+Default value: <code>0 0 1 0</code>
+<li>
+<b><code>center</code></b> - specifies a translation offset from the origin
+of the local coordinate system (0, 0, 0).
+Inherited from the <b>TransformNode</b> interface.  
+Default value: <code>0 0 0</code>
+<li>
+<b><code>alpha</code></b> - is used to control the opacity of this node
+and all of its child objects.  The <code>alpha</code> values accumulate
+by multiplying them as the scene graph is traversed.  When <code>alpha</code>
+is <code>0</code>, this object and its descendents in the scene graph
+are rendered fully transparently (nothing appears).  When <code>alpha</code>
+is <code>1</code>, this object and its descendents are rendered using the
+alpha values determined by each node's attributes.
+Inherited from the <b>FadeNode</b> interface.
+Default value: <code>1.0</code>
+<li>
+<b><code>bboxCenter</code></b> - specifies the center of a bounding box
+in local coordinates that encloses the <b>GroupNode</b>'s children.
+Inherited from <b>GroupNode</b>.
+Default value: <code>0 0 0</code>
+<li>
+<b><code>bboxSize</code></b> - specifies the extent of a bounding box
+in local coordinates that encloses the <b>GroupNode</b>'s children.
+Inherited from <b>GroupNode</b>.
+Default value: <code>-1 -1 -1</code>
+<li>
+<b><code>children</code></b> - enumerates a set of ChildNodes that are traversed
+when rendering.
+Inherited from <b>GroupNode</b>.
+Default value: <code>[ ]</code>
+</ul>
+<h4>
+Description
+</h4>
+<h4>
+Derivation
+</h4>
+<pre>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>TransformNode</b>&lt;-<b>Transform</b>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>FadeNode</b>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>ChildNode</b>&lt;-<b>GroupNode</b>
+</pre>
+<h4>
+Notes
+</h4>
+<ul>
+<li>delivers the role of Ogre's SceneNode, which is a good match for Transform-ness
+(Ogre's SceneNode supports basic translation, rotation, scale, and, I believe, center well.
+Not so sure about scaleOrientation), and which is a good match for Group-ness, with child
+list management (and light discovery methods).  Ogre's SceneNode does not support alpha;
+we'll have to add this support ourselves.
+<li>serves as both Group (default doesn't apply identity matrix) and Transform.
+Issue: this approach doesn't seem to support the optimization of a Group which will <i>never</i> transform,
+versus an identity Transform which may later apply tranformation values due to
+interactive behavior!
+<li>includes alpha factor for scene compositing control
+</ul>
+
+<h3>
+Shape { }
+</h3>
+<pre>
+PROTO Shape [
+	field    SFVec3f translation 0 0 0
+	field    SFRotation rotation 0 0 1 0
+	field    SFVec3f scale 1 1 1
+	field    SFRotation scaleOrientation 0 0 1 0
+	field    SFVec3f center 0 0 0
+	
+	field    SFFloat alpha 1.0
+
+	field    SFAppearance appearance NULL
+	field    SFGeometryNode geometry NULL
+]
+</pre>
+<h4>
+Fields
+</h4>
+<ul>
+<li>
+<b><code>translation</code></b> - specifies a translation of the coordinate system.
+Inherited from the <b>TransformNode</b> interface.  
+Default value: <code>0 0 0</code>
+<li>
+<b><code>rotation</code></b> - specifies a rotation of the coordinate system.
+Inherited from the <b>TransformNode</b> interface.  
+Default value: <code>0 0 1 0</code>
+<li>
+<b><code>scale</code></b> - specifies a non-uniform scale of the coordinate system.
+Inherited from the <b>TransformNode</b> interface.
+Default value: <code>1 1 1</code>
+<li>
+<b><code>scaleOrientation</code></b> - specifies a rotation of the coordinate system
+before the scale (in order introduce scales in arbitrary orientations).
+<code>scaleOrientation</code> applies only to the scale operation.
+Inherited from the <b>TransformNode</b> interface.  
+Default value: <code>0 0 1 0</code>
+<li>
+<b><code>center</code></b> - specifies a translation offset from the origin
+of the local coordinate system (0, 0, 0).
+Inherited from the <b>TransformNode</b> interface.  
+Default value: <code>0 0 0</code>
+<li>
+<b><code>alpha</code></b> - is used to control the opacity of this node
+and all of its child objects.  The <code>alpha</code> values accumulate
+by multiplying them as the scene graph is traversed.  When <code>alpha</code>
+is <code>0</code>, this object and its descendents in the scene graph
+are rendered fully transparently (nothing appears).  When <code>alpha</code>
+is <code>1</code>, this object and its descendents are rendered using the
+alpha values determined by each node's attributes.
+Inherited from the <b>FadeNode</b> interface.
+Default value: <code>1.0</code>
+<li>
+<b><code>appearance</code></b> - contains an <b>Appearance</b> node which
+specifies the visual attributes to be applied to the geometry.
+Default value: <code>NULL</code>
+<li>
+<b><code>geometry</code></b> - contains a <b>GeometryNode</b>.
+If the <code>geometry</code> field is <code>NULL</code>, no object will be drawn.
+Default value: <code>NULL</code>
+</ul>
+<h4>
+Description
+</h4>
+<p>
+<b>Shape</b> describes the appearance and geometry of an object to be rendered.
+The <code>geometry</code> is rendered using the specified <code>appearance</code>.
+</p>
+<h4>
+Derivation
+</h4>
+<pre>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>TransformNode</b>&lt;-<b>Shape</b>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>FadeNode</b>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>ChildNode</b>
+</pre>
+<h4>
+Notes
+</h4>
+<ul>
+<li>this is the leaf which contains a mesh, plus other geometries as implemented
+<li>the <b>Appearance</b> concept remains to be integrated into Ogre's model
+for materials and textures.
+<li>later, integrate Chris' idea for multiple interleaved appearance and geometry nodes under a children field
+</ul>
+
+<h3>
+DirectionalLight { }
+</h3>
+<pre>
+PROTO DirectionalLight [
+	field SFVec3f direction 0 0 -1
+	field SFFloat ambientIntensity 0
+	field SFColor3f color 1 1 1
+	field SFFloat intensity 1.0
+	field SFBool on TRUE
+]
+</pre>
+<h4>
+Fields
+</h4>
+<ul>
+<li>
+<b><code>direction</code></b> - specifies the direction vector of the illumination eminating
+from the light source in the local coordinate system.
+Default value: <code>0 0 -1</code>
+<li>
+<b><code>ambientIntensity</code></b> - specifies the intensity of the ambient emission from the light.
+Light intensity may range from 0.0 (no light emission) to 1.0 (full intensity).
+Inherited from <b>LightNode</b>.
+Default value: <code>0</code>
+<li>
+<b><code>color</code></b> - specifies the spectral color properties of both the
+direct and ambient light emission.
+Inherited from <b>LightNode</b>.
+Default value: <code>1 1 1</code>
+<li>
+<b><code>intensity</code></b> - specifies the brightness of the direct emission from the light.
+Inherited from <b>LightNode</b>.
+Default value: <code>1.0</code>
+<li>
+<b><code>on</code></b> - specifies whether this light is lit.
+Inherited from <b>LightNode</b>.
+Default value: <code>TRUE</code>
+</ul>
+<h4>
+Description
+</h4>
+<p>
+<b>DirectionalLight</b> defines a directional light source that illuminates along rays
+parallel to a given 3-dimensional vector.  Light is emitted along parallel rays
+from an infinite distance away.  A directional light source illuminates only the children
+and descendents of its parent group.  <b>DirectionalLight</b> nodes do not attenuate
+with distance.  The accumulated transformations of the <b>DirectionalLight</b>'s
+parent nodes are applied to the direction vector to determine the world space
+direction vector.
+</p>
+<h4>
+Derivation
+</h4>
+<pre>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>ChildNode</b>&lt;-<b>LightNode</b>&lt;-<b>DirectionalLight</b>
+</pre>
+<h4>
+Issues
+</h4>
+<ul>
+<li> see caveats for integration with Ogre's lighting model, under <b>LightNode</b>
+<li> Ogre provides a single light class, with a type field to choose whether it is DirectionLight,
+SpotLight, or PointLight.  I have chosen to continue the VRML tradition of subclassing
+each of these (with their different fields) as distinct node classes, derived from a common LightNode
+</ul>
+<h3>
+Viewpoint { }
+</h3>
+<pre>
+PROTO Viewpoint [
+	field SFFloat fieldOfView 0.785398
+	field SFRotation orientation 0 0 1 0
+	field SFVec3f position 0 0 10
+	field SFString description ""
+	field SFBool orthographic FALSE
+]
+</pre>
+<h4>
+Fields
+</h4>
+<ul>
+<li>
+<b><code>fieldOfView</code></b> - If <code>orthographic</code> is <code>FALSE</code>,
+<code>fieldOfView</code> specifies the minimum viewing angle from this viewpoint in radians.
+If <code>orthographic</code> is <code>TRUE</code>, <code>fieldOfView</code> specifies
+the height of the viewing frustum.
+Default value: <code>0.785398</code>
+<li>
+<b><code>orientation</code></b> - specifies a relative orientation in the local coordinate system.
+Default value: <code>0 0 1 0</code>
+<li>
+<b><code>position</code></b> - specifies a relative location in the local coordinate system.
+Default value: <code>0 0 10</code>
+<li>
+<b><code>description</code></b> - provides a textual description for identifying this <b>Viewpoint</b>.
+Default value: <code>""</code>
+<li>
+<b><code>orthographic</code></b> - controls whether a perspective or orthographic projection is used.
+Default value: <code>FALSE</code>
+</ul>
+<h4>
+Description
+</h4>
+<p>
+</p>
+<h4>
+Derivation
+</h4>
+<pre>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>ChildNode</b>&lt;-<b>Viewpoint</b>
+</pre>
+<h4>
+Notes
+</h4>
+<ul>
+<li>the fields above describe Blendo's camera, so far.
+<li>this needs to be unified with Ogre's Camera concepts
+<li>Ogre's mCamera seems to be an implicit global?!
+<li>note that Ogre's Camera has lookat!
+</ul
+
+
+<hr>
+<h2>
+Ogre Mesh compatibility nodes
+</h2>
+<p>
+A core set of Ogre mesh compatibility nodes is specified as follows:
+</p>
+<h3>
+MeshOgreBinary { }
+</h3>
+<pre>
+PROTO MeshOgreBinary [
+	field    SFURL url ""
+	eventOut SFEnumeration loadStatus "NONE"
+	eventOut SFTime loadTime ;
+	field    SFSkeleton skeleton NULL
+]
+</pre>
+<h4>
+Fields
+</h4>
+<ul>
+<li>
+<b><code>url</code></b> - specifies the URL of an Ogre .mesh file to load.
+Inherited from the <b>LoadStatusNode</b> interface.  Default value: <code>""</code>
+<li>
+<b><code>loadStatus</code></b> - indicates the status of the mesh that is loading.
+Inherited from the <b>LoadStatusNode</b> interface; see <b>LoadStatusNode</b>
+for the definition of enumeration values returned.  Default value: <code>"NONE"</code>
+<li>
+<b><code>loadTime</code></b> - sends the current time whenever the load succeeds.
+Inherited from the <b>LoadStatusNode</b> interface.  Output only.
+<li>
+<b><code>skeleton</code></b> - provides access or replacement of the
+(optional) <b>Skeleton</b> used to animate this mesh.  If this field is <code>NULL</code>
+when a new <code>.mesh</code> URL is <code>"LOADED"</code>, the
+<code>skeleton</code> field value will be updated to reference the internal
+<b>Skeleton</b> node (if any) which has been loaded as part of the containing
+<code>.mesh</code> file.
+If a <b>Skeleton</b> node is assigned to this field, it will assume control over this
+mesh's animation, replacing any former <b>Skeleton</b> binding to the mesh.
+Note: the new <b>Skeleton</b> supplys ordered <b>Bones</b>; the mesh refers to
+the binding of these bones by their index order.  Obviously, a useful
+<b>Skeleton</b> replacement must preserve this bone ordering for good results!
+Default value: <code>NULL</code>
+</ul>
+<h4>
+Description
+</h4>
+<p>
+<b>MeshOgreBinary</b> node presents a specialization of the more general <b>Mesh</b> node.
+Rather than employing <b>Mesh</b>'s full declarative description of a 3D mesh,
+as described by longhand vertex lists and faces, <b>MeshOgreBinary</b> simply reads
+in a single Ogre binary <code>.mesh</code> file, monolithically, and renders the resultant geometry.
+</p>
+<p>
+If the loaded <code>.mesh</code> file includes an internal reference to an
+Ogre binary <code>.skeleton</code> file, that <code>.skeleton file</code> is
+also loaded in turn, into its own <b>SkeletonOgreBinary</b> node.
+The resultant <b>Skeleton</b> node replaces a <code>NULL</code> value in the
+<code>skeleton</code> field, providing access and control of the
+skeleton's mesh animations.
+</p>
+<h4>
+Derivation
+</h4>
+<pre>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>GeometryNode</b>&lt;-<b>Mesh</b>&lt;-<b>MeshOgreBinary</b>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>LoadableNode</b>&lt;-<b>LoadStatusNode</b>&lt;-<b>MeshOgreBinary</b>
+</pre>
+<h4>
+Issues:
+</h4>
+<p>
+How will we integrate mime-type/extension to intelligently handle
+Ogre's .mesh suffix, and/or its internal binary header?
+</p>
+<p>
+How will we resolve the .mesh file's Ogre resource name for the .skeleton file
+into an actual filename, resolved via Emma's file lookup mechanism?
+</p>
+<p>
+If we add access to the subMesh's .material assignments, the same
+Ogre resource to file name resolution issue recurs here
+</p>
+
+<h3>
+SkeletonOgreBinary { }
+</h3>
+<pre>
+PROTO SkeletonOgreBinary [
+	field    SFURL url ""
+	eventOut SFEnumeration loadStatus "NONE"
+	eventOut SFTime loadTime ;
+	field    SFSkeletonAnimationController controller NULL
+]
+</pre>
+<h4>
+Fields
+</h4>
+<ul>
+<li>
+<b><code>url</code></b> - specifies the URL of an Ogre <code>.skeleton</code> file to load.
+Inherited from the <b>LoadStatusNode</b> interface.  Default value: <code>""</code>
+<li>
+<b><code>loadStatus</code></b> - indicates the status of the skeleton that is loading.
+Inherited from the <b>LoadStatusNode</b> interface; see <b>LoadStatusNode</b>
+for the definition of enumeration values returned.  Default value: <code>"NONE"</code>
+<li>
+<b><code>loadTime</code></b> - sends the current time whenever the load succeeds.
+Inherited from the <b>LoadStatusNode</b> interface.  Output only.
+<li>
+<b><code>controller</code></b> - contains a <b>SkeletonAnimationController</b> node,
+which provides concise access to the <b>Skeleton</b>'s internal family of animations.
+This controller is used to select one of the <b>Skeleton</b>'s animations,
+and provide playback control to animate the skeleton's associated mesh.
+An <b>SkeletonAnimationController</b> node assigned to this field will evaluate
+the internal skeleton data, and summarize this its own interface,
+assuming control over this skeleton's animation and replacing any previous
+<b>SkeletonAnimationController</b> binding to the skeleton's internal animation
+tracks. Default value: <code>NULL</code>
+</ul>
+<h4>
+Description
+</h4>
+<p>
+<b>SkeletonOgreBinary</b> node presents a specialization of the more general
+<b>Skeleton</b> node.
+Rather than employing <b>Skeleton</b>'s full declarative description of a family
+of bone animations, as described by longhand tracks and keyframes,
+<b>SkeletonOgreBinary</b> simply reads in a single Ogre binary <code>.skeleton</code> file,
+monolithically, and presents a concise interface for controlling the internal animations.
+</p>
+<h4>
+Derivation
+</h4>
+<pre>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>Skeleton</b>&lt;-<b>SkeletonOgreBinary</b>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>LoadableNode</b>&lt;-<b>LoadStatusNode</b>&lt;-<b>SkeletonOgreBinary</b>
+</pre>
+<h4>
+Issues:
+</h4>
+<p>
+How will we integrate mime-type/extension to intelligently handle
+Ogre's .skeleton suffix, and/or its (presumed) internal binary header?
+</p>
+
+<h3>
+SkeletonAnimationController { }
+</h3>
+<pre>
+PROTO SkeletonAnimationController [
+	eventOut SFString animationNames [ ]
+	field    SFString currentAnimationName ""
+	field    SFInt32  currentAnimationIndex -1
+	field    SFTimer timer NULL
+]
+</pre>
+<h4>
+Fields
+</h4>
+<ul>
+<li>
+<b><code>animationNames</code></b> - when the <b>SkeletonAnimationController</b> node is bound
+to a given <b>Skeleton</b> node,
+the <code>animationNames</code> field is replaced with a list of each of the
+<b>SkeletonAnimation</b> names contained within that <b>Skeleton</b>.  Output only.
+<li>
+<b><code>currentAnimationName</code></b> - selects one of the associated <b>Skelton</b>'s
+family of <b>SkeletonAnimation</b>s as the controller's current animation.  If the
+<code>currentAnimationName</code> provided does not match any of the internal
+<b>SkeletonAnimation</b> <code>name</code> values, or is the empty string <code>""</code>,
+this controller's animation timer is disabled.
+The <code>currentAnimationName</code> field is updated
+when a new <code>currentAnimationIndex</code> value is given.
+Default value: <code>""</code>
+<li>
+<b><code>currentAnimationIndex</code></b> - selects one of the associated <b>Skeleton</b>'s
+family of <b>SkeletonAnimation</b>s as the controller's current animation.  If the
+<code>currentAnimationIndex</code> provided is not in range  between <code>0</code> and
+<code>animationNames.length</code>, or is <code>-1</code>,
+this controller's animation timer is disabled. The <code>currentAnimationIndex</code>
+field is updated when a new <code>currentAnimationName</code> value is given.
+Default value: <code>-1</code>
+<li>
+<b><code>timer</code></b> - contains a <b>Timer</b> node to exercise playback control
+for the controller's currently selected animation. The <b>Timer</b> node contained
+in this field is actively managed by the controller, to keep it updated with the
+parameters of the current selected animation. Default value: <code>NULL</code>
+</ul>
+<h4>
+Description
+</h4>
+<p>
+<b>SkeletonAnimationController</b> node provides concise access to the
+<b>Skeleton</b>'s internal family of animations.
+This controller is used to select one of the <b>Skeleton</b>'s animations,
+and provide playback control to animate the skeleton's associated mesh.
+</p>
+<p>
+Upon initialization, this node will evaluate the internal skeleton data of the
+containing <b>Skeleton</b> node, and summarize its list of named
+<b>SkeletonAnimation</b>s in the <code>animationNames</code> field.
+</p>
+<p>
+In this ordered list of named animations, any one can be selected
+as the current animation for playback,
+either by setting its name into the <code>currentAnimationName</code> field,
+or by setting its index into the <code>currentAnimationIndex</code> field.
+When a new value is given to either of these fields, both are updated to
+reflect the index and name of the newly selected animation.  If the
+<code>currentAnimationName</code> requested does not match one of the
+list of animation names, or if the <code>currentAnimationIndex</code>
+requested falls outside the range of the <code>animationNames</code> list,
+the <code>currentAnimationName</code> will be reset to <code>""</code>,
+the <code>currentAnimationIndex</code> will be reset to <code>-1</code>,
+and the controller's <b>Timer</b> will be disabled until a valid selection
+is made.
+</p>
+Each time an animation is selected, the controller's <b>Timer</b> is
+updated to control the new current animation.  Specifically,
+the <b>Timer</b>'s <code>interval</code> field is replaced with the
+the selected <b>SkeletonAnimation</b>'s <code>length</code>,
+and the <b>Timer</b>'s <code>fraction</code> field is dynamically
+routed to the selected <b>SkeletonAnimation</b>'s internal animation.
+In addition, the <b>Timer</b>'s <code>enabled</code> field is set to
+<code>TRUE</code> when a new animation is successfully selected,
+and set to <code>FALSE</code> when an invalid animation is requested.
+All other <b>Timer</b> settings will be maintained unchanged by the controller
+during animation switching.
+<p>
+</p>
+<h4>
+Derivation
+</h4>
+<pre>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>SkeletonAnimationController</b>
+</pre>
+
+
+<hr>
+<h2>
+Mesh declarative nodes
+</h2>
+<p>
+A full set of declarative mesh nodes, sufficient for complete declarative
+creation and control of Ogre's mesh capabilities, is specified as follows.
+Note: this specification is not capable of the full range of Collada
+variations, which can support an open-ended range of custom
+mesh animation techniques!
+</p>
+
+<h3>Mesh { }
+</h3>
+<pre>
+PROTO Mesh [
+	SFVertexPool sharedVertexPool NULL	// describes per-vertex data (refers to Ogre's sharedgeometry)
+	MFSubMesh subMeshes [ ]			// skins vertices, one material per subMesh
+	SFMeshLOD meshLOD NULL			// skins vertices at reduced levels of detail
+	SFSkeleton skeleton NULL		// associates a skeleton with this mesh
+]
+</pre>
+
+<h3>VertexPool { }
+</h3>
+<pre>
+PROTO VertexPool [				// (refers to Ogre's submesh.geometry)
+	SFCoordinate coord NULL
+	SFNormal normal NULL
+	MFTextureCoordinate texCoord [ ]	// array of texCoords for use with multiTexturing
+]
+</pre>
+
+<h3>SubMesh { }
+</h3>
+<pre>
+PROTO SubMesh [
+	SFRichMaterial material NULL
+	SFEnumeration type "TRIANGLE_LIST"
+		// "TRIANGLE_LIST"	// every 3 coordIndices adds an independent face
+		// "TRIANGLE_STRIP"	// after 1st  coordIndex, each 2 new coordIndices adds a face to the strip, -1 delimits)
+		// "TRIANGLE_FAN"	// after 1st  2 coordIndices, each 1 new coordIndex adds a face to the fan, -1 delimits)
+	MFInt32 coordIndex [ ]		// skins vertices by their VertexPool index  (refers to Ogre's submesh.faces)
+	SFVertexPool vertexPool NULL	// pool of per-vertex data; can USE sharedVertexPool (refers to Ogre's geometry)
+	SFBoneAssignment boneAssignment NULL
+]
+</pre>
+	
+<h3>BoneAssignment { }
+</h3>
+<pre>
+PROTO BoneAssignment [
+	MFInt32 coordIndex [ ]	// vertex influenced by bone (refers to Ogre's vertexboneassignment.vertexindex)
+	MFInt32 boneIndex [ ]	// bone influencing that vertex (refers to Ogre's vertexboneassignment.boneindex)
+	MFFloat weight [ ]	// weight of bone influence; 0.0->1.0 (refers to Ogre's vertexboneassignment.weight)
+]
+</pre>
+
+<h3>MeshLOD { }
+</h3>
+<pre>
+PROTO MeshLOD [
+	MFFloat range [ ]		// encodes level switching distance (from each of Ogre's MeshLODGenerated.fromdepthsquared)
+	MFMeshLODGenerated levels [ ]
+]
+</pre>
+
+<h3>MeshLODGenerated { }
+</h3>
+<pre>
+PROTO MeshLODGenerated [
+	SFSubMesh_V01 subMeshBasis NULL	// USE the SubMesh instance from which this LOD was generated
+	MFInt32 coordIndex [	]	// (refers to Ogre's MeshLODGenerated.lodfacelist)
+]
+</pre>
+
+<hr>
+<h2>
+Skeleton declarative nodes
+</h2>
+<p>
+A full set of declarative skeleton nodes, sufficient for complete declarative
+creation and control of Ogre's skeleton capabilities, is specified as follows.
+Note: this specification is not capable of the full range of Collada
+variations, which can support an open-ended range of custom
+skeleton animation techniques!
+</p>
+
+<h3>Skeleton { }
+</h3>
+<pre>
+PROTO Skeleton [
+	MFBone bones [ ]
+	SFSkeletonAnimationController controller NULL
+	MFSkeletonAnimation animations [ ]
+]
+</pre>
+
+<h3>Bone { }
+</h3>
+<pre>
+PROTO Bone [
+	SFString name ""
+	SFString parentName ""
+	SFVec3f translation 0 0 0
+	SFRotation rotation 0 0 1 0
+	SFVec3f scale 1 1 1
+]
+</pre>
+
+<h3>SkeletonAnimation { }
+</h3>
+<pre>
+PROTO SkeletonAnimation [
+	SFString name ""	// name of each animation in a family of animations
+	SFFloat length 0	// interval of this named bone animation
+	MFAnimationTrack tracks [ ]
+]
+</pre>
+
+<h3>AnimationTrack { }
+</h3>
+<pre>
+PROTO AnimationTrack [
+	SFString boneTarget ""
+	SFTransformInterpolator poses NULL
+]
+</pre>
+
+
+<hr>
+<h2>
+Material nodes
+</h2>
+
+<h3>RichMaterialOgreBinary { }
+</h3>
+<pre>
+PROTO RichMaterialOgreBinary [
+	SFURL url ""	// reads in an Ogre .material file
+]
+</pre>
+
+<h3>RichMaterial { }
+</h3>
+<pre>
+PROTO RichMaterial [
+	// specification to come
+]
+</pre>
+
+
+<hr>
+<h2>
+Supporting nodes
+</h2>
+<p>
+A set of common supporting nodes is specified as follows:
+</p>
+<h3>
+GroupNode { }
+</h3>
+<pre>
+PROTO GroupNode [
+	field    SFVec3f bboxCenter 0 0 0
+	field    SFVec3f bboxSize -1 -1 -1
+	field    MFChildNode children [ ]
+	
+	function addChildren (MFChildNode) { }		// from Group
+	function removeChildren (MFChildNode) { }	// from Group
+]
+</pre>
+<h4>
+Fields
+</h4>
+<ul>
+<li>
+<b><code>bboxCenter</code></b> - specifies the center of a bounding box
+in local coordinates that encloses the <b>GroupNode</b>'s children.
+Default value: <code>0 0 0</code>
+<li>
+<b><code>bboxSize</code></b> - specifies the extent of a bounding box
+in local coordinates that encloses the <b>GroupNode</b>'s children.
+Default value: <code>-1 -1 -1</code>
+<li>
+<b><code>children</code></b> - enumerates a set of ChildNodes that are traversed
+when rendering.
+Default value: <code>[ ]</code>
+</ul>
+<h4>
+Description
+</h4>
+<h4>
+Derivation
+</h4>
+<pre>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>ChildNode</b>&lt;-<b>GroupNode</b>
+</pre>
+<h4>
+Notes
+</h4>
+<ul>
+<li>delivers the role of Ogre's SceneNode, which is a good match for Group-ness, with child
+list management (and light discovery methods).
+<li>I think addChildren and removeChildren should best be functions in Emma's context,
+not fields as per VRML legacy
+</ul>
+
+<h3>
+TransformNode { }
+</h3>
+<pre>
+PROTO TransformNode [
+	field    SFVec3f translation 0 0 0
+	field    SFRotation rotation 0 0 1 0
+	field    SFVec3f scale 1 1 1
+	field    SFRotation scaleOrientation 0 0 1 0
+	field    SFVec3f center 0 0 0
+]
+</pre>
+<h4>
+Fields
+</h4>
+<ul>
+<li>
+<b><code>translation</code></b> - specifies a translation of the coordinate system.
+Default value: <code>0 0 0</code>
+<li>
+<b><code>rotation</code></b> - specifies a rotation of the coordinate system.
+Default value: <code>0 0 1 0</code>
+<li>
+<b><code>scale</code></b> - specifies a non-uniform scale of the coordinate system.
+Default value: <code>1 1 1</code>
+<li>
+<b><code>scaleOrientation</code></b> - specifies a rotation of the coordinate system
+before the scale (in order introduce scales in arbitrary orientations).
+<code>scaleOrientation</code> applies only to the scale operation.
+Default value: <code>0 0 1 0</code>
+<li>
+<b><code>center</code></b> - specifies a translation offset from the origin
+of the local coordinate system (0, 0, 0).
+Default value: <code>0 0 0</code>
+</ul>
+<h4>
+Description
+</h4>
+<h4>
+Derivation
+</h4>
+<pre>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>TransformNode</b>
+</pre>
+<h4>
+Notes
+</h4>
+<ul>
+<li>delivers the role of Ogre's SceneNode, which is a good match for Transform-ness.
+Ogre's SceneNode supports basic translation, rotation, scale, and, I believe, center, well.
+Not so sure about scaleOrientation.
+<li>Ogre has a swell way to specify a uniform scale by giving a single value instead of a 3 vector; can we do this?
+</ul>
+
+<h3>
+FadeNode { }
+</h3>
+<pre>
+PROTO FadeNode [
+	field    SFFloat alpha 1.0
+]
+</pre>
+<h4>
+Fields
+</h4>
+<ul>
+<li>
+<b><code>alpha</code></b> - is used to control the opacity of this node
+and all of its child objects.  The <code>alpha</code> values accumulate
+by multiplying them as the scene graph is traversed.  When <code>alpha</code>
+is <code>0</code>, this object and its descendents in the scene graph
+are rendered fully transparently (nothing appears).  When <code>alpha</code>
+is <code>1</code>, this object and its descendents are rendered using the
+alpha values determined by each node's attributes.
+Default value: <code>1.0</code>
+</ul>
+<h4>
+Description
+</h4>
+<h4>
+Derivation
+</h4>
+<pre>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>FadeNode</b>
+</pre>
+<h4>
+Notes
+</h4>
+<ul>
+<li>provides an alpha factor for scene compositing control
+<li>Ogre's SceneNode does not support accumulating alpha while traversing the scene graph;
+we'll have to add this support ourselves.
+</ul>
+
+<h3>
+LoadStatusNode { }
+</h3>
+<pre>
+PROTO LoadStatusNode [
+	SFURL url ""
+	SFEnumeration loadStatus "NONE"
+	SFTime loadTime
+]
+</pre>
+<h4>
+Fields
+</h4>
+<ul>
+<li>
+<b>url</b> - specifies the URL of a media file to load. Default value: ""
+<li>
+<b>loadStatus</b> - indicates the status of the media file that is loading.
+Default value: "NONE"
+<table>
+<tr>
+	<td>value:</td>
+	<td>indicates:</td>
+</tr>
+<tr  VALIGN="TOP">
+	<td>"NONE"</td>
+	<td>No media file is currently requested for this node.
+			This event is fired when the url is set to "", causing
+			any previously requested media file to be unloaded.
+	</td>
+</tr>
+<tr  VALIGN="TOP">
+	<td>"REQUESTED"</td>
+	<td>A new media file has been requested; loading is in progress.
+	</td>
+</tr>
+<tr  VALIGN="TOP">
+	<td>"FAILED"</td>
+	<td>The requested media file has failed to load.
+			For example, this failure may be due to network time outs,
+			the inability to resolve the file name requested, or the
+			inability to read valid data in the file.
+	</td>
+</tr>
+<tr  VALIGN="TOP">
+	<td>"ABORTED"</td>
+	<td>The media file request in progress has been aborted.
+			This event is fired if the url ihas been changed while loading
+			is still in progress.  This event will be immediately succeeded
+			by a subsequent "REQUESTED" event for the newly requested
+			url (or by a "NONE" event if the url has been set to "").
+	</td>
+</tr>
+<tr  VALIGN="TOP">
+	<td>"LOADED"</td>
+	<td>The media file requested has successfully finished loading.
+			This event is routinely used by authors to trigger the
+			reveal of this fully loaded scene element.  Note that in
+			the case of recursively loaded media (e.g. a sub-scene
+			file, which may in turn contain many loadable nodes of
+			its own) this top-level event will not return until all of its
+			internal loadable nodes have completed loading.  The
+			"LOADED" loadStatus event is always followed by a
+			loadTime event that indicates the wall clock time when the
+			load succeeded.
+	</td>
+</tr>
+</table>
+<li>
+<b>loadTime</b> - sends the current time whenever the load succeeds. Output only.
+</ul>
+<h4>
+Description
+</h4>
+<h4>
+Derivation
+</h4>
+<pre>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>LoadableNode</b>&lt;-<b>LoadStatusNode</b>
+</pre>
+
+<h3>
+Timer { }
+</h3>
+<pre>
+PROTO Timer [
+	field SFDouble startTime ;
+	field SFDouble stopTime  ;
+	field SFDouble playTime  ;
+	field SFDouble mediaTime  ;
+	field SFDouble mediaStartTime;
+	field SFDouble mediaStopTime;
+	field SFBool   loop ;
+	field SFFloat  rate ;
+	field SFDouble interval ;
+	field SFBool enabled TRUE
+
+	eventOut SFDouble duration
+	eventOut SFBool   isActive
+	eventOut SFDouble cycleTime
+	eventOut SFDouble time
+	eventOut SFFloat  fraction
+]
+</pre>
+<h4>
+Description
+</h4>
+<h4>
+Derivation
+</h4>
+<pre>
+<b>Node</b>&lt;-<b>Timer</b>
+</pre>
+
+<h3>Coordinate { }
+</h3>
+<pre>
+PROTO Coordinate [
+	MFVec3f point [ ]	// an indexable list of 3D coordinate points
+]
+</pre>
+		
+<h3>Normal { }
+</h3>
+<pre>
+PROTO Normal [
+	MFVec3f vector [ ]	// an indexable list of 3D vectors
+]
+</pre>
+		
+<h3>TextureCoordinate { }
+</h3>
+<pre>
+PROTO TextureCoordinate [
+	MFVec2f point [ ]	// an indexable list of 2D texture coordinates ( 0.0 to 1.0)
+				//   for use with 2D textures
+]
+</pre>
+		
+<h3>TextureCoordinate3D { }
+</h3>
+<pre>
+PROTO TextureCoordinate3D [
+	MFVec3f point [ ]	// an indexable list of 3D texture coordinates ( 0.0 to 1.0)
+				//   for use with 3D textures
+]
+</pre>
+
+<h3>TransformInterpolator { }
+</h3>
+<pre>
+PROTO TransformInterpolator [
+	MFFloat key [ ]
+	MFVec3f translationValue [ ]
+	MFRotation rotationValue [ ]
+	MFVec3f scaleValue [ ]
+]
+</pre>
+
+
+<hr>
+<h2>
+Abstract interface classes
+</h2>
+<p>
+A set of central abstract interface nodes is specified as follows:
+</p>
+
+<h3>
+BaseObject { }
+</h3>
+<pre>
+PROTO BaseObject [ ]
+</pre>
+<h4>
+Description
+</h4>
+<p>
+<b>BaseObject</b> is the root class for all objects in the system.
+</p>
+
+<h3>
+Field { }
+</h3>
+<pre>
+PROTO Field [ ]
+</pre>
+<h4>
+Description
+</h4>
+<p>
+<b>Field</b> is the parent class for all fields in the system.  A field is used within a
+<b>Node</b> to hold and access one of the node's property values.  <b>Field</b>s
+support methods to initialize, update, connect, propagate, and compute their values,
+using ROUTE and DO constructs.
+</p>
+<h4>
+Derivation
+</h4>
+<pre>
+<b>BaseObject</b>&lt;-<b>Field</b>
+</pre>
+
+<h3>
+Node { }
+</h3>
+<pre>
+PROTO Node [ ]
+</pre>
+<h4>
+Description
+</h4>
+<p>
+<b>Node</b> is the parent class for all nodes in the system.  Nodes are the basic
+composable elements of the scene graph, and contain and convey the basic units
+of rendering and/or behavioral functionality in the system.
+</p>
+<h4>
+Derivation
+</h4>
+<pre>
+<b>BaseObject</b>&lt;-<b>Node</b>
+</pre>
+
+<h3>
+ChildNode { }
+</h3>
+<pre>
+PROTO ChildNode [ ]
+</pre>
+<h4>
+Description
+</h4>
+<p>
+<b>ChildNode</b> is the parent class for all nodes that can be children of grouping nodes.
+Use this class to type check the values of legal child nodes.
+</p>
+<h4>
+Derivation
+</h4>
+<pre>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>ChildNode</b>
+</pre>
+
+<h3>
+GeometryNode { }
+</h3>
+<pre>
+PROTO GeometryNode [ ]
+</pre>
+<h4>
+Description
+</h4>
+<p>
+<b>GeometryNode</b> serves as the parent class for all nodes that specify renderable geometry.
+</p>
+<h4>
+Derivation
+</h4>
+<pre>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>GeometryNode</b>
+</pre>
+
+<h3>
+LightNode { }
+</h3>
+<pre>
+PROTO LightNode [
+	field SFFloat ambientIntensity 0
+	field SFColor3f color 1 1 1
+	field SFFloat intensity 1.0
+	field SFBool on TRUE
+]
+</pre>
+<h4>
+Fields
+</h4>
+<ul>
+<li>
+<b><code>ambientIntensity</code></b> - specifies the intensity of the ambient emission from the light.
+Light intensity may range from 0.0 (no light emission) to 1.0 (full intensity).
+Default value: 0
+<li>
+<b><code>color</code></b> - specifies the spectral color properties of both the direct and ambient
+light emission. Default value: 1 1 1
+<li>
+<b><code>intensity</code></b> - specifies the brightness of the direct emission from the light.
+Default value: 1.0
+<li>
+<b><code>on</code></b> - specifies whether this light is lit.  Default value: TRUE
+</ul>
+<h4>
+Description
+</h4>
+<p>
+<b>LightNode</b> is the parent of all light nodes, and specifies fields common to light nodes.
+</p>
+<h4>
+Derivation
+</h4>
+<pre>
+<b>BaseObject</b>&lt;-<b>Node</b>&lt;-<b>ChildNode</b>&lt;-<b>LightNode</b>
+</pre>
+<h4>
+Issues
+</h4>
+<ul>
+<li>the fields above describe VRML's lighting model, so far.
+<li>this needs to be unified with Ogre's  different lighting coloration model.
+</ul>
+
+
+</body>

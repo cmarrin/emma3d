@@ -1,0 +1,143 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Test of removing a node from a MFNode using Object:remove()
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Test of removing a node from a MFNode using Object:remove()");
+	print();
+	print("You should see 9 teapots in a row. After 2 seconds, the first");
+	print("one should disappear, then others should follow in turn until");
+	print("all are gone.");
+	
+	T.startTime = eventTime
+	i = 0
+	-- i = 8
+}
+
+DEF G Group {
+	children [
+		Shape {
+			translation -3 2 0
+			scale 0.02 0.02 0.02
+			material Material {
+				diffuse Color.red
+			}	
+			geometry MeshInline {
+				url "../assets/teapot.mesh"
+			}
+		} 
+		Shape {
+			translation 0 2 0
+			scale 0.02 0.02 0.02
+			material Material {
+				diffuse Color.orange
+			}	
+			geometry MeshInline {
+				url "../assets/teapot.mesh"
+			}
+		} 
+		Shape {
+			translation 3 2 0
+			scale 0.02 0.02 0.02
+			material Material {
+				diffuse Color.yellow
+			}	
+			geometry MeshInline {
+				url "../assets/teapot.mesh"
+			}
+		}
+		Shape {
+			translation -3 0 0
+			scale 0.02 0.02 0.02
+			material Material {
+				diffuse Color.green
+			}	
+			geometry MeshInline {
+				url "../assets/teapot.mesh"
+			}
+		} 
+		Shape {
+			translation 0 0 0
+			scale 0.02 0.02 0.02
+			material Material {
+				diffuse Color.blue
+			}	
+			geometry MeshInline {
+				url "../assets/teapot.mesh"
+			}
+		} 
+		Shape {
+			translation 3 0 0
+			scale 0.02 0.02 0.02
+			material Material {
+				diffuse Color.indigo
+			}	
+			geometry MeshInline {
+				url "../assets/teapot.mesh"
+			}
+		}
+		Shape {
+			translation -3 -2 0
+			scale 0.02 0.02 0.02
+			material Material {
+				diffuse Color.violet
+			}	
+			geometry MeshInline {
+				url "../assets/teapot.mesh"
+			}
+		} 
+		Shape {
+			translation 0 -2 0
+			scale 0.02 0.02 0.02
+			material Material {
+				diffuse Color.white
+			}	
+			geometry MeshInline {
+				url "../assets/teapot.mesh"
+			}
+		} 
+		Shape {
+			translation 3 -2 0
+			scale 0.02 0.02 0.02
+			material Material {
+				diffuse Color.black
+			}	
+			geometry MeshInline {
+				url "../assets/teapot.mesh"
+			}
+		}
+	]
+}
+
+DEF T Timer {
+   loop true
+	cycleTime DO {
+	   print(" removing ", i )
+	   -- print(" before, children (length=", G.children.length, ") = ", G.children);
+	   G.children:remove(i)
+	   --i = i - 1
+	   --i = math.mod( i + 2, G.children.length )
+	   -- print(" after, children (length=", G.children.length, ") = ", G.children);
+	   if (G.children.length == 0) then 
+		  T.stopTime = eventTime
+	   end
+	}
+	interval 1
+}
+
+DirectionalLight {
+	direction 1 0 -1
+	color 0.5 0.5 0.5
+}

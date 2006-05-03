@@ -1,0 +1,1 @@
+cvs -z3 -d:pserver:anonymous@cvs.sourceforge.net:/cvsroot/ogre diff  -rv1-0 -uN > patch.txt

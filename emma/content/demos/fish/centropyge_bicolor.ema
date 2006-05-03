@@ -1,0 +1,57 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Sample Fish mesh
+#
+#   Author(s) : Murat Aktihanoglu	
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Sample Fish mesh");
+	print();
+	print("You should see the Fish mesh animating");
+	print();
+}
+
+DEF FISH Group {
+	translation 0 0 0
+	children [
+		Shape {
+			translation 3 0 0
+			rotation 0 1 0 -1.5708
+			scale 0.01 0.01 0.01
+			material DEF ChangeMat MaterialInline {
+				name "bicolor"
+				assetURLs "assets/centropyge_all.material"
+			}
+			geometry MeshInline {
+				url "assets/centropyge_nomat.mesh"
+				currentAnimations [
+					MeshAnimation {
+						name "swim"
+						weight  1
+					}
+				]
+				timer Timer {
+					loop true
+					rate 2
+					interval 6
+				}
+			}
+		}
+	]		
+}
+
+DEF T Timer {
+	interval 30
+	loop true
+	fraction DO { FISH.rotation = { 0, 1, 0, -T.fraction*Math.PI*2 } }
+}

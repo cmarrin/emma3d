@@ -1,0 +1,9 @@
+<emma version="0.6">
+
+<meta name="description" content="Definition of IFlock interface"/>
+<meta name="author" content="Murat Aktihanoglu"/>
+
+<interface class="IFlock">
+	<property name="speed" />
+	<function name="flockTo" params="target" />
+</interface>	

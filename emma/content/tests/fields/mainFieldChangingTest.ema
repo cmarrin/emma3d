@@ -1,0 +1,78 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Field Changing test
+#
+#   Author: Rick Pasetto
+#
+##########################################################################
+*/
+
+field SFColor3f color3f DO { print ("color3f changed: ", self.color3f); }
+field SFColor4f color4f DO { print ("color4f changed: ", self.color4f); }
+field SFMatrix3D matrix3D DO { print ("matrix3D changed: ", self.matrix3D); }
+field SFNode node DO { print ("SFNode changed: ", self.node); }
+field SFRotation rotation DO { print ("SFRotation changed: ", self.rotation); }
+field SFString string DO { print ("SFString changed: ", self.string); }
+field SFURL URL DO { print ("SFURL changed: ", self.URL); }
+field SFVec2f vec2f DO { print ("vec2f changed: ", self.vec2f); }
+field SFVec3f vec3f DO { print ("vec3f changed: ", self.vec3f); }
+field SFVec4f vec4f DO { print ("vec4f changed: ", self.vec4f); }
+
+function initialize() {
+	print();
+	print();
+	print();
+	print("************************************************");
+	print("Field setting test");
+	print();
+	print("    You should see the following printed to the console:");
+	print("    (ignore any numerical imprecision...):");
+	print();
+	print("Testing setting fields as fields...");
+	print("color3f changed: 0.5 0.5 0.5");
+	print("color4f changed: 0.5 0.5 0.5 0.5");
+	print("SFRotation changed: 0 1 0  0.392699092627");
+	print("SFString changed: This is a string");
+	print("SFURL changed: <path to this test>/This is a URL");
+	print("vec2f changed: 0.9 0.9");
+	print("vec3f changed: 0.2 0.2 0.2");
+	print("vec4f changed: 0.8 0.8 0.8 0.2");
+	print();
+	print("Then, press the SPACE key in the Emma window ");
+	print("and you should see the exact same output again");
+	print();
+	print("************************************************");
+		-- the testing begins
+	self:Test1();
+	print();
+		-- ask for User input
+	print("   Press SPACE...");
+	print();
+}
+
+function Test1() {
+	print("Testing setting fields as fields...");
+
+	self.color3f = SFColor3f(.5, .5, .5);
+	self.color4f = SFColor4f(.5, .5, .5, .5);
+--	self.matrix3D
+-- self.node
+	self.rotation = SFRotation( 0, 1, 0, Math.PI/8 );
+--	self.scalar = SFScalar( 50 );
+	self.string = "This is a string"
+	self.URL = SFURL( "This is a URL" );
+	--self.value = SFValue( "This is a Value" );
+	self.vec2f = SFVec2f( 0.9, 0.9 );
+	self.vec3f = SFVec3f( 0.2, 0.2, 0.2 );
+	self.vec4f = SFVec4f( 0.8, 0.8, 0.8, 0.2 );
+}
+
+
+DEF B ButtonSensor {
+	buttonOfInterest [ "SPACE" ]
+	pressTime DO { self:Test1(); }
+}

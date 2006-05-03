@@ -1,0 +1,46 @@
+<emma version="0.5">
+<!--
+##########################################################################
+#
+#   Description:
+#   Test of the Rotation object
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+-->
+
+	<script>
+		print();
+		print();
+		print();
+		print("Test of the Rotation object");
+		print();
+		print("You should see the following printed to the console:")
+		print("    r1               = 0 1 0 1.57000005245")
+		print("    r2               = 0 1 0 3.1400001049")
+		print("    r1:inverse()     = 0 1 0 -1.57000005245")
+		print("    r1:slerp(r2,0.5) = 0 1 0 2.35500025749")
+		print("    r1*r2            = 0 1 0 4.71000003815")
+		print("    r1*{1,0,0}       = 0.000796238193288 0 0.999999642372")
+		print("    r1.y             = 1")
+		print("    r1[1]            = 1")
+		print("    r2.angle         = 3.1400001049042")
+		print();
+		print("======= Start Test =======")
+		print();
+		local r1 = Rotation(0,1,0,1.57)
+		local r2 = Rotation({0,1,0},3.14)
+		print("    r1               = ", r1)
+		print("    r2               = ", r2)
+		print("    r1:inverse()     = ", r1:inverse())
+		print("    r1:slerp(r2,0.5) = ", r1:slerp(r2,0.5))
+		print("    r1*r2            = ", r1*r2)
+		print("    r1*{1,0,0}       = ", r1*{1,0,0})
+		print("    r1.y             = ", r1.y)
+		print("    r1[1]            = ", r1[1])
+		print("    r2.angle         = ", r2.angle)
+		print();
+		print();
+	</script>
+</emma>

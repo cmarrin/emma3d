@@ -1,0 +1,47 @@
+<emma version="0.5">
+<!--
+##########################################################################
+#
+#   Description:
+#   Test of the Vec2f object
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+-->
+
+	<script>
+		print();
+		print();
+		print();
+		print("Test of the Vec2f object");
+		print();
+		print("You should see the following printed to the console:");
+		print("    v             = 1 2")
+		print("    v.normalize() = 2.2360680103302")
+		print("    -v            = -0.447213590145 -0.89442718029")
+		print("    v*2           = 0.89442718029 1.78885436058")
+		print("    v2            = 3 4")
+		print("    v+v2          = 3.44721364975 4.8944272995")
+		print("    v-v2          = -2.55278635025 -3.1055727005")	
+		print();
+		print("======= Start Test =======")
+		print();
+		local v = Vec2f(1,2)
+		print("    v             = ", v)
+		print("    v.normalize() = ", v:normalize())
+		print("    -v            = ", -v)
+		print("    v*2           = ", v*2)
+		local v2 = Vec2f(3,4)
+		print("    v2            = ", v2)
+		print("    v+v2          = ", v+v2)
+		print("    v-v2          = ", v-v2)
+		print("    v.y           = ", v.y)
+		print("    v2[1]         = ", v2[1])
+		v2[0] = 12;
+		print("    v2.x          = ", v2.x)
+		print("    v2            = ", v2)
+		print();
+		print();
+	</script>
+</emma>

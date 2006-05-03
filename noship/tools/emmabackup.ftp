@@ -1,0 +1,5 @@
+cd /amp/incoming
+lcd /home/svn/archive
+mput svndump.*.gz
+mput svndump.*.log
+bye

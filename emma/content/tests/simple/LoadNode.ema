@@ -1,0 +1,24 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Node to be loaded by LoadNodeTest
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+*/
+
+function preInitialize( )  {
+	print("    LoadNode.lua loaded (before firing intial events)!!!"); 
+}
+
+function initialize( ) {
+	print("    In LoadNode.lua after firing initial events");
+}
+
+field SFString value "initial message" DO {
+	print("    LoadNode.value fired, value='"..self.value.."'");
+}

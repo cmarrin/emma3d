@@ -1,0 +1,56 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Basic test of WxGUI extension
+#
+#	Brings up a small dialog with a couple of buttons and some text
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+*/
+
+PROTO WxGUI "<<$SYS_DIR>>/EmmaWxGUI.emx"
+
+WxGUI {
+	name "ID_DIALOG_SIMPLE"
+	url "simpleTest.xrc"
+	position 0 0
+	floating false
+	widgets [
+		self.WxGUI.WxWidget {
+			name "ID_BUTTON1"
+			action DO { self.TEXT.string = "button 1 pressed!" }
+		}
+		self.WxGUI.WxWidget {
+			name "ID_BUTTON2"
+			action DO { self.TEXT.string = "button 2 pressed!" }
+		}
+	]
+}
+
+WxGUI {
+	name "ID_DIALOG"
+	url "textctrl.xrc"
+	position 0 0
+	floating false
+	widgets [
+		DEF TEXTCTRL self.WxGUI.WxWidget {
+			name "ID_TEXTCTRL"
+		}
+		self.WxGUI.WxWidget {
+			name "ID_BUTTON"
+			action DO { self.TEXT.string = self.TEXTCTRL:getWidget():GetValue() }
+		}
+	]
+}
+
+Shape {
+	geometry DEF TEXT Text2D {
+		string "not set"
+	}
+}
+    

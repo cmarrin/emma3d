@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<!DOCTYPE CodeBlocks_project_file>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="1"/>
+	<Project>
+		<Option title="node2D"/>
+		<Option makefile="Makefile"/>
+		<Option makefile_is_custom="0"/>
+		<Option default_target="-1"/>
+		<Option compiler="0"/>
+		<Build>
+			<Target title="Debug">
+				<Option output="..\..\bin\debugCB\EmmaNode2D.dll"/>
+				<Option working_dir="."/>
+				<Option object_output="DebugCB"/>
+				<Option deps_output=".deps"/>
+				<Option external_deps="..\..\bin\debug\libluafusion.a;..\..\bin\debug\libEmmaNode3D.a;..\..\bin\debug\libemma.a;"/>
+				<Option type="3"/>
+				<Option compiler="0"/>
+				<Option createDefFile="1"/>
+				<Option createStaticLib="1"/>
+				<Compiler>
+					<Add option="-W"/>
+					<Add option="-O0"/>
+					<Add option="-frtti"/>
+					<Add option="-DWIN32"/>
+					<Add option="-D_DEBUG"/>
+					<Add option="-D_WINDOWS"/>
+					<Add option="-D_USRDLL"/>
+					<Add option="-DNODE2D_EXPORTS"/>
+					<Add directory="..\..\..\dependencies\src\SDL-1.2.9\include"/>
+					<Add directory="..\..\..\dependencies\src\lua-5.1-alpha\src"/>
+					<Add directory="..\fusion"/>
+					<Add directory="..\emma"/>
+					<Add directory="..\nodecore"/>
+					<Add directory="..\node3D"/>
+				</Compiler>
+				<Linker>
+					<Add library="gdiplus"/>
+					<Add library="sdl_d"/>
+					<Add library="..\..\bin\debugCB\libluafusion.a"/>
+					<Add library="..\..\bin\debugCB\libEmmaNode3D.a"/>
+					<Add library="..\..\bin\debugCB\libemma.a"/>
+					<Add directory="..\..\libs\debug"/>
+				</Linker>
+			</Target>
+			<Target title="Release">
+				<Option output="..\..\bin\releaseCB\EmmaNode2D.dll"/>
+				<Option working_dir="."/>
+				<Option object_output="ReleaseCB"/>
+				<Option deps_output=".deps"/>
+				<Option external_deps="..\..\bin\release\libluafusion.a;..\..\bin\release\libEmmaNode3D.a;..\..\bin\release\libemma.a;"/>
+				<Option type="3"/>
+				<Option compiler="0"/>
+				<Option createDefFile="1"/>
+				<Option createStaticLib="1"/>
+				<Compiler>
+					<Add option="-W"/>
+					<Add option="-g"/>
+					<Add option="-frtti"/>
+					<Add option="-DWIN32"/>
+					<Add option="-DNDEBUG"/>
+					<Add option="-D_WINDOWS"/>
+					<Add option="-D_USRDLL"/>
+					<Add option="-DNODE2D_EXPORTS"/>
+					<Add directory="..\..\..\dependencies\src\SDL-1.2.9\include"/>
+					<Add directory="..\..\..\dependencies\src\lua-5.1-alpha\src"/>
+					<Add directory="..\fusion"/>
+					<Add directory="..\emma"/>
+					<Add directory="..\nodecore"/>
+					<Add directory="..\node3D"/>
+				</Compiler>
+				<Linker>
+					<Add library="gdiplus"/>
+					<Add library="sdl"/>
+					<Add library="..\..\bin\releaseCB\libluafusion.a"/>
+					<Add library="..\..\bin\releaseCB\libEmmaNode3D.a"/>
+					<Add library="..\..\bin\releaseCB\libemma.a"/>
+					<Add directory="..\..\libs\release"/>
+				</Linker>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="-fpermissive"/>
+			<Add option="-DCYGWIN_BUILD"/>
+		</Compiler>
+		<Unit filename="EmmaNode2D.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaNode2D.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaText2D.cpp">
+			<Option compilerVar="CPP"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="EmmaText2D.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+	</Project>
+</CodeBlocks_project_file>

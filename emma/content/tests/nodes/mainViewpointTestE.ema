@@ -1,0 +1,37 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Viewpoint test for default settings: case E
+#
+#	"First, do no harm :}"
+#
+#   Author(s) : Rob Myers
+#
+##########################################################################
+*/
+
+function initialize() {
+	print();
+	print();
+	print();
+	print("Viewpoint test of default values");
+	print();
+	print(" Case E presents:              ");
+	print("        // no Viewpoint provided in scene           ");
+	print(" This should look like the explicit values, Case A" );
+	print();
+	print();
+}
+	    
+DEF Rotor Shape {
+	scale 0.05 0.05 0.05
+	material Material {
+		diffuse Color.maroon
+	}
+	geometry MeshInline {
+		url "../assets/teapot.mesh"
+	}
+} 

@@ -1,0 +1,42 @@
+<emma version="0.5" compact="true">
+
+<!--
+##########################################################################
+#
+#   Description:
+#   Boxes example from VRML: 
+#	    http://www.web3d.org/x3d/content/examples/course/_pages/page19.html
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+-->
+	<script>
+		<![CDATA[
+		print();
+		print();
+		print();
+		print("Boxes example from VRML");
+		print();
+		print("You should see 3 blue boxes");
+		print();
+		print();
+		]]>
+	</script>
+	
+    <proto class="Box">
+        <field class="SFVec3f" name="pos" to="self.translation" />
+		<n src="protos@Box.xma" size=".5 .5 3">
+			<Material diffuse="0 .2 .8"/>
+		</n>
+    </proto>
+
+	<Group id="G">
+		<Box/>
+		<Box pos="5 0 -2"/>
+		<Box pos="-5 0 -2"/>
+	</Group>
+	<Timer id="T" loop="true" interval="5">
+		<f name="fraction" do="G.rotation={0,1,0,node.fraction*2*math.pi}"/>
+	</Timer>
+</emma>

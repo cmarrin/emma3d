@@ -1,0 +1,42 @@
+#Emma V0.3 utf8 lua
+
+/*
+-- ##########################################################################
+-- #
+-- #   Description:
+-- #   Make sure you can map color to PROTO's Material
+-- #
+-- #   Author(s) : Rick Pasetto
+-- #
+-- ##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Test to make sure you can set the Material color of a Proto");
+	print();
+	print("You should see a red teapot.");
+	print();
+}
+
+PROTO Pot [
+   field SFColor3f color Color.black TO M.diffuse
+//  field SFNode mat NULL TO  S.material
+   
+   DEF S Shape {
+	  scale 0.04 0.04 0.04
+	  material DEF M Material { diffuse Color.white }
+	  geometry MeshInline {
+		 url "../assets/teapot.mesh"
+	  }
+   }
+]
+
+
+Pot {
+   color Color.red
+   
+//   mat Material { diffuse Color.red }
+}

@@ -1,0 +1,38 @@
+#Emma V0.3 utf8 lua
+
+/*
+-- ##########################################################################
+-- #
+-- #   Description:
+-- #   Sphere Sensor test
+-- #
+-- #   Author(s) : Rick Pasetto
+-- #
+-- ##########################################################################
+*/
+
+PROTO SimpleSphereSensor "SimpleSphereSensor.ema"
+
+function initialize ( ) {
+	  print();
+	  print("*************************************");
+	  print("Simple SphereSensor test" );
+	  print("Click-drag to tumble");
+	  print("*************************************");
+	  print();
+}
+
+DEF S Shape {
+	translation 0 0 0
+	rotation 0 1 0 0
+	scale 0.01 0.01 0.01
+	geometry MeshInline {
+		url "../assets/teapot.mesh"
+	}
+}
+
+DEF SPS SimpleSphereSensor {
+	type "PLANE"
+	sphere 0 0 0 0.5
+	rotOut TO S.rotation DO { print("rotOut = ", SPS.rotOut ); }
+}

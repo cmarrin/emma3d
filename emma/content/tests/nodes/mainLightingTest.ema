@@ -1,0 +1,54 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#		test case for bug 1423689. the fish gets darker, the teapot gets
+#    brighter after a resize
+#
+#   Author(s) : Murat Aktihanoglu
+#
+##########################################################################
+*/
+
+function initialize() {
+	print();
+	print();
+	print();
+	print("test case for bug 1423689. the fish gets darker, the teapot gets brighter after a resize");
+	print();
+	print();
+}
+
+field SFNode environment Environment { viewpoints VP }
+DEF VP Viewpoint {
+	position 0 0 10
+	orientation 0 0 1 0
+}
+	    
+Shape {
+	translation 2 0 0
+	scale 0.05 0.05 0.05
+	material Material {
+		diffuse 1 0 0 1
+	}
+	geometry MeshInline {
+		url "../assets/teapot.mesh"
+	}
+} 
+
+DEF FISH Shape {
+	translation -2 0 0
+	scale 20 20 20
+	geometry MeshInline {
+		url "../../demos/fish/assets/turquoisediscus.mesh"
+		assetURLs "../../demos/fish/assets/turquoisediscus.material"
+	}
+}
+
+DEF T Timer {
+	interval 30
+	loop true
+	fraction DO { self.FISH.rotation = { 0, 1, 0, -T.fraction*Math.PI*2 } }
+}

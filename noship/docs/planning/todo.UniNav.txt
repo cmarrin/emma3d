@@ -1,0 +1,26 @@
+X = done
+
+UniNav Application Deliverable
+		- provide default placeholder image on TaxItem placards, to cover image loading
+		- add an introductory home row animation
+		- implement alternate layout policies
+		- add changePortal( ) function inside UniNav
+			- respond to changePortal( ); reveal primaryParentItemID ancestry to given portalItemID
+	- Artwork preparation
+		- background looks blurry
+		- try smaller than 256x192 thumbnail artwork - RM
+		- identify thumbnails in showcase neighborhoods - Marsha
+		- produce .png thumbnails for artwork with alpha mask, at 256x192 - Marsha
+		- produce .jpg thumbnails for opaque artwork, at 256x192 - Marsha
+	- Emma failover handling
+		- Emma plugin returns run-time failure back to its containing page
+			- via a call out to a function on the containing page?
+	- Emma production quality for M1 release
+		- mask all engine keyboard input from end users in M1 configuration
+		- disable lua's OS access function from Emma'sWeb plugins
+	- Test UniNav against multiple graphics configurations - M1 QA
+	- Bugs/performance/footprint issues
+		- fix bug in Text2D in OpenGL
+		- characterize and identify loading delay in new row appearance
+		- concern about overall memory usage
+		- delete left TaxSets instead of turning off their visibility

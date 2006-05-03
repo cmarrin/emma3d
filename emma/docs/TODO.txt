@@ -1,0 +1,98 @@
+Emma TODO items - 
+12/2/2005 by murat
+12/2/2005 by cmarrin
+
+- Simplify field semantics
+	- Get rid of fields as first-class types
+	- Simplify event firing
+	- Unify the concept of fields and properties
+
+- Debugging
+	- Map from Lua line numbers to .ema line numbers
+	- Command line debugging with RemDebug
+	- wxLua GUI debugger (call stack, variable view, breakpoints, run, single-step)
+	- Integration with Scite for single-step and source code display
+
+- Overlay display of frame-rate, timing data, user data
+
+- SceneSurface node
+	- map mouse motion and clicks into SceneSurface
+
+- Rework asset loading
+	- Implement XMLHttpRequest
+	- Implement background loading
+	- Load images using Emma asset loader rather than Ogre
+	- Get rid of nodes like MeshInline and ParticleInline
+		- Have asset loader return generic node for rendering
+
+- MaterialInline
+
+- Console
+	- Single console with tabs for multiple Emma windows
+
+- Serialization to .ema
+
+- Joystick support
+
+- Navigation
+	- Finish spec
+	- Implement simple viewer
+	- Implement full examine/walk viewer
+	- Add overlay dashboard (?)
+
+- Add Layers (overlays/underlays)
+
+
+- Authoring
+	- Simple assembly tool
+	- Full IDE tool for PROTO creation
+	- Blender exporter camera and lights support
+	- Better Max importer
+
+- Lua
+	- Hexadecimal number support
+	- LuaThread (rework our threading to use it)
+
+- Media integration
+	- Define APIs
+	- Implement core audio support
+	- Implement sample MP3 audio codec
+	- Implement sample MPEG video codec
+
+- 2D nodes
+	- SVGInline
+	- Define 2D node set
+	- 2D-3D integration
+
+- MeshInterpolator node
+	- delivers high-speed mesh interpolation via reference
+	- import conversion from 3DSMax
+
+- Complete COde:Blocks build infrastructure
+
+- Linux support
+
+- Mac support
+
+- Physics module as a proof-of-concept of 3rd party plugins
+
+- Documentation
+  - SDK Architecture, Overview
+  - SDK Reference Manual
+  - CDK Overview
+  - CDK Reference Manual
+
+- Demonstration content
+	- Beating Heart
+	- Authoring demo
+	- Demo game
+	- Convert processing.org content
+
+- XMA support
+	- define Emma XML Schema
+	- xma loader
+	- ema->xma, xma->ema translators
+
+- Analyze the PROTO, DEF, USE constructs
+	- introduce 'clone' method for Node ?
+	- 'require' for creating PROTO's ?

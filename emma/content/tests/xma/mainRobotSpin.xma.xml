@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Emma version="0.5">
+	
+  <head>
+    <meta content="mainRobotSpin.xma" name="filename"/>
+    <meta content="Murat Aktihanoglu" name="author"/>
+    <meta content="3 January 2006" name="created"/>
+    <meta content="10 October 2002" name="revised"/>
+    <meta content="First xma content" name="description"/>
+    <meta content="http://emma3d.org/content/tests/simple/mainRobotSpin.xma" name="url"/>
+    <meta content="Emma Edit ( manual )" name="generator"/>
+    <meta content="free" name="license"/>
+  </head>
+  
+  <Shape name="Rotor" >
+	<translation>0,-2,0</translation>
+	<rotation>0,1,0,0</rotation>
+	<scale>0.05,0.05,0.05</scale>
+	<geometry>
+		<MeshInline>
+			<url>../assets/robot.mesh</url>
+			<assetURLs>"../assets/Examples.program", "../assets/Example_Basic.cg", "../assets/robot.material"			</assetURLs>
+		</MeshInline>
+		<timer>
+			<Timer>
+				<loop>true</loop>
+			</Timer>
+		</timer>
+	</geometry>
+  </Shape>
+  
+  <Timer>
+	<interval>30</interval>
+	<loop>true</loop>
+	<interval script="TOP.Rotor.translation = { 0, self.fraction*0.01, 0 }"/>
+	<fraction script="onFraction"/>
+  </Timer>
+
+<Script name="onFraction">
+	 TOP.Rotor.rotation = { 0, 1, 0, self.fraction*Math.PI*2 }
+</Script>
+
+</Emma>

@@ -1,0 +1,85 @@
+#Emma V0.5 utf8 lua
+
+PROTO AutoVectorAnimator "protos@AutoVectorAnimator.ema"
+
+function initialize() {
+	  print("*********************************************");
+	  print();
+	  print("Image starts out at { 0, 0, 0 }");
+	  print();
+	  print("Press '1' to move image to { 1, 1, 0 }");
+	  print("Press '2' to move image to { -1, 1, 0 }");
+	  print("Press '3' to print the value of MyGroup.translation");
+	  print();
+	  print("BUG #1392447: Note first time image does not animate!");
+	  print("BUG #1394046: Note also that MyGroup.translation doesn't seem to update properly!");
+	  print();
+	  print("*********************************************");
+--XXX Uncomment this to "work around" bug 1392447 :
+	  PositionAnimator.desiredValue = { 0, 0, 0 };
+}
+
+DEF MyGroup Group {
+   scale 4 4 4 
+   children [
+	  DEF ImagePlane Shape {
+		 material DEF ImageMaterial Material {
+			ambient 1 1 1 1
+			emissive 1 1 1 1
+			texture Texture {
+			   surface ImageSurface { url "FungiThm.jpg" }
+			}
+		 }
+		 geometry Mesh {
+			vertexDefinition [
+			   "VEC3F", "POSITION",
+			   "VEC3F", "NORMAL",
+			   "VEC2F", "TEXTURE_COORDINATES"
+			]
+			vertex [ 
+			   -0.5, -0.375, 0,		0, 0, 1,		0.0, 1.0,
+			   0.5, -0.375, 0,		0, 0, 1,		1.0, 1.0,
+			   0.5,   0.375, 0,		0, 0, 1,		1.0, 0.0,
+				  -0.5,   0.375, 0,		0, 0, 1,		0.0, 0.0,
+			]
+			index [
+			   0, 1, 2,
+			   0, 2, 3,
+			]
+		 }
+	  }
+		 
+   ]
+}
+
+DEF PositionAnimator AutoVectorAnimator {
+	interval 0.5
+	easeInFraction 0.3
+	easeOutFraction 0.3
+	value DO {
+	   MyGroup.translation = value;
+	}
+}
+
+
+ButtonSensor {
+   buttonOfInterest [ "1" ]
+   pressTime DO {
+	  PositionAnimator.desiredValue = { 1, 1, 0 };
+   }
+}
+
+ButtonSensor {
+   buttonOfInterest [ "2" ]
+   pressTime DO {
+	  PositionAnimator.desiredValue = { -1, 1, 0 };
+   }
+}
+
+ButtonSensor {
+   buttonOfInterest [ "3" ]
+   pressTime DO {
+	  print("MyGroup.translation = ", MyGroup.translation);
+   }
+}
+

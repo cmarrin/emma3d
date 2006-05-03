@@ -1,0 +1,15 @@
+You can add new tests to the mainline/content/tests directory by following these guidelines:
+
+1) make sure it works
+
+2) place it in the appropriate subdirectory
+
+3) make sure it has an #Emma V0.3 header line
+
+4) make sure it self-documents the expected test results to the console
+
+5) if it has a .ema or .lua suffix, it will be run by the Autoloader.
+
+6) if you want the auto loader not to load this file, put an 'x' in front of it,
+such as "xmainBadTest.ema"
+

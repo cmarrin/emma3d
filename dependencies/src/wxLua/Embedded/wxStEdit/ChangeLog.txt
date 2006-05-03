@@ -1,0 +1,152 @@
+===============================================================================
+Changelog:
+
+07/22/04
+    Removed StyledTextEditorNumberDialog, using the wxNumberEntryDialog instead
+    for both 2.4.x and >= 2.5x. Since in 2.4.x the wxNumberEntryDialog is 
+    private in src/generic/numdlgg.cpp it's declaration is copied in stedit.cpp.
+    
+
+03/22/04
+    Added StyledTextEditorFindReplaceData::Load/SaveConfig, for flags.
+    
+    Added prefs/styles/langs into the StyledTextEditorOptions so that
+    it's simplier to create exactly what you want and have it passed to 
+    children. Got rid of STE_USE_GLOBAL_PREFS/STYLES/LANGS since they're 
+    passed through the options now.
+    
+    Added StyledTextMenuManager into the options and made virtual functions
+    for creating all the menus for the different windows. Again, this is 
+    far more flexible and you can subclass the menu manager and use your
+    own for complete control.
+    
+    Removed the delayed update event since the problem was in the Scintilla
+    drawing code and not the updateui code.
+    
+    Added popupmenu, menubar, toolbar methods to the notebook so that it now
+    updates them on the fly. Before the frame struggled to do it for you.
+    
+    Redid the menubar and toolbar creation for the frame since it now uses the
+    menumanager from the options (if any).
+
+    Fixed assorted find/replace bugs, better check to see if we really can't
+    find or replace.
+
+03/20/04
+    Removed the StyledTextEditorOptions from the constructor for the 
+    StyledTextFrame. You must create a frame in two steps now. 
+    StyledTextFrame *f = new StyledTextFrame(....); f->CreateOptions(options);
+    I didn't realize how sensitive MSVS was to calling virtual functions
+    in the constructor or even from an event from the constructor. GCC doesn't
+    seem to care. 
+    Removed EVT_STF_CREATED since it's useless in light of the above.
+    
+    Changed the StyledTextEditorOptions to be ref counted and also contain the
+    default filename/path/extensions. I want to create editors that will load
+    different file types etc so the previous static method didn't cut it. The
+    options are ref counted so that all items sharing the options are updated.
+
+    Fixed severe find/replace bug, why didn't it show up in GTK?
+
+    Added code for menus item creation in menu manager for the frame's menubar.
+    
+    Added notebook option for allowing no pages. It's really a lot of work to 
+    disable all the appropriate menu items, but you can do it if you want.
+    
+03/19/04
+    Fix bug in wxSTC file loading for unicode. Should be fixed in wxWidgets CVS 
+    soon enough, but must wait until 2.4.3. Using internal 
+    wxStyledTextCtrl_LoadFile for now.
+
+    Renamed CopyForRefedEditor to just RefEditor since that's what it does. It
+    also now calls AddRefDocument & SetDocPointer for you, it should have been
+    that way before. To ref another editor, just call editor->RefEditor(other).
+
+    Got rid of using EVT_WINDOW_CREATE to send EVT_ST(X)_CREATED since in MSW 
+    it comes way too early, it worked well in GTK though.
+    
+    MSVS project file update for 2.4 and 2.5.
+    
+    Save last opened dir in wxConfig, print the location of the config file in
+    the About dialog if wxConfigBase::Get(FALSE) is a wxFileConfig.
+
+    *** Bug FIX ***
+    There is a bug in scintilla that can be duplicated in SciTE when you have
+    SC_CACHE_PAGE set, the default SC_CACHE_CARET does not lead to that error.
+    Maybe the whole UpdateUI stuff was just a wild goose chase? Though maybe it 
+    does make sense to not try to hilight the brackets during an OnPaint.
+    see StyledTextEditor::Create for the valgrind output.
+    ***
+
+03/13/04 
+    Made a single wxEVT_STE_STATE_CHANGED event and added StyledTextEditorEvent.
+    This replaces all the EVT_STE_CANCOPY... events. It uses an enum 
+    STE_StateType to really simplify the whole updating mechanism. The event
+    also has a HasStateChanged and GetStateValue functions to make this a much
+    nicer way than all the different events. The event contains the whole state
+    as a single int.
+
+    The StyledTextEditorPrefs/Styles/Langs are now used as fully ref counted
+    objects. Previously they were pointers in StyledTextEditor so that if they
+    were NULL it meant don't use. Now, if they're !Ok() then don't use. You 
+    treat them exactly like a wxBitmap for example. Added 
+    NullStyledTextEditorPrefs/Styles/Langs to use like wxNullBitmap.
+
+    Moved the lettercase into the font styles for StyledTextEditorStyles. Makes
+    parsing the style line a little faster since it's smaller.
+    
+    Moved the creation code back into the Create function and out of the 
+    EVT_SCX_CREATED event handler. This was doing strange things occasionally
+    and so some of the functions had to become non virtual.
+    
+    Bug Fixes:
+    
+    *** Not really sure of this? ***
+    Fixed crashing in GTK from Scintilla sending an UpdateUI event in the 
+    middle of a wxPaintEvent. Used to do DoBraceMatch then, but we were already
+    painting and then Scintilla would try to delete an invalid text renderer
+    element. Uses a delayed event system where AddPendingEvent is used to send a
+    fake EVT_BUTTON until we're finally out of OnPaint. Only then call 
+    DoBraceMatch and check if the state (CanCut...) has changed and send event.
+
+12/22/03 - 
+    *** wxstedit program ***
+    If you used an earlier version you will get an error for loading the 
+    preferences at startup since the format has changed. 
+    You may answer Yes to fix the preferences or just delete the preference
+    file called wxStEdit.ini in MSW or ~/.wxStEdit in *nix.
+
+    -Cleanup, more docs in the headers.
+    -All the Find/Replace buttons really work now, removed "Find All" added
+     seach in all docs for notebook.
+    -StyledTextEditorPrefs saves values as int even if the option is basicly
+     a bool, for example WRAPMODE has only two states wxSTC_WRAP_NONE and 
+     wxSTC_WRAP_WORD. If the wxSTC function takes a bool the pref is bool, 
+     else int.
+    -Added pref for showing marker margin, but no gui element to show it.
+    -The styles are stored in a wxArrayString, should be a little smaller than
+     the hashmap and speed shouldn't be a problem.
+    -Added styles for indicators and some functions to easily add them.
+    -All data used with the StyledTextEditor is in the ref counted 
+     StyledTextEditorData so that refing editors really do share the same data.
+    -Removed all static variables from the header, use static members of
+     StyledTextEditor to get them
+    -Added StyledTextEditorOptions class to hold the options for the 
+     frame, notebook, splitter, editor, and menus
+    -Added StyledTextEditorMenuManager to create all the menus. Makes the
+     editor class quite a lot smaller and easier to look through.
+    -Preference dialog uses pages of StyledTextEditorPrefDialogPageBase to 
+     make the dialog class smaller since it only calls two virtual functions.
+    -Added Print options dialog and removed print magnification dialog.
+    
+    Bug Fixes:
+    
+    -Removed Menu item Edit->Clear with DEL key accelerator. MSW stole the key
+     and though this could simply be implemented, but there's not much point in 
+     having a "Clear" item since everyone knows what DEL will do.
+    -Print preview correctly displays with any scaling
+    -Show dialog to "Save File As" if filename isn't valid or if the file wasn't
+     loaded from disk in the first place.
+
+12/06/03 - 
+    Initial release.

@@ -1,0 +1,284 @@
+<!DOCTYPE XDML SYSTEM "emma.dtd">
+<html>
+	<head>
+	</head>
+	<body>
+		/** @page overview Architectural Overview
+		<p>
+			Emma is an open, extensible rich media runtime for the Web.</p>
+		<p>
+			Emma's Content Development Kit (CDK) supports content artists using declarative 
+			markup and creative tools to produce new user experiences. It includes tools, 
+			documentation and examples which facilitate production of content to be 
+			performed using the Emma runtime engine.</p>
+		<p>
+			Refer to Emma's Software Development Kit (SDK) for C++ programmers who want to 
+			develop new Emma extension modules, develop Emma-based applications, or to 
+			extend or modify the core Emma source code.</p>
+
+		@section Markup Declarative Markup
+		<p>
+			Emma's .ema file format provides an uncluttered declarative scene markup 
+			format, which describes a set of multimedia Objects (known as Nodes) and 
+			establishes the relationships between those Nodes. Each Node presents its 
+			interface as a set of Fields; these Fields are used to set and alter the 
+			properties which control the Node's behavior. This unifying Node/Field 
+			architecture gives Emma the flexibility for extension into a wide range of 
+			composable media, interactivity, and behavioral domains. The current set of 
+			predefined Nodes, Fields, and other useful Objects is documented in this guide 
+			(see <a href="annotated.html">Class List</a> above).</p>
+		<p>
+			For example, the .ema markup below presents a 3D teapot on the screen.
+			<pre>
+	\#Emma V0.3 utf8 lua
+
+	Shape {
+		scale 0.05 0.05 0.05
+		material Material {
+			diffuse Color.red
+		}	
+		geometry MeshInline {
+			url "teapot.mesh"
+		}
+	}
+</pre>
+			The first line is the .ema markup header, required to read this file format. 
+			This simple scene includes a <tt>Shape</tt> node; its <tt>scale</tt> field 
+			assigns small x,y, and z scale factors to reduce the size of the model it 
+			contains. A <tt>Material</tt> node is assigned to the <tt>Shape</tt>'s <tt>material</tt>
+			field, with its <tt>diffuse</tt> color component set to draw the model red. 
+			Finally, a <tt>MeshInline</tt> node is assigned to the <tt>Shape</tt>'s <tt>geometry</tt>
+			field. The <tt>MeshInline</tt>
+		reads in the teapot model described by the mesh geometry contained in the 
+		binary file "teapot.mesh." This mesh file was exported from 3D Studio Max, a 
+		commercial modelling and animation application.
+		<P></P>
+		<p>
+			The .ema file format provides a simple, human readable syntax for describing 
+			Emma's objects. However, .ema will be directly translatable into its companion 
+			XML syntax, .xma, and back again, to afford content production and generation 
+			efforts with the programmable power of XML. .xma translation is slated for 
+			development as part of Emma's content authoring framework.</p>
+		<p>
+			For example, the .xma markup below presents the same 3D teapot on the screen.
+			<pre>
+	<?xml version="0.3" char="utf8" script="lua"?>
+
+	<node type="Shape">
+		<field name="scale"> 0.05 0.05 0.05 </field>
+		<field name="material"> <node type="Material">
+			<field name="diffuse"> <OBJECT type=Color property="red"> </field>
+		</node>	
+		<field name="geometry"> <node type="MeshInline">
+			<field name="url"> teapot.mesh </field>
+		</node>
+	</node>
+</pre>
+		@section Nodes Nodes and Prototypes
+		<p>
+			XXX to come</p>
+		@section Fields Fields and Events
+		<p>
+		Whenever you make an assignment to a Field 
+		that is contained in an Emma Node, it has the ability to generate an <EM>event</EM>. 
+		An event is simply a Lua function that gets called whenever the Field value is 
+		set. These functions have access to the same global variables as any Lua 
+		function in Emma. Additionally, it has access to a <tt>self</tt> variable, 
+		which is the Node containing the field that fired, and to the <tt>TOP</tt> variable, 
+		which is set to the Prototype instance containing that Node.</p>
+		<P>
+			The Emma language supports routing syntax and function syntax for adding events 
+			to Fields. It looks like this:
+			<PRE>
+	field SFFloat myval 	DO { print("myval is set to ",self.myval) }
+				TO OTHERNODE.otherval<BR><BR>
+	Timer { fraction DO { print("fraction is set to ",self.fraction) }
+</PRE>
+			The first two lines set events on a Field being declared as a top-level 
+			interface in a Prototype. The last line adds an event to the Field of a Node 
+			instance. Note that you can have more than one event on a Field. The function 
+			associated with each is called in the order in which it appears in the markup.</P>
+		<P>
+			Emma routing allows a convenient shorthand for defining simple connections 
+			between Fields. In the same way you can use the DO syntax to place a function 
+			on a field, you can use the keywords TO and FROM to specify a destination (in 
+			the case of TO) or source (in the case of FROM) for an event. You can also use 
+			a separate ROUTE statement, where you specify both the source and destination 
+			of the event. Routing in Emma is handled using Lua function calls. These 3 
+			statements:
+			<PRE>
+	fraction TO OTHERNODE.fraction
+	DEF T Group { translation FROM INTERP.value }
+	ROUTE MOUSE.pos TO CONTROL.pos
+</PRE>
+			each create a small Lua function that looks like this:
+			<PRE>
+	fraction.addEvent(function(self) TOP.OTHERNODE.fraction = self.fraction end)
+	TOP.INTERP.value.addEvent(function(self) TOP.T.translation = TOP.INTERP.value end)
+	TOP.MOUSE.pos.addEvent(function(self) TOP.CONTROL.pos end)
+</PRE>
+			So all the same rules apply to routes as to DO scripts.</P>
+		<P>
+			Events are added to a field with the addEvent function, like this:
+			<PRE>
+	local i = T.fraction.addEvent(function(self) print("fraction is ",self.fraction) end)
+</PRE>
+			addEvent returns an index number which can be used to later remove that event 
+			like this:
+			<PRE>
+	T.fraction.removeEvent(i)
+</PRE>
+		</P>
+	@section Communication Page Communication
+	<p>
+	On the containing page, a call in to an instance of the plugin object
+	named MyEmma looks like this:
+	</p>
+	<pre>
+	MyEmma.call("bar", 1.5)
+	</pre>
+	<p>
+	This is received within the Emma content using a script like this:
+	</p>
+	<pre>
+	page.bar = function(a)
+		print("handling function bar with argument a");
+	end
+	</pre>
+	<p>
+	From inside the Emma content, a call out to the containing page
+	looks like this:
+	</p>
+	<pre>
+	page.call("foo", "hello", 2.7)
+	</pre>
+	<p>
+	This is received on the containing page using a
+	Javascript function like this:
+	</p>
+	<pre>
+	function foo(a,b) {
+		print("handling function foo with arguments a and b");
+	}
+	</pre>
+		
+		@section Resources Resources
+		<p>
+			The Emma runtime engine can be controlled by a number of resource settings.
+			These control setting properties are found on the top level system object "root".
+			Script developers can get and set the value of these properties at runtime,
+			and several configuration files can be used to initialize the values of these
+			properties at startup.  These configuration files include:
+			<ul>
+			<li> <b>init.lua</b> is compiled into the Emma engine when it is built, and establishes
+			default values for all runtime configuration settings.
+			<li> <b>local.lua</b> is an optional file which may be placed in the same directory
+			where the Emma engine executable is located.  In typical usage, platform-specific
+			settings are distributed to this location, to establish appropriate default values for all
+			invokations of the engine from this location.
+			<li> <b>app.lua</b> is an optional file which may be placed in the same directory
+			where a main content file is located.  In typical usage, application-specific
+			settings are distributed to this location, to establish appropriate default values
+			for all invokations of the content launched from this location.
+			</ul>
+		</p>
+		<h2>root</h2>
+		<p>
+			The root resource contains high level properties used to control Emma's 
+			runtime environment. These include:</p>
+			@code
+			root.rendererType = "DIRECT3D9";
+			@endcode
+			@param rendererType sets the low-level graphics rendering 
+			subsystem to be used. Possible values are "DIRECT3D7", "DIRECT3D9", or 
+			"OPENGL". Default value: "DIRECT3D9"
+		<p>
+		<h2>root.settings.log</h2>
+		<p>
+			The root.settings.log resource contains detailed settings used to control logging
+			output in Emma's runtime environment. These include:
+			@code
+			root.settings.log.level = "INFO";
+			root.settings.log.file = false;
+			root.settings.log.screen = true;
+			root.settings.log.screenX = 0;
+			root.settings.log.screenY = 0;
+			root.settings.log.screenWidth = 550;
+			root.settings.log.screenHeight = 350;
+			root.settings.log.network = false; 
+			root.settings.log.networkPort = 444; 
+			root.settings.log.graphicsLogFile = false;
+			@endcode
+			@param log.level sets the level of message traffic output to the log file.
+			Possible values are "NONE", "ERROR", "INFO", or "DEBUG".
+			Default value: "NONE"
+			@param log.file specifies whether message output will be sent to the log file.
+			Default value: false
+			@param log.screen specifies whether message output will be sent to the screen console.
+			Default value: true
+			@param log.screenX specifies the horizontal location of the screen console on the display.
+			Default value: 0
+			@param log.screenY specifies the vertical location of the screen console on the display.
+			Default value: 0
+			@param log.screenWidth specifies the width of the screen console on the display.
+			Default value: 550
+			@param log.screenHeight specifies the height of the screen console on the display.
+			Default value: 350
+			@param log.network specifies whether message output will be sent to the network.
+			Default value: false
+			@param log.networkPort specifies the network port opened for message output.
+			Default value: 444
+			@param log.graphicsLogFile specifies whether graphics subsystem message output will be 
+			sent to a graphics log file.
+			Default value: false
+		</p>
+		<p>
+			XXX references from other sections of the Guide follow:</p>
+		@section Transformations @section Lighting @section LoadStatusNode */
+	</body>
+</html>
+</OBJECT></PRE><PRE DESIGNTIMESP="16632">&nbsp;</PRE>
+<PRE DESIGNTIMESP="16633">&nbsp;</PRE>
+<PRE DESIGNTIMESP="16634">&nbsp;</PRE>
+<PRE DESIGNTIMESP="16635">&nbsp;</PRE>
+<H2 DESIGNTIMESP="16636">Extension loading</H2>
+<P DESIGNTIMESP="16637">The Emma&nbsp;extension loading mechanism happens before 
+	the root content file is loaded, so it is there when the content is loaded. To 
+	this end we have a compiled-in Lua file called init.lua which defines an array 
+	of strings in the global 'resource.extensions'. These are the set of native and 
+	declarative files that will be loaded on startup. But they are not loaded yet. 
+	First we load and execute another Lua file called local.lua. We look for this 
+	in the user's directory (e.g., on Windows: C:/Documents and Settings/<USERNAME DESIGNTIMESP="16638">/Application 
+	Data/emma/). If it is not there, we look in the directory where the executable 
+	was run from. If this exists, we run it and it can change the extensions array. 
+	Then we get the string for the content file to load and look in its directory 
+	for a file called app.lua. This file can also fiddle with the extensions array. 
+	When all this is done, we go through this array and load any extensions 
+	present. Then we load the content file.
+</P>
+<H2>Initialization</H2>
+<P>During the creation of a declarative PROTO instance, the initialization sequence 
+	is as follows:</P>
+<UL>
+	<LI>
+		Create the instance and setup its prototype hierarchy chain</LI>
+	<LI>
+		Call its preInitialize( ) function, if any</LI>
+	<LI>
+		Set all the initial values of its fields</LI>
+	<LI>
+		Create its implicit scene graph, if any</LI>
+	<LI>
+		Create all its internal DO scripts, FROM and TO routes and ROUTE statements</LI>
+	<LI>
+		Call its initialize( ) function, if any (which runs at the next render loop 
+		cycle)</LI></UL>
+<P>Therefore, the author can gain control and execute code in two places: a 
+	preInitialize( ) function which runs before any other initialization on the 
+	object, and and initialize( ) function which runs after all other 
+	initialization. The final iniitalize( ) call is actually deferred until the 
+	next render loop cycle. So if many objects are created at once (e.g., as part 
+	of a hierarchy of objects) all of their initialize( ) function will be executed 
+	at this time, in the order they were created.</P>
+<P>&nbsp;</P>
+</BODY></HTML>

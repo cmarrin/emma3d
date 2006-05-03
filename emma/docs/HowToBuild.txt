@@ -1,0 +1,124 @@
+-------------------------------------------------------------
+EMMA WIN32 - Microsoft Visual Studio .NET 2003 ( 7.1 ) :
+
+1) Get the emma tree ( emma/mainline )
+
+2) Download and install latest DirectX SDK from microsoft.com/directx.  
+   NOTE: Make sure to download the SDK, and not just the runtime!
+
+3) Install some Cygwin packages:
+
+    3a) Go to http://www.cygwin.com/ and select "Install or update now!!!"
+
+    3b) Double click on the setup.exe icon and make all the default 
+        selections until you get to "Choose a download site". I always use 
+        ftp://mirrors.kernel.org. But you choose whichever one you like.
+
+    3c) When it gets to "select packages" leave everything default, except go 
+        into Devel and click on the arrows for bison, until it says 1.875-1.
+
+    3d) Click Next and wait for it to finish
+
+    3e) Cygwin is now installed. Now go into MSDev and select Tools->Options. 
+        Then select Projects->VC++ Directories. Then select the Executable files 
+        dropdown and add the path 'C:\cygwin\bin'.  Make sure to add it last!
+        
+4) If you have checked out the subversion tree and are building out of that tree
+   you can include your current subversion changelist in the build ID (printed 
+   in the console on startup). To do this follow these steps:
+   
+    4a) Install the svn command line app. Get it from:
+   
+            http://subversion.tigris.org/files/documents/15/24487/svn-1.2.1-setup-2.exe
+       
+        Note, when you read this, there may be a newer version of subversion 
+        available. You can check this by going instead to:
+       
+            http://subversion.tigris.org/project_packages.html
+       
+        and installing the latest version of the win32 command line app from there.
+        Make sure you install this in the default place. To check for proper
+        installation, open a cygwin shell and type 'svn'. It should respond with 
+        "Type 'svn help' for usage." If not, please post a question on the emma3d
+        mailing list.
+
+    4b) Add a directory to your MSDev executable directories list. This is at 
+        Tools->Options->Projects->VC++ Directories. Select Show Directories for: 
+        "Executable files" and add:
+
+            c:\Program Files\Subversion\bin
+
+5) If you want to use the Emma Mozilla Plugin, you should create a registry key: 
+		HKEY_CURRENT_USER\\SOFTWARE\\emma3d.org\\Emma
+	with a string value: 
+		"Install Directory" 
+	which has the value: 
+		C:\svn\emma\mainline\emma\bin\debug
+	or wherever your debug output location is. Debug version of npemma.dll is put in the plugins directory of Firefox by default.
+
+	In Mozilla, type "about:plugins" and make sure you see 'Emma plugin' in the list of plugins.
+
+6 ) Run mainline/emma/InstallDependencies.bat
+
+7 ) If you have access to the SVN server:
+  a) Install the svn command line app. Get it from:
+	http://subversion.tigris.org/files/documents/15/24487/svn-1.2.1-setup-2.exe
+	make sure you install this in the default place. After that, open a cygwin 
+	shell and type 'svn'. It should respond with "Type 'svn help' for usage." 
+   b )  Add a directory to your executable directories list. This is at 
+	Tools->Options->Projects->VC++ Directories. Select Show Directories for: 
+	Executable files and add:
+
+	c:\Program Files\Subversion\bin
+
+	Now sync and build. Now run emma and open a file. You should see Version 
+	and Build lines in the console. 
+
+8 ) Open emma/mainline/emma/emma.sln and build all.
+
+9 ) If you had no build errors, try loading some content (e.g. a .ema file) from 
+   emma\mainline\emma\content.  You can either run emma\mainline\emma\debug\EmmaMFCApp.exe
+   or if you set up the Mozilla Plugin, open up the file in Mozilla.
+   If it loads, congratulations!
+
+-------------------------------------------------------------
+EMMA WIN32 - CodeBlocks :
+
+1 ) Run all the steps above, ignoring the Visual Studio specific actions.
+
+2 ) Add the executables directory of Cygwin at the end of your PATH, 
+for example PATH= ... ;C:\cygwin\bin;
+
+2 ) Open emma/mainline/emma/emma.workspace and build.
+
+
+-------------------------------------------------------------
+EMMA MACOS - AUTOMAKE
+
+1 )
+
+-------------------------------------------------------------
+EMMA LINUX - AUTOMAKE
+
+1 )
+
+
+-------------------------------------------------------------
+EMMA DOCUMENTATION :
+
+
+1 ) Download and install the latest doxygen :
+
+     http://www.stack.nl/~dimitri/doxygen/
+
+2 ) Run 	emma\mainline\docs\doxygen\CDK\doxygen.bat 
+    and 	emma\mainline\docs\doxygen\SDK\doxygen.bat
+
+3 )Open these:
+
+	mainline/docs/doxygen/CDK/output/html/index.html
+	
+	mainline/docs/doxygen/SDK/output/html/index.html
+
+   for Emma CDK and SDK documentation.
+

@@ -1,0 +1,7 @@
+//DirectX 9.0 HLSL Pixel Shader ps_2_0
+fragment_program Effect_Workspace.Anisotropic_Effect_Group.BrushedMetal.Single_Pass.Pixel_Shader hlsl
+{
+	source Effect_Workspace.Anisotropic_Effect_Group.BrushedMetal.Single_Pass.Pixel_Shader.program.source
+	target ps_2_0
+	entry_point main
+}

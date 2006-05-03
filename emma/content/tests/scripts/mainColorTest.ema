@@ -1,0 +1,94 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Simple Color object test
+#
+#   Author(s) : Rob Myers
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Simple Color object sanity test");
+	print();
+	print("You should see a set of colored teapots, arrayed like this:");
+	print("       red    maroon    blue");
+	print("      1 0 0   0.5 0 0    0 0 1");
+}
+
+field SFNode environment Environment {
+	headlight false
+}
+
+Shape {
+	translation -3 0 0
+	scale 0.02 0.02 0.02
+	material Material {
+		diffuse Color.red
+	}	
+	geometry MeshInline {
+		url "../assets/teapot.mesh"
+	}
+} 
+Shape {
+	translation 0 0 0
+	scale 0.02 0.02 0.02
+	material Material {
+		diffuse Color.maroon
+	}	
+	geometry MeshInline {
+		url "../assets/teapot.mesh"
+	}
+} 
+Shape {
+	translation 3 0 0
+	scale 0.02 0.02 0.02
+	material Material {
+		diffuse Color.blue
+	}	
+	geometry MeshInline {
+		url "../assets/teapot.mesh"
+	}
+}
+
+Shape {
+	translation -3 2 0
+	scale 0.02 0.02 0.02
+	material Material {
+		diffuse 1 0 0
+	}	
+	geometry MeshInline {
+		url "../assets/teapot.mesh"
+	}
+} 
+Shape {
+	translation 0 2 0
+	scale 0.02 0.02 0.02
+	material Material {
+		diffuse 0.5 0 0
+	}	
+	geometry MeshInline {
+		url "../assets/teapot.mesh"
+	}
+} 
+Shape {
+	translation 3 2 0
+	scale 0.02 0.02 0.02
+	material Material {
+		diffuse 0 0 1
+	}	
+	geometry MeshInline {
+		url "../assets/teapot.mesh"
+	}
+} 
+
+DirectionalLight {
+	direction 1 0 -1
+	color 0.5 0.5 0.5
+}

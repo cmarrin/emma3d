@@ -1,0 +1,31 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Sample Plant mesh
+#
+#   Author(s) : Murat Aktihanoglu	
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Sample Plant mesh");
+	print();
+	print("You should see the Plant mesh with caustics");
+	print();
+}
+
+DEF PLANT Shape {
+	translation 0 0 0
+	scale 10 10 10
+	geometry MeshInline {
+		url "assets/ajisai.mesh"
+		assetURLs "assets/ajisai.material"
+	}
+}

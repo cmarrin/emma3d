@@ -1,0 +1,62 @@
+#Emma V0.3 utf8 lua
+
+/*
+######################################################################
+#
+#   Description:
+#   My Timer, with a better interface IMO
+#
+#   Author(s) : Rick Pasetto
+#
+######################################################################
+*/
+
+field   SFDouble    playTime        0
+field   SFDouble    mediaTime       0
+field   SFDouble    mediaStartTime  0
+field   SFDouble    mediaStopTime   0
+field   SFBoolean   loop            false
+field   SFFloat     rate            1
+field   SFDouble    interval        -1
+
+eventOut    SFDouble    duration
+eventOut    SFBoolean   isActive
+eventOut    SFDouble    cycleTime
+eventOut    SFDouble    time
+eventOut    SFFloat     fraction
+
+function initialize() {
+	  print( "isActive: ", self._T.isActive );
+}
+
+function start() {
+	  print("start()");
+	self._T.startTime = eventTime;
+	self._T.loop = self.loop;
+}
+
+function stop() {
+	  print("stop()");
+	self._T.stopTime = eventTime;
+}
+
+function isRunning() {
+	  print( "isActive: ", self._T.isActive );
+	  return self._T.isActive;
+}
+
+DEF _T Timer {
+   loop false
+   playTime FROM self.playTime
+   mediaTime FROM self.mediaTime
+   mediaStartTime FROM self.mediaStartTime
+   mediaStopTime FROM self.mediaStopTime
+   rate FROM self.rate
+   interval FROM self.interval
+
+   duration DO { self.duration = self.duration }
+   isActive DO { self.isActive = self.isActive }
+   cycleTime DO { self.cycleTime = self.cycleTime;  }
+   time DO { self.time = self.time }
+   fraction DO { self.fraction = self.fraction }
+}

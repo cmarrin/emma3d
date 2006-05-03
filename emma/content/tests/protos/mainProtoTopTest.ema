@@ -1,0 +1,59 @@
+#Emma V0.3 utf8 lua
+
+/*
+######################################################################
+#
+#   Description:
+#   Test the use of self within a PROTO definition
+#
+#   Author(s) : Rob Myers
+#
+######################################################################
+*/
+
+PROTO Placard "placard.ema"
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Test the use of self within a PROTO definition");
+	print();
+	print("You should see a pair of textured squares to the right of the scene");
+	print();
+}
+
+Placard {
+	translation 3 1 0
+	scale 0.5 0.375 1.0
+	textureUrl "../assets/JupiterThm.jpg"
+}
+
+Icon {
+	offset 3
+	textureUrl "../assets/WeirdEye.png"
+}
+
+BackgroundInline{
+	url "../assets/Skybox.material"
+	name "Examples/CloudyNoonSkyBox"
+	type "SKYBOX"
+}
+
+PROTO Icon [
+	PROTO Placard "placard.ema"
+
+	field SFFloat offset 0 DO {
+		self.MyPlacard.translation = { self.offset, 0, 0 }
+		-- print("$$$$$ Icon: offset fired = ",self.offset);
+		-- print("  resulting in MyPlacard.translation = ", self.MyPlacard.translation);
+	}
+	field SFString title ""
+	field SFString textureUrl "" // DO { print("$$$$$ Icon: textureUrl fired=",self.textureUrl,", icon=",self) }
+	field SFString link ""
+	
+	DEF MyPlacard Placard {
+		scale 0.5 0.375 1.0
+		textureUrl FROM self.textureUrl
+	}
+]

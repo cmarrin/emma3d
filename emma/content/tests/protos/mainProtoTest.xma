@@ -1,0 +1,26 @@
+<emma version="0.6">
+
+<meta name="description" content="Basic PROTO test"/>
+<meta name="author" content="Rob Myers"/>
+
+<script>
+		<![CDATA[
+			function initialize (self )
+				print();
+				print();
+				print();
+				print("Basic PROTO test");
+				print();
+				print("You should see a 'grass' textured square below the middle of the scene");
+				print();
+			end
+		]]>
+</script>
+
+<proto class="Placard" src="placard.xma"/>
+
+<Placard translation="0 -1 0" textureUrl="../assets/grass_1024.jpg"/>
+
+<BackgroundInline url="../assets/Skybox.material" name="Examples/CloudyNoonSkyBox" type="SKYBOX"/>
+
+</emma>

@@ -1,0 +1,65 @@
+#Emma V0.1 utf8
+
+	// Position the camera
+Viewpoint {
+	position 100 50 100
+}
+
+	// Give it a little ambience with lights
+DEF BlueLight DirectionalLight {
+	position -200 -80 -100
+	color 0.5 0.5 1.0
+}
+
+DEF GreenLight DirectionalLight {
+	position 0 0 100
+	color 0.5 1.0 0.5
+}
+
+DEF Root Transform { }
+
+	// an array of Walking robots, using PROTO
+function initialize ( ) {
+	
+	var numRobots = 10;
+	var rowCount = 10;
+	
+	var row = 0;
+	var column = 0;
+	
+	for (var i = 0; i < numRobots; ++i, ++column) {
+		if (column > rowCount) {
+			++row;
+			column = 0;
+		}
+		robot = new MyRobot( );
+		robot.translation.x = -row * 100;
+		robot.translation.y = column * 50;
+		
+		robot.rate = 1.0 - 0.5 * Math.random( );
+		robot.skeleton.controller.currentAnimationName = "Walk";
+
+		Root.children[ i ] = xform;
+	}
+}
+
+PROTO MyRobot [
+	field SFString currentAnimationName "Walk" TO myController.currentAnimationName
+	field SFFloat rate 1.0 to myTimer.rate
+	
+	EXPOSE Transform {
+		children [
+			MeshOgreBinary {
+				url "robot.mesh"
+				skeleton SkeletonOgreBinary {
+					url "robot.skeleton"
+					controller DEF myController SkeletonAnimationController {
+						timer DEF myTimer Timer {
+							loop true
+						}
+					}
+				}
+			}
+		]
+	}
+]

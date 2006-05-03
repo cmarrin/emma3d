@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<emma version="0.6">
+
+<!--
+##########################################################################
+#
+#   Description:
+#   Simple fundamental engine test
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+-->
+	<script>
+		<![CDATA[
+		print();
+		print();
+		print();
+		print("Simple Ninja only XMA test");
+		print();
+		print("You should see a ninja walking");
+		print();
+		print();
+		]]>
+	</script>
+	
+	<!--EMA version
+		Shape {
+			translation -2 -4 -6
+			rotation 0 1 0 3.5
+			scale 0.05 0.05 0.05
+			geometry MeshInline {
+				url "../assets/ninja.mesh"
+				assetURLs "../assets/ninja.material"
+				currentAnimations MeshAnimation { name "Walk" }
+				timer Timer { loop true }
+			}
+		}
+	-->
+	
+    <n class="Shape">
+        <f name="translation">"-2, -4, -6"</f>
+        <f name="rotation">"0 1 0 3.5"</f>
+        <f name="scale">"0.05 0.05 0.05"</f>
+        <f name="geometry">
+			<n class="MeshInline">
+		        <f name="url">"../assets/ninja.mesh"</f>
+		        <f name="assetURLs">"../assets/ninja.material"</f>
+				<f name="currentAnimations">
+					<n class="MeshAnimation">
+				        <f name="name">"Walk"</f>
+				    </n>    
+				</f>
+				<f name="timer">
+					<n class="Timer">
+						<f name="loop">"true"</f>
+			        </n>
+				</f>
+			</n>			
+        </f>
+    </n>
+</emma>

@@ -1,0 +1,27 @@
+<p>
+<a href="http://sourceforge.net/project/showfiles.php?group_id=141171">Get Emma3D</a>
+</p> 
+<!--From http://ww2.cs.fsu.edu/~steele/XHTML/appletObject.html -->
+
+<hr>  
+
+<!--[if !IE]> Firefox and others will use outer object -->
+      <object 
+            data="mainMesh.ema" type="application/x-emma-ema"
+            WIDTH="500" HEIGHT="300" id="Emma1">
+      <!--<![endif]-->
+        <!-- MSIE (Microsoft Internet Explorer) will use inner object --> 
+        <object 
+                CLASSID="CLSID:00A58EDC-19C9-452C-A69E-039090CB1B86" 
+                codebase="http://www.emma3d.org/emma.cab#version=0,2,0,0"
+                height="300" width="450" > 
+            <Param name=SRC value="mainMesh.ema">
+            <strong>
+            Emma3D could not be found on your machine !
+            </strong>
+        </object> 
+      <!--[if !IE]> close outer object -->
+      </object>
+      <!--<![endif]-->
+      
+<hr>

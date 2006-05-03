@@ -1,0 +1,38 @@
+1 ) build EmmaAutoLoader ( emma\mainline\apps\qa\EmmaAutoLoader )
+
+2 ) run it. By default it loads all the .lua and .ema files under the directories:
+
+	"..\\..\\content\\tests"
+	"..\\..\\..\\content\\tests"
+
+	"..\\..\\content\\demos"
+	"..\\..\\..\\content\\demos"
+
+3 ) if you give it an argument, such as 
+
+	C:\svn\emma\noship\content\experiments\murat\scenes
+
+    it loads all the .lua and .ema under that directory ( including subdirectories )
+
+4 ) You can also specify 
+	-a : append to the output log
+	-t 1000 : specify the time interval between successive loads
+
+5 ) it outputs emma_qa.log, in the form:
+
+##############################################################################
+Emma Auto Loader
+89 files detected...loading
+
+0 : C:\svn\emma\mainline\content\tests\fields\mainBooleanTest.ema
+1 : C:\svn\emma\mainline\content\tests\fields\mainFieldAccessTest.ema
+2 : C:\svn\emma\mainline\content\tests\fields\mainTypedField.ema
+
+Error!
+runtime error::5: attempt to call global `SFMeshAnimation' (a nil value)
+
+3 : C:\svn\emma\mainline\content\tests\nodes\mainDirectionalLightTest.ema
+##############################################################################
+
+6 ) After running  it, check if there are any errors in the emma_qa.log file.
+

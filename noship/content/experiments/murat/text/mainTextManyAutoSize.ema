@@ -1,0 +1,42 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Scene test with 6 Robot meshes, each with its own animation
+#
+#   Author(s) : Murat Aktihanoglu	
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Scene test with many Text objects");
+	print();
+	print("You should see many text objects, for testing performance");
+	print();
+
+	local p = 0;
+	local q = 0;
+	for i = 1,200 do
+		local s = Shape();
+		s.translation = { -10 + p*2, -6+q, 0 };
+		s.geometry = 	Text2D {
+			string = "Emma",
+			color = Color.white,
+			font = "verdana18_bold"
+		};
+		self.MyRoot.children[i] = s;
+		p = p + 1;
+		if ( p > 20 ) then
+			p = 0;
+			q = q + 1;
+		end
+	end
+}
+
+DEF MyRoot Group { }

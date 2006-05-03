@@ -1,0 +1,24 @@
+#Emma V0.3 utf8 lua
+
+
+// Transition "interface'
+field SFFloat fraction		0 DO {
+   if ( self.fraction < 0.5 ) then
+	  self.G.children = self.nodeA;
+   else
+	  self.G.children = self.nodeB;
+   end
+}
+field SFNode  nodeA			NULL 
+field SFNode  nodeB			NULL 
+
+function initialize()
+{
+   print ("NODE A ", self.nodeA);
+   print ("NODE B ", self.nodeB);
+}
+
+DEF G Group {
+
+   children DO { print ("new children: ", self.children); }
+}

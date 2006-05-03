@@ -1,0 +1,15 @@
+#Emma V0.3 utf8 lua
+
+PROTO Placard "placard.ema"
+
+function initialize() {
+	print("*******initialize");
+	self.P.url = "Sunset.jpg";
+	print("*******self.Placard.textureUrl = ", self.P.url );
+}
+
+
+DEF P Placard {
+   translation 0 0 0
+   scale 4 3 1
+}

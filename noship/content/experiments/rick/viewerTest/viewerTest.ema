@@ -1,0 +1,125 @@
+#Emma V0.3 utf8 lua
+
+
+Shape{
+	translation 0 -80 0
+	rotation 0 1 0 2.5
+	geometry MeshInline {
+		url "../../../../../emma/content/tests/assets/ninja.mesh"
+		assetURLs "../../../../../emma/content/tests/assets/ninja.material"			
+		currentAnimations [
+			MeshAnimation { name "Walk" }
+		]
+		timer Timer { loop true }
+	},
+}
+
+//PROTO MyViewer [
+
+//   field SFEnvironment environment NULL
+//   private field SFBoolean active false
+
+   field SFFloat stepFactor 500
+   field SFFloat sensitivity 5e-5
+   
+   PROTO Viewers "extensions@EmmaViewers.emx"
+   
+   DEF N Viewers.ExamineNavigator { }
+
+   //-- Mode can be EXAMINE, DOLLY, ...
+   field SFString mode "EXAMINE"
+
+   function initialize() {
+		 lastNDC = SFVec2f(-1,-1);
+		 lastMotionTime = 0;
+	  }
+   
+   DEF TT Timer {
+	  loop true
+	  startTime DO { print("startTime = ", self.startTime, "  stopTime = ",
+						   self.stopTime); }
+	  stopTime DO { print("startTime = ", self.startTime, "  stopTime = ",
+						   self.stopTime); }
+	  time DO { N:doSpin();  }
+   }
+	  
+   ButtonSensor {
+	  buttonOfInterest [ "LSHIFT", "MOUSELBUTTON" ]
+	  pressTime DO {
+		 if ( self.string == "LSHIFT" ) then
+			mode = "DOLLY";
+			print("mode = ", mode);
+		 elseif ( self.string == "MOUSELBUTTON" ) then
+			print("active: pos=(", V.value[0], ",",
+				  V.value[1], ") size=", W.size );
+			
+			if ( mode == "EXAMINE" ) then
+			   print("STOP SPINNING");
+			   N:stopSpinning();
+			   TT.stopTime = eventTime;
+			   N:startTrackball();
+			elseif ( mode == "DOLLY" ) then
+			   lastNDC = SFVec2f(-1,-1);
+			end
+
+			active = true; 
+		 end
+	  }
+	  releaseTime DO {
+		 if ( self.string == "LSHIFT" ) then
+			mode = "EXAMINE"
+			print("mode = ", mode);
+		 elseif ( self.string == "MOUSELBUTTON" ) then
+			print("inactive.");
+			active = false;
+			
+			if ( mode == "EXAMINE" ) then
+			   local d = Math:abs(lastMotionTime - eventTime);
+			   print("d=", d);
+			   if ( d < sensitivity ) then
+				  -- start spinning
+				  print("START SPINNING");
+				  TT.startTime = eventTime;
+				  N:startSpinning();
+			   else
+				  print("NOT SPINNING");
+			   end
+			end
+		 end
+	  }
+   }
+
+   DEF W WindowSensor { }
+   
+   DEF V ValueSensor {
+	  valueOfInterest [ "MOUSEX", "MOUSEY" ]
+	  value DO {
+		 if ( active == true ) then
+			ndc = SFVec2f(self.value[0] / W.size[0],
+						  ( W.size[1] - self.value[1] ) / W.size[1]);
+			if ( mode == "DOLLY" ) then
+			   if ( lastNDC[0] ~= -1 ) then
+				  local delta = ndc[1] - lastNDC[1];
+				  
+				  print("dollying camera by ", delta*stepFactor);
+				  N:dollyCamera( delta * stepFactor );
+			   end
+			   lastNDC = ndc;
+			elseif ( mode == "EXAMINE" ) then
+			   lastMotionTime = eventTime;
+			   --print("spinning camera to ", ndc);
+			   N:trackballRotateCamera( ndc );
+			end
+		 end
+	  }
+   }
+
+// ]
+
+DEF VP Viewpoint {
+	position 0 0 500
+}
+
+DEF E Environment {
+	viewpoints USE VP
+}

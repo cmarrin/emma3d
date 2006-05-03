@@ -1,0 +1,49 @@
+Emma Core File Formats
+
+file format           suffix    example (in content/tests/simple)
+------------          ------    ------------------
+1) JavaScript           .js      mainSimpleTest.js
+
+2) Emma for humans      .ema     mainSimpleTest.ema 
+
+3) Emma in XML          .xma     mainSimpleTest.xma 
+
+4) Native extensions	.emx     component.dll [no example]
+
+Description
+
+1) JavaScript (.js)  Emma's dialect of its core JavaScript
+   interpreter (see design.txt).  Script files can be
+   used as top level, stand alone programs, to load a
+   declarative node for use in a scene graph, or as a
+   script or function to be used in processing another
+   scene graph.
+
+2) Emma for humans (.ema)  Emma's human readable
+   scene description format.  Using markup conventions
+   similar to VRML97 (VRML Classic), Emma human-authored
+   files can be used as a top level scene description,
+   loaded as a reusable declarative PROTO definition,
+   or loaded as a sub-scene graph.
+
+3) Emma in XML (.xma)  Emma's XML-based scene description
+   format.  This can be used anywhere format (2) can be used,
+   and is handy for XML processing in the authoring pipeline,
+   server-side pre-processing, content generation, and/or
+   validation using XML tools and techniques.
+
+4) Native extensions (.emx)  The .emx suffix provides a
+   cross-platform reference to native extensions designed
+   to be dynamically loaded into the Emma runtime.  For
+   example, on Windows platforms, "foo.emx" would refer
+   to the corresponding windows object "foo.dll".
+
+In addition to the above-mentioned Emma Core Formats,
+the Emma runtime system will enable addition of import
+and export extensions, used to input and output a wider
+range of file formats.  Primary candidates here include:
+
+5) VRML97 (.wrl) VRML Classic scene description format.
+
+6) X3D (.x3d) XML-based scene description format.
+

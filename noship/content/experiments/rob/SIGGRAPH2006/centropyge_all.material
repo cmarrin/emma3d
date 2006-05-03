@@ -1,0 +1,209 @@
+material acanthops
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+                texture fish19_0.png
+            }
+        }
+    }
+}
+
+material aurantia
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+                texture fish19_1.png
+            }
+        }
+    }
+}
+
+material bicolor
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+                texture fish19_2.png
+            }
+        }
+    }
+}
+
+material bispinosa
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+                texture fish19_3.png
+            }
+        }
+    }
+}
+
+material boylei
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+                texture fish19_4.png
+            }
+        }
+    }
+}
+
+material eibli
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+                texture fish19_5.png
+            }
+        }
+    }
+}
+
+material flavissima
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+                texture fish19_6.png
+            }
+        }
+    }
+}
+
+material heraldi
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+                texture fish19_7.png
+            }
+        }
+    }
+}
+
+material interruptus
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+                texture fish19_8.png
+            }
+        }
+    }
+}
+
+material multifasciata
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+                texture fish19_9.png
+            }
+        }
+    }
+}
+
+material venustus
+{
+    technique
+    {
+        pass
+        {
+            ambient 0.588235 0.588235 0.588235
+            diffuse 0.588235 0.588235 0.588235
+			specular 0.9 0.9 0.9
+            emissive 0.0 0.0 0.0
+			scene_blend alpha_blend
+            texture_unit
+            {
+                texture fish19_10.png
+            }
+        }
+    }
+}
+

@@ -1,0 +1,49 @@
+
+material ROV/Yellow_Sub_Mater
+{
+	technique
+	{
+		pass
+		{
+			ambient 0.215686 0.184314 0 1
+			diffuse 1 0.847059 0 1
+			specular 0.133333 0.639216 0.992157 1 20
+		}
+	}
+}
+material ROV/Mani_Material
+{
+	technique
+	{
+		pass
+		{
+			ambient 0.0470588 0.0470588 0.0470588 1
+			diffuse 0.262745 0.262745 0.262745 1
+			specular 0.898039 0.898039 0.898039 1 20
+		}
+	}
+}
+material ROV/Port_Windows
+{
+	technique
+	{
+		pass
+		{
+			ambient 0 0.0862745 0.603922 1
+			diffuse 0.152941 0.121569 0.776471 20
+			specular 0.803922 0.87451 1 1 5
+		}
+	}
+}
+material ROV/Front_Light
+{
+	technique
+	{
+		pass
+		{
+			ambient 0 0.352941 1 1
+			diffuse 0.192157 0.478431 1 1
+			specular 0.803922 0.87451 1 1 20
+		}
+	}
+}

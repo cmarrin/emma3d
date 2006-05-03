@@ -1,0 +1,13 @@
+1) Build top of tree versions of the documentation
+
+C:\svn\emma\mainline\emma\docs\doxygen\CDK\doxygen.bat
+C:\svn\emma\mainline\emma\docs\doxygen\SDK\doxygen.bat
+
+2) Use WinSCP to login to marrin.com, go to /home/emma3d/public_html/cdk and /sdk,
+   remove all and copy the new versions across, from
+   
+   C:\svn\emma\mainline\emma\docs\doxygen\CDK\output\html
+   C:\svn\emma\mainline\emma\docs\doxygen\SDK\output\html
+   
+respectively.
+   

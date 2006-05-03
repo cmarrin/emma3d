@@ -1,0 +1,54 @@
+<emma version="0.6">
+
+<meta name="description" content="rotating head sample"/>
+<meta name="author" content="Murat Aktihanoglu"/>
+
+<proto class="WxGUI" src="extensions@EmmaWxGUI.emx" />
+
+<WxGUI id="GUI"	floating="false" position="0 0" name="ID_DIALOG" url="first.xrc">
+	<widgets>
+		<self.WxGUI.WxWidget id="SLIDER" name="ID_SLIDER">
+			<action>
+				<do>
+					T.rate = SLIDER:getWidget():GetValue()/10000
+				</do>
+			</action>
+			<isWidgetSet>
+				<do>
+					if (SLIDER.isWidgetSet:valueOf()) then
+						print("initial value is ",SLIDER:getWidget():GetValue());
+					end
+				</do>
+			</isWidgetSet>
+		</self.WxGUI.WxWidget>
+	</widgets>
+</WxGUI>
+
+<Shape id="Rotor" translation="0 0 -50"	scale="0.5 0.5 0.5">
+	<material>
+		<MaterialInline	name="Examples/EnvMappedRustySteel"	assetURLs="../assets/EnvMapTest.material"/>
+	</material>
+	<geometry>
+		<MeshInline url="../assets/ogrehead.mesh" assetURLs="../assets/Ogre.material"/>
+	</geometry>
+</Shape>
+
+<ButtonSensor buttonOfInterest="UP">
+	<pressTime to="self.T.playTime"/>
+</ButtonSensor>
+
+<ButtonSensor buttonOfInterest="DOWN">
+	<pressTime to="self.T.stopTime"/>
+</ButtonSensor>
+
+<Timer id="T" interval="10"	loop="true">
+	<fraction>
+		<do>
+			self.Rotor.rotation = { 0, 1, 0, T.fraction*Math.PI*2 }
+		</do>
+	</fraction>
+</Timer>
+
+<BackgroundInline url="../assets/Skybox.material" name="Examples/StormySkyBox" type="SKYBOX"/>
+
+</emma>

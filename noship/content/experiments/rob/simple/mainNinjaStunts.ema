@@ -1,0 +1,164 @@
+#Emma V0.1 utf8 lua
+
+/* ######################################################################
+# Copyright (C) 2005		Rob Myers
+##########################################################################
+#
+#   Description:
+#   Blending Animation harness to reveal all Ninja sequences
+#
+#   Author(s) : Rob Myers
+#
+######################################################################## */
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Blending Animation harness to reveal all Ninja sequences");
+	print();
+	print("You should see the Ninja mesh blending across all of its animations.");
+	print();
+	
+	self.MeshAnimationA = self.Ninja.currentAnimations[self.lastIndex];
+	self.MeshAnimationA.enabled = true;
+	
+	--[[
+	for i = 0, self.Ninja.currentAnimations.length-1 do
+		print("animation ", i, " ", self.Ninja.currentAnimations[ i ].name, " is ",
+			self.Ninja.currentAnimations[ i ].length, " seconds long");
+	end
+	]]
+}
+
+field MFString action [
+	"Walk",
+	"Attack1",
+	"Idle1",
+	"Attack2",
+	"Idle2",
+	"Attack3",
+	"Idle3",
+	// "Block",
+	// "Climb",
+	// "Death1",
+	// "Death2",
+	// "JumpNoHeight",
+	"Jump",
+	"Backflip",
+	"HighJump",
+	"Kick",
+	"Crouch",
+	"SideKick",
+	"Stealth",
+	"Spin",
+]
+
+field MFFloat duration [
+	1.08333337307,		// Walk
+	1,							// Attack1
+	1.75,						// Idle1
+	1.16666662693,		// Attack2
+	3.66666674614,		// Idle2
+	0.666666686535,	// Attack3
+	4.08333349228,		// Idle3
+	// 0.25,						// Block
+	// 0.5,						// Climb
+	// 0.583333313465,	// Death1
+	// 0.666666686535,	// Death2
+	// 0.666666686535,	// JumpNoHeight
+	0.666666686535,	// Jump
+	1,							// Backflip
+	1.08333337307,		// HighJump
+	0.833333313465,	// Kick
+	0.75,						// Crouch
+	0.583333313465,	// SideKick
+	1.25,						// Stealth
+	0.916666686535,	// Spin
+]
+
+field SFInt32 curIndex 1
+field SFInt32 lastIndex 0
+field SFBoolean newTransition false
+
+field SFNode MeshAnimationA NULL
+field SFNode MeshAnimationB NULL
+
+Shape {
+	translation 0 -80 0
+	rotation 0 1 0 2.5
+	geometry DEF Ninja MeshInline {
+		url "../assets/ninja.mesh"
+		assetURLs "../assets/ninja.material"				
+		currentAnimations [
+			DEF Walk MeshAnimation { name "Walk" enabled false }
+			DEF Attack1 MeshAnimation { name "Attack1" enabled false }
+			DEF Idle1 MeshAnimation { name "Idle1" enabled false }
+			DEF Attack2 MeshAnimation { name "Attack2" enabled false }
+			DEF Idle2 MeshAnimation { name "Idle2" enabled false }
+			DEF Attack3 MeshAnimation { name "Attack3" enabled false }
+			DEF Idle3 MeshAnimation { name "Idle3" enabled false }
+			// DEF Block MeshAnimation { name "Block" enabled false }
+			// DEF Climb MeshAnimation { name "Climb" enabled false }
+			// DEF Death1 MeshAnimation { name "Death1" enabled false }
+			// DEF Death2 MeshAnimation { name "Death2" enabled false }
+			// DEF JumpNoHeight MeshAnimation { name "JumpNoHeight" enabled false }
+			DEF Jump MeshAnimation { name "Jump" enabled false }
+			DEF Backflip MeshAnimation { name "Backflip" enabled false }
+			DEF HighJump MeshAnimation { name "HighJump" enabled false }
+			DEF Kick MeshAnimation { name "Kick" enabled false }
+			DEF Crouch MeshAnimation { name "Crouch" enabled false }
+			DEF SideKick MeshAnimation { name "SideKick" enabled false }
+			DEF Stealth MeshAnimation { name "Stealth" enabled false }
+			DEF Spin MeshAnimation { name "Spin" enabled false }
+		]
+		timer Timer { loop true }
+	}
+}
+
+	// change poses every 4 seconds
+Timer {
+	loop true
+	interval 4
+	cycleTime DO {
+		self.MeshAnimationA = self.Ninja.currentAnimations[self.lastIndex];
+		self.MeshAnimationB = self.Ninja.currentAnimations[self.curIndex];
+		self.MeshAnimationB.enabled = true;
+		self.newTransition = true;
+		
+		print("Ninja assumes ", self.action[ self.curIndex ], " action.");
+		self.lastIndex = self.curIndex;
+		self.curIndex = self.curIndex + 1;
+		if (self.curIndex >= self.action.length) then
+			self.curIndex = 0;
+		end
+	}
+}
+
+	// upon transition to a new pose, cross-blend old and new pose animations
+Timer {
+	loop true
+	interval 1
+	fraction DO {
+		if (self.newTransition:valueOf( ) == true ) then
+			self.MeshAnimationA.weight = 1- self.fraction;
+			self.MeshAnimationB.weight = self.fraction;
+
+				-- at end of first cycle, turn off transition
+			if ( self.fraction > 0.98) then
+				self.MeshAnimationA.enabled = false;
+				self.newTransition = false;
+			end
+		end
+	}
+}
+
+Viewpoint {
+	position 0 0 300
+	orientation 0 0 -1 0
+	visibilityLimit 1000
+	fieldOfView 0.785
+	aspectRatio 1.333
+	projectionType "PERSPECTIVE"
+	description "First"				
+}

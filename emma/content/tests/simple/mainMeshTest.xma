@@ -1,0 +1,44 @@
+<emma version="0.6">
+
+<meta name="description" content="Mesh with named vertex colors test"/>
+<meta name="author" content="Chris Marrin"/>
+
+<script>
+		<![CDATA[
+			root.defaultViewer = nil
+			function initialize (self )
+				print();
+				print();
+				print();
+				print("Mesh with named vertex colors test");
+				print();
+				print("You should see a mesh with colored vertices");
+			end
+		]]>
+</script>
+
+<Shape id="S">
+	<geometry>
+		<Mesh>
+			<vertex>
+				-2, 2, 0,  Color.white,
+					-2, -2, 0,  Color.red,
+				2,2, 0,  Color.white,
+				2,-2, 0,  Color.green,   
+				0,-4, 0,  Color.blue   
+			</vertex>
+			<index>0 1 2, 1 3 2, 1 4 3
+			</index>
+			<vertexDefinition>"VEC3F", "POSITION", "COLOR", "DIFFUSE"
+			</vertexDefinition>
+		</Mesh>
+	</geometry>
+</Shape>
+
+<!--
+<Timer loop="true">
+	<fraction do="print('f=', node.fraction) S.rotation = { 0,1,0,math.pi*2*node.fraction }" />
+</Timer>
+-->
+
+</emma>

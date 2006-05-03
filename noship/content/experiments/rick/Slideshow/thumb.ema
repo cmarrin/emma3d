@@ -1,0 +1,78 @@
+#Emma V0.5 utf8 lua
+
+/*
+-- ######################################################################
+-- #
+-- #   Description:
+-- #    Image thumbnail
+-- #
+-- #   Author(s) : Rick Pasetto
+-- #
+-- ######################################################################
+*/
+
+field SFURL url TO MyImageSurface.url
+field SFVec3f translation 0 0 0 TO MyGroup.translation
+field SFVec3f rotation 0 1 0 0 TO MyGroup.rotation
+field SFVec3f scale 1 1 1 TO MyGroup.scale
+
+
+eventOut SFDouble locateOnTime
+eventOut SFDouble locateOffTime
+eventOut SFDouble leftPressTime
+eventOut SFDouble leftReleaseTime
+eventOut SFDouble rightPressTime
+eventOut SFDouble rightReleaseTime
+
+function getSize() {
+	return SFVec2f(1, .75)
+}
+
+DEF MyGroup Group {
+   children [
+	  DEF ImagePlane Shape {
+		 pickable true
+		 pickTransparent true
+		 pickEvent  DO { 
+			if ( self.pickEvent == "ENTERED" ) then
+				locateOnTime = eventTime
+			elseif ( self.pickEvent == "EXITED" ) then
+				locateOffTime = eventTime
+			elseif ( self.pickEvent == "OVERBUTTONDOWN" ) then
+				leftPressTime = eventTime
+			elseif ( self.pickEvent == "OVERRBUTTONDOWN" ) then
+				rightPressTime = eventTime
+			elseif ( self.pickEvent == "OVERBUTTONUP" ) then
+				leftReleaseTime = eventTime
+			elseif ( self.pickEvent == "OVERRBUTTONUP" ) then
+				rightReleaseTime = eventTime
+			end
+		 }
+		 material DEF ImageMaterial Material {
+			ambient 1 1 1 1
+			emissive 1 1 1 1
+			sceneBlend "ALPHA_BLEND"
+			texture Texture {
+			   surface DEF MyImageSurface ImageSurface {  }
+			}
+		 }
+		 geometry Mesh {
+			vertexDefinition [
+			   "VEC3F", "POSITION",
+			   "VEC3F", "NORMAL",
+			   "VEC2F", "TEXTURE_COORDINATES"
+			]
+			vertex [ 
+			   -0.5, -0.375, 0,		0, 0, 1,		0.0, 1.0,
+			   0.5, -0.375, 0,		0, 0, 1,		1.0, 1.0,
+			   0.5,   0.375, 0,		0, 0, 1,		1.0, 0.0,
+				  -0.5,   0.375, 0,		0, 0, 1,		0.0, 0.0,
+			]
+			index [
+			   0, 1, 2,
+			   0, 2, 3,
+			]
+		 }
+	  }
+   ]
+}

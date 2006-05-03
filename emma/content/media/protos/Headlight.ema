@@ -1,0 +1,20 @@
+#Emma V0.6 utf8 lua
+
+field SFBoolean on TO D.on
+field SFVec3f direction 0 0 0  DO { self:update(); }
+
+function initialize() {
+	self.myCameraMovedEventIndex = emma.registerEventHandler(self, "CAMERAMOVED", update);
+}
+
+function finalize() {
+	emma.unregisterEventHandler(self.myCameraMovedEventIndex)
+}
+
+function update() {
+	self.D.direction = self.direction + root.scene.environment.camera:getDirection()
+}
+
+DEF D DirectionalLight {
+	on	false
+}

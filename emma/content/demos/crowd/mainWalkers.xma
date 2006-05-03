@@ -1,0 +1,40 @@
+<emma version="0.6">
+
+<meta name="description" content="Test of IWalkWOCollision protos"/>
+<meta name="author" content="Murat Aktihanoglu"/>
+
+<interface name="IWalkWOCollision" src="IWalkWOCollision.xma" />
+
+<proto class="RobotWalker" src="RobotWalker.xma"/>
+<proto class="NinjaWalker" src="NinjaWalker.xma"/>
+
+<proto class="Placard" src="placard.xma"/>
+
+<!--
+The ground
+-->
+<Placard translation="0 -2 0" rotation="1 0 0 -1.5708"	scale="500 500 500"
+	textureUrl="../assets/grass_1024.jpg" />
+
+<!--
+They will start walking randomly around but not collide
+-->
+<RobotWalker translation="-5 0 0" id="Robot1"/>
+<NinjaWalker translation="5 0 0" id="Ninja1"/>
+
+<RobotWalker translation="0 0 0" id="Robot2"/>
+<NinjaWalker translation="0 0 0" id="Ninja2"/>
+
+<RobotWalker translation="-10 0 0" id="Robot3"/>
+<NinjaWalker translation="10 0 0" id="Ninja3"/>
+
+<script>
+		<![CDATA[
+			function initialize(self )
+				print("  You should see a Robot and Ninja walking around, each very polite, never colliding");
+			end
+		]]>
+</script>
+
+
+

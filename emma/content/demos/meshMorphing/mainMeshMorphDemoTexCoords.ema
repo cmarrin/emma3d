@@ -1,0 +1,172 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Mesh morphing test with texture coordinates
+#
+#   Author(s) : Murat Aktihanoglu
+#
+##########################################################################
+*/
+
+field SFInt32 numx 120
+field SFInt32 numz 120
+
+function initialize() {
+	print();
+	print();
+	print();
+	print("Mesh morphing test with texture coordinates");
+	print();
+	print("You should see a morphing mesh carpet");
+	print();
+}
+
+field SFNode environment Environment { viewpoints VP }
+DEF VP Viewpoint {
+	position 0 -150 ((self.numz+50)*10)
+	orientation 0 0 1 0 
+	visibilityLimit 10000 
+	nearLimit 1 
+	fieldOfView 0.785 
+	projectionType "PERSPECTIVE" 
+	description "First"
+}
+
+
+PROTO MyMesh [
+	field SFInt32 numx 120
+	field SFInt32 numz 120
+	
+	EXPOSE Mesh {
+		meshType "TRIANGLE_INDEXED"
+		vertexDefinition [ "VEC3F", "POSITION", "VEC2F", "TEXTURE_COORDINATES" ]
+		vertexType "HBU_DYNAMIC_WRITE_ONLY_DISCARDABLE",
+		indexType "HBU_STATIC_WRITE_ONLY"
+	}
+	
+	function initialize() {
+		--print "#########################In _mesh:initialize, creating vertex buffer !"
+		
+		local a = 0
+		local vertex = self.vertex
+		
+		--print("Mesh resolution is numx=",self.numx,", by numz=",self.numz);
+		
+		local dnumz = 1.0/self.numz:valueOf()
+		local dnumx = 1.0/self.numx:valueOf()
+		
+		for i = 1, self.numz:valueOf() do
+			for j = 1, self.numx:valueOf() do
+			
+				vertex[ a     ] = (j-1) * 10
+				vertex[ a + 1 ] = 0
+				vertex[ a + 2 ] = (i-1) * 10
+				
+				--print(vertex[a].." "..vertex[a+1].." "..vertex[a+2])
+				
+				vertex[ a + 3 ] = (j-1) * dnumx
+				vertex[ a + 4 ] = (i-1) * dnumz
+				
+				a = a + 5
+			end
+		end			
+				
+		self.vertex = vertex
+			
+		--print "#########################In _mesh:initialize, creating index buffer !"
+
+		a = 0
+		local b = {	0, self.numx:valueOf(), 1,
+					1, self.numx:valueOf(), self.numx:valueOf()+1
+				}
+					
+		local index = self.index
+					
+		for i = 1, self.numz:valueOf()-1 do
+			for j = 1, self.numx:valueOf()-1 do
+				
+				index[ a   ] = b[1]
+				index[ a+1 ] = b[2]
+				index[ a+2 ] = b[3]
+				
+				index[ a+3 ] = b[4]
+				index[ a+4 ] = b[5]
+				index[ a+5 ] = b[6]
+				
+				b[1] = b[1]+1
+				b[2] = b[2]+1
+				b[3] = b[3]+1
+				b[4] = b[4]+1
+				b[5] = b[5]+1
+				b[6] = b[6]+1
+			
+				--print(index[a].." "..index[a+1].." "..index[a+2])
+				--print(index[a+3].." "..index[a+4].." "..index[a+5])
+				
+				a = a+6
+
+			end
+
+			b[1] = b[1]+1
+			b[2] = b[2]+1
+			b[3] = b[3]+1
+			b[4] = b[4]+1
+			b[5] = b[5]+1
+			b[6] = b[6]+1
+										
+		end		
+		
+		self.index = index
+		
+		--print "#########################In _mesh: created the buffers !!!!!"
+						
+	}
+]
+
+function morph(f) {
+	local a = self.MESH.vertex
+	local nx = self.numx:valueOf()
+	local nz = self.numz:valueOf()
+	local PI2nx = Math.PI * 8/nx
+	local f30 = 50 * Math:sin(f*Math.PI*2)
+	local sin = Math.sin
+	local Math = Math
+	
+	for i = 1, nz do
+		for j = 1, nx do
+			
+			a[ 5*((i-1)*nx + (j-1)) +1 ]	= sin(Math, (j-1) * PI2nx ) * -f30
+			
+		end
+	end
+	self.MESH.vertex = a
+}
+		
+DEF SHAPE Shape {
+	translation (-self.numx/2*10) 0 0 
+	rotation 1 0 0  0.2 
+	geometry DEF MESH MyMesh { numx FROM self.numx numz FROM self.numz }
+	material Material {
+		ambient 1 1 1 1
+		texture Texture {
+			surface ImageSurface {
+				url "../assets/carpet 009.jpg"
+			}
+		}		
+	}	
+}
+
+DEF T42 Timer {
+	interval 1,
+	loop true,
+	fraction DO { self:morph(T42.fraction:valueOf()) }
+}
+		
+BackgroundInline{
+	url "../assets/Skybox.material"  
+	name "Examples/CloudyNoonSkyBox" 
+	type "SKYBOX"
+}

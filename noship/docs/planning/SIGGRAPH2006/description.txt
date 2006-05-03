@@ -1,0 +1,41 @@
+Visit a collaborative underwater simulation of a coral reef,
+where participants tear apart and reassemble an extensible
+cast of characters to experience interactions in the ecology first hand.
+Visitors who bring their own laptop to the exhibit can walk away with their
+own self-contained ecosystem, and continue the collaborative
+play with their friends off site.
+
+Participants encounter the simulation through the screen of
+their own ROV (Remotely Operated Vehicle), which comes
+equipped with lures, probes, and sampling equipment used
+to engage the denizens of this virtual Coral Reef environment.
+
+A unique Fish Editing Interface allows you to capture a fish,
+and radically redesign its looks and behaviors on the fly.
+Replace fins and tails to effect motility.  Add anglers to attract
+prey. Replace and adjust sense organs, gills, digestive tract,
+and other components to influence behavioral traits.  Add
+decals for coloration, and warp body morphology to alter
+the appearance of your subject.
+
+Stock component libraries offer a wide variety of pre-made parts,
+ranging from the accurate to the fantastic, all available for your
+exploration, education and amusement.  The best part is
+that all of these components, and the environment itself,
+is all open source!  This allows enterprising players to
+fundamentally alter, reconfigure, and create their own unique
+elements, introducing them into the ecosystem for survival
+of the funnest!
+
+The entire simulation is running in Emma (Extensible
+Multi-Media Architecture), an open-source real-time
+runtime engine which allows artists, animators, web
+developers, scripters, and programmers to all get
+easily involved in creating their own interesting,
+interactive, and engaging shared content.
+
+Leveraging the dramatic emergence of free, powerful
+open source tools and techniques, Emma is an empowering
+example of the emergence of not-for-profit content,
+created by the people and for the people!
+

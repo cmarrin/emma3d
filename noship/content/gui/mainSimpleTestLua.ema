@@ -1,0 +1,63 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Basic test of WxGUI extension
+#
+#	Brings up a small dialog with a couple of buttons and some text
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+*/
+
+PROTO WxGUI "<<$SYS_DIR>>/EmmaWxGUI.emx"
+
+function initialize() {
+	print();
+	print();
+	print();
+	print("Basic test of WxGUI extension");
+	print();
+	print("A dialog box should pop up displaying 2 buttons");
+	print("and 2 text strings.");
+	print();
+	print("Pressing Button 1 should display 'Button 1 pressed'.");
+	print("Pressing Button 2 should display 'Button 2 pressed'.");
+	print();
+	
+	--frame = wx.wxFrame( wx.wxNull, 
+    --                    -1, 
+    --                    "Minimal Demo", 
+    --                    wx.wxPoint(-1, -1), 
+    --                    wx.wxSize(450, 450), 
+    --                    wx.wxDEFAULT_FRAME_STYLE )
+    --frame:Show(wx.TRUE)
+    
+    local res = wx.wxXmlResourceGetDefault()
+    res:InitAllHandlers()
+    res:Load(resource.environment["$APP_DIR"].."simpleTest.xrc")
+    dialog = wx.wxEmptyDialog()
+    if res:LoadDialogCreate(dialog, wx.wxNull, "ID_DIALOG_SIMPLE") == wx.FALSE then
+        wx.wxMessageBox("Error loading xrc resources!", 
+                        "simpleTest",
+                        wx.wxOK + wx.wxICON_EXCLAMATION, 
+                        wx.wxNull)
+    end
+	dialog:Centre()
+	dialog:Show(wx.TRUE)
+	
+	local function buttonHandler(event)
+		print("Button ",event:GetId()," pressed");
+	end
+	
+	dialog:ConnectEvent(res:GetXRCID("ID_BUTTON1"),
+						wx.wxEVT_COMMAND_BUTTON_CLICKED,
+						function(event) print("Button 1 pressed") end)
+	dialog:ConnectEvent(res:GetXRCID("ID_BUTTON2"),
+						wx.wxEVT_COMMAND_BUTTON_CLICKED,
+						function(event) print("Button 2 pressed") end)
+}
+    

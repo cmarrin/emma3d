@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<!DOCTYPE CodeBlocks_project_file>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="1"/>
+	<Project>
+		<Option title="luaexpat_dll"/>
+		<Option makefile="Makefile"/>
+		<Option makefile_is_custom="0"/>
+		<Option default_target="-1"/>
+		<Option compiler="0"/>
+		<Build>
+			<Target title="Debug">
+				<Option output="..\..\..\..\emma\bin\debugCB\lxp.dll"/>
+				<Option working_dir="."/>
+				<Option object_output="luaexpat_dll\DebugCB"/>
+				<Option deps_output=".deps"/>
+				<Option external_deps="Debug-w_static\libexpatwMT.a;..\..\emma\bin\debug\libliblua.a;"/>
+				<Option type="3"/>
+				<Option compiler="0"/>
+				<Option createDefFile="1"/>
+				<Option createStaticLib="1"/>
+				<Compiler>
+					<Add option="-W"/>
+					<Add option="-O0"/>
+					<Add option="-DWIN32"/>
+					<Add option="-D_DEBUG"/>
+					<Add option="-D_WINDOWS"/>
+					<Add option="-D_USRDLL"/>
+					<Add option="-DLUAEXPAT_DLL_EXPORTS"/>
+					<Add directory="..\..\lua-5.1-alpha\src"/>
+				</Compiler>
+				<Linker>
+					<Add library="odbc32"/>
+					<Add library="odbccp32"/>
+					<Add library="libexpatwMT.a"/>
+					<Add directory="..\..\Expat-1.95.8\Source\lib\Debug-w_static"/>
+					<Add directory="..\..\external-src\lua50\lib\dll"/>
+					<Add directory="..\..\lua-5.1-alpha\Debug\liblua"/>
+				</Linker>
+			</Target>
+			<Target title="Release">
+				<Option output="..\..\..\..\emma\bin\releaseCB\lxp.dll"/>
+				<Option working_dir="."/>
+				<Option object_output="luaexpat_dll\ReleaseCB"/>
+				<Option deps_output=".deps"/>
+				<Option external_deps="Release-w_static\libexpatwMT.a;..\..\emma\bin\release\libliblua.a;"/>
+				<Option type="3"/>
+				<Option compiler="0"/>
+				<Option createDefFile="1"/>
+				<Option createStaticLib="1"/>
+				<Compiler>
+					<Add option="-O2"/>
+					<Add option="-W"/>
+					<Add option="-DWIN32"/>
+					<Add option="-DNDEBUG"/>
+					<Add option="-D_WINDOWS"/>
+					<Add option="-D_USRDLL"/>
+					<Add option="-DLUAEXPAT_DLL_EXPORTS"/>
+					<Add directory="..\..\..\dependencies\lua-5.1-alpha\src"/>
+				</Compiler>
+				<Linker>
+					<Add library="odbc32"/>
+					<Add library="odbccp32"/>
+					<Add library="libexpatwMT.a"/>
+					<Add directory="..\..\external-src\lua50\lib\dll"/>
+					<Add directory="..\..\Expat-1.95.8\Source\lib\Release-w_static"/>
+				</Linker>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add directory="..\..\Expat-1.95.8\Source\lib"/>
+		</Compiler>
+		<Unit filename="..\src\lxplib.c">
+			<Option compilerVar="CC"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="..\src\lxplib.h">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+		<Unit filename="lxp.def">
+			<Option compilerVar=""/>
+			<Option compile="0"/>
+			<Option link="0"/>
+			<Option target="Debug"/>
+			<Option target="Release"/>
+		</Unit>
+	</Project>
+</CodeBlocks_project_file>

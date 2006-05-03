@@ -1,0 +1,162 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+	<head>
+		<title></title>
+		<meta name="GENERATOR" content="Microsoft Visual Studio .NET 7.1">
+		<meta name="vs_targetSchema" content="http://schemas.microsoft.com/intellisense/ie5">
+	</head>
+	<body>
+		<H1 align="center">Interfaces</H1>
+		<P align="left">Emma needs a way to separate interfaces from implementations. Today 
+			you can define a proto which has an implicit interface: all of the field 
+			definitions. So separating out the interface would simply involve putting all 
+			these field definitions into a separate syntactic element. These interfaces 
+			would then be included in proto declarations to support this interface in that 
+			proto. When so included, all the properties of the interface must be defined in 
+			the implementation. This can be done by exposing an object that&nbsp;implements 
+			the same interface, by including an object that implements the interface, or by 
+			implementing each property explicitly. There will be syntax for all of these.</P>
+		<H2 align="left">Interface Declaration</H2>
+		<P align="left">Interfaces are declared in XML:</P>
+		<PRE>    &lt;interface type="IFoo" &gt;<BR>        &lt;property name="a" /&gt;<BR>        &lt;property name="c" type="MFNode" /&gt;<BR>        &lt;function name="f" params="x,y,z" /&gt;<BR>    &lt;/interface&gt;</PRE>
+		<P>Notice that I am using&nbsp;three new element typs here, &lt;interface&gt;, 
+			&lt;property &gt; and &lt;function&gt;. The interface element should be 
+			obvious, it contains the interface and names it. I am using a new &lt;property 
+			&gt; element rather than the &lt;field&gt; element because an interface 
+			property description is a subset of a full field specification. To avoid 
+			confusion the &lt;property &gt; element does not allow initial values or 
+			routing information, like a field does. Also notice that one of the properties 
+			is untyped. This is in keeping with the notion of getting rid of the extraneous 
+			types in Emma, like SFFloat and SFString. When processing an untyped property, 
+			it can be "cast" by using:</P>
+		<PRE>    tonumber(a)<BR>    tostring(a)<BR>    toboolean(a)</PRE>
+		<P>But there would still be the composite Emma types, like SFVec3f and MFNode. I am 
+			even thinking that you can declare types like "Float" and "String" which would 
+			be for documentation purposes and authoring. They would have no runtime 
+			significance. Finally, there is the &lt;function&gt; element. This allows a 
+			function to be declared with the given parameter list. To the runtime, this is 
+			just another property. But we can use the params string to make sure that the 
+			number of params matches.</P>
+		<P>Interfaces would have the same scoping rules as protos. That is, they would 
+			exist in the namespace of the enclosing proto or file. For instance:</P>
+		<PRE>    &lt;emma&gt;<BR>        &lt;proto type="A"&gt;<BR>            &lt;interface type="Ix"&gt; ... &lt;/interface&gt;<BR>            ...<BR>        &lt;/proto&gt;<BR>        &lt;interface type="Iy"&gt; ... &lt;/interface&gt;<BR>    &lt;/emma&gt;</PRE>
+		<P>Now, if this file is named "P.xma" you would include it elsewhere like this:</P>
+		<PRE>&nbsp;&nbsp;&nbsp; &lt;proto type="P" url="P.xma" /&gt;</PRE>
+		<P>Then you could access the interfaces as <FONT face="Courier"><STRONG>P.Iy</STRONG></FONT>
+			and <FONT face="Courier"><STRONG>P.A.Ix</STRONG></FONT>. Interfaces can also be 
+			included from separate files, like protos. In fact, you can make a library of 
+			interfaces like this:</P>
+		<PRE>    &lt;interface type="IA"&gt; ... &lt;/interface&gt;<BR>    &lt;interface type="IB"&gt; ... &lt;/interface&gt;<BR>    &lt;interface type="IC"&gt; ... &lt;/interface&gt;</PRE>
+		<P>You can now include this file like this:</P>
+		<PRE>    &lt;proto name="Interfaces" url= "interfaces.xma" /&gt;</PRE>
+		<P>and then access each interface as <FONT face="Courier"><STRONG>Interfaces.IA</STRONG></FONT>,&nbsp;<FONT face="Courier"><STRONG>Interfaces.IB</STRONG></FONT>
+			and <FONT face="Courier"><STRONG>Interfaces.IC</STRONG></FONT>.</P>
+		<P>A single interface can also be stored in a separate file for use by multiple 
+			implementors. For instance if you had a file named "IFoo.xma" which contained 
+			the following:</P>
+		<PRE>    &lt;interface type="IFoo" &gt;<BR>        &lt;property name="a" /&gt;<BR>        &lt;property name="c" type="MFNode" /&gt;<BR>        &lt;function name="f" params="x,y,z" /&gt;<BR>    &lt;/interface&gt;</PRE>
+		<P>you could include it in another file like this:</P>
+		<PRE>    &lt;interface url="IFoo.xma" /&gt;</PRE>
+		<P>This interface will be known in this file by the name "IFoo". You can override 
+			(e.g., to avoid name collisions) like this:</P>
+		<PRE><PRE>    &lt;interface type="IBlah" url="IFoo.xma" /&gt;</PRE></PRE>
+		<P>Now this interface will be known as "IBlah" in this file, but it will still 
+			match the same IFoo interface because the interfaces are matches by their url, 
+			not their type name. the rule is this:</P>
+		<OL>
+			<LI>
+				If the local interface element has a 'type' attribute, that will be the name by 
+				which the interface is known in this context</LI>
+			<LI>
+				If the interface element in the included file has a 'type' attribute,
+			</LI>
+			<LI>
+				The name of the interface in this context will be the base filename, minus the 
+				leading path and the trailing suffix.</LI></OL>
+		<H2>Implementing&nbsp;Interfaces</H2>
+		<P>If you want your protype to make a given interface externally accessible, you 
+			ask to implement it:</P>
+		<PRE>&nbsp;&nbsp;&nbsp; &lt;implement type="IFoo" /&gt;</PRE>
+		<P>Then you need to define the fields and functions that implement this interface. 
+			You can also expose an object as today and add an implements attribute. For 
+			instance:</P>
+		<PRE>    &lt;proto type="Flocker"&gt;<BR>        &lt;expose type="BehaviorObject" implements="IBehaviorObject" /&gt;<BR>        ... additional implementation for this object ...<BR>    &lt;/proto&gt;</PRE>
+		<P>This causes the Flocker object&nbsp;to expose 
+			the&nbsp;IBehaviorObject&nbsp;interface, with its implementation contained in 
+			the exposed BehaviorObject.&nbsp;A third way to implement an interface is to 
+			encapsulate an object which satisfies the interface. For example:</P>
+		<PRE>    &lt;BehaviorObject implements="IBehaviorObject" &gt; ... &lt;/BehaviorObject&gt;</PRE>
+		<P>This will not only include an instance of a&nbsp;BehaviorObject in the graph, 
+			but will also expose it IBehaviorObject interface to the outside. Multiple 
+			interfaces may be exposed in the implements attribute, separated by commas.</P>
+		<H2>Implementation</H2>
+		<P>This document has focused on how a declarative author would describe an 
+			interface and use it in concrete implementations. The implementaton of this has 
+			runtime implications and there are runtime artifacts present to the Lua 
+			runtime.</P>
+		<P>Interfaces are&nbsp;present in the prototype objects&nbsp;in Lua as follows. A 
+			proto has an "__interfaces" property containing a table whose property names 
+			are the interface names. The value of each entry is the descriptor of how to 
+			find that interface. If the value is the empty string, it means that the object 
+			itself implements the interface (as would be the case in&nbsp;the first two 
+			examples above). Otherwise the value is the id of an object that implements the 
+			interface (as in the last example above). If an encapsulated object does not 
+			have an id, as in the example, one is generated for it. This table is used 
+			directly by the queryInterface( ) call from Lua or C++ to return the 
+			appropriate object. Lua functions will also be available to add to and remove 
+			from this table.</P>
+		<P>As in any object-oriented system which support interface encapsulation, and 
+			encapsulated object satisfying an interface is responsible for obtaining access 
+			to its container as needed. For instance, if you encapsulate an object like the 
+			last example above, doing a queryInterface( ) on the interface it exposes will 
+			return the encapsulated object. If you make a call to that object it will have 
+			no implicit knowledge of its container object. If this information is needed, 
+			the author must set a property in the encapsulated object with a reference to 
+			the container.</P>
+		<P>The interface description itself appears to Lua as a new object type called 
+			Interface. This is simply an object with properties named for each property and 
+			function described in the interface. The value of each property is the type 
+			name. An empty string means that the property is untyped. The value of a 
+			function is its params string, surrounded by parentheses to disambiguate it. A 
+			function with no passed parameters has a value of "()".
+		</P>
+		<P>There is no runtime checking of whether or not a proto satisfies all the 
+			properties of a given interface. This is done during the xma to lua 
+			translation. After parsing a proto, a check is made to see if the proto has a 
+			field with the same name as each of the properties in each interface it is 
+			asked to implement. A translation error results if this is not the case, but 
+			the content will still run and a non-existant property error will be generated 
+			if an attempt is made to access the unsatisfied property. The only runtime 
+			implication is the presence of an "__interfaces" table in each proto that has 
+			interfaces, and the quertInterface( ) function used to access it. This property 
+			would not exist in protos that have no interface, so the overhead is 
+			essentially 0 unless interfaces are used.</P>
+		<P>A C++ object that exposes interfaces will also have an "__interfaces" table. 
+			There will be C++ methods to add to, remove from and access this table. There 
+			will also be a set of C++ methods to create, modify and access the Interface 
+			object. Finally, there will be a set of functions, accessible from both C++ and 
+			Lua, to cast an incoming value to the type required by an interface. For 
+			instance, a call might look like this:</P>
+		<PRE>    function set_someprop(v)<BR>        v = IBehaviorObject:cast("someprop", v)<BR>        ...<BR>    end</PRE>
+		<P>This function can do very interesting transformations. For instance, if someprop 
+			were a Vec3f and the value was the string "1,2,3", it would convert this to the 
+			x,y,z value (1,2,3).</P>
+		<H2>Open Issues</H2>
+		<UL>
+			<LI>
+			What about types for function parameters and a return type? This would be hard 
+			to enforce in the runtime. If we had it, the author would probably expect that 
+			passing a string as a param where a number were expected would convert that 
+			string to a number or at least throw a runtime error, both of which would 
+			require generating Lua code and add bloat.
+			<LI>
+				I have not shown any declarative way of asking and object for an implementation 
+				satisfying a given interface. Is such a thing necessary, or is a Lua 
+				queryInterface( ) function sufficient? For instance, would there ever be&nbsp;a 
+				need for something like:</LI></UL>
+		<PRE>    &lt;field name="behavior"&gt;<BR>        &lt;FlockBehavior interface="IBehaviorObject"&gt; ... &lt;/FlockBehavior&gt;<BR>    &lt;/field&gt;</PRE>
+		<P>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I hope not, because the above would 
+			be hard to generate code for...</P>
+		<P>&nbsp;</P>
+	</body>
+</html>

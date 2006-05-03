@@ -1,0 +1,16 @@
+#Emma V0.3 utf8 lua
+
+field SFBoolean debug true
+
+function debugPrint(...) {
+	print("$$$$$$$$ debug=", debug)
+	if ( debug == true ) then
+		print (...);
+	end
+}
+
+function initialize() {
+	print("This is a normal print");
+	local a ="foo!!!"
+	self:debugPrint("This is a debug print with a=(", a, ")");
+}

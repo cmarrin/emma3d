@@ -1,0 +1,44 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Test harness for testing rendering of a Proto's SRNode field in the presence of an MFChildren field
+#
+#   Author(s) : Murat Aktihanoglu
+#
+##########################################################################
+*/
+
+PROTO MyProto "testSRNodeProto.ema"
+
+function initialize ( ) {
+	print();
+	print("Exercise a Proto which uses a top-level SRNode field for rendering");
+	print();
+	print("Initially, the scene shows a Proto displaying two ancillary text elements");
+	print( );
+	print("Hit the '1' key to create a dynamically instantiated item");
+	print("  and add it to the Proto's top level SRNode field.");
+	print("  If new text appears in the middle of the screen, this is working");
+	print();
+}
+
+DEF Target MyProto { }
+
+
+ButtonSensor {
+	buttonOfInterest [ "1" ]
+	pressTime DO {
+		print("Hit [1] creating item to be added to the PROTO's scene");
+
+		Target.myDrawingNode = Shape {
+						geometry = Text2D {
+							string = "Proto using SRNode field Works!",
+							color = Color.yellow,
+							font = "verdana18_bold"
+						}
+					}
+	}
+}

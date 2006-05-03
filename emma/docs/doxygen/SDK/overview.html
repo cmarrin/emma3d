@@ -1,0 +1,53 @@
+<!DOCTYPE XDML SYSTEM "emma.dtd">
+<html>
+	<head>
+	</head>
+	<body>
+		/** @page overview Architectural Overview
+		<p>XXX A discussion of Emma's core architecture will go here...
+		</p>
+		<H3>Creating objects</H3>
+		<P>To create an instance of a built-in object in Emma,&nbsp;use 
+			EngineLua::createObject(string) like this:</P>
+		<PRE>    IObject* obj = getEngine()-&gt;createObject("SFVec2f", 2, 1.5, 2.5);</PRE>
+		<P>This will return a pointer to a new SFVec2f object with a ref count of 1, 
+			preventing it from being garbage collected. When you are done using the object, 
+			either be cause you no longer need it or because you have made it the property 
+			of some other object, you must call unref:</P>
+		<PRE>&nbsp;&nbsp;&nbsp; obj-&gt;unref();</PRE>
+		<P>Attempting to create an object using an automatic variable is not allowed:</P>
+		<PRE>    SFVec2f v(1.5, 2.5);</PRE>
+		<P>will generate a compile-time error. This is because creating objects in this way 
+			will delete the object storage when it goes out of scope. But the Lua side of 
+			the object still exists and would point to a dangling pointer, causing an 
+			eventual crash.</P>
+		<H3>Using field function: an example</H3>
+		<P>If you want a Value to represent an SFMatrix, it would be an Object, and would 
+			be kept in a Value. For instance, you could do this:
+		</P>
+		<PRE>	Value val = getEngine()-&gt;createObject("SFMatrix");<BR>	Value ret; <BR>	val.callProperty("setRotation", ret, 1, Value(Rotation(Vec3f(0,1,0), 1.57))); <BR>	val.callProperty("multVec", ret, Value(Vec3f(1,2,3)));<BR>	Vec3f v;<BR>	ret.getVec3f(v); </PRE>
+		<P>This would multiply the rotation matrix by the given vector and get the result 
+			into primitive Vec3f 'v'. LOTS of magic happens here. Placing a rotation or 
+			vec3f into a Value puts a primitive value there. Basically it just stores the 
+			floats in an array of up to 4 floats in the Value object. But you can't push a 
+			primitive vector onto the Lua stack, so these get converted to SFRotation and 
+			SFVec3f values during the function calls. And the result is stored in a 
+			SFVec3f, so getting that into a primitive Vec3f requires digging into the 
+			SFVec3f and extracting the value. All this is done inside Value. You never need 
+			to worry about it.
+		</P>
+		<P>But all this incurs Lua calling overhead. To do it more efficiently in C++, you 
+			can also go:
+		</P>
+		<PRE>	Value val = getEngine()-&gt;createObject("SFMatrix");<BR>	SFMatrix* mat = dynamic_cast<SFMATRIX*>(val.getObject());<BR>	if (mat != NULL) {<BR>		mat.setRotation(Rotation(Vec3f(0,1,0),1.57)); <BR>		Vec3f v = mat.multVec(Vec3f(1,2,3));<BR>	} </PRE>
+		<P>And, though the miracle of our C++ to Lua interface, SFMatrix would have C++ 
+			methods that look like this:
+		</P>
+		<PRE>	void<BR>	SFMatrix::setRotation(const Rotation&amp; rot)<BR>	{<BR>		...<BR>	}<BR><BR>	<BR><BR>	Vec3f<BR>	SFMatrix::multVec(const Vec3f&amp; vec)<BR>	{<BR>		...<BR>	}</PRE>
+		<P>and to make them visible to Lua, you would add this to 
+			SFMatrix::initializeClass():</P>
+		<PRE>	registerFunction("setRotation", setRotation);<BR>	registerFunction("multVec", multVec);</PRE>
+		<P>*/
+		</P>
+	</body>
+</html>

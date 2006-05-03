@@ -1,0 +1,18 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Present a title card for video recording
+#
+#   Author(s) : Murat Aktihanoglu	
+#
+##########################################################################
+*/
+
+
+BackgroundInline {
+	name "videoTitle.jpg"
+	type "IMAGE"
+}

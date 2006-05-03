@@ -1,0 +1,41 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   DirectionalLight test
+#
+#   Author(s) : Murat Aktihanoglu, Chris Marrin
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Environment Mapping test");
+	print();
+	print("You should see a rotating Ogre head, environment mapped");
+	print();
+}
+
+DEF Rotor Shape {
+	translation 0 0 -50
+	scale 0.5 0.5 0.5
+	material MaterialInline {
+		name "Examples/EnvMappedRustySteel"
+		assetURLs "../assets/EnvMapTest.material"
+	}	
+	geometry MeshInline {
+		url "../assets/ogrehead.mesh"
+		assetURLs "../assets/Ogre.material"
+	}
+} 
+
+DEF T Timer {
+	interval 10
+	loop true
+	fraction DO { self.Rotor.rotation = { 0, 1, 0, T.fraction*Math.PI*2 }	}
+}

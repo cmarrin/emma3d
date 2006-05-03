@@ -1,0 +1,239 @@
+January 20, 2006
+Plasm: Reef Encounter
+A Proposal for Installation in Emerging Technologies, SIGGRAPH 2006
+
+Primary contact:
+Rob Myers
+580 35th Avenue
+Santa Cruz, CA  95062
+831 475-9587
+rob@plasm.com
+
+1. Summary
+"Plasm: Reef Encounter"
+50 word abstract describing the innovations that make this project
+unique, with a focus on technology innovation
+
+Yet another shared virtual experience, stocked with a-life creatures!
+Two striking innovations characterize this stage in the evolution;
+1) in-scene, direct manipulation affordances let participants compose
+new behaviors at will, and
+2) viral distribution allows participation in the shared simulation
+using a player's own walk-in laptop. Take the running simulation home
+to continue shared play with your friends.
+
+2. Vision
+Explain your vision for the future.
+How is your innovation going to change us?
+What are the larger implications for this project?
+How does this work blur the boundaries between art and science?
+What is the message you would like to leave for SIGGRAPH 2006 attendees?
+Vision statement will be printed on signage for this project at the conference.
+
+The nature of education is undergoing a radical shift.
+To engage a post-literate audience in a motivating awareness and
+visceral understanding of our changing environment, the Earth Portal
+[http://www.earthportal.net/] and concerned scientists from the
+Environmental Information Coalition are turning to game-class technology
+to deliver first-hand encounters with ecology.
+
+You are participating in a live prototype of this new media encounter.
+Designed for widespread web delivery to students and the public at large,
+this shared simulation experience is shaped in Emma, the Extensible
+Multi-Media Architecture.  Emma provides an open-source, real-time
+presentation engine which allows artists, animators, web developers,
+scripters, and programmers to all get cooperatively involved in creating
+their own interesting, interactive, and engaging shared content.
+These content experiences take the web beyond linear video playback,
+and into realms of community-centered exploration.
+
+Leveraging the dramatic emergence of free, powerful
+open source tools and techniques, Emma is an empowering
+example of the emergence of not-for-profit technology, fostering
+not-for-profit content, created by the people and for the people!
+
+3. Technical Innovations
+Describe the technical innovations in significant depth.
+What have your developed that is brand new?
+What are the critical pieces that you have designed?
+What pieces of commercially available hardware and software are incorporated?
+Is it a new technology or a creative use of an existing one?
+System diagrams are encouraged.
+
+4. Context
+It is essential to place your work in context.
+How is this approach different from previous related work?
+Include references to previous work (critical).
+
+
+
+http://www.siggraph.org/education/materials/HyperGraph/animation/art_life/fish.htm
+Reference: X. Tu and D. Terzopoulos, "Artificial Fishes: Physics, Locomotion, Perception, Behavior",
+Computer Graphics, SIGGRAPH 94 Conference Proceedings, pp. 43-50, July, 1994
+
+"Artificial fishes with autonomous locomotion, perception, behavior, and learning in a simulated physical world,"
+D. Terzopoulos, X. Tu, R. Grzeszczuk, Artificial Life IV: Proc. Fourth International Workshop
+on the Synthesis and Simulation of Living Systems, Cambridge, MA, July, 1994, 17-27 (plus 3 color plates).
+
+Demetri Terzopoulos, Visual modeling for computer animation: Graphics with a vision,
+ACM SIGGRAPH Computer Graphics, v.33 n.4, p.42-45, Nov.2000
+
+http://www.red3d.com/cwr/papers/1987/boids.html
+Reynolds, C. W. (1987) Flocks, Herds, and Schools: A Distributed Behavioral Model, in Computer Graphics,
+21(4) (SIGGRAPH '87 Conference Proceedings) pages 25-34.
+
+Gavin S. P. Miller, The motion dynamics of snakes and worms,
+ACM SIGGRAPH Computer Graphics, v.22 n.4, p.169-173, Aug. 1988
+
+J. E. Chadwick , D. R. Haumann , R. E. Parent, Layered construction
+for deformable animated characters, ACM SIGGRAPH Computer Graphics,
+v.23 n.3, p.243-252, July 1989
+
+http://www.sci.utah.edu/~bavoil/animations/fish/
+Artificial Fishes: Physics and Locomotion
+Louis Bavoil December 9, 2004
+
+"Fisherman's Cafe", Kaeko Murata, International Academy of Media Arts and Sciences,
+ Art Gallery: technOasis, SIGGRAPH '99
+
+5. Logistics
+What are the logistics for presenting this project at Emerging Technologies?
+This is a hands-on exhibition of completed work.
+You must convince the jury that the work is viable at the time of submission
+and can withstand the abuse of thousands of SIGGRAPH 2006 attendees.
+Is your submission viable at the time of submission?
+If your submission is not complete at the time of submission,
+explain what percentage is complete and what needs to be completed.
+
+6. How long to set up this exhibition?
+How much space is needed?
+Diagram with measurements, including
+overhead requirements.
+What technical infrastructure is needed,
+suspensions, floor space, power requirements?
+
+7. Internet connection?  Wireless networking?
+Does your work use radio frequencies?  Specify.
+
+The "Plasm: Reef Encounter" installation site would like an
+outside Internet connection, for convenience during setup.
+A wireline connection will be employed to each of the 4 fixed
+stations, and the option of a wireline connection and a
+wireless networking connection will be available at each of
+the 4 transient stations.
+
+8. Detailed explanation of what a participant will experience.
+How many people can participate at once?
+How long is their experience?
+Is the audience throughput going to be a problem?
+
+Visit a collaborative underwater simulation of a coral reef,
+where participants tear apart and reassemble an extensible
+cast of characters to experience interactions in the ecology first hand.
+Visitors who bring their own laptop to the exhibit can walk away with their
+own self-contained ecosystem, and continue the collaborative
+play with their friends off site.
+
+Participants encounter the simulation through the screen of
+their own ROV (Remotely Operated Vehicle), which comes
+equipped with lures, probes, and sampling equipment used
+to engage the denizens of this virtual Coral Reef environment.
+
+A unique Fish Editing Interface allows you to snag a fish,
+and radically redesign its looks and behaviors on the fly.
+Replace fins and tails to effect motility.  Add anglers to attract
+prey. Replace and adjust sense organs, gills, digestive tract,
+and other components to influence behavioral traits.  Add
+decals for coloration, and warp body morphology to alter
+the appearance of your subject.
+
+Stock component libraries offer a wide variety of pre-made parts,
+ranging from the accurate to the fantastic, all available for your
+exploration, education and amusement.  The best part is
+that all of these components, and the environment itself,
+is available in open source!  This allows enterprising players to
+fundamentally alter, reconfigure, and create their own unique
+elements at any level of the system, and introduce them
+back into the ecosystem for survival of the funnest!
+
+As diagrammed above, our installation provides 4 built-in
+interaction stations; each offers a navigable window into the
+shared simulation and controls for one or a team of participants
+to help shape the procedings.  4 additional laptop bays allow
+visitors who bring their own laptop to join the simulation, adding
+their own "ROV" to the fray. Visitors at these stations can choose
+to fork the current simulation onto their machine, and carry it away,
+self-contained, on their laptop.  These systems can in turn host their
+own multi-user communities elsewhere, outside our installation,
+based on the new "owner's" own wireless networking.  In this way,
+our installation will explore a new dimension of scalability at the
+conference; if enough visitors enjoy and propagate their simulation,
+the number of simultaneous (although disconnected) users could
+grow quite large.
+
+Participation in our installation can vary across a number of
+different usage patterns, from group viewing of the large-screen
+projection display overhead, to running your own series of casual behavior
+experiments using the GUI, and on to full-fledged creationism,
+involving custom assembly, custom artwork, custom behavior scripting,
+and/or even custom native coding!  During high-traffic periods, a 3-minute
+limit can be enforced on participants, using egg timers.  However,
+remember that hard-core creationists can take the system away on
+their own laptop, and invest in their projects offsite!
+
+9. Credits
+Founders of the Plasm series, Rob Myers and Peter Broadwell have been prying at the edges of art
+and technology for the past 25 years.
+
+Rob Myers has led the design and development of a wide range of real time interfaces at Silicon
+Graphics and Sony's US Research Labs. He specializes in the shaping of 3D and rich media
+environments from teleconferencing to interactive television. Rob's background includes over 30
+years of commercial graphic design experience in print, film, video, and computer graphic media. He
+received his degree in Architecture from the School of Architecture and Fine Arts at the University of
+Southern California.
+
+Peter Broadwell holds degrees in Applied Mathematics from University of California Santa Cruz.
+With a career that has focused on computer graphics for nearly 30 years he is now dabbling
+in the space of words at the search company Wink.com. Before this he was part of
+Sony's US efforts in interactive TV and has also participated in a several Silicon Valley
+start-ups including Haptek, 3DO, and Silicon Graphics.
+
+Chris Marrin has 25 years of experience in designing graphical software and hardware systems.
+He was an author of the VRML 97 ISO specification and has been involved in the creation
+of many real-time, interactive, rich-media systems at Sony and Silicon Graphics.
+Chris is a published author and holds several patents in the area of graphical systems
+and user-interface design. He received his degree in Computer Science from
+California State Polytechnic University.
+
+Murat Aktihanoglu holds an M.S. degree in Computer Graphics specializing in
+Interactive Animation and Distributed Rendering and a B.S. degree in EE
+from Bilkent University, Turkey.  He has been involved with shared interactive 3D online
+experiences since joining Silicon Graphics Inc. in 1996. Since then he has
+worked on various incarnations of the concept, namely, Cosmo Player at SGI,
+Blendo at Sony US Research Labs and lately Emma as an open-source project.
+He has also lead several online collaborative media projects under the 48x name
+at holoscape.com/48x and he joined various media art events as a participant in
+New York and Tokyo. 
+
+Curiosity and a propensity for exploration have propelled Rebecca Fuson into a
+variety of artistic endeavors spanning the visual, time based, and performing arts.
+A fascination with the art potential of computers led her to earn a degree in
+Interactive Media at Mills College and join in the fun with the Plasm team.
+In addition to personal art making, she helped mount 3 sessions of the
+"New Voices, New Visions" digital art competitions while at Interval Research,
+and has served on SIGGRAPH's Sketches jury. 
+
+Give appropriate credit to any academic institution or company who contributed to your work.
+This information will be presented in SIGGRAPH 2006 publications.
+
+10. Supplemental Materials
+Include the online submission ID on any supplemental materials sent via postal or courier service.
+Video is strongly encouraged, and high-quality images are required for publication.
+Please submit videos or .mov and .mpeg movies online.
+For publication and high-resolution images, please submit on a zip or CD-ROM.
+No DVDs, VHS videotapes, or JAZ formats will be accepted.
+If your submission is accepted, high-resolution video and audio will be required for
+publication purposes.
+The jury is not guaranteed to watch more than three minutes, so be concise.
+Recommended movie size should not exceed 200 MB.
+Digital image at least 300 dpi 4"x5", at least 1500x1200, TIFF or EPS.

@@ -1,0 +1,114 @@
+HKCR
+{
+	NoRemove AppID
+	{
+		'%APPID%' = s 'emmaactivex'
+		'emmaactivex.DLL'
+		{
+			val AppID = s '%APPID%'
+		}
+	}
+	
+	Emma.EmmaActiveXControl.1 = s 'EmmaActiveXControl Class'
+	{
+		CLSID = s '{00A58EDC-19C9-452C-A69E-039090CB1B86}'
+		'Insertable'
+	}
+	Emma.EmmaActiveXControl = s 'EmmaActiveXControl Class'
+	{
+		CLSID = s '{00A58EDC-19C9-452C-A69E-039090CB1B86}'
+		CurVer = s 'Emma.EmmaActiveXControl.1'
+		'Shell' = s ''
+		{
+			'open'
+			{
+				'command' = s 'iexplore.exe %%1'
+			}
+		}
+	}
+
+	
+	ForceRemove .ema = s 'Emma.EmmaActiveXControl'
+	{
+		ForceRemove val 'Content Type' = s 'application/x-emma-ema'
+	}
+	
+	ForceRemove .xma = s 'Emma.EmmaActiveXControl'
+	{
+		ForceRemove val 'Content Type' = s 'application/x-emma-xma'
+	}
+
+	ForceRemove .lua = s 'Emma.EmmaActiveXControl'
+	{
+		ForceRemove val 'Content Type' = s 'application/x-lua'
+	}
+
+	ForceRemove .luc = s 'Emma.EmmaActiveXControl'
+	{
+		ForceRemove val 'Content Type' = s 'application/x-lua-compiled'
+	}
+
+	ForceRemove .mesh = s 'Emma.EmmaActiveXControl'
+	{
+		ForceRemove val 'Content Type' = s 'model/mesh'
+	}
+
+	NoRemove MIME
+	{
+		NoRemove Database
+		{
+			 NoRemove 'Content Type'
+			{
+				ForceRemove 'application/x-emma-ema'
+				{
+					val Extension = s '.ema'
+					val CLSID = s '{00A58EDC-19C9-452C-A69E-039090CB1B86}'
+				}
+				ForceRemove 'application/x-emma-xma'
+				{
+					val Extension = s '.xma'
+					val CLSID = s '{00A58EDC-19C9-452C-A69E-039090CB1B86}'
+				}
+				ForceRemove 'application/x-lua'
+				{
+					val Extension = s '.lua'
+					val CLSID = s '{00A58EDC-19C9-452C-A69E-039090CB1B86}'
+				}
+				ForceRemove 'application/x-lua-compiled'
+				{
+					val Extension = s '.luc'
+					val CLSID = s '{00A58EDC-19C9-452C-A69E-039090CB1B86}'
+				}
+				ForceRemove 'model/mesh'
+				{
+					val Extension = s '.mesh'
+					val CLSID = s '{00A58EDC-19C9-452C-A69E-039090CB1B86}'
+				}
+			}
+		}
+   }
+   
+   NoRemove CLSID
+	{
+		ForceRemove {00A58EDC-19C9-452C-A69E-039090CB1B86} = s 'EmmaActiveXControl Class'
+		{
+			ProgID = s 'Emma.EmmaActiveXControl.1'
+			VersionIndependentProgID = s 'Emma.EmmaActiveXControl'
+			ForceRemove 'Programmable'
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Apartment'
+			}
+			ForceRemove 'Control'
+			ForceRemove 'EnableFullPage'
+			{
+				ForceRemove .ema
+				ForceRemove .xma
+				ForceRemove .lua
+				ForceRemove .luc
+				ForceRemove .mesh
+			}
+			ForceRemove 'Insertable'
+		}
+   }
+}

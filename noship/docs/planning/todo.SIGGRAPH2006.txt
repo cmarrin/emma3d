@@ -1,0 +1,22 @@
+X = done
+
+Produce a compelling, viral simulation context
+where visitors can mix-n-match their own denizens,
+watch their interactions, and even make their own
+custom components.  with a quick download, they
+can walk away with Emma, the tools, and the
+live simulation running on thier laptop!
+
+- Client/Server (master/Slave?) - MA
+- Server discovery -  MA
+- Behavior simulation architecture - RP
+	- recommend research-driven proposal; Terzoupolos - RM
+	- structured ai composition system
+- content authoring pipeline - RM
+	- Fish models
+	- Other decoration models
+	- animation under contract, etc.
+- GUI content editing architecture - RP
+	- Fish editor
+	- Behavior editors
+- Navigation controls and user interface

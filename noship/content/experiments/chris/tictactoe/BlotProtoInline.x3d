@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<X3D profile='Immersive'>
+ <Scene>
+  <ExternProtoDeclare name='Picker' url="'Picker.x3d#Picker'">
+	<field name='ID' type='SFInt32' accessType='initializeOnly'/>
+	<field name='description' type='MFString' accessType='initializeOnly'/>
+	<field name='isOver' type='SFBool' accessType='outputOnly'/>
+	<field name='isOverID' type='SFInt32' accessType='outputOnly'/>
+	<field name='isOverDescription' type='MFString' accessType='outputOnly'/>
+	<field name='touched' type='SFInt32' accessType='outputOnly'/>
+	<field name='touchedID' type='SFInt32' accessType='outputOnly'/>
+  </ExternProtoDeclare>
+
+  <ProtoDeclare name='Blot'>
+	<ProtoInterface>
+		<field name='translation' type='SFVec3f' value='0 0 0' accessType='initializeOnly'/>
+		<field name='ID' type='SFInt32' accessType='initializeOnly'/>
+		<field name='choice' type='SFInt32'  accessType='inputOnly'/>
+		<field name='isOver' type='SFBool' accessType='outputOnly'/>
+		<!-- field isOverID: user-defined ID sent when mouse goes to over state TRUE -->
+		<field name='isOverID' type='SFInt32' accessType='outputOnly'/>
+		<!-- field isOverDescription: user-defined descriptive text sent when mouse goes to over state TRUE -->
+		<field name='isOverDescription' type='MFString' accessType='outputOnly'/>
+		<!-- field touchedID: user-defined ID sent when object(s) are clicked (mouse up/down sequence) -->
+		<field name='touchedID' type='SFInt32' accessType='outputOnly'/>
+	</ProtoInterface>
+
+	<ProtoBody>
+		<Transform>
+		<IS>
+			<connect nodeField='translation' protoField='translation'/>
+		</IS>
+			<Switch DEF='BlotSwitch' whichChoice='0'>
+			<IS>
+				<connect nodeField='whichChoice' protoField='choice'/>
+			</IS>
+				<!-- the default place-holder shape -->
+				<Group>
+				<Inline url='"Blank.x3d"'/>
+				<ProtoInstance DEF="Picker" name='Picker' containerField='children'>
+					<!--fieldValue name='ID' value='1'/-->
+					<IS>
+						<connect nodeField='ID' protoField='ID'/>
+						<connect nodeField='isOver' protoField='isOver'/>
+						<connect nodeField='isOverID' protoField='isOverID'/>
+						<connect nodeField='isOverDescription' protoField='isOverDescription'/>
+						<connect nodeField='touchedID' protoField='touchedID'/>
+					</IS>
+				</ProtoInstance>
+				</Group>
+
+				<!-- the O shape -->
+				<Transform scale='2 2 2'>
+					<Inline url='"O.x3d"'/>
+				</Transform>
+
+				<!-- the X shape -->
+				<Transform scale='2 2 2'>
+					<Inline url='"X.x3d"'/>
+				</Transform>
+			</Switch>
+
+		</Transform>
+     <ROUTE fromNode="Picker" fromField="touched" toNode="BlotSwitch" toField="whichChoice"/>
+	</ProtoBody>
+  </ProtoDeclare>
+ </Scene>
+</X3D>

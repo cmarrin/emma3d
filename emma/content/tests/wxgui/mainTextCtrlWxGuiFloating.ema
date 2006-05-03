@@ -1,0 +1,36 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Mesh morphing test
+#
+#   Author(s) : Murat Aktihanoglu
+#
+##########################################################################
+*/
+
+PROTO WxGUI "<<$SYS_DIR>>EmmaWxGUI.emx"
+
+DEF GUI WxGUI {
+	name "ID_DIALOG"
+	url "textctrl.xrc"
+	position 0 0
+	floating true
+	widgets [
+		DEF TEXTCTRL self.WxGUI.WxWidget {
+			name "ID_TEXTCTRL"
+		}
+		DEF BUTTON self.WxGUI.WxWidget {
+			name "ID_BUTTON"
+			action DO { self.TEXT.string = self.TEXTCTRL:getWidget():GetValue() }
+		}
+	]
+}
+
+Shape {
+	geometry DEF TEXT Text2D {
+		string "not set"
+	}
+}

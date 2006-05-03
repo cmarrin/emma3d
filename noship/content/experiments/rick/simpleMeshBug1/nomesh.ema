@@ -1,0 +1,19 @@
+#Emma V0.3 utf8 lua
+
+/*
+-- ##########################################################################
+-- #
+-- #   Description:
+-- #   Test of Moving nodes around in an  MFNode using remove() and insert()
+-- #
+-- #   Author(s) : Rick Pasetto
+-- #
+-- ##########################################################################
+*/
+
+Shape {
+   geometry MeshInline {
+	  url "../fooXXX/foo.mesh"
+   }
+}
+

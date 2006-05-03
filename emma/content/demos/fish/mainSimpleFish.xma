@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<emma version="0.6">
+
+<!--
+##########################################################################
+#
+#   Description:
+#   Simple fish model with a proto
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+-->
+
+<script>
+function initialize (self )
+	print();
+	print();
+	print();
+	print("Simple fish model with a proto");
+	print();
+	print("You should see a single fish");
+	print();
+end
+</script>
+
+<proto class="Fish">
+	<field class="SFString" name="name" />
+	
+	<Shape scale="0.01 0.01 0.01">
+		<material> <MaterialInline>
+			<name from="self.name"/>
+			<assetURLs value="assets/centropyge_all.material"/>
+		</MaterialInline> </material>
+		<geometry> <MeshInline url="assets/centropyge_nomat.mesh">
+			<currentAnimations> <MeshAnimation name="swim" weight="1" /> </currentAnimations>
+			<timer> <Timer loop="true" interval="3"/> </timer>
+		</MeshInline> </geometry>
+	</Shape>
+</proto>
+
+<Fish name="bicolor"/>
+

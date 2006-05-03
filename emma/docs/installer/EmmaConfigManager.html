@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML>
+<HEAD>
+	<META HTTP-EQUIV="CONTENT-TYPE" CONTENT="text/html; charset=windows-1252">
+	<TITLE></TITLE>
+	<META NAME="GENERATOR" CONTENT="OpenOffice.org 2.0  (Win32)">
+	<META NAME="CREATED" CONTENT="20051130;15461627">
+	<META NAME="CHANGEDBY" CONTENT="Murat Aktihanoglu">
+	<META NAME="CHANGED" CONTENT="20051130;15503989">
+</HEAD>
+<BODY LANG="en-US" DIR="LTR">
+<P><STRONG>Emma Configuration Manager</STRONG></P>
+<P STYLE="margin-bottom: 0in">November 14, 2005</P>
+<P STYLE="margin-bottom: 0in">Murat Aktihanoglu</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><B>Introduction:</B></P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in">ECM ( EmmaConfigManager.exe ) is a
+small executable that&nbsp;tests the configuration of a machine and
+sets the default renderer that Emma should use for best results.</P>
+<P STYLE="margin-bottom: 0in">Emma ships with the following
+renderers:</P>
+<UL>
+	<LI><P STYLE="margin-bottom: 0in">Direct3D 9</P>
+	<LI><P STYLE="margin-bottom: 0in">OpenGL</P>
+	<LI><P>Direct3D 7</P>
+</UL>
+<P STYLE="margin-bottom: 0in">Dx9 is the default renderer but on some
+machines without the latest hardware and/or graphics drivers, Dx9
+renderer may not be able to render Emma content properly. ECM tests
+the configuration and installed set of software of a machine and
+tells Emma which renderer to use for best results by saving a
+&quot;local.lua&quot; Emma configuration file.</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><STRONG>How to use:</STRONG></P>
+<P STYLE="margin-bottom: 0in">EmmaConfigManager.exe flags:</P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<BLOCKQUOTE STYLE="margin-left: 0in; margin-right: 0in; margin-bottom: 0in">
+<STRONG>no flags</STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+: brings up a GUI and lets the user override/change an existing
+configuration.</BLOCKQUOTE>
+<BLOCKQUOTE STYLE="margin-bottom: 0in"><STRONG>-s&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</STRONG>: silent mode. This&nbsp;can be&nbsp;used after an
+installation.</BLOCKQUOTE>
+<BLOCKQUOTE STYLE="margin-bottom: 0in"><STRONG>-l &quot;filename.log&quot;</STRONG>&nbsp;&nbsp;
+: sends all output to the specified a log file. If this is not
+specified, all output goes to <STRONG>&quot;emmaconfig.log&quot;.</STRONG></BLOCKQUOTE>
+<BLOCKQUOTE STYLE="margin-bottom: 0in"><STRONG>-o &ldquo;c:\progra~1\emma\&rdquo;
+<SPAN STYLE="font-weight: medium">: puts the output 'local.lua' file
+in this location. Default is same directory as emmaconfigmanager.exe.</SPAN></STRONG></BLOCKQUOTE>
+<BLOCKQUOTE STYLE="margin-bottom: 0in"><BR>
+</BLOCKQUOTE>
+<P STYLE="margin-bottom: 0in"><STRONG>Return codes:</STRONG></P>
+<P STYLE="margin-bottom: 0in"><STRONG>0 : <SPAN STYLE="font-weight: medium">program
+exited </SPAN><SPAN STYLE="font-weight: medium">successfully.</SPAN></STRONG></P>
+<P STYLE="margin-bottom: 0in"><STRONG><B>1 : </B><SPAN STYLE="font-weight: medium">program
+ran but could not find an appropriate renderer for Emma to use.</SPAN></STRONG></P>
+<P STYLE="margin-bottom: 0in"><STRONG><B>2</B><SPAN STYLE="font-weight: medium">
+: invalid input parameters.</SPAN></STRONG></P>
+<P STYLE="margin-bottom: 0in"><BR>
+</P>
+<P STYLE="margin-bottom: 0in"><STRONG>Example:</STRONG></P>
+<BLOCKQUOTE STYLE="margin-left: 0in; margin-right: 0in; margin-bottom: 0in">
+EmmaConfigManager.exe -s -l &quot;emmaconfig.log&quot; -o
+&ldquo;c:\progra~1\firefox\plugins&rdquo;</BLOCKQUOTE>
+<BLOCKQUOTE STYLE="margin-left: 0in; margin-right: 0in; margin-bottom: 0in">
+<BR>
+</BLOCKQUOTE>
+<P STYLE="margin-bottom: 0in">After running the above, you should
+see&nbsp;two new files in the directory:</P>
+<BLOCKQUOTE STYLE="margin-left: 0in; margin-right: 0in; margin-bottom: 0in">
+<STRONG>local.lua</STRONG> : tells Emma which renderer to use by
+default.</BLOCKQUOTE>
+<BLOCKQUOTE STYLE="margin-left: 0in; margin-bottom: 0in"><STRONG>emmaconfig.log</STRONG>
+: contains a log of all the information gathered by the ECM and a log
+of the actions taken by the ECM.</BLOCKQUOTE>
+<BLOCKQUOTE STYLE="margin-left: 0in; margin-bottom: 0in">And
+<B>local.lua</B> will be written to the specified directory
+&ldquo;c:\progra~1\firefox\plugins&rdquo;</BLOCKQUOTE>
+<BLOCKQUOTE STYLE="margin-bottom: 0in">&nbsp;</BLOCKQUOTE>
+</BODY>
+</HTML>

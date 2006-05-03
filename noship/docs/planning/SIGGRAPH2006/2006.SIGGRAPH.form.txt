@@ -1,0 +1,444 @@
+
+Submission ID: etech_0131
+January 20, 2006
+
+Project Title:
+------------------
+Plasm: Reef Encounter
+
+What is the primary focus of your submission, Art or Technology?
+-----------------------------------------------------------------------------------------------
+Emerging Technology
+
+Additional Presenters/Contributors
+-------------------------------------------------
+Rob Myers, Plasmatic Arts, rob@plasm.com,
+Peter Broadwell, Plasmatic Arts, peter@plasm.com,
+Chris Marrin, Emma3D, chris@marrin.com,
+Murat Aktihanoglu, Emma3D, murat@holoscape.com,
+Rick Pasetto, Emma3D, rick@corp.manyone.net,
+Rebecca Fuson, Plasmatic Arts, becky@plasm.com
+
+Founders of the Plasm series of interactive art installations, Rob Myers and Peter
+Broadwell have been prying at the edges of art and technology for the past 25 years.
+See List of Prior Installations, below.
+
+Rob Myers has led the design and development of a wide range of real time interfaces
+at Silicon Graphics and Sony's US Research Labs. He specializes in the shaping of 3D
+and rich media environments from teleconferencing to interactive television.
+Rob's background includes over 30 years of commercial graphic design experience
+in print, film, video, and computer graphic media. He received his degree in Architecture
+from the School of Architecture and Fine Arts at the University of Southern California.
+
+Peter Broadwell holds degrees in Applied Mathematics from University of California
+Santa Cruz. With a career that has focused on computer graphics for nearly 30 years
+he is now dabbling in the space of words at the search company Wink.com.
+Before this he was part of Sony's US efforts in interactive TV and has also
+participated in a several Silicon Valley start-ups including Haptek, 3DO, and
+Silicon Graphics.
+
+Chris Marrin has 25 years of experience in designing graphical software and hardware
+systems. He was an author of the VRML 97 ISO specification and has been involved
+in the creation of many real-time, interactive, rich-media systems at Sony and
+Silicon Graphics. Chris is a published author and holds several patents in the
+area of graphical systems and user-interface design. He received his degree in
+Computer Science from California State Polytechnic University.
+
+Murat Aktihanoglu holds an M.S. degree in Computer Graphics specializing in
+Interactive Animation and Distributed Rendering and a B.S. degree in EE from
+Bilkent University, Turkey.  He has been involved with shared interactive 3D
+online experiences since joining Silicon Graphics Inc. in 1996. Since then he
+has worked on various incarnations of the concept, including Cosmo Player
+at SGI, Blendo at Sony US Research Labs and lately Emma as an open-source
+project. He has also lead several online collaborative media projects under the
+48x name at [http://holoscape.com/48x] and has joined various media art events
+as a participant in New York and Tokyo. 
+
+Rick Pasetto joins Emma from TiVo, Inc. with experience in distributed media
+applications. Prior to this, he worked at Cosmo Software and Silicon Graphics
+on VRML authoring tools and 3D collaborative applications.  He managed the
+development effort for Cosmo Worlds -- the definitive VRML authoring tool.
+His main interests are in 3D visualization and interactivity as it applies to
+education and scientific communication.  He holds an M.S. from the
+Program of Computer Graphics at Cornell University, and a B.S. in
+Computer Engineering from Carnegie Mellon University. 
+
+Curiosity and a propensity for exploration have propelled Rebecca Fuson into a
+variety of artistic endeavors spanning the visual, time based, and performing arts.
+A fascination with the art potential of computers led her to earn a degree in
+Interactive Media at Mills College and join in the fun with the Plasm team.
+In addition to personal art making, she helped mount 3 "New Voices, New Visions"
+digital art competitions while at Interval Research, and has served on SIGGRAPH's
+Sketches jury.
+
+ManyOne Networks [http://manyone.net] contributed substantially to the development
+of Emma in the open source [http://sourceforge.net/projects/emma3d], and is eager
+to apply this emerging new technology on behalf of a growing community of
+information stewards across the Digital Universe.
+
+
+Category/Technology:
+--------------------------------
+Gaming
+World Wide Web/Internet
+Art and Technology
+
+Project Abstract (50 words or less):
+---------------------------------------------------
+Yet another shared virtual experience, stocked with a-life creatures.  Two striking
+innovations characterize this stage in the evolution;
+
+in-scene, direct manipulation affordances have participants composing
+  new behaviors live, and
+viral distribution encourages participation from a player's own walk-in laptop.
+  Take the running simulation away; continue shared play with friends offsite.
+
+
+Project Description:
+----------------------------
+Visit a collaborative underwater simulation of a coral reef, where participants tear
+apart and reassemble an extensible cast of characters to experience interactions in
+the ecology first hand.  Visitors who bring their own laptop to the exhibit can walk
+away with their own self-contained ecosystem, and continue the collaborative play
+with their friends off site.
+
+Participants encounter the simulation through the screen of their own ROV (Remotely
+Operated Vehicle), which comes equipped with lures, probes, and sampling equipment
+used to engage the denizens of this virtual Coral Reef environment.
+
+A unique Fish Editing Interface allows you to snag a fish, and radically redesign its looks
+and behaviors on the fly. Replace fins and tails to effect motility.  Add
+anglers to attract prey. Replace and adjust sense organs, gills, digestive tract, and
+other components to influence behavioral traits.  Add decals for coloration, and warp
+body morphology to alter the appearance of your subject.
+
+Stock component libraries offer a wide variety of pre-made parts, ranging from the
+accurate to the fantastic, all available for your exploration, education and
+amusement.  The best part is that all of these components, and the environment
+itself, is available as open source.  This allows enterprising players to
+fundamentally alter, reconfigure, and create their own unique elements at any level
+of the system, and introduce them back into the ecosystem for survival of the
+funnest!
+
+
+How is your experimental work integrating diverse technologies to create something unique?
+Describe how your project enhances or could potentially enhance life in the future.
+How does it make daily life better? Remember that this could be a conceptual enhancement
+as well as an invention.
+-------------------------------------------------------------------------------------------------------------------------------------
+Three very strong media trends intersect at the crossroads of this project,
+indicating a potent singularity which threatens to turn the mediasphere inside out.
+
+1) Our team comes to this project from our pursuit of "synthetic video"; using game
+graphics hardware to generate broadcast-quality video on the fly, in the living room,
+from web-assembled assets and markup.  Essentially, this yields a "TV-realistic"
+signal, continuously steered and responsive in the hands of its end users.
+
+2) Emerging from the static publishing roots of the web, and racing through today's
+blogosphere, RSS feeds, Mambo, Wikipedia, etc., the medium is dramatically gaining
+more immediacy, more malleability, and more public participation.  The information
+content of the web is shifting rapidly from the paternalistic "broadcast to consumer"
+model, and trending towards an increasingly accessable "dialog among communities".
+
+3) The open source movement is bringing the software medium out of its feudal
+origins.  This alternative has become a mature industry in the programming domain,
+and is just beginning to get its bearings in a new open content movement (see
+Lawrence Lessig's discussion of this topic). This trend is emphasised in our
+work by introducing a viral distribution component of the platform, its content
+components, and the running ecology of artificial life inhabitants in to the
+wild, and out in to the hands of the SIGGRAPH audience.
+
+Plasm: Reef Encounter anticipates a future where professionally created content
+meets user generated content in a live, shared arena, continuously modulated
+by its current participants.  The dawn of a new age of shared intercommunication
+and experience.
+
+
+What are the goals of the project?
+-------------------------------------------------
+The goal of this project at large is to drive a revolution in web-based multimedia
+experience.  Traditionally, media presentations are authored offline, by specialists,
+and then published for end-user consumption.  Emma's architecture is designed to
+support a new consumption/creation relationship around rich media on the web,
+to enable live, continuous community co-evolution of experiential media, akin to
+how Wikipedia enables this emergent authorship for simple text articles today.
+
+The goal of the Plasm: Reef Encounter installation specifically is to introduce
+the impact and implications of this new meta-experience in an entertaining and
+educational encounter, within a sophisticated audience of media thought leaders.
+Lessons learned and feedback harvested from this installation will help shape
+our first open public launch of websites applying this class of user-generated content.
+
+What are the core technical innovations of the work?
+----------------------------------------------------------------------------
+The Emma runtime system has been designed and developed over the preceding year,
+specifically to support the web content capabilities required by this installation and a
+similar class of distributed, collaborative, constructive shared experiences.  An in-depth
+description of this system can be found at [http://emma3d.org/EmmaWhitePaper.pdf].
+In brief, innovative highlights of this system include:
+
+1) Ogre3D is a state-of-the-art 3D game rendering engine, available in open source,
+actively under development by a large community of invested developers.  Rather than
+single-handedly developing and debugging yet another proprietary rendering system
+(as our team has done many times before), Emma is wise enough to leverage this
+enormous, active resource and to harness its ongoing innovation.  Emma's extensible
+object system delivers the arcane power of Ogre3D, which has been designed by and
+for technically advanced game programmers, into an accessible, composable,
+declarative framework, for ready use by a much larger class of web content creators.
+
+2) Lua is an efficient new scripting engine, available in open source, also with an active
+development community behind it.  Lua provides Emma's interpretive core, allowing
+most aspects of the runtime system to be scripted, customized, or modified by the
+content creator on the fly.  This delivers most of the formative power traditionally
+reserved for hard-core programmers and specialists into the hands of everyday scripters.
+This substrate serves as the foundation for Plasm:Reef Encounter's creature extensions,
+the ai systems, adaptive behaviors, cooperative simulations, as well as simple declarative
+input handling.
+
+3) The Object System Emma establishes over this core functionality delivers a critical
+mass for easy composability and ready re-use over all media elements in the system,
+whether these elements are natively coded built-ins (e.g. video codecs), artistically
+crafted set decorations, or an end-user's behavioral assemblage.  For example,
+ - Prototypes allow the animator to convert any chunk of their scene into a reusable,
+   parameterized object factory which can be served, data-shaped, remote controlled,
+   and distributed as markup across the web.
+ - Interfaces allow synergetic discovery, rendezvous, and introspection into
+   arbitrary objects introduced into the scene.  Using this methodology, a common
+   set of editing manipulators, physics simulation processing, and/or behavior
+   negotiations can take place over random elements in the scene, regardless of the
+   origin or heritage of newly-introduced items.
+
+To illustrate these capacities in action, consider a fish being modified in
+our virtual aquarium, as shown in the image below. 
+
+The fish itself is a lightweight model, driven by lightweight simulation mechanisms
+which modulate the core animations embedded within it.  However, when the user
+reaches in and initiates an edit session upon it, this object pulls its self-authoring
+components in across the web, adding the mechanisms whereby it presents the
+appropriate user interface designed for its own modification.  In the case illustrated
+below, a number of constituent behavior components have been discovered while
+introspecting this object, and each behavior object in turn presents its own top-level
+interface for removal, addition, and modification.
+
+Here, for example, the Eyeball interface object can be opened up to adjust vision
+parameters via live, connected widgets, or cracked open even further to refine or
+replace the core vision algorithms involved.
+
+Emma's object framework lends itself readily to such evolutionary interactive techniques,
+and is well-suited for distributed application architectures, involving web servers,
+multi-user servers, synchronization, and/or persistent object storage.
+
+
+Describe the experience for the SIGGRAPH 2006 attendees.
+---------------------------------------------------------------------------------------
+This installation provides 4 built-in interaction stations; each offers a navigable
+window into the shared simulation and controls for one or a team of participants to
+help shape the proceedings.  4 additional laptop bays allow visitors who bring their
+own laptop to join the simulation, adding their own "ROV" to the fray. Visitors at
+these stations can choose to fork the current simulation onto their machine, and
+carry it away, self-contained, on their laptop.  These systems can in turn host their
+own multi-user communities elsewhere, outside of our installation site, connecting
+via the new "owner's" own wireless networking.  In this way, our installation will
+explore a new dimension of scalability at the conference; if enough visitors enjoy
+and propagate their simulation, the number of simultaneous (although disconnected)
+users could grow quite large.
+
+Participation in our installation can vary across a number of different usage
+patterns, from bystanders passively watching the large-screen projection display
+overhead, to running a personal series of casual behavior experiments using the GUI,
+and on to full-fledged creationism, involving custom assemblies, custom artwork,
+custom behavior scripting, and/or even custom native coding!  During high-traffic
+periods, a 3-minute limit can be enforced on participants, using egg timers to
+increase turnover.  However, remember that hard-core creationists can take the
+system away on their own laptop, invest in their projects offsite, and even bring
+new species back in, to restock our installation during the show!
+
+How does this work expand on prior work?
+-------------------------------------------------------------
+Yes, certainly the context for virtual undersea simulations is quite well
+established, and has been done, redone, and overdone, especially in the SIGGRAPH
+domain.  In fact, the artists making the proposal in your hands produced early work
+in 1985 which has been cited at the very foundation of this literature!
+ 
+ - Reynolds, C. W. (1987) Flocks, Herds, and Schools: A Distributed Behavioral Model, in
+   Computer Graphics, 21(4) (SIGGRAPH '87 Conference Proceedings) pages 25-34.
+
+And excellent work has continued in this arena; ranging from the fundamentals like
+
+ - Gavin S. P. Miller, The motion dynamics of snakes and worms, ACM SIGGRAPH
+   Computer Graphics, v.22 n.4, p.169-173, Aug. 1988
+   
+ - J. E. Chadwick , D. R. Haumann , R. E. Parent, Layered construction for deformable
+   animated characters, ACM SIGGRAPH Computer Graphics, v.23 n.3, p.243-252, July 1989
+
+Up to the comprehensive approaches pursued by Terzopoulos during his “fish phase”
+
+ - X. Tu and D. Terzopoulos, "Artificial Fishes: Physics, Locomotion, Perception,
+   Behavior", Computer Graphics, SIGGRAPH 94 Conference Proceedings, pp. 43-50, July, 1994
+ 
+ - "Artificial fishes with autonomous locomotion, perception, behavior, and learning in
+   a simulated physical world," D. Terzopoulos, X. Tu, R. Grzeszczuk, Artificial Life
+   IV: Proc. Fourth International Workshop on the Synthesis and Simulation of Living
+   Systems, Cambridge, MA, July, 1994, 17-27 (plus 3 color plates).
+
+In addition, a host of practical distillations of this wisdom abound, for example
+
+ - Artificial Fishes: Physics and Locomotion, Louis Bavoil, December 9, 2004,
+    http://www.sci.utah.edu/~bavoil/animations/fish/
+
+Beyond the implementation literature, clearly the “fish” theme has been a staple in
+the interactive art venues over the last two decades, perhaps climaxing with
+Nearlife’s Virtual Fishtank in 1998.
+
+However, while Plasm: Reef Encounter certainly draws its subject matter and its
+a-life techniques from our prior work (see List of Prior Work, below), and resonates
+with the larger community’s established themes, two important new aspects dominate
+this piece.
+
+1) Our interface introduces the exciting new ability to edit the denizens of this
+content directly in-scene, using self-prompting direct manipulation affordances
+introduced as part of the scene content itself.  While animators and artists are
+familiar with such affordances within their vertical tool suite (e.g. in our prior
+VRML authoring tools work, Cosmo Worlds), this project explores an exciting new
+application of this approach, geared to casual, end user participants, directly
+within the content itself.  Rather like the way in which Wikipedia lets its readers
+edit the articles they are reading, directly in place, through the web browser, we
+are exploring the ability for viewers to edit the 3D worlds they are experiencing,
+directly in place, though the web browser.
+
+The jury is invited to take note of the manner in which this kind of deep-structure editability
+differs from the predefined behavior vocabularies of today's commercial on-line games.
+
+2) Historically, the fish tanks mentioned above have been closed systems.  Visitors
+come and experience the simulation, and then walk away.  Our viral distribution
+strategy encourages players to participate using their own walk-in laptop. Those who
+do so can walk away with the running simulation, complete with all of the parts and
+playthings contributed by our artists, plus everything introduced by the audience at
+the show.  All of this walks away, including links to the open source of the system
+itself, serving as fodder for further personal exploration, content creation, and
+continued shared play with friends far from our installation.
+
+
+What are the implications for the future of this work?
+Explain your vision for the future.
+How is your innovation going to change us?
+What are the larger implications for this project?
+How does this work blur the boundaries between art and science?
+-----------------------------------------------------------------------------------------------
+The nature of education is undergoing a radical shift.  To engage a post-literate
+audience in a motivating awareness and visceral understanding of our changing
+environment, the Earth Portal [http://www.earthportal.net] and concerned scientists
+from the Environmental Information Coalition are turning to game-class technology to
+deliver first-hand encounters with ecology.
+
+You are participating in a live prototype of this new media encounter.  Designed for
+widespread web delivery to students and the public at large, this shared simulation
+experience is shaped in Emma, the Extensible Multi-Media Architecture runtime
+[http://emma3d.org].  Emma provides an accessible open-source, real-time presentation
+engine which allows artists, animators, web developers, scripters, and programmers to
+all get cooperatively involved in creating their own interesting, interactive, and
+engaging shared content components. This technology was defined and developed to
+deliver videogame-quality experiences, described in web markup, and created in
+web-time.  These content experiences take the web beyond linear video playback, and
+into realms of community-centered exploration.
+
+Leveraging the dramatic emergence of free, powerful open source tools and techniques,
+Emma is an empowering example of the emergence of not-for-profit technology,
+fostering not-for-profit content, created by the people and for the people!
+
+
+Please list referenced works
+-----------------------------------------
+List of Prior Installations
+
+The following list of interactive art installations outlines prior work of the principals.
+
+Plasm: In The Breeze. Virtual Reality installation; swinging out over a synthesized
+creek, viewers stir up the artificial life forms therein. SIGGRAPH 2000 Emerging
+Technologies Gallery, New Orleans, July 2000 and ACM1, San Jose, March, 2001.
+
+Plasm: Not a Crime. Interactive art installation; participants create and share
+secrets securely, without resorting to illegal encryption, in a visual encounter with
+chaffing and winnowing. Ars Electronica 98, Linz, Austria, September 1998.
+
+Plasm: Yer Mug. Virtual Reality installation; a period diner with instrumented
+counter and stools serves up synthetic breakfast/characters. SIGGRAPH '96 Digital
+Bayou, New Orleans, August 1996. 
+
+Dragonfly. Distributed Multi-User Virtual Reality installation, featuring
+low-latency, shared manipulation of artificial life-based toys. SIGGRAPH '95
+Exhibition, Los Angeles, August 1995. 
+
+Plasm: A Country Walk. Virtual Reality installation, featuring a force-feedback leash
+used to walk a virtual dog, ISEA '94, Helsinki, Finland, 1994. 
+
+Plasm: Above the Drome. Virtual Reality installation, featuring two networked
+skyboards (custom full-body input devices), La Villette Museum of Science and
+Technology, Paris, France, 1992. 
+
+Plasm: Above the Drome. Virtual Reality installation, featuring three networked
+skyboards used to surf through a shared virtual space. SIGGRAPH '91 Tomorrow's
+Realities Gallery, Las Vegas, 1991. 
+
+Plasm: A Nano Sample. Interactive computer graphics installation, featuring two
+rolling monitor stands used to investigate a shared virtual sculpture. SIGGRAPH '88
+Art Show, Atlanta, 1988. 
+
+Plasm: A Fish Sample. Interactive computer graphics installation, featuring a virtual
+aquarium populated with two species of artificial life forms. SIGGRAPH '85 Art Show,
+San Francisco, 1985 and SIGGRAPH '86 Art Show Retrospective, Dallas, 1986.
+
+URL
+------
+emma3d.org
+
+For Publication: Image of project (300dpi, 1500x1200)
+-----------------------------------------------------------------------------
+<accompanying image of a fish being edited>
+
+Image floor plan for SIGGRAPH 2006 (Submit detailed layout of
+space needed for installation, including power requirements,
+exact dimensions of floor space and height, lighting, audio,
+power sources, furniture such as tables, etc.
+---------------------------------------------------------------------------------------
+<accompanying floorplan document>
+
+Supplemental Video/Audio
+--------------------------------------
+<not submitted yet>
+
+Do you require a network connection?
+-------------------------------------------------------
+Yes
+
+Describe your network requirements.  Is network an integral part of your installation?
+-------------------------------------------------------------------------------------------------------------------------
+The "Plasm: Reef Encounter" installation site requires an outside Internet connection,
+for convenience during setup.  A wireline connection will be employed to each of the 4
+fixed stations, and the option of a wireline connection and a wireless networking
+connection will both be available at each of the 4 walk-in stations.
+
+Installation Requirements:
+Lighting Requirements:
+----------------------------------
+Needs darkness due to projection
+
+Lighting Emission:
+---------------------------
+May slightly brighten up a darkened area
+
+Sound Requirements:
+-------------------------------
+Would best be viewed in a quieter area
+
+Sound Emission
+---------------------------
+Produces some sound, but only within the confines of the piece
+
+Have you ever submitted to Emerging Technologies in the past 5 years?
+---------------------------------------------------------------------------------------------------------
+No
+
+Check this box if you plan to submit a presentation about your work through the Sketches program.
+-------------------
+Checked.

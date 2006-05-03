@@ -1,0 +1,37 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Scene test with Ninja mesh
+#
+#   Author(s) : Murat Aktihanoglu	
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Scene test with quake3 demo bsp world geometry");
+	print();
+	print("You should get and install quake3 demo at C:/Q3Ademo");
+	print("And then you should unzip C:\Q3Ademo\demoq3\pak0.pk3");
+	print("After this, you should see the whole quake level in Emma");
+	print();
+}
+
+PROTO ExploreViewer "protos@ExploreViewer.ema"
+
+field SFNode environment Environment {
+	viewpoints Viewpoint {
+		position 216.000000 1328.000000 24.000000
+		orientation 0 0 0 -1
+		visibilityLimit 0
+	}
+	backgroundColor 0.93 0.86 0.76
+	worldGeometry "C:/Q3Ademo/demoq3/maps/q3dm1.bsp"
+	viewer ExploreViewer{}
+}

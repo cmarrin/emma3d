@@ -1,0 +1,59 @@
+<emma version="0.6">
+
+<meta name="description" content="Boolean field test"/>
+<meta name="author" content="Rick Pasetto"/>
+
+<script>
+	<![CDATA[
+		function initialize (self )
+			print();
+			print();
+			print();
+			print("Boolean field test");
+			print();
+			print("    You should see the following printed to the console:");
+			print("before testing, I think the value of testA is >true<");
+			print("before testing, I think the value of testB is >false<");
+			print();
+			print();
+			print ("if(self.testA:valueOf( ) ) evaluates to true!");
+			print ("if(self.testA:valueOf( ) == true) evaluates to true!");
+			print();
+			print();
+			print("   Testing output begins:");
+			
+				-- the testing begins
+			print("before testing, I think the value of testA is >",self.testA,"<");
+			print("before testing, I think the value of testB is >",self.testB,"<");
+			print();
+			print();
+			
+			if (self.testA:valueOf( ) ) then
+				print ("if(self.testA:valueOf( ) ) evaluates to true!");
+			end
+			
+			if (self.testB:valueOf( ) ) then
+				print ("if(self.testB:valueOf( ) ) evaluates to true!");
+			end
+			
+			if (self.testA:valueOf( ) == true) then
+				print ("if(self.testA:valueOf( ) == true) evaluates to true!");
+			end
+			
+			if (self.testB:valueOf( ) == true) then
+				print ("if(self.testB:valueOf( ) == true) evaluates to true!");
+			end
+
+			print();
+			print();
+			print("   Testing output ends:");
+			print();
+		end
+	]]>
+</script>
+
+<field class="SFBoolean" name="testA" value="true"/>
+<field class="SFBoolean" name="testB" value="false"/>
+
+</emma>			
+

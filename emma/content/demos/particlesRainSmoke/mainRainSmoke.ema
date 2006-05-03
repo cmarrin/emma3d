@@ -1,0 +1,342 @@
+#Emma V0.3 utf8 lua
+
+/*
+######################################################################
+#
+#   Description:
+#   Scene test with Ninja, two Robots, and two particle systems
+#
+#   Author(s) : Murat Aktihanoglu	
+#
+######################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Scene test with Ninja, two Robot, and two particle systems");
+	print();
+	print("You should see rain, 2 robots, a ninja, and smoke in the scene");
+	print();
+}
+
+field SFNode environment Environment { viewpoints VP }
+DEF VP Viewpoint {
+	position 0 0 350
+}
+
+	// dead robot
+Group {
+	translation 40 -62 -385	// -335
+	rotation 0 1 0 1.0
+	children Shape {
+		rotation 0 0 1 ( Math.PI/2 )
+		scale 1.5 1.5 1.5
+		geometry MeshInline {
+			url "../assets/robot.mesh"
+			assetURLs [ "../assets/Examples.program", "../assets/robot.material" ]
+			currentAnimations [
+				MeshAnimation {
+					name "Slump"
+					weight  0.1
+				}
+				MeshAnimation {
+					name "Idle"
+					weight  0.01
+				}
+			]
+			timer Timer {
+				loop true
+				interval 20
+			}
+		}
+	}
+}
+	// moping robot
+Shape {
+	translation -63 -60 150	// -50
+	rotation  0 1 0 -1.0
+	scale 1.5 1.5 1.5
+	geometry MeshInline {
+		url "../assets/robot.mesh"
+		assetURLs [ "../assets/Examples.program", "../assets/robot.material" ]
+		currentAnimations [
+			MeshAnimation { name "Idle" }
+			MeshAnimation { name "Slump" }
+		]
+		timer Timer {
+			loop true
+			interval 10
+		}
+	}
+}
+Shape {
+	translation -200 -80 -200
+	geometry ParticleInline {
+		url "../assets/Example.particle"
+		name "Examples/PurpleFountain"
+		assetURLs "../assets/Flare.material"
+	}
+}
+Shape {
+	translation 0 -80 -350	// -300
+	geometry ParticleInline {
+		url "../assets/smoke.particle"
+		name "Examples/Smoke"
+		assetURLs "../assets/smoke.material"
+	}
+}
+Shape {
+	translation 0 900 -300
+	geometry ParticleInline {
+		url "../assets/Example.particle"
+		name "Examples/Rain"
+		assetURLs "../assets/Droplet.material"
+	}
+}
+
+PROTO Placard "placard.ema"
+
+	// ground plane
+Placard {
+	translation 0 -65 0
+	rotation 1 0 0 -1.5708
+	scale 500 500 500
+	textureUrl "../assets/grass_1024.jpg"
+}
+
+BackgroundInline {
+	url "../assets/skybox.material"
+	name "Examples/CloudyNoonSkyBox"
+	type "SKYBOX"
+}
+
+function initialize ( ) {	
+	self.WalkAnimation = self.Ninja.currentAnimations[0];
+	self.WalkAnimation.weight = 1.0;
+	self.WalkAnimation.enabled = true;
+	
+	self.ActionAnimation = self.Ninja.currentAnimations[self.curIndex];
+	self.ActionAnimation.weight = 0.0;
+	self.ActionAnimation.enabled = true;	
+}
+
+	// choose next action for the character to present
+function nextAction( ) {
+	self.curIndex = self.curIndex + 1;
+	if (self.curIndex >= self.action.length) then
+		self.curIndex = 1;	-- note; skip 0th position; its Walk, not an action
+	end
+	-- print("Ninja assumes ", self.action[ self.curIndex ], " action.");
+	self.ActionAnimation = self.Ninja.currentAnimations[self.curIndex];
+	-- print("nextAction( ) set ",self.ActionAnimation.name," as the next animation");
+}
+
+	// list of character action riffs (Walk must be 0th! )
+field MFString action [
+	"Walk",
+	"Attack1",
+	"Idle1",
+	"Attack2",
+	"Idle2",
+	"Attack3",
+	"Idle3",
+	// "Block",
+	// "Climb",
+	// "Death1",
+	// "Death2",
+	// "JumpNoHeight",
+	"Jump",
+	"Backflip",
+	"HighJump",
+	"Kick",
+	"Crouch",
+	"SideKick",
+	"Stealth",
+	"Spin",
+]
+
+	// list of character action riff durations
+field MFFloat duration [
+	1.08333337307,		// Walk
+	1,							// Attack1
+	1.75,						// Idle1
+	1.16666662693,		// Attack2
+	3.66666674614,		// Idle2
+	0.666666686535,	// Attack3
+	4.08333349228,		// Idle3
+	// 0.25,						// Block
+	// 0.5,						// Climb
+	// 0.583333313465,	// Death1
+	// 0.666666686535,	// Death2
+	// 0.666666686535,	// JumpNoHeight
+	0.666666686535,	// Jump
+	1,							// Backflip
+	1.08333337307,		// HighJump
+	0.833333313465,	// Kick
+	0.75,						// Crouch
+	0.583333313465,	// SideKick
+	1.25,						// Stealth
+	0.916666686535,	// Spin
+]
+
+	// public properties to modify character behavior
+field SFFloat radius					12			// radius of lissajous figure
+field SFFloat actionThreshold	0.05		// step size which triggers action
+
+	// private variables to manage character behavior
+field SFNode WalkAnimation NULL
+field SFNode ActionAnimation NULL
+
+field SFInt32 curIndex 1						// must be 1 to start
+field SFString state "FULL_WALK"
+field SFBoolean wantAction false
+
+field SFFloat actionBlend 0.0
+field SFFloat lastTime 0.0
+field MFFloat stepq [ 0, 0, 0, 0, 0 ]
+
+Group {
+	translation 0 0 -100
+	scale 15 15 15
+	children DEF Mover Group {
+		translation 0 0 0
+		rotation 0 1 0 0
+		children [
+			Shape {
+				translation 0 -4 0
+				scale 0.04 0.04 0.04
+				geometry DEF Ninja MeshInline {
+					url "../assets/ninja.mesh"
+					assetURLs "../assets/ninja.material"				
+					currentAnimations [
+						DEF Walk MeshAnimation { name "Walk" enabled false }
+						DEF Attack1 MeshAnimation { name "Attack1" enabled false }
+						DEF Idle1 MeshAnimation { name "Idle1" enabled false }
+						DEF Attack2 MeshAnimation { name "Attack2" enabled false }
+						DEF Idle2 MeshAnimation { name "Idle2" enabled false }
+						DEF Attack3 MeshAnimation { name "Attack3" enabled false }
+						DEF Idle3 MeshAnimation { name "Idle3" enabled false }
+						// DEF Block MeshAnimation { name "Block" enabled false }
+						// DEF Climb MeshAnimation { name "Climb" enabled false }
+						// DEF Death1 MeshAnimation { name "Death1" enabled false }
+						// DEF Death2 MeshAnimation { name "Death2" enabled false }
+						// DEF JumpNoHeight MeshAnimation { name "JumpNoHeight" enabled false }
+						DEF Jump MeshAnimation { name "Jump" enabled false }
+						DEF Backflip MeshAnimation { name "Backflip" enabled false }
+						DEF HighJump MeshAnimation { name "HighJump" enabled false }
+						DEF Kick MeshAnimation { name "Kick" enabled false }
+						DEF Crouch MeshAnimation { name "Crouch" enabled false }
+						DEF SideKick MeshAnimation { name "SideKick" enabled false }
+						DEF Stealth MeshAnimation { name "Stealth" enabled false }
+						DEF Spin MeshAnimation { name "Spin" enabled false }
+					]
+					timer Timer { loop true }
+				}
+			}
+			Timer {
+				loop true
+				fraction DO {
+						--[[
+								character behavior:
+								compute walk path, blend animation riffs, and chose action animation riff
+						    ]]
+					local time = eventTime;
+					
+						-- move to next position on lissajous path
+					local lastx = self.Mover.translation.x;
+					local lastz = self.Mover.translation.z;
+					self.Mover.translation = {	self.radius * Math:sin(time/31 * Math.PI * 2),	-- 19
+															0,
+															self.radius * Math:cos(time/13 * Math.PI * 2)};	-- 13
+					
+						-- turn to face in the direction of travel
+					local dx = lastx - self.Mover.translation.x;
+					local dz = lastz - self.Mover.translation.z;
+					local angle = Math:atan2(dx, dz);
+					
+					self.Mover.rotation = { 0, 1, 0, angle };
+					-- print(" angle = ",angle,"   dx/dz= ",dx,"/",dz," = ",dx/dz);
+					
+						-- distance moved
+					local step = (dx*dx + dz*dz)^0.5;
+					-- print("step = ", step);
+					
+						-- filter out hysteresis
+					self.stepq[4] = self. stepq[3];
+					self.stepq[3] = self. stepq[2];
+					self.stepq[2] = self. stepq[1];
+					self.stepq[1] = self. stepq[0];
+					self.stepq[0] = step;
+					step = (self.stepq[0]+self.stepq[1]+self.stepq[2]+self.stepq[3]+self.stepq[4])/5.0;
+					
+						-- if stepping small, go into action
+					if (step < self.actionThreshold ) then
+							-- short step; desire to perform action
+						self.wantAction = true;
+					else
+							-- long step; desire to walk
+						self.wantAction = false;
+					end
+					
+						-- manage state transitions
+					local deltaTime = 0.0;
+					local state = self.state;
+					if (state == "FULL_WALK") then
+						if (self.wantAction:valueOf( ) == true) then
+							self.state = "RISING_ACTION";
+						end
+					elseif (state == "FALLING_ACTION") then
+						if (self.wantAction:valueOf( ) == true) then
+							self.state = "RISING_ACTION";
+						end
+					elseif (state == "FULL_ACTION") then
+						if (self.wantAction:valueOf( ) == false) then
+							self.state = "FALLING_ACTION";
+						end
+					elseif (state == "RISING_ACTION") then
+						if (self.wantAction:valueOf( ) == false) then
+							self.state = "FALLING_ACTION";
+						end
+					end
+					
+						-- compute animation blends
+					-- print("state is ", state, " and was ",self.state);
+					if (self.state == "RISING_ACTION") then
+						deltaTime = time - self.lastTime;
+					elseif (self.state == "FALLING_ACTION") then
+						deltaTime = 0 - (time - self.lastTime);
+					end
+					self.actionBlend = self.actionBlend + deltaTime;
+					
+						-- reset state at ends of blend transitions
+					if (self.actionBlend > 1.0) then
+						self.actionBlend = 1.0;
+						self.state = "FULL_ACTION";
+					end
+					if (self.actionBlend < 0.0) then
+						self.actionBlend = 0.0;
+						self.state = "FULL_WALK";
+							-- increment action to be played next
+						self:nextAction( );
+					end
+					
+						-- hack!!! override logic, to always show walking for Murat's demo
+					self.ActionAnimation.weight = 0;
+					self.WalkAnimation.weight    = 1;
+						-- without the hack, use blended weights, and report the blended weight values
+					--[[
+					self.ActionAnimation.weight = self.actionBlend;
+					self.WalkAnimation.weight    = 1 - self.actionBlend;
+					print("     walk weight is ", 1 - self.actionBlend, " action weight is ",self.actionBlend);
+					]]
+						-- end hack!!!
+					
+					self.lastTime = time;
+				}
+			}
+		]
+	}
+}
+

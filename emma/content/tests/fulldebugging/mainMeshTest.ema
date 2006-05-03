@@ -1,0 +1,38 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Mesh with named vertex colors test
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################
+*/
+
+function initialize ( ) {
+	print();
+	print();
+	print();
+	print("Mesh with named vertex colors test");
+	print();
+	print("You should see two meshes with the same colored vertices");
+}
+
+Group {
+    translation -2 0 0
+    children Shape {
+		geometry Mesh {
+			vertex [
+				-2, 2, 0,  Color.white,
+					-2, -2, 0,  Color.red,
+				2,2, 0,  Color.white,
+				2,-2, 0,  Color.green,   
+				0,-4, 0,  Color.blue   
+			]
+			index [	0 1 2, 1 3 2, 1 4 3 ]
+			vertexDefinition [ "VEC3F", "POSITION", "COLOR", "DIFFUSE"]
+		}
+	}
+}

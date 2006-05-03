@@ -1,0 +1,25 @@
+#Emma V0.3 utf8 lua
+
+/*
+##########################################################################
+#
+#   Description:
+#   Sample Plant mesh
+#
+#   Author(s) : Murat Aktihanoglu	
+#
+##########################################################################
+*/
+
+
+DEF PLANT Shape {
+	translation 0 0 0
+	scale 0.1 0.1 0.1
+	material MaterialInline {
+		name "plant/LimeMaterial"
+		assetURLs "assets/plant.lime.material"
+	}
+	geometry MeshInline {
+		url "assets/aqua06.mesh"
+	}
+}

@@ -1,0 +1,196 @@
+X = done
+
+UniNav Application Deliverable; Release on 0.5 - for Dec 15
+X	- Bounding Box support in Group nodes - CM
+X		- update cumulative bounding box of contents in Group's coord space
+X		- provide a screen-space projection call, to get this BBox in screen space
+	- Application development - CM
+X		- handle bounding box tracking to enforce scrolling limits in UniNav
+		- respond to changePortal( ); reveal primaryParentItemID ancestry to given portalItemID
+	- Application development - RM
+		- delete left TaxSets instead of turning off their visibility
+X		- space out rows to make room for 2 line Text2D blocks
+X		- show only first 2 lines of text blocks, in case they set long; flag error!
+		- add arrow emblem to Tax Set, track position/visibility via currentChild
+		- provide default placeholder image on TaxItem placards, to cover image loading
+X		- animate the introduction of new child rows
+			- characterize and identify loading delay in new row appearance - RP
+		- intro home row animation
+		- implement alternate layout policies
+		- add changePortal( ) function inside UniNav
+		- spec and write popup menu code
+			- addHomeRowItem( )
+			- removeHomeRowItem( )
+			- reorderHomeRowItem( )
+				- what protocol to save these changes to database?
+	- Page integration - RM, Charley
+X		- check in bottombar-emma.html to M1 tree, update relative content src location - RM
+X		- research, dispatch changePortal( ) to Emma or Shockwave (through page?) 1019 - Charley
+		- get URL of media cache to Emma plugin 1020 - Charley
+		- get URL of M1 server handling remote media cache 1020 - Charley
+		- get URL of M1 server handling taxonomy.xml 1020 - Charley
+X		- get Open metadata from dictionary, use this to call page-based Open function
+	- M1 release integration - RP
+X		- update Emma.0.5.zip drop building process
+X		- integrate changes into M1 installer tree
+		- rearchitect emmaConfigManager.exe to work in M1 installation process
+	- Quality of M1 taxonomy data delivered via xml - Matt
+X		- clean up erroneous primaryParentItemID values; 0, -1?, ""?
+X		- remove setID attributes from TaxItem; groom setID in TaxItemRef
+		- support gzip compression on server side; serve as per Chris spec.
+	- Artwork preparation
+		- verify reduced blurriness with 256x192 thumbnails - RM
+		- identify thumbnails in showcase neighborhoods - Marsha
+		- produce .png thumbnails for artwork with alpha mask, at 256x192
+		- produce .jpg thumbnails for opaque artwork, at 256x192
+		- push all new artwork into media cache for distributon
+		- push previously server-side thumbnails into media cache for distribution
+X	- Extend Dictionary interface to read MFURL field, driven from n input files - RP
+	- Integrate UniNav dictionary with M1 production database - RP
+X		- define and integrate with M1 product configuration
+X		- track down xml loader errors as reported in console
+X		- test http loading of images and xml data; check for crashes on ill-formed data, gzip
+X		- handle a "reload" command from stewards to retrieve a fresh database dump
+X		- find where "dimmed" property is enforced, exclude the "no children" case
+		- integrate gzip reading of taxonomy.xml
+X	- Communication handlers - CM
+X		- communicate to and from other ManyOne browser elements
+X				via the page containing the Emma plugin
+X			- e.g. load a new url into an external panel in the browser
+X			- e.g. receive content-changed notification from Steward Tools
+	- Emma production quality - MA
+		- mask all engine keyboard input from end users in M1 configuration
+	- Emma failover handling - MA
+X		- detect Emma's failure to render on the current platform
+X		- modify installer to handle failover testing at installation time
+			- inform M1 installer to run EmmaConfigManager.exe
+		- Emma plugin returns run-time failure back to its containing page
+			- via a call out to a function on the containing page?
+X			- support a page-based strategy for handling this failure
+X				by falling back to an alternate application 
+X			- demonstrate a fallback from Emma to Shockwave UniNav
+X			- integration testing for this capability in M1 browser context
+X	- Text2D wordwrap features - MA
+X		- maxWidth value to wordwrap a text block
+X		- maxHeight value to clip text block
+X		- alignment to specify line-by-line adjustment
+X	- ImageSurface to support multi-URL media@ file loading - MA
+X		- UniNav wants to try to read the first url; if it fails, read the next url, etc.
+	- Diagnose and fix UniNav's failure to render textures on Intel graphics - RM
+	- Test UniNav against multiple graphics configurations - M1 QA
+	- bug fixing
+		- groom Taxonomy xml data - M1; Matt, Joakim
+X		- robustify Taxonomy dictionary to handle actual xml data - RP
+		- background looks blurry
+		- images look blurry
+		- Joakim wants png masked images
+X		- Text2D doesn't always initially draw pixel perfect
+X		- input tracking occurs outside of Mozilla frame; cannot reproduce, test for this
+		- verify gzip decompression works as spec'd for Mozilla, IE - CM
+		- ability to resize window in Mozilla browser without crashing or trashing textures - MA
+	- performance/size issues
+X		- vertical scrolling of text is too expensive - MA
+		- characterize time to open a new row; is this text rendering? - CM
+		- concern about overall memeory usage - CM
+
+Candidates for Emma 0.6 Release "Fusion" - for January?
+	- class syntax for lua - CM
+	- package Fusion for release into the lua community - CM
+	- navigation - RP
+X		- nav architecture document, review
+		- complete and exercise nav architecture
+X		- simple Examine Viewer for release with Ogre .mesh viewer
+		- implement new "root" structure, integrate viewers into this structure
+		- merge Examine Viewer and new root structure back into mainline
+		- progress towards 3DNavAPI implementation
+	- package Emma as Ogre .mesh viewer, for release into the Ogre community - MA
+	- content development environment
+		- flag on emma.exe, EmmaMFCApp.exe to come up with console open - CM
+		- reporting accurate .ema line numbers - CM
+		- compiling several lua files into one luc and being able to load this in Emma - CM
+	- presentation quality
+		- add alpha value to TransformNode interface, to attenuate subtrees - MA
+	- QA
+		- add precision-timing and image-comparison support to auto-loader - MA
+	- bug fixing
+		- WxGUI; fixed panel support - MA
+	- documentation
+
+	- Cross-Platform development
+		- Mac build - CM
+		- Linux build - RP
+
+Content Support Features
+	- MeshInterpolator for beating heart demo - CM post UniNav
+	- pdf Emma plugin - MA post UniNav
+	- features for "ply"-> .mesh work; enhance vrml2mesh; Sandy Ressler? - MA ongoing
+	- features/documentation for rawkee integration? - MA ongoing
+	- ActiveX investment for embedding Emma within Powerpoint - MA post UniNav
+	- ActiveX investment to display Emma full page in IE - MA post UniNav
+
+Emma completeness - post UniNav
+	- 3D Nav API implementation for Emma - RP post UniNav
+		- Explore Viewer, Collision detection, Terrain following
+	- Develop test cases needed to verify Timer.mediaTime features - RM
+	- Picking support from Ogre - MA
+		- completely implement and test visible and pickable semantics
+			for both Shape and Group nodes - MA
+		- refine Text2D picking for inked-area method
+		- support transparent pixel method for Text2D and Mesh
+	- Extend 2D support - MA
+		- investigate what it would take to support outline fonts screen aligned
+		- add an SVGInline node, to pass .svg files in to antigrain
+	- WxGUI panels support - MA
+		- flesh out support for exotic cases
+	- Emma installer (invoking render failure testing and reaction) - MA
+		to be called by ManyOne installer.  Meet M1's "stealthy" specification
+		for minimizing Emma-specific interface during installation.
+	- Making Emma work anywhere no matter what: - MA
+		- installer should run a one-time init to figure out the best renderer
+			and set it in local.lua.  This analysis includes setting the "null" renderer.
+	- PlaneSensor for UniNav interaction support - CM
+	- Finish implementation of http - MA
+		- IE http cache integration
+
+
+Authoring demonstration - RP post UniNav
+	- import assets and Proto instances into scene assembler
+		- drag 'n drop in from Windows Explorer
+	- first draft manipulator; position objects on a ground plane
+	- generic node property sheet
+	- basic wiring editor for field relationships
+	- basic script editor for logic relationships
+	- Basic goal: the ability to assemble the Rain and Smoke demo
+	- scene serialization architecture and baseline example (.ema out) - CM
+	
+Extending Emma's media reach
+	- Audio/Video - CM
+		- core audio support: the ability to hand audio samples to the engine for mixing and playback
+		- audio and video node support
+		- codec support: the growable list of audio and video file formats
+	- 2D markup and rendering - MA
+	- Collada loader - MA
+	- U3D loader - MA
+	- Physics integration using Gangsta Wrapper with a default Newton engine. - MA
+	- Running Emma from a stock Lua interpreter - CM
+
+Content Debugger - MA, CM
+	- Debugging .lua files
+	- Emma .lua file debugging using RemDebug ( very close with this ) - MA, CM
+
+
+CDK documentation - RM
+	- flesh out node documentation
+	- tutorial based on complete animation basics
+	- invest in architectural overview
+		- Emma import/export/toolchain diagram
+		- update whitepaper with this updated diagram
+
+SDK documentation - CM
+	- document import extension APIs
+		- ema syntax parser import extension -> raw scene graph
+			- rawgraph-to-Lua module -> runtime scene graph in core
+	- document export extension APIs
+		- runtime scene graph in core -> serialize-to-rawgraph module
+			- rawgraph to ema export extension
+
