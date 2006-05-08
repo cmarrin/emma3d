@@ -4,6 +4,7 @@
 	Version="7.10"
 	Name="luasocket-mime"
 	ProjectGUID="{420793C0-1118-47D3-83CA-2B416608C797}"
+	RootNamespace="luasocket-mime"
 	Keyword="Win32Proj">
 	<Platforms>
 		<Platform
@@ -12,7 +13,8 @@
 	<Configurations>
 		<Configuration
 			Name="Debug|Win32"
-			IntermediateDirectory="$(ConfigurationName)"
+			OutputDirectory="mime/$(OutDir)"
+			IntermediateDirectory="mime/Release"
 			ConfigurationType="2"
 			CharacterSet="2">
 			<Tool
@@ -24,6 +26,8 @@
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="1"
 				UsePrecompiledHeader="2"
+				PrecompiledHeaderThrough=""
+				PrecompiledHeaderFile=""
 				ObjectFile="mime/Debug/"
 				ProgramDataBaseFileName="mime/Debug/vc70.pdb"
 				WarningLevel="3"
@@ -64,7 +68,7 @@
 		<Configuration
 			Name="Release|Win32"
 			OutputDirectory="mime/$(OutDir)"
-			IntermediateDirectory="mime/$(IntDir)"
+			IntermediateDirectory="mime/Release"
 			ConfigurationType="2"
 			CharacterSet="2">
 			<Tool
@@ -73,6 +77,8 @@
 				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS;_USRDLL;MIME_EXPORTS;MIME_API=__declspec(dllexport)"
 				RuntimeLibrary="0"
 				UsePrecompiledHeader="2"
+				PrecompiledHeaderThrough=""
+				PrecompiledHeaderFile=""
 				ObjectFile="mime/Release/"
 				ProgramDataBaseFileName="mime/Release/vc70.pdb"
 				WarningLevel="3"
