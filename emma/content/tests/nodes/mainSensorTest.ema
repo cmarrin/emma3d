@@ -26,11 +26,11 @@ function initialize() {
 	print();
 	print();
 }
-
-ButtonSensor {
+/*
+DEF BS ButtonSensor {
 	buttonOfInterest [ "F1-F12", "a-b","d-z", "SPACE" ]
-	pressTime DO { print("pressed ", self.string, "!!!") }
-	releaseTime DO { print("released ", self.string, "!!!") }
+	pressTime DO { print("pressed ", BS.string, "!!!") }
+	releaseTime DO { print("released ", BS.string, "!!!") }
 }
 
 ButtonSensor {
@@ -39,14 +39,15 @@ ButtonSensor {
 	releaseTime DO { print("Released uparrow!!!!!") }
 }
 
-ValueSensor {
+DEF VS ValueSensor {
 	valueOfInterest [ "MOUSEX", "MOUSEY" ]
-	value DO { print("received mouse position(", self.value, ")") }
+	value DO { print("received mouse position(", VS.value, ")") }
 }
+*/
 
-WindowSensor {
-	isInside DO { print("isInside fired = ", self.isInside) }
-	hasInputFocus DO { print("hasInputFocus fired = ", self.hasInputFocus) }
-	isIconified DO { print("isIconified fired = ", self.isIconified) }
-	size DO { print("size fired = ", self.size) }
+DEF WS WindowSensor {
+	isInside DO { print("isInside fired = ", WS.isInside) }
+	hasInputFocus DO { print("hasInputFocus fired = ", WS.hasInputFocus) }
+	isIconified DO { print("isIconified fired = ", WS.isIconified) }
+	size DO { print("size fired = ", WS.size) }
 }
