@@ -26,7 +26,7 @@ function initialize() {
 	print();
 	print();
 }
-/*
+
 DEF BS ButtonSensor {
 	buttonOfInterest [ "F1-F12", "a-b","d-z", "SPACE" ]
 	pressTime DO { print("pressed ", BS.string, "!!!") }
@@ -43,7 +43,7 @@ DEF VS ValueSensor {
 	valueOfInterest [ "MOUSEX", "MOUSEY" ]
 	value DO { print("received mouse position(", VS.value, ")") }
 }
-*/
+
 
 DEF WS WindowSensor {
 	isInside DO { print("isInside fired = ", WS.isInside) }
