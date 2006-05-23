@@ -31,7 +31,6 @@ struct lua_State;
 typedef int (*lua_CFunction) (lua_State *L);
 
 namespace Fusion {
-
 	// callback to allow handling of push
 	typedef bool (*ArgsPushHandler)(Args& args, const Value& val);
 

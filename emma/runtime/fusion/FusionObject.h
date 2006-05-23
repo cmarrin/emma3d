@@ -461,8 +461,8 @@ namespace Fusion {
 		{
 			typedef int (Callee::*F)(Args& args) const;
 			union { F f; void* p; } u;
-			u.p = lua_touserdata(s, lua_upvalueindex(1));
 			Args args(s);
+			u.p = args.getUserData(Args::getUpValueIndex(1));
 			Callee *obj = _getCallee<Callee>(args, 1);
 			if (!_checkObj(obj,args)) {
 				args.clear();

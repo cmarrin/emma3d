@@ -316,7 +316,7 @@ Object::queryInterface(const String& name)
 		else
 		{
 			Value val;
-			ResultType ret = getProperty(impl, val);
+			getProperty(impl, val);
 			retObject = val.getObject();
 		}
 	}

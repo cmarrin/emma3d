@@ -1,4 +1,4 @@
-#! /bin/bash
+#!/bin/sh
 #
 # makec
 #
@@ -31,6 +31,5 @@ p
 ' >> $outfile
 echo ";" >> $outfile
 
-echo "$0: wrote $outfile" >> /dev/stderr
-
+echo "$0: wrote $outfile" > /dev/stderr
 

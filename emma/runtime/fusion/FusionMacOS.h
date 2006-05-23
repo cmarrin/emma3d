@@ -24,40 +24,52 @@ http://www.gnu.org/copyleft/lesser.txt
 -------------------------------------------------------------------------*/
 #pragma once
 
+#include <math.h>
+#include <pthread.h>
+
 #ifndef MACOS
 #error "Wrong include directives for this platform !!!"
 #endif
 
-namespace Emma {
-
-#if defined( EMMA_SELF_BUILD )
-#  	define EMMA_EXPORT __declspec( dllexport )
-#else
-#  	define EMMA_EXPORT __declspec( dllimport )
-#endif
-
-#define EMMADIRECT_EXPORT __declspec( dllexport )
-
-#define ThreadStorage __thread
-// define a value that no thread can have on this platform
-#define NO_THREAD 0
-
-/*
- * Declare basic integer types
- */
-typedef unsigned __int64	uint64_t;
-typedef __int64				int64_t;
-typedef unsigned long		uint32_t;
-typedef long				int32_t;
-typedef unsigned short		uint16_t;
-typedef short				int16_t;
-typedef unsigned char		uint8_t;
-typedef char				int8_t;
-
 #define INT64(i) i##i64
 #define UINT64(i) i##Ui64
 
-#define IS_NAN(n)   ((int64_t) (n) == (int64_t) (M_NAN))
-#define IS_INF(n)   ((int64_t) (n) == (int64_t) (M_INF) || \
-					 (int64_t) (n) == (int64_t) (M_MINUS_INF))
+#if defined( FUSION_SELF_BUILD )
+#  	define FUSION_EXPORT
+#else
+#  	define FUSION_EXPORT
+#endif
+
+#define FUSIONDIRECT_EXPORT
+
+#define FUSION_CW_EXPORT
+
+namespace Fusion {
+
+	#define ThreadStorage __thread
+	
+	// define a value that no thread can have on this platform
+	#define NO_THREAD 0
+
+	// define the thread ID type
+	typedef pthread_t threadid_t;
+
+	#define M_NAN	    (::nan(NULL))
+	#define M_INF	    (::__inf())
+	#define M_MINUS_INF	(-::__inf())
+
+	#define IS_INF(n)   (::__isinfd(n))
+
+	#define IS_NAN(n)	(::__isnand(n))
+					 
+	// these inlines define the mechanism for creating and accessing
+	// Thread Local Storage (TLS)
+	typedef pthread_key_t tlskey_t;
+	#define TLS_NOKEY	((pthread_key_t) -1)
+
+	inline tlskey_t	tlsAlloc()							{ tlskey_t key; pthread_key_create(&key, NULL); return key; }
+	inline bool		tlsFree(tlskey_t k)					{ return pthread_key_delete(k) == 0; }
+	inline bool		tlsSetValue(tlskey_t k, void* d)	{ return pthread_setspecific(k, d) == 0; }
+	inline void*	tlsGetValue(tlskey_t k)				{ return pthread_getspecific(k); }
+					 
 } // end namespace

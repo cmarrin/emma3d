@@ -43,7 +43,7 @@ _getNumUnicodeChars(const char* str, int32_t size)
 	int32_t len = 0;
 
 	for (int32_t n = 0; *str != '\0'; ) {
-		if (*str <= 0x7f) {
+		if ((uint8_t) *str <= 0x7f) {
 			++str;
 			n++;
 			++len;
@@ -545,7 +545,6 @@ const Vector<String>&
 String::split(const String& sep, Vector<String>& array) const
 {
 	// split this by sep and place elements into array
-	uint32_t i = 0;
 	String rem(*this);
 	for ( ; ; ) {
 		int32_t next = rem.first(sep);

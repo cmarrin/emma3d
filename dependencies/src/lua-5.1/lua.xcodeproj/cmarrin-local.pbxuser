@@ -3,8 +3,8 @@
 	08FB7793FE84155DC02AAC07 /* Project object */ = {
 		activeBuildConfigurationName = Release;
 		activeBuildStyle = 014CEA520018CE5811CA2923 /* Debug */;
-		activeExecutable = C37728430A22879E00216098 /* luac */;
-		activeTarget = C37728410A22879E00216098 /* luac */;
+		activeExecutable = C33958090A22770700BFE1E0 /* lua */;
+		activeTarget = 8DD76FA90486AB0100D96B5E /* lua */;
 		addToTargets = (
 			8DD76FA90486AB0100D96B5E /* lua */,
 		);
@@ -21,7 +21,7 @@
 				PBXFileTableDataSourceColumnWidthsKey = (
 					20,
 					300,
-					133,
+					133.2085,
 				);
 				PBXFileTableDataSourceColumnsKey = (
 					PBXErrorsWarningsDataSource_TypeID,
@@ -87,11 +87,12 @@
 					PBXFileDataSource_Warnings_ColumnID,
 				);
 			};
-			PBXPerProjectTemplateStateSaveDate = 170035083;
-			PBXWorkspaceStateSaveDate = 170035083;
+			PBXPerProjectTemplateStateSaveDate = 170099320;
+			PBXWorkspaceStateSaveDate = 170099320;
 		};
 		sourceControlManager = C339580C0A22770D00BFE1E0 /* Source Control */;
 		userBuildSettings = {
+			SYMROOT = ../../../emma/bin/;
 		};
 	};
 	8DD76FA90486AB0100D96B5E /* lua */ = {

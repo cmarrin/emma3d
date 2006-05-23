@@ -117,7 +117,7 @@ namespace Fusion {
 						BUSY           = 16,
 						EXIST          = 17,
 						XDEV           = 18,
-						NODEV          = 19,
+						_NODEV         = 19,
 						NOTDIR         = 20,
 						ISDIR          = 21,
 						INVAL          = 22,

@@ -164,8 +164,6 @@ File::_open(Args& args)
 		mode = args[2].getString();
 	}
 
-	bool ret = true;
-
 	if (filename.isEmpty()) {
 		args.push(Value());
 		args.push(getErrorString(BADARGUMENT));

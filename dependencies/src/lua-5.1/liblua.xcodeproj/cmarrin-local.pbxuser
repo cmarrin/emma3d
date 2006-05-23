@@ -1,14 +1,29 @@
 // !$*UTF8*$!
 {
 	08FB7793FE84155DC02AAC07 /* Project object */ = {
-		activeBuildConfigurationName = Debug;
+		activeBuildConfigurationName = Release;
 		activeBuildStyle = 014CEA520018CE5811CA2923 /* Debug */;
 		activeTarget = D2AAC0620554660B00DB518D /* lua */;
 		addToTargets = (
 			D2AAC0620554660B00DB518D /* lua */,
 		);
+		breakpointsGroup = C337692C0A2292380090C2FB /* XCBreakpointsBucket */;
 		codeSenseManager = C3663E500A22768600F8A2A7 /* Code sense */;
 		perUserDictionary = {
+			PBXConfiguration.PBXFileTableDataSource3.PBXErrorsWarningsDataSource = {
+				PBXFileTableDataSourceColumnSortingDirectionKey = "-1";
+				PBXFileTableDataSourceColumnSortingKey = PBXErrorsWarningsDataSource_LocationID;
+				PBXFileTableDataSourceColumnWidthsKey = (
+					20,
+					300,
+					133.2085,
+				);
+				PBXFileTableDataSourceColumnsKey = (
+					PBXErrorsWarningsDataSource_TypeID,
+					PBXErrorsWarningsDataSource_MessageID,
+					PBXErrorsWarningsDataSource_LocationID,
+				);
+			};
 			PBXConfiguration.PBXFileTableDataSource3.PBXFileTableDataSource = {
 				PBXFileTableDataSourceColumnSortingDirectionKey = "-1";
 				PBXFileTableDataSourceColumnSortingKey = PBXFileDataSource_Filename_ColumnID;
@@ -31,12 +46,19 @@
 					PBXFileDataSource_Target_ColumnID,
 				);
 			};
-			PBXPerProjectTemplateStateSaveDate = 170031462;
-			PBXWorkspaceStateSaveDate = 170031462;
+			PBXPerProjectTemplateStateSaveDate = 170099248;
+			PBXWorkspaceStateSaveDate = 170099248;
 		};
 		sourceControlManager = C3663E4F0A22768600F8A2A7 /* Source Control */;
 		userBuildSettings = {
+			SYMROOT = ../../../emma/bin/;
 		};
+	};
+	C337692C0A2292380090C2FB /* XCBreakpointsBucket */ = {
+		isa = XCBreakpointsBucket;
+		name = "Project Breakpoints";
+		objects = (
+		);
 	};
 	C3663E4F0A22768600F8A2A7 /* Source Control */ = {
 		isa = PBXSourceControlManager;

@@ -218,6 +218,8 @@
 			<key>Layout</key>
 			<array>
 				<dict>
+					<key>BecomeActive</key>
+					<true/>
 					<key>ContentConfiguration</key>
 					<dict>
 						<key>PBXBottomSmartGroupGIDs</key>
@@ -257,17 +259,13 @@
 								<string>08FB7795FE84155DC02AAC07</string>
 								<string>C30F92040A2277AF004FDD84</string>
 								<string>1C37FBAC04509CD000000102</string>
-								<string>C377285F0A2288F500216098</string>
-								<string>C37728600A2288F500216098</string>
-								<string>C37728610A2288F500216098</string>
-								<string>C37728620A2288F500216098</string>
 								<string>1C37FAAC04509CD000000102</string>
 								<string>1C37FABC05509CD000000102</string>
 							</array>
 							<key>PBXSmartGroupTreeModuleOutlineStateSelectionKey</key>
 							<array>
 								<array>
-									<integer>0</integer>
+									<integer>16</integer>
 								</array>
 							</array>
 							<key>PBXSmartGroupTreeModuleOutlineStateVisibleRectKey</key>
@@ -290,7 +288,7 @@
 							<real>186</real>
 						</array>
 						<key>RubberWindowFrame</key>
-						<string>127 218 690 397 0 0 1440 878 </string>
+						<string>91 404 690 397 0 0 1440 878 </string>
 					</dict>
 					<key>Module</key>
 					<string>PBXSmartGroupTreeModule</string>
@@ -327,7 +325,7 @@
 								<key>Frame</key>
 								<string>{{0, 0}, {482, 0}}</string>
 								<key>RubberWindowFrame</key>
-								<string>127 218 690 397 0 0 1440 878 </string>
+								<string>91 404 690 397 0 0 1440 878 </string>
 							</dict>
 							<key>Module</key>
 							<string>PBXNavigatorGroup</string>
@@ -335,8 +333,6 @@
 							<string>0pt</string>
 						</dict>
 						<dict>
-							<key>BecomeActive</key>
-							<true/>
 							<key>ContentConfiguration</key>
 							<dict>
 								<key>PBXProjectModuleGUID</key>
@@ -349,7 +345,7 @@
 								<key>Frame</key>
 								<string>{{0, 5}, {482, 351}}</string>
 								<key>RubberWindowFrame</key>
-								<string>127 218 690 397 0 0 1440 878 </string>
+								<string>91 404 690 397 0 0 1440 878 </string>
 							</dict>
 							<key>Module</key>
 							<string>XCDetailModule</string>
@@ -373,9 +369,9 @@
 			</array>
 			<key>TableOfContents</key>
 			<array>
-				<string>C377283D0A22879100216098</string>
+				<string>C31A72F10A2382870024A969</string>
 				<string>1CE0B1FE06471DED0097A5F4</string>
-				<string>C377283E0A22879100216098</string>
+				<string>C31A72F20A2382870024A969</string>
 				<string>1CE0B20306471E060097A5F4</string>
 				<string>1CE0B20506471E060097A5F4</string>
 			</array>
@@ -513,7 +509,7 @@
 		<string>/Users/cmarrin-local/3D Graphics/emma3d/mainline/dependencies/src/lua-5.1/lua.xcodeproj</string>
 	</array>
 	<key>WindowString</key>
-	<string>127 218 690 397 0 0 1440 878 </string>
+	<string>91 404 690 397 0 0 1440 878 </string>
 	<key>WindowTools</key>
 	<array>
 		<dict>
@@ -551,12 +547,10 @@
 							<string>127pt</string>
 						</dict>
 						<dict>
-							<key>BecomeActive</key>
-							<true/>
 							<key>ContentConfiguration</key>
 							<dict>
 								<key>PBXBuildLogShowsTranscriptDefaultKey</key>
-								<string>{{0, 73}, {753, 320}}</string>
+								<string>{{0, 5}, {753, 388}}</string>
 								<key>PBXProjectModuleGUID</key>
 								<string>XCMainBuildResultsModuleGUID</string>
 								<key>PBXProjectModuleLabel</key>
@@ -594,7 +588,7 @@
 			<key>TableOfContents</key>
 			<array>
 				<string>C30F92120A22781F004FDD84</string>
-				<string>C37728530A22881100216098</string>
+				<string>C31A72F30A2382870024A969</string>
 				<string>1CD0528F0623707200166675</string>
 				<string>XCMainBuildResultsModuleGUID</string>
 			</array>

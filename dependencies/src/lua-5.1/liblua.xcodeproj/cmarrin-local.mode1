@@ -262,6 +262,7 @@
 							<key>PBXSmartGroupTreeModuleOutlineStateSelectionKey</key>
 							<array>
 								<array>
+									<integer>2</integer>
 									<integer>0</integer>
 								</array>
 							</array>
@@ -285,7 +286,7 @@
 							<real>186</real>
 						</array>
 						<key>RubberWindowFrame</key>
-						<string>657 291 690 397 0 0 1440 878 </string>
+						<string>327 340 690 397 0 0 1440 878 </string>
 					</dict>
 					<key>Module</key>
 					<string>PBXSmartGroupTreeModule</string>
@@ -322,7 +323,7 @@
 								<key>Frame</key>
 								<string>{{0, 0}, {482, 0}}</string>
 								<key>RubberWindowFrame</key>
-								<string>657 291 690 397 0 0 1440 878 </string>
+								<string>327 340 690 397 0 0 1440 878 </string>
 							</dict>
 							<key>Module</key>
 							<string>PBXNavigatorGroup</string>
@@ -342,7 +343,7 @@
 								<key>Frame</key>
 								<string>{{0, 5}, {482, 351}}</string>
 								<key>RubberWindowFrame</key>
-								<string>657 291 690 397 0 0 1440 878 </string>
+								<string>327 340 690 397 0 0 1440 878 </string>
 							</dict>
 							<key>Module</key>
 							<string>XCDetailModule</string>
@@ -366,9 +367,9 @@
 			</array>
 			<key>TableOfContents</key>
 			<array>
-				<string>C340A5EC0A22796C000D4EFE</string>
+				<string>C31A72E50A2382460024A969</string>
 				<string>1CE0B1FE06471DED0097A5F4</string>
-				<string>C340A5ED0A22796C000D4EFE</string>
+				<string>C31A72E60A2382460024A969</string>
 				<string>1CE0B20306471E060097A5F4</string>
 				<string>1CE0B20506471E060097A5F4</string>
 			</array>
@@ -506,7 +507,7 @@
 		<string>/Users/cmarrin-local/3D Graphics/emma3d/mainline/dependencies/src/lua-5.1/liblua.xcodeproj</string>
 	</array>
 	<key>WindowString</key>
-	<string>657 291 690 397 0 0 1440 878 </string>
+	<string>327 340 690 397 0 0 1440 878 </string>
 	<key>WindowTools</key>
 	<array>
 		<dict>
@@ -534,18 +535,20 @@
 							<key>GeometryConfiguration</key>
 							<dict>
 								<key>Frame</key>
-								<string>{{0, 0}, {500, 218}}</string>
+								<string>{{0, 0}, {865, 306}}</string>
 								<key>RubberWindowFrame</key>
-								<string>396 304 500 500 0 0 1440 878 </string>
+								<string>181 110 865 588 0 0 1440 878 </string>
 							</dict>
 							<key>Module</key>
 							<string>PBXNavigatorGroup</string>
 							<key>Proportion</key>
-							<string>218pt</string>
+							<string>306pt</string>
 						</dict>
 						<dict>
 							<key>ContentConfiguration</key>
 							<dict>
+								<key>PBXBuildLogShowsTranscriptDefaultKey</key>
+								<string>{{0, 30}, {865, 206}}</string>
 								<key>PBXProjectModuleGUID</key>
 								<string>XCMainBuildResultsModuleGUID</string>
 								<key>PBXProjectModuleLabel</key>
@@ -558,9 +561,9 @@
 							<key>GeometryConfiguration</key>
 							<dict>
 								<key>Frame</key>
-								<string>{{0, 223}, {500, 236}}</string>
+								<string>{{0, 311}, {865, 236}}</string>
 								<key>RubberWindowFrame</key>
-								<string>396 304 500 500 0 0 1440 878 </string>
+								<string>181 110 865 588 0 0 1440 878 </string>
 							</dict>
 							<key>Module</key>
 							<string>PBXBuildResultsModule</string>
@@ -569,7 +572,7 @@
 						</dict>
 					</array>
 					<key>Proportion</key>
-					<string>459pt</string>
+					<string>547pt</string>
 				</dict>
 			</array>
 			<key>Name</key>
@@ -583,14 +586,14 @@
 			<key>TableOfContents</key>
 			<array>
 				<string>C3663E550A22769A00F8A2A7</string>
-				<string>C340A5FD0A227B65000D4EFE</string>
+				<string>C31A72E70A2382460024A969</string>
 				<string>1CD0528F0623707200166675</string>
 				<string>XCMainBuildResultsModuleGUID</string>
 			</array>
 			<key>ToolbarConfiguration</key>
 			<string>xcode.toolbar.config.build</string>
 			<key>WindowString</key>
-			<string>396 304 500 500 0 0 1440 878 </string>
+			<string>181 110 865 588 0 0 1440 878 </string>
 			<key>WindowToolGUID</key>
 			<string>C3663E550A22769A00F8A2A7</string>
 			<key>WindowToolIsVisible</key>

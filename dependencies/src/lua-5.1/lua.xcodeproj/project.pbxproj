@@ -49,7 +49,7 @@
 			isa = PBXContainerItemProxy;
 			containerPortal = C30F92040A2277AF004FDD84 /* liblua.xcodeproj */;
 			proxyType = 1;
-			remoteGlobalIDString = D2AAC0620554660B00DB518D /* lua */;
+			remoteGlobalIDString = D2AAC0620554660B00DB518D;
 			remoteInfo = lua;
 		};
 /* End PBXContainerItemProxy section */
@@ -72,7 +72,7 @@
 		C30F92010A227790004FDD84 /* lua.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; name = lua.c; path = src/lua.c; sourceTree = "<group>"; };
 		C30F92040A2277AF004FDD84 /* liblua.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = liblua.xcodeproj; sourceTree = "<group>"; };
 		C340A6010A227C0C000D4EFE /* liblua.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = liblua.dylib; path = build/Release/liblua.dylib; sourceTree = "<group>"; };
-		C37728420A22879E00216098 /* luac */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "compiled.mach-o.executable"; path = luac; sourceTree = BUILT_PRODUCTS_DIR; };
+		C37728420A22879E00216098 /* luac */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = luac; sourceTree = BUILT_PRODUCTS_DIR; };
 		C37728480A2287DA00216098 /* luac.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; name = luac.c; path = src/luac.c; sourceTree = "<group>"; };
 		C37728560A2288AB00216098 /* print.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; name = print.c; path = src/print.c; sourceTree = "<group>"; };
 		C6A0FF2C0290799A04C91782 /* lua.1 */ = {isa = PBXFileReference; lastKnownFileType = text.man; path = lua.1; sourceTree = "<group>"; };
