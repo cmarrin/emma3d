@@ -161,6 +161,9 @@
 				RelativePath=".\EmmaRenderableOgreMeshAnimation.cpp">
 			</File>
 			<File
+				RelativePath=".\EmmaRenderableOgreMeshBone.cpp">
+			</File>
+			<File
 				RelativePath=".\EmmaRenderableOgreMeshInline.cpp">
 			</File>
 			<File
@@ -224,6 +227,9 @@
 			</File>
 			<File
 				RelativePath=".\EmmaRenderableOgreMeshAnimation.h">
+			</File>
+			<File
+				RelativePath=".\EmmaRenderableOgreMeshBone.h">
 			</File>
 			<File
 				RelativePath=".\EmmaRenderableOgreMeshInline.h">

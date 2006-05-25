@@ -154,6 +154,9 @@
 				RelativePath=".\EmmaMeshAnimation.cpp">
 			</File>
 			<File
+				RelativePath=".\EmmaMeshBone.cpp">
+			</File>
+			<File
 				RelativePath=".\EmmaMeshInline.cpp">
 			</File>
 			<File
@@ -217,6 +220,9 @@
 			</File>
 			<File
 				RelativePath=".\EmmaMeshAnimation.h">
+			</File>
+			<File
+				RelativePath=".\EmmaMeshBone.h">
 			</File>
 			<File
 				RelativePath=".\EmmaMeshInline.h">
