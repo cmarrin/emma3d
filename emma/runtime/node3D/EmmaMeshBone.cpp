@@ -69,7 +69,7 @@ MeshBone::beginFieldFiring(const char* property, const Fusion::Value& value)
 IRenderable*
 MeshBone::postProcess(IRenderable* r)
 {
-	// grab a pointer to the Bonestate structure inside this mesh
+	// grab a pointer to the Bone structure inside this mesh
 	// initialize the state of this from the mesh
 
 	// call the render manager to create a corresponding renderable

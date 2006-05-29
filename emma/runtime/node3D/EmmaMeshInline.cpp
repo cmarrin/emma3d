@@ -26,6 +26,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "EmmaNode3D.h"
 #include "EmmaMeshInline.h"
 #include "EmmaMeshAnimation.h"
+#include "EmmaMeshBone.h"
 #include "EmmaIRenderManager.h"
 #include "EmmaIRenderable.h"
 #include "EmmaIRenderableGroup.h"
@@ -41,6 +42,7 @@ MeshInline::initializeClass()
 {
 	//			field    SFURL					url					""
 	//			field    MFMeshAnimation		currentAnimations	[ ]
+	//			field    MFMeshBone				bones				[ ]
 	//			field    SFTimerNode			timer				NULL
 	//			field	 SFBoolean				castShadows			true
 	///			field	 MFString				assetURLs			[ ]
@@ -50,6 +52,7 @@ MeshInline::initializeClass()
 	//			eventOut MFMeshAnimationInfo	animations
 	registerField("url",					"SFURL",		Value("") );
 	registerField("currentAnimations",		"MFNode");
+	registerField("bones",					"MFNode");
 	registerField("timer",					"SFNode");
 	registerField("castShadows",			"SFBoolean",	Value(true) );
 	registerField("assetURLs",				"MFString");
@@ -101,6 +104,25 @@ void MeshInline::_initializeChildren()
 		{
 			nodes->get1Value(i, val);
 			MeshAnimation* temp = dynamic_cast<MeshAnimation*>(val.getObject());
+
+			if ( temp )
+			{
+				IRenderable* childR = temp->postProcess(myRenderable);
+				assert(childR);
+			}
+		}
+	}
+	// initialize mesh bones
+	getProperty("bones", val);
+	nodes = dynamic_cast<MFNode*>(val.getObject());
+
+	if ( nodes )
+	{
+		uint32_t num = nodes->getNum();
+		for ( uint32_t i=0;i<num;i++)
+		{
+			nodes->get1Value(i, val);
+			MeshBone* temp = dynamic_cast<MeshBone*>(val.getObject());
 
 			if ( temp )
 			{

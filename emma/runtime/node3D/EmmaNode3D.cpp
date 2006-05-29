@@ -28,6 +28,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "EmmaMeshInterpolator.h"
 #include "EmmaMeshInline.h"
 #include "EmmaMeshAnimation.h"
+#include "EmmaMeshBone.h"
 #include "EmmaParticleInline.h"
 #include "EmmaLightNode.h"
 #include "EmmaPointLight.h"
@@ -62,6 +63,7 @@ Node3D::initializeClass()
 	getEngine()->registerGlobalObject("MeshInterpolator",	MeshInterpolator::newClassObject());
 	getEngine()->registerGlobalObject("MeshInline",			MeshInline::newClassObject());
 	getEngine()->registerGlobalObject("MeshAnimation",		MeshAnimation::newClassObject());
+	getEngine()->registerGlobalObject("MeshBone",			MeshBone::newClassObject());
 	getEngine()->registerGlobalObject("ParticleInline",		ParticleInline::newClassObject());
 	getEngine()->registerGlobalObject("LightNode",			LightNode::newClassObject());
 	getEngine()->registerGlobalObject("PointLight",			PointLight::newClassObject());

@@ -46,6 +46,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "EmmaRenderableOgreMeshInline.h"
 #include "EmmaRenderableOgreParticleInline.h"
 #include "EmmaRenderableOgreMeshAnimation.h"
+#include "EmmaRenderableOgreMeshBone.h"
 #include "EmmaRenderableOgreLight.h"
 #include "EmmaRenderableOgreBackground.h"
 #include "EmmaRenderableOgreCamera.h"
@@ -305,6 +306,11 @@ IRenderable* RenderManager::createRenderable(IInstance* i, IObject* obj, Rendera
 		case OGRE_MESHANIMATION_ASSET :
 			{
 				temp = new RenderableOgreMeshAnimation(obj,t,parentRenderableOrRenderableGroup);
+			}
+			break;
+		case OGRE_MESHBONE_ASSET :
+			{
+				temp = new RenderableOgreMeshBone(obj,t,parentRenderableOrRenderableGroup);
 			}
 			break;
 		case OGRE_MATERIALINLINE_ASSET :

@@ -30,6 +30,8 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "FusionValue.h"
 
 #include "OgreEntity.h"
+#include "OgreBone.h"
+#include "OgreSkeletonInstance.h"
 #include "EmmaOgreApplication.h"
 #include "EmmaOgreInstance.h"
 
@@ -37,8 +39,8 @@ using namespace Emma;
 using namespace Fusion;
 
 RenderableOgreMeshBone::RenderableOgreMeshBone(IObject* i,RenderableType t,IRenderable* p) : 
-RenderableOgre(i,t,p) 
-//myAnimState(NULL)
+RenderableOgre(i,t,p),
+myBone(NULL)
 {
 }
 
@@ -49,7 +51,7 @@ RenderableOgreMeshBone::~RenderableOgreMeshBone()
 ResultType RenderableOgreMeshBone::processAssets(RenderManager* r)
 {
 	ResultType ret = FAILED;
-/*
+
 	assert(NULL==myMovableObject);
 	assert(NULL!=myObject);
 	assert(NULL!=r);
@@ -58,14 +60,12 @@ ResultType RenderableOgreMeshBone::processAssets(RenderManager* r)
 	Ogre::SceneManager* sceneManager= r->getOgreInstance()->getSceneManager();
 	assert ( NULL != sceneManager );
 
-	//Value val;
-
 	switch (myType)
 	{
 	case OGRE_MESHBONE_ASSET:
 		{
 			// Handle Bone State initialization
-			assert(NULL==myAnimState);
+			assert(NULL==myBone);
 
 			Value val;
 			if ( OK == myObject->getProperty("name", val) )
@@ -81,12 +81,12 @@ ResultType RenderableOgreMeshBone::processAssets(RenderManager* r)
 
 					Ogre::Entity* e = static_cast<Ogre::Entity*>(parentRenderable->getMovableObject());
 
-					//assert(e);
-
 					if ( e )
 					{
 						try {
-							myAnimState = e->getBoneState(Ogre::String(name));
+							Ogre::SkeletonInstance* skel = e->getSkeleton();
+
+							myBone = skel->getBone(Ogre::String(name));
 						}
 						catch(Ogre::Exception& e)
 						{
@@ -98,45 +98,30 @@ ResultType RenderableOgreMeshBone::processAssets(RenderManager* r)
 					{
 						return FAILED;
 					}						
-					assert(myAnimState);
+					assert(myBone);
 
-					if ( myAnimState )
+					if ( myBone )
 					{
 						// handle enabled
-						Value value;
-						myObject->getProperty("enabled",value);
-						myAnimState->setEnabled(value.getBoolean());
-
-						myObject->getProperty("length",value);
-						if ( 0.0 == value.getNumber() )
+						Vec3f vec(0,0,0);
+						Rotation rot;
+						if ( OK == myObject->getProperty("position",val) )
 						{
-							// set it from Ogre
-							myObject->setProperty("length",		myAnimState->getLength());
+							val.getValue(vec);
 						}
-						else
-						{
-							// set ogre from emma
-							myAnimState->setLength( value.getNumber() );
+						if ( OK == myObject->getProperty("rotation", val) )	{
+							val.getValue(rot);
 						}
 
-						// loop
-						myObject->getProperty("loop",value);
-						myAnimState->setLoop( value.getBoolean() );
+						myBone->setPosition(vec[0],vec[1],vec[2]);
+						myBone->setOrientation(rot[3],rot[0],rot[1],rot[2]);
 
-						// position
-						myObject->getProperty("position", value);
-						myAnimState->addTime( value.getNumber() );
-
-						// weight
-						myObject->getProperty("weight",value);
-						myAnimState->setWeight(value.getNumber());
-
-						IInstance::log(L_DEBUG,M_RENDERMANAGER, "Bone \"%s\" : length = %f weight = %f loop = %d enabled = %d", 
+						
+						IInstance::log(L_DEBUG,M_RENDERMANAGER, "Bone \"%s\" : position = %f %f %f rotation = %f %f %f %f", 
 									name.getString(), 
-									myAnimState->getLength(), 
-									value.getNumber(), 
-									myAnimState->getLoop(),
-									myAnimState->getEnabled() );
+									vec[0],vec[1],vec[2],
+									rot[0],rot[1],rot[2],rot[3]
+									);
 					}
 				}
 				else
@@ -151,7 +136,7 @@ ResultType RenderableOgreMeshBone::processAssets(RenderManager* r)
 			assert(false); 
 			break;
 	}
-*/
+
 	return ret;
 }
 

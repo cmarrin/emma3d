@@ -45,8 +45,7 @@ namespace Emma {
 		//End IRenderObject
 
 	private:
-		// these will be fixed later
-		//Ogre::BoneState*		myAnimState;
+		Ogre::Bone*				myBone;
 	};
 
 } // end namespace

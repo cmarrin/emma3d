@@ -42,6 +42,7 @@ namespace Emma {
 	/// MeshInline {
 	/// 	field	SFURL		url					""
 	/// 	field 	MFAnimation	currentAnimations	[ ]
+	///		field    MFMeshBone	bones				[ ]
 	/// 	field	SFTimerNode	timer				NULL
 	/// 	field	SFBoolean	castShadows			true
 	///		field	MFString	assetURLs			[ ]

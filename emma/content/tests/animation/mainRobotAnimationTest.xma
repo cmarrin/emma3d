@@ -1,0 +1,42 @@
+<emma version="0.6">
+
+<meta name="description" content="Robot bones manipulation test"/>
+<meta name="author" content="Murat Aktihanoglu"/>
+
+<script>
+	<![CDATA[
+		function initialize (self )
+			print();
+			print();
+			print();
+			print("Robot bones manipulation test");
+			print();
+			print("You should see the robot with some of the bones positioned differently");
+			print();
+		end
+	]]>
+</script>
+
+<Shape id="Rotor" translation="0 -2 0" rotation="0 1 0 0" scale="0.05 0.05 0.05">
+	<geometry>
+		<MeshInline	url="../assets/robot.mesh">
+			<assetURLs>"../assets/Examples.program", "../assets/Example_Basic.cg", "../assets/robot.material"
+			</assetURLs>
+			<bones>
+				<MeshBone name="Joint18" rotation="0 1 0 1"/>
+			</bones>
+		</MeshInline>
+	</geometry>
+</Shape>	
+
+<Timer id="T" interval="30"	loop="true">
+	<fraction>
+		<do>
+			<![CDATA[
+				self.Rotor.rotation = { 0, 1, 0, T.fraction*Math.PI*2 }
+			]]>
+		</do>
+	</fraction>
+</Timer>
+
+</emma>    						
