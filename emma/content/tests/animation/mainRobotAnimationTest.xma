@@ -23,7 +23,7 @@
 			<assetURLs>"../assets/Examples.program", "../assets/Example_Basic.cg", "../assets/robot.material"
 			</assetURLs>
 			<bones>
-				<MeshBone name="Joint18" rotation="0 1 0 1"/>
+				<MeshBone id="Bone2" name="Joint8" rotation="1 0 0 1"/>
 			</bones>
 		</MeshInline>
 	</geometry>
@@ -34,6 +34,7 @@
 		<do>
 			<![CDATA[
 				self.Rotor.rotation = { 0, 1, 0, T.fraction*Math.PI*2 }
+				self.Bone2.rotation = { 0, 1, 0, T.fraction*Math.PI*2 }
 			]]>
 		</do>
 	</fraction>

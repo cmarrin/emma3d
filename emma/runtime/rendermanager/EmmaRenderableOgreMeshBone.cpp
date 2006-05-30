@@ -109,13 +109,20 @@ ResultType RenderableOgreMeshBone::processAssets(RenderManager* r)
 						{
 							val.getValue(vec);
 						}
-						if ( OK == myObject->getProperty("rotation", val) )	{
+						if ( OK == myObject->getProperty("rotation", val) )	
+						{
 							val.getValue(rot);
 						}
 
-						myBone->setPosition(vec[0],vec[1],vec[2]);
-						myBone->setOrientation(rot[3],rot[0],rot[1],rot[2]);
-
+						// if it's not the default value
+						if ( -1!=vec[0] && -1!=vec[1] && -1!=vec[2] )
+						{
+							myBone->setPosition(vec[0],vec[1],vec[2]);
+						}
+						if ( -1!=rot[0] && -1!=rot[1] && -1!=rot[2] && -1!=rot[3] )
+						{
+							myBone->setOrientation(rot[3],rot[0],rot[1],rot[2]);
+						}
 						
 						IInstance::log(L_DEBUG,M_RENDERMANAGER, "Bone \"%s\" : position = %f %f %f rotation = %f %f %f %f", 
 									name.getString(), 
@@ -127,7 +134,6 @@ ResultType RenderableOgreMeshBone::processAssets(RenderManager* r)
 				else
 				{
 					IInstance::log(L_ERROR,M_RENDERMANAGER, "MeshBone name field is empty!");
-					//assert(false);
 				}
 			}	
 		}
@@ -143,44 +149,40 @@ ResultType RenderableOgreMeshBone::processAssets(RenderManager* r)
 ResultType RenderableOgreMeshBone::beginFieldFiring(const char* property, const Value& value)
 {
 	IInstance::getIInstance()->getRenderManager()->lock();
-/*
+
 	switch(myType) {
 		case OGRE_MESHBONE_ASSET:
 			{
-				if ( NULL == myAnimState )
+				if ( NULL == myBone )
 				{
 					IInstance::getIInstance()->getRenderManager()->unlock();
 					return NOTENOUGHDATA;
 				}
 
-				if ( strcmp(property, "position") == 0 ){
-					Value oldPos;
-					myObject->getProperty("position",oldPos);
-					Value length;
-					myObject->getProperty("length",length);
-
-					double fragment = ( value.getNumber()>oldPos.getNumber() ) ? (value.getNumber()-oldPos.getNumber()) : (value.getNumber()+(1.0f-oldPos.getNumber()) );
-					
-					//IInstance::log(L_INFO,M_RENDERMANAGER, L"Timer old=%lf new=%lf length=%lf addTime=%lf",	oldPos.getNumber(),value.getNumber(),length.getNumber(),length.getNumber() * fragment	);
-
-					myAnimState->addTime( length.getNumber() * fragment );
+				if ( strcmp(property, "position") == 0 )
+				{
+					Vec3f vec(0,0,0);
+					value.getValue(vec);
+					// if it's not the default value
+					if ( -1!=vec[0] && -1!=vec[1] && -1!=vec[2] )
+					{
+						myBone->setPosition(vec[0],vec[1],vec[2]);
+					}
 				}
-				else if ( strcmp(property, "weight") == 0 ){
-					Value value;
-					myObject->getProperty("weight",value);
+				else if ( strcmp(property, "rotation") == 0 )
+				{
+					Rotation rot;
+					value.getValue(rot);
+					if ( -1!=rot[0] && -1!=rot[1] && -1!=rot[2] && -1!=rot[3] )
+					{
+						myBone->setOrientation(rot[3],rot[0],rot[1],rot[2]);
+					}
 
-					//IInstance::log(L_INFO,M_RENDERMANAGER, "Bone \"%s\" weight = %lf",
-					//	myAnimState->getBoneName().c_str(), 
-					//	value.getNumber());
-					myAnimState->setWeight( value.getNumber() );
-				}
-				else if ( strcmp(property, "enabled") == 0 ){
-					myAnimState->setEnabled(value.getBoolean());
 				}
 			}
 			break;
 	}
-*/
+
 	IInstance::getIInstance()->getRenderManager()->unlock();
 	return OK;
 }

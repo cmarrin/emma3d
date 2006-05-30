@@ -37,8 +37,8 @@ MeshBone::initializeClass()
 	/// 	field	SFVec3f		position	0,0,0
 	/// 	field	SFRotation	rotation	0,1,0, 0
 	/// 	field	SFString	name		""
-	registerField("position",	"SFVec3f",		Value(Vec3f(0,0,0)));
-	registerField("rotation",	"SFRotation",	Value(Rotation(Vec3f(0,1,0),0)));
+	registerField("position",	"SFVec3f",		Value(Vec3f(-1.0,-1.0,-1.0)));
+	registerField("rotation",	"SFRotation",	Value(Rotation(Vec3f(-1,-1,-1),-1)));
 	registerField("name",		"SFString",		"" );
 	return OK;
 }
