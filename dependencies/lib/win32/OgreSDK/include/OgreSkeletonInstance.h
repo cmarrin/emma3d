@@ -54,6 +54,9 @@ namespace Ogre {
 
         /** Gets a single animation by index. */
         Animation* getAnimation(unsigned short index) const;
+		/// Internal accessor for animations (returns null if animation does not exist)
+		Animation* _getAnimationImpl(const String& name, 
+			const LinkedSkeletonAnimationSource** linker = 0) const;
 
         /** Creates a new Animation object for animating this skeleton. 
         @remarks
@@ -96,6 +99,14 @@ namespace Ogre {
 
 		/// @copydoc Skeleton::_refreshAnimationState
 		void _refreshAnimationState(AnimationStateSet* animSet);
+
+		/// @copydoc Resource::getName
+		const String& getName(void) const;
+		/// @copydoc Resource::getHandle
+		ResourceHandle getHandle(void) const;
+		/// @copydoc Resource::getGroup
+		const String& getGroup(void);
+
     protected:
         /// Pointer back to master Skeleton
         SkeletonPtr mSkeleton;

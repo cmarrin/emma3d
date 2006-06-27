@@ -32,6 +32,7 @@ namespace Ogre {
     typedef uint32 RGBA;
     typedef uint32 ARGB;
     typedef uint32 ABGR;
+	typedef uint32 BGRA;
 
     /** Class representing colour.
 	    @remarks
@@ -47,11 +48,12 @@ namespace Ogre {
     class _OgreExport ColourValue
     {
     public:
-	    static ColourValue Black;
-	    static ColourValue White;
-	    static ColourValue Red;
-	    static ColourValue Green;
-	    static ColourValue Blue;
+        static const ColourValue ZERO;
+        static const ColourValue Black;
+        static const ColourValue White;
+        static const ColourValue Red;
+        static const ColourValue Green;
+        static const ColourValue Blue;
 
 	    explicit ColourValue( float red = 1.0f,
 				    float green = 1.0f,
@@ -77,7 +79,11 @@ namespace Ogre {
 	    */
 	    ARGB getAsARGB(void) const;
 
-	    /** Retrieves colours as ABGR */
+		/** Retrieves colour as BGRA.
+		*/
+		BGRA getAsBGRA(void) const;
+
+		/** Retrieves colours as ABGR */
 	    ABGR getAsABGR(void) const;
 
 	    /** Sets colour as RGBA.
@@ -88,9 +94,47 @@ namespace Ogre {
 	    */
         void setAsARGB(const ARGB val);
 
+		/** Sets colour as BGRA.
+		*/
+		void setAsBGRA(const BGRA val);
+
 	    /** Sets colour as ABGR.
 	    */
         void setAsABGR(const ABGR val);
+
+        /** Clamps colour value to the range [0, 1].
+        */
+        void saturate(void)
+        {
+            if (r < 0)
+                r = 0;
+            else if (r > 1)
+                r = 1;
+
+            if (g < 0)
+                g = 0;
+            else if (g > 1)
+                g = 1;
+
+            if (b < 0)
+                b = 0;
+            else if (b > 1)
+                b = 1;
+
+            if (a < 0)
+                a = 0;
+            else if (a > 1)
+                a = 1;
+        }
+
+        /** As saturate, except that this colour value is unaffected and
+            the saturated colour value is returned as a copy. */
+        ColourValue saturateCopy(void) const
+        {
+            ColourValue ret = *this;
+            ret.saturate();
+            return ret;
+        }
 
         // arithmetic operations
         inline ColourValue operator + ( const ColourValue& rkVector ) const
@@ -224,6 +268,22 @@ namespace Ogre {
             return *this;
         }
 
+		/** Set a colour value from Hue, Saturation and Brightness.
+		@param hue Hue value, scaled to the [0,1] range as opposed to the 0-360
+		@param saturation Saturation level, [0,1]
+		@param brightness Brightness level, [0,1]
+		*/
+		void setHSB(Real hue, Real saturation, Real brightness);
+
+
+		/** Function for writing to a stream.
+		*/
+		inline _OgreExport friend std::ostream& operator <<
+			( std::ostream& o, const ColourValue& c )
+		{
+			o << "ColourValue(" << c.r << ", " << c.g << ", " << c.b << ", " << c.a << ")";
+			return o;
+		}
 
     };
 

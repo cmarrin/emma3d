@@ -33,6 +33,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "OgreEntity.h"
 #include "OgreSubEntity.h"
 #include "OgreHighLevelGpuProgramManager.h"
+#include <OgreMaterialManager.h> 
 
 #include "EmmaOgreApplication.h"
 #include "EmmaOgreInstance.h"

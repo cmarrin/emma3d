@@ -95,7 +95,9 @@ ResultType OgreInstanceSceneSurface::initialize(OgreApplication* app)
 	_initializeFieldValues();
 
 	// create a scene manager for this instance
-	mySceneManager = new Ogre::SceneManager();
+	//mySceneManager = new Ogre::SceneManager();
+	mySceneManager = Ogre::Root::getSingleton().createSceneManager(Ogre::ST_GENERIC);
+
 	assert(NULL!=mySceneManager);
 	mySceneManager->_setDestinationRenderSystem(Ogre::Root::getSingleton().getRenderSystem());
 

@@ -30,6 +30,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "FusionValue.h"
 
 #include "OgreStringConverter.h"
+#include <OgreMaterialManager.h> 
 
 #include "EmmaOgreApplication.h"
 #include "EmmaOgreInstance.h"

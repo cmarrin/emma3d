@@ -48,9 +48,12 @@ RenderableOgreParticleInline::~RenderableOgreParticleInline()
 {
 	if ( myMovableObject )
 	{
+		Ogre::SceneManager* sceneManager= ((RenderManager*)(Emma::IInstance::getIInstance()->getRenderManager())) ->getOgreInstance()->getSceneManager();
+		assert ( NULL != sceneManager );
 		try 
 		{
-			Ogre::ParticleSystemManager::getSingleton().destroySystem( static_cast<Ogre::ParticleSystem*>(myMovableObject));
+			//Ogre::ParticleSystemManager::getSingleton().destroySystem( static_cast<Ogre::ParticleSystem*>(myMovableObject));
+			sceneManager->destroyParticleSystem( static_cast<Ogre::ParticleSystem*>(myMovableObject));
 		}
 		catch(Ogre::Exception&)
 		{
@@ -183,7 +186,9 @@ ResultType RenderableOgreParticleInline::processAssets(RenderManager* r)
 
 									try 
 									{
-										myMovableObject = Ogre::ParticleSystemManager::getSingleton().createSystem(Ogre::String("Emma") + Ogre::StringConverter::toString((unsigned int)(this)), 
+										//myMovableObject = Ogre::ParticleSystemManager::getSingleton().createSystem(Ogre::String("Emma") + Ogre::StringConverter::toString((unsigned int)(this)), 
+										//	Ogre::String(name));
+										myMovableObject = sceneManager->createParticleSystem(Ogre::String("Emma") + Ogre::StringConverter::toString((unsigned int)(this)), 
 											Ogre::String(name));
 									}
 									catch(Ogre::Exception& e)

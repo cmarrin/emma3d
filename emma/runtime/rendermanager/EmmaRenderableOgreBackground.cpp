@@ -34,6 +34,8 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "EmmaOgreApplication.h"
 #include "EmmaOgreInstance.h"
 
+#include <OgreMaterialManager.h> 
+
 using namespace Emma;
 using namespace Fusion;
 

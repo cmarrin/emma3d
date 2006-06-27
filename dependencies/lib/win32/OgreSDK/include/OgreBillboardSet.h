@@ -30,6 +30,8 @@ http://www.gnu.org/copyleft/lesser.txt.
 
 #include "OgreMovableObject.h"
 #include "OgreRenderable.h"
+#include "OgreRadixSort.h"
+#include "OgreCommon.h"
 
 namespace Ogre {
 
@@ -50,6 +52,14 @@ namespace Ogre {
         BBO_BOTTOM_CENTER,
         BBO_BOTTOM_RIGHT
     };
+    /** The rotation type of billboard. */
+    enum BillboardRotationType
+    {
+        /// Rotate the billboard's vertices around their facing direction
+        BBR_VERTEX,
+        /// Rotate the billboard's texture coordinates
+        BBR_TEXCOORD
+    };
     /** The type of billboard to use. */
     enum BillboardType
     {
@@ -58,14 +68,17 @@ namespace Ogre {
         /// Billboards are oriented around a shared direction vector (used as Y axis) and only rotate around this to face the camera
         BBT_ORIENTED_COMMON,
         /// Billboards are oriented around their own direction vector (their own Y axis) and only rotate around this to face the camera
-        BBT_ORIENTED_SELF
-
+        BBT_ORIENTED_SELF,
+        /// Billboards are perpendicular to a shared direction vector (used as Z axis, the facing direction) and X, Y axis are determined by a shared up-vertor
+        BBT_PERPENDICULAR_COMMON,
+        /// Billboards are perpendicular to their own direction vector (their own Z axis, the facing direction) and X, Y axis are determined by a shared up-vertor
+        BBT_PERPENDICULAR_SELF
     };
 
-    /** A collection of billboards (faces which are always facing the camera) with the same (default) dimensions, material
+    /** A collection of billboards (faces which are always facing the given direction) with the same (default) dimensions, material
         and which are fairly close proximity to each other.
         @remarks
-            Billboards are rectangles made up of 2 tris which are always facing the camera. They are typically used
+            Billboards are rectangles made up of 2 tris which are always facing the given direction. They are typically used
             for special effects like particles. This class collects together a set of billboards with the same (default) dimensions,
             material and relative locality in order to process them more efficiently. The entire set of billboards will be
             culled as a whole (by default, although this can be changed if you want a large set of billboards
@@ -90,9 +103,6 @@ namespace Ogre {
         */
         BillboardSet();
 
-        /// Name of the entity; used for location in the scene.
-        String mName;
-
         /// Bounds of all billboards in this set
         AxisAlignedBox mAABB;
 		/// Bounding radius
@@ -100,6 +110,8 @@ namespace Ogre {
 
         /// Origin of each billboard
         BillboardOrigin mOriginType;
+        /// Rotation type of each billboard
+        BillboardRotationType mRotationType;
 
         /// Default width of each billboard
         Real mDefaultWidth;
@@ -117,11 +129,17 @@ namespace Ogre {
         /// Flag indicating whether to autoextend pool
         bool mAutoExtendPool;
 
-        bool mFixedTextureCoords;
+		/// Flag indicating whether the billboards has to be sorted
+		bool mSortingEnabled;
+
+        // Use 'true' billboard to cam position facing, rather than camera direcion
+        bool mAccurateFacing;
+
+        bool mAllDefaultRotation;
         bool mWorldSpace;
 
         typedef std::list<Billboard*> ActiveBillboardList;
-        typedef std::deque<Billboard*> FreeBillboardQueue;
+        typedef std::list<Billboard*> FreeBillboardList;
         typedef std::vector<Billboard*> BillboardPool;
 
         /** Active billboard list.
@@ -141,14 +159,13 @@ namespace Ogre {
                 mBillboardPool vector and are referenced on this deque at startup. As they get used this deque
                 reduces, as they get released back to to the set they get added back to the deque.
         */
-        FreeBillboardQueue mFreeBillboards;
+        FreeBillboardList mFreeBillboards;
 
         /** Pool of billboard instances for use and reuse in the active billboard list.
             @remarks
                 This vector will be preallocated with the estimated size of the set,and will extend as required.
         */
         BillboardPool mBillboardPool;
-
 
         /// The vertex position data for all billboards in this set.
         VertexData* mVertexData;
@@ -166,6 +183,12 @@ namespace Ogre {
         Real mLeftOff, mRightOff, mTopOff, mBottomOff;
         // Camera axes in billboard space
         Vector3 mCamX, mCamY;
+        // Camera direction in billboard space
+        Vector3 mCamDir;
+        // Camera orientation in billboard space
+        Quaternion mCamQ;
+        // Camera position in billboard space
+        Vector3 mCamPos;
 
         /// The vertex index data for all billboards in this set (1 set only)
         //unsigned short* mpIndexes;
@@ -174,11 +197,16 @@ namespace Ogre {
         /// Flag indicating whether each billboard should be culled separately (default: false)
         bool mCullIndividual;
 
+        typedef std::vector< Ogre::FloatRect > TextureCoordSets;
+        TextureCoordSets mTextureCoords;
+
         /// The type of billboard to render
         BillboardType mBillboardType;
 
-        /// Common direction for billboards of type BBT_ORIENTED_COMMON
+        /// Common direction for billboards of type BBT_ORIENTED_COMMON and BBT_PERPENDICULAR_COMMON
         Vector3 mCommonDirection;
+        /// Common up-vector for billboards of type BBT_PERPENDICULAR_SELF and BBT_PERPENDICULAR_COMMON
+        Vector3 mCommonUpVector;
 
         /// Internal method for culling individual billboards
         inline bool billboardVisible(Camera* cam, const Billboard& bill);
@@ -198,9 +226,9 @@ namespace Ogre {
         //-----------------------------------------------------------------------
         /** Internal method for generating billboard corners. 
         @remarks
-            Optional parameter pBill is only present for type BBT_ORIENTED_SELF
+            Optional parameter pBill is only present for type BBT_ORIENTED_SELF and BBT_PERPENDICULAR_SELF
         */
-        virtual void genBillboardAxes(Camera* cam, Vector3* pX, Vector3 *pY, const Billboard* pBill = 0);
+        void genBillboardAxes(Vector3* pX, Vector3 *pY, const Billboard* pBill = 0);
 
         /** Internal method, generates parametric offsets based on origin.
         */
@@ -223,8 +251,33 @@ namespace Ogre {
             Real width, Real height,
             const Vector3& x, const Vector3& y, Vector3* pDestVec);
 
-        /// Shared class-level name for Movable type
-        static String msMovableType;
+
+        /** Sort by direction functor */
+        struct SortByDirectionFunctor
+        {
+            /// Direction to sort in
+            Vector3 sortDir;
+
+            SortByDirectionFunctor(const Vector3& dir);
+            float operator()(Billboard* bill) const;
+        };
+
+        /** Sort by distance functor */
+        struct SortByDistanceFunctor
+        {
+            /// Position to sort in
+            Vector3 sortPos;
+
+            SortByDistanceFunctor(const Vector3& pos);
+            float operator()(Billboard* bill) const;
+        };
+
+		static RadixSort<ActiveBillboardList, Billboard*, float> mRadixSorter;
+
+		/// Use point rendering?
+		bool mPointRendering;
+
+
 
     private:
         /// Flag indicating whether the HW buffers have been created.
@@ -237,6 +290,9 @@ namespace Ogre {
         /** Internal method creates vertex and index buffers.
         */
         void _createBuffers(void);
+        /** Internal method destroys vertex and index buffers.
+        */
+        void _destroyBuffers(void);
 
     public:
 
@@ -336,6 +392,17 @@ namespace Ogre {
         */
         virtual bool getAutoextend(void) const;
 
+		/** Enables sorting for this BillboardSet. (default: off)
+			@param sortenable true to sort the billboards according to their distance to the camera
+		*/
+		virtual void setSortingEnabled(bool sortenable);
+
+		/** Returns true if sorting of billboards is enabled based on their distance from the camera
+		    @see
+				BillboardSet::setSortingEnabled
+		*/
+		virtual bool getSortingEnabled(void) const;
+
         /** Adjusts the size of the pool of billboards available in this set.
             @remarks
                 See the BillboardSet::setAutoextend method for full details of the billboard pool. This method adjusts
@@ -404,6 +471,23 @@ namespace Ogre {
                 A member of the BillboardOrigin enum specifying the origin for all the billboards in this set.
         */
         virtual BillboardOrigin getBillboardOrigin(void) const;
+
+        /** Sets billboard rotation type.
+            @remarks
+                This setting controls the billboard rotation type, you can deciding rotate the billboard's vertices
+                around their facing direction or rotate the billboard's texture coordinates.
+            @par
+                The default settings is BBR_TEXCOORD.
+            @param
+                rotationType A member of the BillboardRotationType enum specifying the rotation type for all the billboards in this set.
+        */
+        virtual void setBillboardRotationType(BillboardRotationType rotationType);
+
+        /** Sets billboard rotation type.
+            @returns
+                A member of the BillboardRotationType enum specifying the rotation type for all the billboards in this set.
+        */
+        virtual BillboardRotationType getBillboardRotationType(void) const;
 
         /** Sets the default dimensions of the billboards in this set.
             @remarks
@@ -502,10 +586,9 @@ namespace Ogre {
         */
         virtual void _notifyBillboardResized(void);
 
-        /** Notifies the billboardset that texture coordinates will be modified
-            for this set. */
-        virtual void _notifyBillboardTextureCoordsModified(void) {
-            mFixedTextureCoords = false; }
+        /** Internal callback used by Billboards to notify their parent that they have been rotated..
+        */
+        virtual void _notifyBillboardRotated(void);
 
         /** Returns whether or not billbards in this are tested individually for culling. */
         virtual bool getCullIndividually(void) const;
@@ -537,8 +620,18 @@ namespace Ogre {
             the camera's local axes. This is fine for 'point' style billboards (e.g. flares,
             smoke, anything which is symmetrical about a central point) but does not look good for
             billboards which have an orientation (e.g. an elongated raindrop). In this case, the
-            oriented billboards are more suitable (BBT_ORIENTED_COMMON or BBT_ORIENTED_SELF) since they retain an independant Y axis
-            and only the X axis is generated, perpendicular to both the local Y and the camera Z.
+            oriented billboards are more suitable (BBT_ORIENTED_COMMON or BBT_ORIENTED_SELF) since
+            they retain an independant Y axis and only the X axis is generated, perpendicular to both
+            the local Y and the camera Z.
+        @par
+            In some case you might want the billboard has fixed Z axis and doesn't need to face to
+            camera (e.g. an aureola around the player and parallel to the ground). You can use
+            BBT_PERPENDICULAR_SELF which the billboard plane perpendicular to the billboard own
+            direction. Or BBT_PERPENDICULAR_COMMON which the billboard plane perpendicular to the
+            common direction.
+        @note
+            BBT_PERPENDICULAR_SELF and BBT_PERPENDICULAR_COMMON can't guarantee counterclockwise, you might
+            use double-side material (<b>cull_hardware node</b>) to ensure no billboard are culled.
         @param bbt The type of billboard to render
         */
         virtual void setBillboardType(BillboardType bbt);
@@ -546,20 +639,63 @@ namespace Ogre {
         /** Returns the billboard type in use. */
         virtual BillboardType getBillboardType(void) const;
 
-        /** Use this to specify the common direction given to billboards of type BBT_ORIENTED_COMMON.
+        /** Use this to specify the common direction given to billboards of type BBT_ORIENTED_COMMON or BBT_PERPENDICULAR_COMMON.
         @remarks
             Use BBT_ORIENTED_COMMON when you want oriented billboards but you know they are always going to 
             be oriented the same way (e.g. rain in calm weather). It is faster for the system to calculate
             the billboard vertices if they have a common direction.
+        @par
+            The common direction also use in BBT_PERPENDICULAR_COMMON, in this case the common direction
+            treat as Z axis, and an additional common up-vector was use to determine billboard X and Y
+            axis.
+            @see setCommonUpVector
         @param vec The direction for all billboards.
+        @note
+            The direction are use as is, never normalised in internal, user are supposed to normalise it himself.
         */
         virtual void setCommonDirection(const Vector3& vec);
 
         /** Gets the common direction for all billboards (BBT_ORIENTED_COMMON) */
         virtual const Vector3& getCommonDirection(void) const;
 
-        /** Overridden from MovableObject */
-        virtual const String& getName(void) const;
+        /** Use this to specify the common up-vector given to billboards of type BBT_PERPENDICULAR_SELF or BBT_PERPENDICULAR_COMMON.
+        @remarks
+            Use BBT_PERPENDICULAR_SELF or BBT_PERPENDICULAR_COMMON when you want oriented billboards
+            perpendicular to specify direction vector (or, Z axis), and doesn't face to camera.
+            In this case, we need an additional up-vector to determine the billboard X and Y axis.
+            The generated billboard plane and X-axis guarantee perpendicular to specify direction.
+            @see setCommonDirection
+        @par
+            The specify direction is billboard own direction when billboard type is BBT_PERPENDICULAR_SELF,
+            and it's shared common direction when billboard type is BBT_PERPENDICULAR_COMMON.
+        @param vec The up-vector for all billboards.
+        @note
+            The up-vector are use as is, never normalised in internal, user are supposed to normalise it himself.
+        */
+        virtual void setCommonUpVector(const Vector3& vec);
+
+        /** Gets the common up-vector for all billboards (BBT_PERPENDICULAR_SELF and BBT_PERPENDICULAR_COMMON) */
+        virtual const Vector3& getCommonUpVector(void) const;
+        
+        /** Sets whether or not billboards should use an 'accurate' facing model
+            based on the vector from each billboard to the camera, rather than 
+            an optimised version using just the camera direction.
+        @remarks
+            By default, the axes for all billboards are calulated using the 
+            camera's view direction, not the vector from the camera position to
+            the billboard. The former is faster, and most of the time the difference
+            is not noticeable. However for some purposes (e.g. very large, static
+            billboards) the changing billboard orientation when rotating the camera
+            can be off putting, therefore you can enable this option to use a
+            more expensive, but more accurate version.
+        @param acc True to use the slower but more accurate model. Default is false.
+        */
+        virtual void setUseAccurateFacing(bool acc) { mAccurateFacing = acc; }
+        /** Gets whether or not billboards use an 'accurate' facing model
+            based on the vector from each billboard to the camera, rather than 
+            an optimised version using just the camera direction.
+        */
+        virtual bool getUseAccurateFacing(void) const { return mAccurateFacing; }
 
         /** Overridden from MovableObject */
         virtual const String& getMovableType(void) const;
@@ -572,6 +708,12 @@ namespace Ogre {
         /** @copydoc Renderable::getLights */
         const LightList& getLights(void) const;
 
+        /** Sort the billboard set. Only called when enabled via setSortingEnabled */
+		virtual void _sortBillboards( Camera* cam);
+
+        /** Gets the sort mode of this billboard set */
+        virtual SortMode _getSortMode(void) const;
+
         /** Sets whether billboards should be treated as being in world space. 
         @remarks
             This is most useful when you are driving the billboard set from 
@@ -579,7 +721,113 @@ namespace Ogre {
         */
         virtual void setBillboardsInWorldSpace(bool ws) { mWorldSpace = ws; }
 
+        /** BillboardSet can use custom texture coordinates for various billboards. 
+            This is useful for selecting one of many particle images out of a tiled 
+            texture sheet, or doing flipbook animation within a single texture.
+          @par
+            The generic functionality is setTextureCoords(), which will copy the 
+            texture coordinate rects you supply into internal storage for the 
+            billboard set. If your texture sheet is a square grid, you can also 
+            use setTextureStacksAndSlices() for more convenience, which will construct 
+            the set of texture coordinates for you.
+          @par
+            When a Billboard is created, it can be assigned a texture coordinate 
+            set from within the sets you specify (that set can also be re-specified 
+            later). When drawn, the billboard will use those texture coordinates, 
+            rather than the full 0-1 range.
+          @par
+          @param coords is a vector of texture coordinates (in UV space) to choose 
+            from for each billboard created in the set.
+          @param numCoords is how many such coordinate rectangles there are to 
+            choose from.
+          @remarks
+            Set 'coords' to 0 and/or 'numCoords' to 0 to reset the texture coord 
+            rects to the initial set of a single rectangle spanning 0 through 1 in 
+            both U and V (i e, the entire texture).
+          @see
+            BillboardSet::setTextureStacksAndSlices()
+            Billboard::setTexcoordIndex()
+          */
+        virtual void setTextureCoords( Ogre::FloatRect const * coords, uint16 numCoords );
+
+        /** setTextureStacksAndSlices() will generate texture coordinate rects as if the 
+            texture for the billboard set contained 'stacks' rows of 'slices' 
+            images each, all equal size. Thus, if the texture size is 512x512 
+            and 'stacks' is 4 and 'slices' is 8, each sub-rectangle of the texture 
+            would be 128 texels tall and 64 texels wide.
+          @remarks
+            This function is short-hand for creating a regular set and calling 
+            setTextureCoords() yourself. The numbering used for Billboard::setTexcoordIndex() 
+            counts first across, then down, so top-left is 0, the one to the right 
+            of that is 1, and the lower-right is stacks*slices-1.
+          @see
+            BillboardSet::setTextureCoords()
+          */
+        virtual void setTextureStacksAndSlices( uchar stacks, uchar slices );
+
+        /** getTextureCoords() returns the current texture coordinate rects in 
+            effect. By default, there is only one texture coordinate rect in the 
+            set, spanning the entire texture from 0 through 1 in each direction.
+          @see
+            BillboardSet::setTextureCoords()
+          */
+        virtual Ogre::FloatRect const * getTextureCoords( uint16 * oNumCoords );
+
+		/** Set whether or not the BillboardSet will use point rendering
+			rather than manually generated quads.
+		@remarks
+			By default a billboardset is rendered by generating geometry for a
+			textured quad in memory, taking into account the size and 
+			orientation settings, and uploading it to the video card. 
+			The alternative is to use hardware point rendering, which means that
+			only one position needs to be sent per billboard rather than 4 and
+			the hardware sorts out how this is rendered based on the render
+			state.
+		@par
+			Using point rendering is faster than generating quads manually, but
+			is more restrictive. The following restrictions apply:
+			\li Only the BBT_POINT type is supported
+			\li Size and appearance of each billboard is controlled by the 
+				material (Pass::setPointSize, Pass::setPointSizeAttenuation, 
+				Pass::setPointSpritesEnabled)
+			\li Per-billboard size is not supported (stems from the above)
+			\li Per-billboard rotation is not supported, this can only be 
+				controlled through texture unit rotation
+			\li Only BBO_CENTER origin is supported
+			\li Per-billboard texture coordinates are not supported
+
+		@par
+			You will almost certainly want to enable in your material pass
+			both point attenuation and point sprites if you use this option. 
+		@param enabled True to enable point rendering, false otherwise
+		*/
+		virtual void setPointRenderingEnabled(bool enabled);
+
+		/** Returns whether point rendering is enabled. */
+		virtual bool isPointRenderingEnabled(void) const
+		{ return mPointRendering; }
+		
+		/// Override to return specific type flag
+		uint32 getTypeFlags(void) const;
+
     };
+
+	/** Factory object for creating BillboardSet instances */
+	class _OgreExport BillboardSetFactory : public MovableObjectFactory
+	{
+	protected:
+		MovableObject* createInstanceImpl( const String& name, const NameValuePairList* params);
+	public:
+		BillboardSetFactory() {}
+		~BillboardSetFactory() {}
+
+		static String FACTORY_TYPE_NAME;
+
+		const String& getType(void) const;
+		void destroyInstance( MovableObject* obj);  
+
+	};
+
 
 }
 

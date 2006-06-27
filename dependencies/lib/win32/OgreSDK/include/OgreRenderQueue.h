@@ -32,6 +32,9 @@ namespace Ogre {
 
     /** Enumeration of queue groups, by which the application may group queued renderables
         so that they are rendered together with events in between
+	@remarks
+		When passed into methods these are actually passed as a uint8 to allow you
+		to use values in between if you want to.
     */
     enum RenderQueueGroupID
     {
@@ -73,18 +76,51 @@ namespace Ogre {
     class _OgreExport RenderQueue
     {
     public:
-        typedef std::map< RenderQueueGroupID, RenderQueueGroup* > RenderQueueGroupMap;
+        typedef std::map< uint8, RenderQueueGroup* > RenderQueueGroupMap;
         /// Iterator over queue groups
         typedef MapIterator<RenderQueueGroupMap> QueueGroupIterator;
+		/** Class to listen in on items being added to the render queue. 
+		@remarks
+			Use RenderQueue::setRenderableListener to get callbacks when an item
+			is added to the render queue.
+		*/
+		class _OgreExport RenderableListener
+		{
+		public:
+			RenderableListener() {}
+			virtual ~RenderableListener() {}
+
+			/** Method called when a Renderable is added to the queue.
+			@remarks
+				You can use this event hook to alter the Technique used to
+				render a Renderable as the item is added to the queue. This is
+				a low-level way to override the material settings for a given
+				Renderable on the fly.
+			@param rend The Renderable being added to the queue
+			@param groupID The render queue group this Renderable is being added to
+			@param priority The priority the Renderable has been given
+			@param ppTech A pointer to the pointer to the Technique that is 
+				intended to be used; you can alter this to an alternate Technique
+				if you so wish (the Technique doesn't have to be from the same
+				Material either).
+			@returns true to allow the Renderable to be added to the queue, 
+				false if you want to prevent it being added
+			*/
+			virtual bool renderableQueued(Renderable* rend, uint8 groupID, 
+				ushort priority, Technique** ppTech) = 0;
+		};
     protected:
         RenderQueueGroupMap mGroups;
         /// The current default queue group
-        RenderQueueGroupID mDefaultQueueGroup;
+        uint8 mDefaultQueueGroup;
         /// The default priority
         ushort mDefaultRenderablePriority;
 
         bool mSplitPassesByLightingType;
         bool mSplitNoShadowPasses;
+		bool mShadowCastersCannotBeReceivers;
+
+		RenderableListener* mRenderableListener;
     public:
         RenderQueue();
         virtual ~RenderQueue();
@@ -100,7 +136,7 @@ namespace Ogre {
 			OGRE registers new queue groups as they are requested, 
 			therefore this method will always return a valid group.
 		*/
-		RenderQueueGroup* getQueueGroup(RenderQueueGroupID qid);
+		RenderQueueGroup* getQueueGroup(uint8 qid);
 
         /** Add a renderable object to the queue.
         @remarks
@@ -124,7 +160,7 @@ namespace Ogre {
             from sorting them for best efficiency. However this could be useful for ordering 2D
             elements manually for example.
         */
-        void addRenderable(Renderable* pRend, RenderQueueGroupID groupID, ushort priority);
+        void addRenderable(Renderable* pRend, uint8 groupID, ushort priority);
 
         /** Add a renderable object to the queue.
         @remarks
@@ -143,7 +179,7 @@ namespace Ogre {
             boundaries. This can be handy for overlays where no matter what you want the overlay to 
             be rendered last.
         */
-        void addRenderable(Renderable* pRend, RenderQueueGroupID groupId);
+        void addRenderable(Renderable* pRend, uint8 groupId);
 
         /** Add a renderable object to the queue.
         @remarks
@@ -162,7 +198,7 @@ namespace Ogre {
         /** Gets the current default queue group, which will be used for all renderable which do not
             specify which group they wish to be on.
         */
-        RenderQueueGroupID getDefaultQueueGroup(void) const;
+        uint8 getDefaultQueueGroup(void) const;
 
         /** Sets the current default renderable priority, 
             which will be used for all renderables which do not
@@ -178,7 +214,7 @@ namespace Ogre {
         /** Sets the current default queue group, which will be used for all renderable which do not
             specify which group they wish to be on.
         */
-        void setDefaultQueueGroup(RenderQueueGroupID grp);
+        void setDefaultQueueGroup(uint8 grp);
         
         /** Internal method, returns an iterator for the queue groups. */
         QueueGroupIterator _getQueueGroupIterator(void);
@@ -191,6 +227,22 @@ namespace Ogre {
         techniques are used.
         */
         void setSplitNoShadowPasses(bool split);
+		/** Sets whether or not objects which cast shadows should be treated as
+		never receiving shadows. 
+		*/
+		void setShadowCastersCannotBeReceivers(bool ind);
+
+		/** Set a renderable listener on the queue.
+		@remarks
+			There can only be a single renderable listener on the queue, since
+			that listener has complete control over the techniques in use.
+		*/
+		void setRenderableListener(RenderableListener* listener)
+		{ mRenderableListener = listener; }
+
+		RenderableListener* getRenderableListener(void) const
+		{ return mRenderableListener; }
+
     };
 
 

@@ -29,6 +29,7 @@ http://www.gnu.org/copyleft/lesser.txt.
 #include "OgreStringInterface.h"
 #include "OgreFactoryObj.h"
 #include "OgreRenderQueue.h"
+#include "OgreCommon.h"
 
 namespace Ogre {
 
@@ -88,8 +89,14 @@ namespace Ogre {
 		/** Sets which render queue group this renderer should target with it's
 			output.
 		*/
-		virtual void setRenderQueueGroup(RenderQueueGroupID queueID) = 0;
+		virtual void setRenderQueueGroup(uint8 queueID) = 0;
 
+		/** Setting carried over from ParticleSystem.
+		*/
+		virtual void setKeepParticlesInLocalSpace(bool keepLocal) = 0;
+
+        /** Gets the desired particles sort mode of this renderer */
+        virtual SortMode _getSortMode(void) const = 0;
 
     };
 

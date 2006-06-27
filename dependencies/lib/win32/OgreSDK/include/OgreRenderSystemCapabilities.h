@@ -79,7 +79,11 @@ namespace Ogre {
         /// Supports non-power of two textures
         RSC_NON_POWER_OF_2_TEXTURES = 0x00800000,
 		/// Supports 3d (volume) textures
-		RSC_TEXTURE_3D				= 0x01000000
+		RSC_TEXTURE_3D				= 0x01000000,
+		/// Supports basic point sprite rendering
+		RSC_POINT_SPRITES		    = 0x02000000,
+		/// Supports extra point parameters (minsize, maxsize, attenuation)
+		RSC_POINT_EXTENDED_PARAMETERS = 0x04000000
     };
 
     /** singleton class for storing the capabilities of the graphics card. 
@@ -116,6 +120,10 @@ namespace Ogre {
             ushort mFragmentProgramConstantIntCount;           
             /// The number of boolean constants fragment programs support
             ushort mFragmentProgramConstantBoolCount;
+			/// The number of simultaneous render targets supported
+			ushort mNumMultiRenderTargets;
+			/// The maximum point size
+			Real mMaxPointSize;
 
     	public:	
             RenderSystemCapabilities ();
@@ -140,6 +148,12 @@ namespace Ogre {
             {
                 mNumVertexBlendMatrices = num;
             }
+
+			/// The number of simultaneous render targets supported
+			void setNumMultiRenderTargets(ushort num)
+			{
+				mNumMultiRenderTargets = num;
+			}
 
             ushort getNumWorldMatricies(void) const
             { 
@@ -178,6 +192,12 @@ namespace Ogre {
             {
                 return mNumVertexBlendMatrices;
             }
+
+			/// The number of simultaneous render targets supported
+			ushort numMultiRenderTargets(void) const
+			{
+				return mNumMultiRenderTargets;
+			}
 
             /** Adds a capability flag to mCapabilities
             */
@@ -282,6 +302,17 @@ namespace Ogre {
             {
                 mFragmentProgramConstantBoolCount = c;           
             }
+			/// Maximum point screen size in pixels
+			void setMaxPointSize(Real s)
+			{
+				mMaxPointSize = s;
+			}
+			/// Maximum point screen size in pixels
+			Real getMaxPointSize(void) const
+			{
+				return mMaxPointSize;
+			}
+
 
             /** Write the capabilities to the pass in Log */
             void log(Log* pLog);

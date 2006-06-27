@@ -28,10 +28,21 @@
 #include "CEGUISingleton.h"
 
 
+#if defined(_MSC_VER)
+#	pragma warning(push)
+#	pragma warning(disable : 4275)
+#endif
+
 // Start of CEGUI namespace section
 namespace CEGUI
 {
-
+/*!
+\brief
+    The GlobalEventSet singleton allows you to subscribe to an event for all
+    instances of a class.  The GlobalEventSet effectively supports "late binding"
+    to events; which means you can subscribe to some event that does not actually
+    exist (yet).
+*/
 class CEGUIEXPORT GlobalEventSet : public EventSet, public Singleton<GlobalEventSet>
 {
 public:
@@ -122,5 +133,9 @@ public:
 
 } // End of  CEGUI namespace section
 
+
+#if defined(_MSC_VER)
+#	pragma warning(pop)
+#endif
 
 #endif	// end of guard _CEGUIGlobalEventSet_h_

@@ -38,25 +38,22 @@ namespace Ogre {
     @remarks
         Other classes can hold instances of this class to store the state of any animations
         they are using.
-        This class implements the ControllerValue interface to enable automatic update of
-        animation state through controllers.
     */
-    class _OgreExport AnimationState : public ControllerValue<Real>
+    class _OgreExport AnimationState 
     {
     public:
-        /// Default constructor for STL only
-        AnimationState();
+        /// Normal constructor with all params supplied
+        AnimationState(const String& animName, AnimationStateSet *parent, 
+			Real timePos, Real length, Real weight = 1.0, bool enabled = false);
+		/// constructor to copy from an existing state with new parent
+		AnimationState(AnimationStateSet* parent, const AnimationState &rhs);
 		/** Destructor - is here because class has virtual functions and some compilers 
 			would whine if it won't exist.
 		*/
 		virtual ~AnimationState();
         
-        /// Normal constructor with all params supplied
-        AnimationState(const String& animName, Real timePos, Real length, Real weight = 1.0, bool enabled = false);
         /// Gets the name of the animation to which this state applies
         const String& getAnimationName() const;
-        /// Sets the name of the animation to which this state applies
-        void setAnimationName(const String& name);
         /// Gets the time position for this animation
         Real getTimePosition(void) const;
         /// Sets the time position for this animation
@@ -85,11 +82,6 @@ namespace Ogre {
         // Inequality operator
         bool operator!=(const AnimationState& rhs) const;
 
-        /** ControllerValue implementation. */
-        Real getValue(void) const;
-
-        /** ControllerValue implementation. */
-        void setValue(Real value);
         /** Sets whether or not an animation loops at the start and end of
             the animation if the time continues to be altered.
         */
@@ -103,8 +95,12 @@ namespace Ogre {
         */
         void copyStateFrom(const AnimationState& animState);
 
+		/// Get the parent animation state set
+		AnimationStateSet* getParent(void) const { return mParent; }
+
     protected:
         String mAnimationName;
+		AnimationStateSet* mParent;
         Real mTimePos;
         Real mLength;
         Real mInvLength;
@@ -114,18 +110,95 @@ namespace Ogre {
 
     };
 
-    // A set of animation states
-    typedef std::map<String, AnimationState> AnimationStateSet;
-    typedef MapIterator<AnimationStateSet> AnimationStateIterator;
+	// A map of animation states
+	typedef std::map<String, AnimationState*> AnimationStateMap;
+	typedef MapIterator<AnimationStateMap> AnimationStateIterator;
+	typedef ConstMapIterator<AnimationStateMap> ConstAnimationStateIterator;
+    // A list of enabled animation states
+    typedef std::list<AnimationState*> EnabledAnimationStateList;
+    typedef ConstVectorIterator<EnabledAnimationStateList> ConstEnabledAnimationStateIterator;
 
-    /** Copies a subset animation states from source to target.
-    @remarks
-        This routine assume target is a subset of source, it will copy all animation state
-        of the target with the settings from source.
-    @param target Reference to animation state set which will receive the states.
-    @param source Reference to animation state set which will use as source.
-    */
-    _OgreExport void CopyAnimationStateSubset(AnimationStateSet& target, const AnimationStateSet& source);
+	/** Class encapsulating a set of AnimationState objects.
+	*/
+	class _OgreExport AnimationStateSet
+	{
+	public:
+		/// Create a blank animation state set
+		AnimationStateSet();
+		/// Create an animation set by copying the contents of another
+		AnimationStateSet(const AnimationStateSet& rhs);
+
+		~AnimationStateSet();
+
+		/** Create a new AnimationState instance. 
+		@param animName The name of the animation
+		@param timePos Starting time position
+		@param length Length of the animation to play
+		@param weight Weight to apply the animation with 
+		@param enabled Whether the animation is enabled
+		*/
+		AnimationState* createAnimationState(const String& animName,  
+			Real timePos, Real length, Real weight = 1.0, bool enabled = false);
+		/// Get an animation state by the name of the animation
+		AnimationState* getAnimationState(const String& name) const;
+		/// Tests if state for the named animation is present
+		bool hasAnimationState(const String& name) const;
+		/// Remove animation state with the given name
+		void removeAnimationState(const String& name);
+		/// Remove all animation states
+		void removeAllAnimationStates(void);
+
+		/// Get an iterator over all the animation states in this set
+		AnimationStateIterator getAnimationStateIterator(void);
+		/// Get an iterator over all the animation states in this set
+		ConstAnimationStateIterator getAnimationStateIterator(void) const;
+		/// Copy the state of any matching animation states from this to another
+		void copyMatchingState(AnimationStateSet* target) const;
+		/// Set the dirty flag and dirty frame number on this state set
+		void _notifyDirty(void);
+		/// Get the latest animation state been altered frame number
+		unsigned long getDirtyFrameNumber(void) const { return mDirtyFrameNumber; }
+
+        /// Internal method respond to enable/disable an animation state
+        void _notifyAnimationStateEnabled(AnimationState* target, bool enabled);
+        /// Tests if exists enabled animation state in this set
+        bool hasEnabledAnimationState(void) const { return !mEnabledAnimationStates.empty(); }
+		/// Get an iterator over all the enabled animation states in this set
+		ConstEnabledAnimationStateIterator getEnabledAnimationStateIterator(void) const;
+
+	protected:
+		unsigned long mDirtyFrameNumber;
+		AnimationStateMap mAnimationStates;
+        EnabledAnimationStateList mEnabledAnimationStates;
+
+	};
+
+	/** ControllerValue wrapper class for AnimationState.
+	@remarks
+		In Azathoth and earlier, AnimationState was a ControllerValue but this
+		actually causes memory problems since Controllers delete their values
+		automatically when there are no further references to them, but AnimationState
+		is deleted explicitly elsewhere so this causes double-free problems.
+		This wrapper acts as a bridge and it is this which is destroyed automatically.
+	*/
+	class _OgreExport AnimationStateControllerValue : public ControllerValue<Real>
+	{
+	protected:
+		AnimationState* mTargetAnimationState;
+	public:
+		/** Constructor, pass in the target animation state. */
+		AnimationStateControllerValue(AnimationState* targetAnimationState)
+			: mTargetAnimationState(targetAnimationState) {}
+		/// Destructor (parent already virtual)
+		~AnimationStateControllerValue() {}
+		/** ControllerValue implementation. */
+		Real getValue(void) const;
+
+		/** ControllerValue implementation. */
+		void setValue(Real value);
+
+	};
+
 
 }
 

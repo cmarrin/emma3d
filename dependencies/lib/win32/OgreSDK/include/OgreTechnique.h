@@ -57,7 +57,13 @@ namespace Ogre {
         Material* mParent; // raw pointer since we don't want child to stop parent's destruction
         bool mIsSupported;
         IlluminationPassesState mIlluminationPassesCompilationPhase;
+		/// LOD level
         unsigned short mLodIndex;
+		/** Scheme index, derived from scheme name but the names are held on
+			MaterialManager, for speed an index is used here.
+		*/
+		unsigned short mSchemeIndex;
+        String mName; // optional name for the technique
 
         /// Internal method for clearing illumination pass list
         void clearIlluminationPasses(void);
@@ -92,12 +98,20 @@ namespace Ogre {
         Pass* createPass(void);
         /** Retrieves the Pass with the given index. */
         Pass* getPass(unsigned short index);
+        /** Retrieves the Pass matching name.
+            Returns 0 if name match is not found.
+        */
+        Pass* getPass(const String& name);
         /** Retrieves the number of passes. */
         unsigned short getNumPasses(void) const;
         /** Removes the Pass with the given index. */
         void removePass(unsigned short index);
         /** Removes all Passes from this Technique. */
         void removeAllPasses(void);
+        /** Move a pass from source index to destination index.
+            If successful then returns true.
+        */
+        bool movePass(const unsigned short sourceIndex, const unsigned short destinationIndex);
         typedef VectorIterator<Passes> PassIterator;
         /** Gets an iterator over the passes in this Technique. */
         const PassIterator getPassIterator(void);
@@ -139,6 +153,16 @@ namespace Ogre {
         // The following methods are to make migration from previous versions simpler
         // and to make code easier to write when dealing with simple materials
         // They set the properties which have been moved to Pass for all Techniques and all Passes
+
+        /** Sets the point size properties for every Pass in this Technique.
+        @note
+            This property actually exists on the Pass class. For simplicity, this method allows 
+            you to set these properties for every current Pass within this Technique. If 
+            you need more precision, retrieve the Pass instance and set the
+            property there.
+        @see Pass::setPointSize
+        */
+        void setPointSize(Real ps);
 
         /** Sets the ambient colour reflectance properties for every Pass in every Technique.
         @note
@@ -393,11 +417,63 @@ namespace Ogre {
         /** Gets the level-of-detail index assigned to this Technique. */
         unsigned short getLodIndex(void) const { return mLodIndex; }
 
+		/** Set the 'scheme name' for this technique. 
+		@remarks
+			Material schemes are used to control top-level switching from one
+			set of techniques to another. For example, you might use this to 
+			define 'high', 'medium' and 'low' complexity levels on materials
+		    to allow a user to pick a performance / quality ratio. Another
+			possibility is that you have a fully HDR-enabled pipeline for top
+			machines, rendering all objects using unclamped shaders, and a 
+			simpler pipeline for others; this can be implemented using 
+			schemes.
+		@par
+			Every technique belongs to a scheme - if you don't specify one, the
+			Technique belongs to the scheme called 'Default', which is also the
+			scheme used to render by default. The active scheme is set one of
+			two ways - either by calling Viewport::setMaterialScheme, or
+			by manually calling MaterialManager::setActiveScheme.
+		*/
+		void setSchemeName(const String& schemeName);
+		/** Returns the scheme to which this technique is assigned.
+			@see Technique::setSchemeName
+		*/
+		const String& getSchemeName(void) const;
+		
+		/// Internal method for getting the scheme index
+		unsigned short _getSchemeIndex(void) const;
+		   	
         /** Is depth writing going to occur on this technique? */
         bool isDepthWriteEnabled(void) const;
 
         /** Is depth checking going to occur on this technique? */
         bool isDepthCheckEnabled(void) const;
+
+        /** Exists colour writing disabled pass on this technique? */
+        bool hasColourWriteDisabled(void) const;
+
+        /** Set the name of the technique.
+        @remarks
+        The use of technique name is optional.  Its usefull in material scripts where a material could inherit
+        from another material and only want to modify a particalar technique.
+        */
+        void setName(const String& name);
+        /// Gets the name of the technique
+        const String& getName(void) const { return mName; }
+
+        /** Applies texture names to Texture Unit State with matching texture name aliases.
+            All passes, and Texture Unit States within the technique are checked.
+            If matching texture aliases are found then true is returned.
+
+        @param
+            aliasList is a map container of texture alias, texture name pairs
+        @param
+            apply set true to apply the texture aliases else just test to see if texture alias matches are found.
+        @return
+            True if matching texture aliases were found in the Technique.
+        */
+        bool applyTextureAliases(const AliasTextureNamePairList& aliasList, const bool apply = true) const;
+
 
     };
 

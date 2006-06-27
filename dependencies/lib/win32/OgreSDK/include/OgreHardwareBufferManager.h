@@ -57,7 +57,7 @@ namespace Ogre {
     /** Structure for recording the use of temporary blend buffers */
     class _OgreExport TempBlendedBufferInfo : public HardwareBufferLicensee
     {
-    public:
+    private:
         // Pre-blended 
         HardwareVertexBufferSharedPtr srcPositionBuffer;
         HardwareVertexBufferSharedPtr srcNormalBuffer;
@@ -71,13 +71,18 @@ namespace Ogre {
         bool bindPositions;
         bool bindNormals;
 
+    public:
         ~TempBlendedBufferInfo(void);
+        /// Utility method, extract info from the given VertexData
+        void extractFrom(const VertexData* sourceData);
         /// Utility method, checks out temporary copies of src into dest
         void checkoutTempCopies(bool positions = true, bool normals = true);
         /// Utility method, binds dest copies into a given VertexData struct
         void bindTempCopies(VertexData* targetData, bool suppressHardwareUpload);
         /** Overridden member from HardwareBufferLicensee. */
         void licenseExpired(HardwareBuffer* buffer);
+		/** Detect currently have buffer copies checked out and touch it */
+		bool buffersCheckedOut(bool positions = true, bool normals = true) const;
     };
 
 
@@ -88,15 +93,37 @@ namespace Ogre {
         friend class HardwareVertexBufferSharedPtr;
         friend class HardwareIndexBufferSharedPtr;
     protected:
-        typedef std::list<VertexDeclaration*> VertexDeclarationList;
-		typedef std::list<VertexBufferBinding*> VertexBufferBindingList;
+        /** WARNING: The following two members should place before all other members.
+            Members destruct order is very important here, because destructing other
+            members will cause notify back to this class, and then will access to this
+            two members.
+        */
+        typedef std::set<HardwareVertexBuffer*> VertexBufferList;
+        typedef std::set<HardwareIndexBuffer*> IndexBufferList;
+        VertexBufferList mVertexBuffers;
+        IndexBufferList mIndexBuffers;
 
+
+        typedef std::set<VertexDeclaration*> VertexDeclarationList;
+		typedef std::set<VertexBufferBinding*> VertexBufferBindingList;
         VertexDeclarationList mVertexDeclarations;
 		VertexBufferBindingList mVertexBufferBindings;
 
 
+        /// Internal method for destroys all vertex declarations
         virtual void destroyAllDeclarations(void);
+        /// Internal method for destroys all vertex buffer bindings
         virtual void destroyAllBindings(void);
+
+        /// Internal method for creates a new vertex declaration, may be overridden by certain rendering APIs
+        virtual VertexDeclaration* createVertexDeclarationImpl(void);
+        /// Internal method for destroys a vertex declaration, may be overridden by certain rendering APIs
+        virtual void destroyVertexDeclarationImpl(VertexDeclaration* decl);
+
+		/// Internal method for creates a new VertexBufferBinding, may be overridden by certain rendering APIs
+		virtual VertexBufferBinding* createVertexBufferBindingImpl(void);
+		/// Internal method for destroys a VertexBufferBinding, may be overridden by certain rendering APIs
+		virtual void destroyVertexBufferBindingImpl(VertexBufferBinding* binding);
 
     public:
 
@@ -115,32 +142,38 @@ namespace Ogre {
         public:
             HardwareVertexBuffer* originalBufferPtr;
             BufferLicenseType licenseType;
+            size_t expiredDelay;
             HardwareVertexBufferSharedPtr buffer;
             HardwareBufferLicensee* licensee;
             VertexBufferLicense(
                 HardwareVertexBuffer* orig,
                 BufferLicenseType ltype, 
+                size_t delay,
                 HardwareVertexBufferSharedPtr buf, 
                 HardwareBufferLicensee* lic) 
-                : originalBufferPtr(orig), licenseType(ltype), buffer(buf), licensee(lic) {}
+                : originalBufferPtr(orig)
+                , licenseType(ltype)
+                , expiredDelay(delay)
+                , buffer(buf)
+                , licensee(lic)
+            {}
 
         };
 
-        /// List of free temporary vertex buffers
-        typedef std::vector<HardwareVertexBufferSharedPtr> FreeTemporaryVertexBufferList;
-        /// Map from original buffer to list of temporary buffers
-        typedef std::map<HardwareVertexBuffer*, FreeTemporaryVertexBufferList*> FreeTemporaryVertexBufferMap;
+        /// Map from original buffer to temporary buffers
+        typedef std::multimap<HardwareVertexBuffer*, HardwareVertexBufferSharedPtr> FreeTemporaryVertexBufferMap;
         /// Map of current available temp buffers 
         FreeTemporaryVertexBufferMap mFreeTempVertexBufferMap;
-        /// List of currently licensed temp buffers
-        typedef std::vector<VertexBufferLicense> TemporaryVertexBufferLicenseList;
-        /// List of currently licensed temp buffers
-        TemporaryVertexBufferLicenseList mTempVertexBufferLicenses;
-
-		typedef std::set<HardwareVertexBuffer*> VertexBufferList;
-		typedef std::set<HardwareIndexBuffer*> IndexBufferList;
-		VertexBufferList mVertexBuffers;
-		IndexBufferList mIndexBuffers;
+        /// Map from temporary buffer to details of a license
+        typedef std::map<HardwareVertexBuffer*, VertexBufferLicense> TemporaryVertexBufferLicenseMap;
+        /// Map of currently licensed temporary buffers
+        TemporaryVertexBufferLicenseMap mTempVertexBufferLicenses;
+        /// Number of frames elapsed since temporary buffers utilization was above half the available
+        size_t mUnderUsedFrameCount;
+        /// Number of frames to wait before free unused temporary buffers
+        static const size_t UNDER_USED_FRAME_THRESHOLD;
+        /// Frame delay for BLT_AUTOMATIC_RELEASE temporary buffers
+        static const size_t EXPIRED_DELAY_FRAME_THRESHOLD;
 
 
         /// Creates  a new buffer as a copy of the source, does not copy data
@@ -201,9 +234,10 @@ namespace Ogre {
 		virtual HardwareIndexBufferSharedPtr 
             createIndexBuffer(HardwareIndexBuffer::IndexType itype, size_t numIndexes, 
 			HardwareBuffer::Usage usage, bool useShadowBuffer = false) = 0;
-        /// Creates a vertex declaration, may be overridden by certain rendering APIs
+
+        /** Creates a new vertex declaration. */
         virtual VertexDeclaration* createVertexDeclaration(void);
-        /// Destroys a vertex declaration, may be overridden by certain rendering APIs
+        /** Destroys a vertex declaration. */
         virtual void destroyVertexDeclaration(VertexDeclaration* decl);
 
 		/** Creates a new VertexBufferBinding. */
@@ -241,6 +275,7 @@ namespace Ogre {
             BufferLicenseType licenseType,
             HardwareBufferLicensee* licensee,
             bool copyData = false);
+
         /** Manually release a vertex buffer copy for others to subsequently use.
         @remarks
             Only required if the original call to allocateVertexBufferCopy
@@ -252,9 +287,37 @@ namespace Ogre {
         virtual void releaseVertexBufferCopy(
             const HardwareVertexBufferSharedPtr& bufferCopy); 
 
+        /** Tell engine that the vertex buffer copy intent to reuse.
+        @remarks
+            Ogre internal keep an expired delay counter of BLT_AUTOMATIC_RELEASE
+            buffers, when the counter count down to zero, it'll release for other
+            purposes later. But you can use this function to reset the counter to
+            the internal configured value, keep the buffer not get released for
+            some frames.
+        @param bufferCopy The buffer copy. The caller is expected to keep this
+            buffer copy for use.
+        */
+        virtual void touchVertexBufferCopy(
+            const HardwareVertexBufferSharedPtr& bufferCopy);
+
+        /** Free all unused vertex buffer copies.
+        @remarks
+            This method free all temporary vertex buffers that not in used.
+            In normally, temporary vertex buffers are subsequently stored and can
+            be made available for other purposes later without incurring the cost
+            of construction / destruction. But in some cases you want to free them
+            to save hardware memory (e.g. application was runs in a long time, you
+            might free temporary buffers periodically to avoid memory overload).
+        */
+        virtual void _freeUnusedBufferCopies(void);
+
         /** Internal method for releasing all temporary buffers which have been 
-           allocated using BLT_AUTOMATIC_RELEASE; is called by OGRE. */
-        virtual void _releaseBufferCopies(void);
+           allocated using BLT_AUTOMATIC_RELEASE; is called by OGRE.
+        @param forceFreeUnused If true, free all unused temporary buffers.
+            If false, auto detect and free all unused temporary buffers based on
+            temporary buffers utilization.
+        */
+        virtual void _releaseBufferCopies(bool forceFreeUnused = false);
 
         /** Internal method that forces the release of copies of a given buffer.
         @remarks
@@ -266,8 +329,7 @@ namespace Ogre {
             are deleted.
         */
         virtual void _forceReleaseBufferCopies(
-            const HardwareVertexBufferSharedPtr& sourceBuffer)
-        { _forceReleaseBufferCopies(sourceBuffer.get()); }
+            const HardwareVertexBufferSharedPtr& sourceBuffer);
 
         /** Internal method that forces the release of copies of a given buffer.
         @remarks
@@ -278,7 +340,7 @@ namespace Ogre {
         @param sourceBuffer the source buffer as a pointer.  Any buffer copies created from the source buffer
             are deleted.
         */
-        void _forceReleaseBufferCopies(HardwareVertexBuffer* sourceBuffer);
+        virtual void _forceReleaseBufferCopies(HardwareVertexBuffer* sourceBuffer);
 
 		/// Notification that a hardware vertex buffer has been destroyed
 		void _notifyVertexBufferDestroyed(HardwareVertexBuffer* buf);

@@ -65,6 +65,29 @@ namespace Ogre {
         typedef MapIterator<ChildNodeMap> ChildNodeIterator;
 		typedef ConstMapIterator<ChildNodeMap> ConstChildNodeIterator;
 
+		/** Listener which gets called back on Node events.
+		*/
+		class _OgreExport Listener
+		{
+		public:
+			Listener() {}
+			virtual ~Listener() {}
+			/** Called when a node gets updated.
+			@remarks
+				Note that this happens when the node's derived update happens,
+				not every time a method altering it's state occurs. There may 
+				be several state-changing calls but only one of these calls, 
+				when the node graph is fully updated.
+			*/
+			virtual void nodeUpdated(const Node* node) {}
+			/** Node is being destroyed */
+			virtual void nodeDestroyed(const Node* node) {};
+			/** Node has been attached to a parent */
+			virtual void nodeAttached(const Node* node) {};
+			/** Node has been detached from a parent */
+			virtual void nodeDetached(const Node* node) {};
+		};
+
     protected:
         /// Pointer to parent node
         Node* mParent;
@@ -95,6 +118,9 @@ namespace Ogre {
 
         /// Stores the scaling factor applied to this node
         Vector3 mScale;
+
+        /// Stores whether this node inherits orientation from it's parent
+        bool mInheritOrientation;
 
         /// Stores whether this node inherits scale from it's parent
         bool mInheritScale;
@@ -146,29 +172,6 @@ namespace Ogre {
         /** Internal method for creating a new child node - must be overridden per subclass. */
         virtual Node* createChildImpl(const String& name) = 0;
 
-        /** Internal method for building a Matrix4 from orientation / scale / position. 
-        @remarks
-            Transform is performed in the order rotate, scale, translation, i.e. translation is independent
-            of orientation axes, scale does not affect size of translation, rotation and scaling are always
-            centered on the origin.
-        */
-        void makeTransform(
-            const Vector3& position, 
-            const Vector3& scale, 
-            const Quaternion& orientation, 
-            Matrix4& destMatrix ) const;
-
-        /** Internal method for building an inverse Matrix4 from orientation / scale / position. 
-        @remarks
-            As makeTransform except it build the inverse given the same data as makeTransform, so
-            performing -translation, 1/scale, -rotate in that order.
-        */
-        void makeInverseTransform(
-            const Vector3& position, 
-            const Vector3& scale, 
-            const Quaternion& orientation, 
-            Matrix4& destMatrix );
-
         /// The position to use as a base for keyframe animation
         Vector3 mInitialPosition;
         /// The orientation to use as a base for keyframe animation
@@ -188,6 +191,12 @@ namespace Ogre {
         /// Cached derived transform as a 4x4 matrix
         mutable Matrix4 mCachedTransform;
         mutable bool mCachedTransformOutOfDate;
+
+		/** Node listener - only one allowed (no list) for size & performance reasons. */
+		Listener* mListener;
+
+		typedef std::vector<Node*> QueuedUpdates;
+		static QueuedUpdates msQueuedUpdates;
 
 
     public:
@@ -216,14 +225,47 @@ namespace Ogre {
         virtual const Quaternion & getOrientation() const;
 
         /** Sets the orientation of this node via a quaternion.
+        @remarks
+            Orientatings, unlike other transforms, are not always inherited by child nodes.
+            Whether or not orientatings affect the orientation of the child nodes depends on
+            the setInheritOrientation option of the child. In some cases you want a orientating
+            of a parent node to apply to a child node (e.g. where the child node is a part of
+            the same object, so you want it to be the same relative orientation based on the
+            parent's orientation), but not in other cases (e.g. where the child node is just
+            for positioning another object, you want it to maintain it's own orientation).
+            The default is to inherit as with other transforms.
+        @par
+            Note that rotations are oriented around the node's origin.
         */
         virtual void setOrientation( const Quaternion& q );
 
         /** Sets the orientation of this node via quaternion parameters.
+        @remarks
+            Orientatings, unlike other transforms, are not always inherited by child nodes.
+            Whether or not orientatings affect the orientation of the child nodes depends on
+            the setInheritOrientation option of the child. In some cases you want a orientating
+            of a parent node to apply to a child node (e.g. where the child node is a part of
+            the same object, so you want it to be the same relative orientation based on the
+            parent's orientation), but not in other cases (e.g. where the child node is just
+            for positioning another object, you want it to maintain it's own orientation).
+            The default is to inherit as with other transforms.
+        @par
+            Note that rotations are oriented around the node's origin.
         */
         virtual void setOrientation( Real w, Real x, Real y, Real z);
 
         /** Resets the nodes orientation (local axes as world axes, no rotation).
+        @remarks
+            Orientatings, unlike other transforms, are not always inherited by child nodes.
+            Whether or not orientatings affect the orientation of the child nodes depends on
+            the setInheritOrientation option of the child. In some cases you want a orientating
+            of a parent node to apply to a child node (e.g. where the child node is a part of
+            the same object, so you want it to be the same relative orientation based on the
+            parent's orientation), but not in other cases (e.g. where the child node is just
+            for positioning another object, you want it to maintain it's own orientation).
+            The default is to inherit as with other transforms.
+        @par
+            Note that rotations are oriented around the node's origin.
         */
         virtual void resetOrientation(void);
 
@@ -241,14 +283,13 @@ namespace Ogre {
 
         /** Sets the scaling factor applied to this node.
         @remarks
-            Scaling factors, unlike other transforms, are not always inherited by child nodes. 
-            Whether or not scalings affect both the size and position of the child nodes depends on
-            the setInheritScale option of the child. In some cases you want a scaling factor of a parent node
-            to apply to a child node (e.g. where the child node is a part of the same object, so you
-            want it to be the same relative size and position based on the parent's size), but
-            not in other cases (e.g. where the child node is just for positioning another object,
-            you want it to maintain it's own size and relative position). The default is to inherit
-            as with other transforms.
+            Scaling factors, unlike other transforms, are not always inherited by child nodes.
+            Whether or not scalings affect the size of the child nodes depends on the setInheritScale
+            option of the child. In some cases you want a scaling factor of a parent node to apply to
+            a child node (e.g. where the child node is a part of the same object, so you want it to be
+            the same relative size based on the parent's size), but not in other cases (e.g. where the
+            child node is just for positioning another object, you want it to maintain it's own size).
+            The default is to inherit as with other transforms.
         @par
             Note that like rotations, scalings are oriented around the node's origin.
         */
@@ -256,14 +297,13 @@ namespace Ogre {
 
         /** Sets the scaling factor applied to this node.
         @remarks
-            Scaling factors, unlike other transforms, are not always inherited by child nodes. 
-            Whether or not scalings affect both the size and position of the child nodes depends on
-            the setInheritScale option of the child. In some cases you want a scaling factor of a parent node
-            to apply to a child node (e.g. where the child node is a part of the same object, so you
-            want it to be the same relative size and position based on the parent's size), but
-            not in other cases (e.g. where the child node is just for positioning another object,
-            you want it to maintain it's own size and relative position). The default is to inherit
-            as with other transforms.
+            Scaling factors, unlike other transforms, are not always inherited by child nodes.
+            Whether or not scalings affect the size of the child nodes depends on the setInheritScale
+            option of the child. In some cases you want a scaling factor of a parent node to apply to
+            a child node (e.g. where the child node is a part of the same object, so you want it to be
+            the same relative size based on the parent's size), but not in other cases (e.g. where the
+            child node is just for positioning another object, you want it to maintain it's own size).
+            The default is to inherit as with other transforms.
         @par
             Note that like rotations, scalings are oriented around the node's origin.
         */
@@ -273,17 +313,46 @@ namespace Ogre {
         */
         virtual const Vector3 & getScale(void) const;
 
+        /** Tells the node whether it should inherit orientation from it's parent node.
+        @remarks
+            Orientatings, unlike other transforms, are not always inherited by child nodes.
+            Whether or not orientatings affect the orientation of the child nodes depends on
+            the setInheritOrientation option of the child. In some cases you want a orientating
+            of a parent node to apply to a child node (e.g. where the child node is a part of
+            the same object, so you want it to be the same relative orientation based on the
+            parent's orientation), but not in other cases (e.g. where the child node is just
+            for positioning another object, you want it to maintain it's own orientation).
+            The default is to inherit as with other transforms.
+        @param inherit If true, this node's orientation will be affected by its parent's orientation.
+            If false, it will not be affected.
+        */
+        virtual void setInheritOrientation(bool inherit);
+
+        /** Returns true if this node is affected by orientation applied to the parent node. 
+        @remarks
+            Orientatings, unlike other transforms, are not always inherited by child nodes.
+            Whether or not orientatings affect the orientation of the child nodes depends on
+            the setInheritOrientation option of the child. In some cases you want a orientating
+            of a parent node to apply to a child node (e.g. where the child node is a part of
+            the same object, so you want it to be the same relative orientation based on the
+            parent's orientation), but not in other cases (e.g. where the child node is just
+            for positioning another object, you want it to maintain it's own orientation).
+            The default is to inherit as with other transforms.
+        @remarks
+            See setInheritOrientation for more info.
+        */
+        virtual bool getInheritOrientation(void) const;
+
         /** Tells the node whether it should inherit scaling factors from it's parent node.
         @remarks
-            Scaling factors, unlike other transforms, are not always inherited by child nodes. 
-            Whether or not scalings affect both the size and position of the child nodes depends on
-            the setInheritScale option of the child. In some cases you want a scaling factor of a parent node
-            to apply to a child node (e.g. where the child node is a part of the same object, so you
-            want it to be the same relative size and position based on the parent's size), but
-            not in other cases (e.g. where the child node is just for positioning another object,
-            you want it to maintain it's own size and relative position). The default is to inherit
-            as with other transforms.
-        @param inherit If true, this node's scale and position will be affected by its parent's scale. If false,
+            Scaling factors, unlike other transforms, are not always inherited by child nodes.
+            Whether or not scalings affect the size of the child nodes depends on the setInheritScale
+            option of the child. In some cases you want a scaling factor of a parent node to apply to
+            a child node (e.g. where the child node is a part of the same object, so you want it to be
+            the same relative size based on the parent's size), but not in other cases (e.g. where the
+            child node is just for positioning another object, you want it to maintain it's own size).
+            The default is to inherit as with other transforms.
+        @param inherit If true, this node's scale will be affected by its parent's scale. If false,
             it will not be affected.
         */
         virtual void setInheritScale(bool inherit);
@@ -539,7 +608,7 @@ namespace Ogre {
                 derived transforms have been updated before calling this method.
                 Applications using Ogre should just use the relative transforms.
         */
-        virtual Matrix4 _getFullTransform(void) const;
+        virtual const Matrix4& _getFullTransform(void) const;
 
         /** Internal method to update the Node.
             @note
@@ -555,7 +624,18 @@ namespace Ogre {
         */
         virtual void _update(bool updateChildren, bool parentHasChanged);
 
-        /** Overridden from Renderable.
+        /** Sets a listener for this Node.
+		@remarks
+			Note for size and performance reasons only one listener per node is
+			allowed.
+		*/
+		virtual void setListener(Listener* listener) { mListener = listener; }
+		
+		/** Gets the current listener for this Node.
+		*/
+		virtual Listener* getListener(void) const { return mListener; }
+		
+		/** Overridden from Renderable.
         @remarks
             This is only used if the SceneManager chooses to render the node. This option can be set
             for SceneNodes at SceneManager::setDisplaySceneNodes, and for entities based on skeletal 
@@ -626,12 +706,28 @@ namespace Ogre {
         @remarks
             This not only tags the node state as being 'dirty', it also requests it's parent to 
             know about it's dirtiness so it will get an update next time.
+		@param forceParentUpdate Even if the node thinks it has already told it's
+			parent, tell it anyway
         */
-        virtual void needUpdate();
-        /** Called by children to notify their parent that they need an update. */
-        virtual void requestUpdate(Node* child);
+        virtual void needUpdate(bool forceParentUpdate = false);
+        /** Called by children to notify their parent that they need an update. 
+		@param forceParentUpdate Even if the node thinks it has already told it's
+			parent, tell it anyway
+		*/
+        virtual void requestUpdate(Node* child, bool forceParentUpdate = false);
         /** Called by children to notify their parent that they no longer need an update. */
         virtual void cancelUpdate(Node* child);
+
+		/** Queue a 'needUpdate' call to a node safely.
+		@ramarks
+			You can't call needUpdate() during the scene graph update, e.g. in
+			response to a Node::Listener hook, because the graph is already being 
+			updated, and update flag changes cannot be made reliably in that context. 
+			Call this method if you need to queue a needUpdate call in this case.
+		*/
+		static void queueNeedUpdate(Node* n);
+		/** Process queued 'needUpdate' calls. */
+		static void processQueuedUpdates(void);
 
         /** @copydoc Renderable::getLights */
         const LightList& getLights(void) const;

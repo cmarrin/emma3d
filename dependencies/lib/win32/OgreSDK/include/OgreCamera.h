@@ -87,9 +87,13 @@ namespace Ogre {
         /// Camera position - default (0,0,0)
         Vector3 mPosition;
 
-        /// Derived positions of parent orientation / position
+        /// Derived orientation/position of the camera, including reflection
         mutable Quaternion mDerivedOrientation;
         mutable Vector3 mDerivedPosition;
+
+        /// Real world orientation/position of the camera
+        mutable Quaternion mRealOrientation;
+        mutable Vector3 mRealPosition;
 
         /// Whether to yaw around a fixed axis.
         bool mYawFixed;
@@ -97,7 +101,7 @@ namespace Ogre {
         Vector3 mYawFixedAxis;
 
         /// Rendering type
-        SceneDetailLevel mSceneDetail;
+        PolygonMode mSceneDetail;
 
         /// Stored number of visible faces in the last render
         unsigned int mVisFacesLastRender;
@@ -133,10 +137,13 @@ namespace Ogre {
             when a vieport changes its size
         */
         bool mAutoAspectRatio;
+		/// Custom culling frustum
+		Frustum *mCullFrustum;
+		/// Whether or not the rendering distance of objects should take effect for this camera
+		bool mUseRenderingDistance;
+
 
         // Internal functions for calcs
-        void updateFrustum(void) const;
-        void updateView(void) const;
         bool isViewOutOfDate(void) const;
         /// Signal to update frustum information.
         void invalidateFrustum(void) const;
@@ -146,7 +153,7 @@ namespace Ogre {
 
         /** Do actual window setting, using parameters set in SetWindow call
         @remarks
-        The method is called after projection matrix each change
+            The method will called on demand.
         */
         virtual void setWindowImpl(void) const;
         /** Get the derived position of this frustum. */
@@ -181,11 +188,11 @@ namespace Ogre {
                 that behaviour, allowing you to make the camera just render a
                 wireframe view, for example.
         */
-        void setDetailLevel(SceneDetailLevel sd);
+        void setPolygonMode(PolygonMode sd);
 
         /** Retrieves the level of detail that the camera will render.
         */
-        SceneDetailLevel getDetailLevel(void) const;
+        PolygonMode getPolygonMode(void) const;
 
         /** Sets the camera's position.
         */
@@ -333,21 +340,37 @@ namespace Ogre {
         */
         unsigned int _getNumRenderedFaces(void) const;
 
-        /** Gets the derived orientation of the camera, including any 
-            rotation inherited from a node attachment. */
+        /** Gets the derived orientation of the camera, including any
+            rotation inherited from a node attachment and reflection matrix. */
         const Quaternion& getDerivedOrientation(void) const;
-        /** Gets the derived position of the camera, including any 
-            translation inherited from a node attachment. */
+        /** Gets the derived position of the camera, including any
+            translation inherited from a node attachment and reflection matrix. */
         const Vector3& getDerivedPosition(void) const;
-        /** Gets the derived direction vector of the camera, including any 
-            translation inherited from a node attachment. */
+        /** Gets the derived direction vector of the camera, including any
+            rotation inherited from a node attachment and reflection matrix. */
         Vector3 getDerivedDirection(void) const;
-        /** Gets the derived up vector of the camera, including any 
-            translation inherited from a node attachment. */
+        /** Gets the derived up vector of the camera, including any
+            rotation inherited from a node attachment and reflection matrix. */
         Vector3 getDerivedUp(void) const;
-        /** Gets the derived right vector of the camera, including any 
-            translation inherited from a node attachment. */
+        /** Gets the derived right vector of the camera, including any
+            rotation inherited from a node attachment and reflection matrix. */
         Vector3 getDerivedRight(void) const;
+
+        /** Gets the real world orientation of the camera, including any
+            rotation inherited from a node attachment */
+        const Quaternion& getRealOrientation(void) const;
+        /** Gets the real world position of the camera, including any
+            translation inherited from a node attachment. */
+        const Vector3& getRealPosition(void) const;
+        /** Gets the real world direction vector of the camera, including any
+            rotation inherited from a node attachment. */
+        Vector3 getRealDirection(void) const;
+        /** Gets the real world up vector of the camera, including any
+            rotation inherited from a node attachment. */
+        Vector3 getRealUp(void) const;
+        /** Gets the real world right vector of the camera, including any
+            rotation inherited from a node attachment. */
+        Vector3 getRealRight(void) const;
 
         /** Overridden from MovableObject */
         const String& getMovableType(void) const;
@@ -459,6 +482,60 @@ namespace Ogre {
         /** Retreives if AutoAspectRatio is currently set or not
         */
         bool getAutoAspectRatio(void) const;
+
+		/** Tells the camera to use a separate Frustum instance to perform culling.
+		@remarks
+			By calling this method, you can tell the camera to perform culling
+			against a different frustum to it's own. This is mostly useful for
+			debug cameras that allow you to show the culling behaviour of another
+			camera, or a manual frustum instance. 
+		@param frustum Pointer to a frustum to use; this can either be a manual
+			Frustum instance (which you can attach to scene nodes like any other
+			MovableObject), or another camera. If you pass 0 to this method it
+			reverts the camera to normal behaviour.
+		*/
+		void setCullingFrustum(Frustum* frustum) { mCullFrustum = frustum; }
+		/** Returns the custom culling frustum in use. */
+		Frustum* getCullingFrustum(void) { return mCullFrustum; }
+
+		/// @copydoc Frustum::isVisible
+		bool isVisible(const AxisAlignedBox& bound, FrustumPlane* culledBy = 0) const;
+		/// @copydoc Frustum::isVisible
+		bool isVisible(const Sphere& bound, FrustumPlane* culledBy = 0) const;
+		/// @copydoc Frustum::isVisible
+		bool isVisible(const Vector3& vert, FrustumPlane* culledBy = 0) const;
+		/// @copydoc Frustum::getWorldSpaceCorners
+		const Vector3* getWorldSpaceCorners(void) const;
+		/// @copydoc Frustum::getFrustumPlane
+		const Plane& getFrustumPlane( unsigned short plane ) const;
+		/// @copydoc Frustum::projectSphere
+		bool projectSphere(const Sphere& sphere, 
+			Real* left, Real* top, Real* right, Real* bottom) const;
+		/// @copydoc Frustum::getNearClipDistance
+		Real getNearClipDistance(void) const;
+		/// @copydoc Frustum::getFarClipDistance
+		Real getFarClipDistance(void) const;
+		/// @copydoc Frustum::getViewMatrix
+		const Matrix4& getViewMatrix(void) const;
+		/** Specialised version of getViewMatrix allowing caller to differentiate
+			whether the custom culling frustum should be allowed or not. 
+		@remarks
+			The default behaviour of the standard getViewMatrix is to delegate to 
+			the alternate culling frustum, if it is set. This is expected when 
+			performing CPU calculations, but the final rendering must be performed
+			using the real view matrix in order to display the correct debug view.
+		*/
+		const Matrix4& getViewMatrix(bool ownFrustumOnly) const;
+		/** Set whether this camera should use the 'rendering distance' on
+			objects to exclude distant objects from the final image. The
+			default behaviour is to use it.
+		@param use True to use the rendering distance, false not to.
+		*/
+		virtual void setUseRenderingDistance(bool use) { mUseRenderingDistance = use; }
+		/** Get whether this camera should use the 'rendering distance' on
+			objects to exclude distant objects from the final image.
+		*/
+		virtual bool getUseRenderingDistance(void) const { return mUseRenderingDistance; }
      };
 
 } // namespace Ogre

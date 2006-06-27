@@ -36,6 +36,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "OgreRenderWindow.h"
 #include "OgreStringConverter.h"
 #include "OgreCamera.h"
+#include <OgreMaterialManager.h> 
 
 using namespace Emma;
 using namespace Fusion;
@@ -206,6 +207,7 @@ ResultType OgreInstance::initialize(OgreApplication* app)
 		}
 	}
 
+	/*
 	switch (mySceneType) 
 	{
 	case Ogre::ST_GENERIC :
@@ -243,7 +245,8 @@ ResultType OgreInstance::initialize(OgreApplication* app)
 				break;
 	default:
 				assert(false);
-	}
+	}*/
+	mySceneManager = Ogre::Root::getSingleton().createSceneManager(mySceneType);
 
 	// we cannot use the plugin mechanism because it would return the same
 	// scene manager for different instances
@@ -467,9 +470,9 @@ ResultType OgreInstance::setProperty(const Id& p, const Value& v)
 		{
 			Ogre::Camera *ogreCamera = myCamera->getOgreCamera();
 			assert( NULL != ogreCamera );
-			Ogre::SceneDetailLevel d = (Ogre::SceneDetailLevel)( ( (int)(ogreCamera->getDetailLevel()) + 1 < 3 ) ? 
-				(int)(ogreCamera->getDetailLevel()) + 1 : 0 );
-			ogreCamera->setDetailLevel(d);
+			Ogre::PolygonMode d = (Ogre::PolygonMode)( ( (int)(ogreCamera->getPolygonMode ()) + 1 < 3 ) ? 
+				(int)(ogreCamera->getPolygonMode ()) + 1 : 0 );
+			ogreCamera->setPolygonMode(d);
 		}
 
 	}
@@ -677,6 +680,11 @@ void OgreInstance::saveScreenshotToFile(String name)
 	}
 }
 
+bool MyEmmaDataSortPredicate(const Ogre::RaySceneQueryResultEntry& lhs, const Ogre::RaySceneQueryResultEntry& rhs)
+{
+  return lhs.distance < rhs.distance;
+}
+
 Ogre::RaySceneQueryResult&	OgreInstance::executeRaySceneQuery(Ogre::Real x, Ogre::Real y)
 {
 	// free the previous ray query object
@@ -723,7 +731,8 @@ Ogre::RaySceneQueryResult&	OgreInstance::executeRaySceneQuery(Ogre::Real x, Ogre
 	}
 
 	// sort by distance
-	myRaySceneQueryResult.sort();
+	//myRaySceneQueryResult.sort();
+	std::sort(myRaySceneQueryResult.begin(), myRaySceneQueryResult.end(),MyEmmaDataSortPredicate);
 
 	return myRaySceneQueryResult;
 }

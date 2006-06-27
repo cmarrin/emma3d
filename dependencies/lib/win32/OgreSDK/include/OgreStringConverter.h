@@ -85,6 +85,13 @@ namespace Ogre {
         static String toString(size_t val, 
             unsigned short width = 0, char fill = ' ', 
             std::ios::fmtflags flags = std::ios::fmtflags(0) );
+        #if OGRE_COMPILER == OGRE_COMPILER_MSVC
+                /** Converts an unsigned long to a String. */
+                static String toString(unsigned long val, 
+                    unsigned short width = 0, char fill = ' ', 
+                    std::ios::fmtflags flags = std::ios::fmtflags(0) );
+
+        #endif
 #else
         /** Converts a size_t to a String. */
         static String toString(size_t val, 
@@ -121,7 +128,7 @@ namespace Ogre {
         static String toString(const Matrix4& val);
         /** Converts a Quaternion to a String. 
         @remarks
-            Format is "x y z w" (i.e. 4x Real values, space delimited)
+            Format is "w x y z" (i.e. 4x Real values, space delimited)
         */
         static String toString(const Quaternion& val);
         /** Converts a ColourValue to a String. 
@@ -193,7 +200,7 @@ namespace Ogre {
         static Matrix4 parseMatrix4(const String& val);
         /** Parses a Quaternion out of a String. 
         @remarks
-            Format is "x y z w" (i.e. 4x Real values, space delimited). 
+            Format is "w x y z" (i.e. 4x Real values, space delimited). 
             Failure to parse returns Quaternion::IDENTITY.
 
         */
@@ -211,6 +218,8 @@ namespace Ogre {
             the output.
         */
         static StringVector parseStringVector(const String& val);
+        /** Checks the String is a valid number value. */
+        static bool isNumber(const String& val);
     };
 
 

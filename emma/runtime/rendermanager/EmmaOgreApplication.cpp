@@ -284,6 +284,9 @@ ResultType OgreApplication::finalize()
 	{
 		delete myRoot;
 		myRoot = NULL;
+
+		//Ogre::Root* r = Ogre::Root::getSingletonPtr();
+		//r = NULL;
 	}
 
 	// do not delete this before root !!!

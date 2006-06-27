@@ -34,14 +34,15 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "OgreQuaternion.h"
 #include "OgreColourValue.h"
 #include "OgreCommon.h"
-#include "OgreRenderQueue.h"
-#include "OgreAnimationState.h"
 #include "OgreSceneQuery.h"
 #include "OgreAutoParamDataSource.h"
 #include "OgreAnimationState.h"
 #include "OgreRenderQueue.h"
 #include "OgreRenderQueueSortingGrouping.h"
 #include "OgreRectangle2D.h"
+#include "OgrePixelFormat.h"
+#include "OgreResourceGroupManager.h"
+#include "OgreTexture.h"
 
 namespace Ogre {
 
@@ -58,31 +59,107 @@ namespace Ogre {
 	class DefaultSphereSceneQuery;
 	class DefaultAxisAlignedBoxSceneQuery;
 
-    /** Manages the rendering of a 'scene' i.e. a collection of primitives.
-        @remarks
-            This class defines the basic behaviour of the 'Scene Manager' family. These classes will
-            organise the objects in the scene and send them to the rendering system, a subclass of
-            RenderSystem. This basic superclass does no sorting, culling or organising of any sort.
-        @par
-            Subclasses may use various techniques to organise the scene depending on how they are
-            designed (e.g. BSPs, octrees etc). As with other classes, methods preceded with '_' are
-            designed to be called by other classes in the Ogre system, not by user applications,
-            although this is not forbidden.
-        @author
-            Steve Streeting
-        @version
-            1.0
+	/** Interface definition for classes which can listen in on the process
+		of rendering shadows, in order to implement custom behaviour.
+	*/
+	class _OgreExport ShadowListener
+	{
+	public:
+		ShadowListener() {}
+		virtual ~ShadowListener() {}
+
+		/** Event raised after all shadow textures have been rendered into for 
+			all queues / targets but before any other geometry has been rendered
+		    (including main scene geometry and any additional shadow receiver 
+			passes). 
+		@remarks
+			This callback is useful for those that wish to perform some 
+			additional processing on shadow textures before they are used to 
+			render shadows. For example you could perform some filtering by 
+			rendering the existing shadow textures into another alternative 
+			shadow texture with a shader.]
+		@note
+			This event will only be fired when texture shadows are in use.
+		@param numberOfShadowTextures The number of shadow textures in use
+		*/
+		virtual void shadowTexturesUpdated(size_t numberOfShadowTextures) = 0;
+
+		/** This event occurs just before the view & projection matrices are
+		 	set for rendering into a shadow texture.
+		@remarks
+			You can use this event hook to perform some custom processing,
+			such as altering the camera being used for rendering the light's
+			view, including setting custom view & projection matrices if you
+			want to perform an advanced shadow technique.
+		@note
+			This event will only be fired when texture shadows are in use.
+		@param light Pointer to the light for which shadows are being rendered
+		@param camera Pointer to the camera being used to render
+		*/
+		virtual void shadowTextureCasterPreViewProj(Light* light, 
+			Camera* camera) = 0;
+		/** This event occurs just before the view & projection matrices are
+		 	set for re-rendering a shadow receiver.
+		@remarks
+			You can use this event hook to perform some custom processing,
+			such as altering the projection frustum being used for rendering 
+			the shadow onto the receiver to perform an advanced shadow 
+			technique.
+		@note
+			This event will only be fired when texture shadows are in use.
+		@param light Pointer to the light for which shadows are being rendered
+		@param frustum Pointer to the projection frustum being used to project
+			the shadow texture
+		*/
+		virtual void shadowTextureReceiverPreViewProj(Light* light, 
+			Frustum* frustum) = 0;
+		
+	};
+
+    /** Manages the organisation and rendering of a 'scene' i.e. a collection 
+		of objects and potentially world geometry.
+    @remarks
+		This class defines the interface and the basic behaviour of a 
+		'Scene Manager'. A SceneManager organises the culling and rendering of
+		the scene, in conjunction with the RenderQueue. This class is designed 
+		to be extended through subclassing in order to provide more specialised
+		scene organisation structures for particular needs. The default 
+		SceneManager culls based on a hierarchy of node bounding boxes, other
+		implementations can use an octree (@see OctreeSceneManager), a BSP
+		tree (@see BspSceneManager), and many other options. New SceneManager
+		implementations can be added at runtime by plugins, see 
+		SceneManagerEnumerator for the interfaces for adding new SceneManager
+		types.
+	@par
+		There is a distinction between 'objects' (which subclass MovableObject, 
+		and are movable, discrete objects in the world), and 'world geometry',
+		which is large, generally static geometry. World geometry tends to 
+		influence the SceneManager organisational structure (e.g. lots of indoor
+		static geometry might result in a spatial tree structure) and as such
+		world geometry is generally tied to a given SceneManager implementation,
+		whilst MovableObject instances can be used with any SceneManager.
+		Subclasses are free to define world geometry however they please.
+	@par
+		Multiple SceneManager instances can exist at one time, each one with 
+		a distinct scene. Which SceneManager is used to render a scene is
+		dependent on the Camera, which will always call back the SceneManager
+		which created it to render the scene. 
      */
     class _OgreExport SceneManager
     {
-		friend class DefaultIntersectionSceneQuery; 
-	    friend class DefaultRaySceneQuery;
-	    friend class DefaultSphereSceneQuery;
-	    friend class DefaultAxisAlignedBoxSceneQuery;
-        friend class DefaultPlaneBoundedVolumeListSceneQuery;
     public:
-        /// Query mask which will be used for world geometry @see SceneQuery
-        static unsigned long WORLD_GEOMETRY_QUERY_MASK;
+        /// Query type mask which will be used for world geometry @see SceneQuery
+        static uint32 WORLD_GEOMETRY_TYPE_MASK;
+		/// Query type mask which will be used for entities @see SceneQuery
+		static uint32 ENTITY_TYPE_MASK;
+		/// Query type mask which will be used for effects like billboardsets / particle systems @see SceneQuery
+		static uint32 FX_TYPE_MASK;
+		/// Query type mask which will be used for StaticGeometry  @see SceneQuery
+		static uint32 STATICGEOMETRY_TYPE_MASK;
+		/// Query type mask which will be used for lights  @see SceneQuery
+		static uint32 LIGHT_TYPE_MASK;
+		/// User type mask limit
+		static uint32 USER_TYPE_MASK_LIMIT;
         /** Comparator for material map, for sorting materials into render order (e.g. transparent last).
         */
         struct materialLess
@@ -100,16 +177,10 @@ namespace Ogre {
         {
             /// No special illumination stage
             IRS_NONE,
-            /// Ambient stage, when background light is added
-            IRS_AMBIENT,
-            /// Diffuse / specular stage, when individual light contributions are added
-            IRS_PER_LIGHT,
-            /// Decal stage, when texture detail is added to the lit base
-            IRS_DECAL,
             /// Render to texture stage, used for texture based shadows
             IRS_RENDER_TO_TEXTURE,
-            /// Modulative render from shadow texture stage
-            IRS_RENDER_MODULATIVE_PASS
+            /// Render from shadow texture to receivers stage
+            IRS_RENDER_RECEIVER_PASS
         };
 
 		/** Enumeration of the possible modes allowed for processing the special case
@@ -123,7 +194,34 @@ namespace Ogre {
 			/// Render all except the queues in the special case list
 			SCRQM_EXCLUDE
 		};
+
+		struct SkyDomeGenParameters
+		{
+			Real skyDomeCurvature;
+			Real skyDomeTiling;
+			Real skyDomeDistance;
+			int skyDomeXSegments; 
+			int skyDomeYSegments;
+			int skyDomeYSegments_keep;
+		};
+
+		struct SkyPlaneGenParameters
+		{
+			Real skyPlaneScale;
+			Real skyPlaneTiling; 
+			Real skyPlaneBow; 
+			int skyPlaneXSegments; 
+			int skyPlaneYSegments; 
+		};
+
+		struct SkyBoxGenParameters
+		{
+			Real skyBoxDistance;
+		};
+
     protected:
+		/// Instance name
+		String mName;
 
         /// Queue of objects for rendering
         RenderQueue* mRenderQueue;
@@ -139,25 +237,6 @@ namespace Ogre {
         /** Central list of cameras - for easy memory management and lookup.
         */
         CameraList mCameras;
-
-        typedef std::map<String, Light* > SceneLightList;
-
-        /** Central list of lights - for easy memory management and lookup.
-        */
-        SceneLightList mLights;
-
-
-        typedef std::map<String, Entity* > EntityList;
-
-        /** Central list of entities - for easy memory management and lookup.
-        */
-        EntityList mEntities;
-
-        typedef std::map<String, BillboardSet* > BillboardSetList;
-
-        /** Central list of billboard sets - for easy memory management and lookup.
-        */
-        BillboardSetList mBillboardSets;
 
 		typedef std::map<String, StaticGeometry* > StaticGeometryList;
 		StaticGeometryList mStaticGeometryList;
@@ -194,17 +273,22 @@ namespace Ogre {
         SceneNode* mSkyDomeNode;
         SceneNode* mSkyBoxNode;
 
+        // Sky plane
         bool mSkyPlaneEnabled;
         bool mSkyPlaneDrawFirst;
         Plane mSkyPlane;
+        SkyPlaneGenParameters mSkyPlaneGenParameters;
         // Sky box
         bool mSkyBoxEnabled;
         bool mSkyBoxDrawFirst;
         Quaternion mSkyBoxOrientation;
+        SkyBoxGenParameters mSkyBoxGenParameters;
         // Sky dome
         bool mSkyDomeEnabled;
         bool mSkyDomeDrawFirst;
         Quaternion mSkyDomeOrientation;
+        SkyDomeGenParameters mSkyDomeGenParameters;
+
         // Fog
         FogMode mFogMode;
         ColourValue mFogColour;
@@ -212,24 +296,26 @@ namespace Ogre {
         Real mFogEnd;
         Real mFogDensity;
 
-		typedef std::set<RenderQueueGroupID> SpecialCaseRenderQueueList;
+		typedef std::set<uint8> SpecialCaseRenderQueueList;
 		SpecialCaseRenderQueueList mSpecialCaseQueueList;
 		SpecialCaseRenderQueueMode mSpecialCaseQueueMode;
-		RenderQueueGroupID mWorldGeometryRenderQueue;
+		uint8 mWorldGeometryRenderQueue;
+		
+		unsigned long mLastFrameNumber;
+		Matrix4 mTempXform[256];
+		bool mResetIdentityView;
+		bool mResetIdentityProj;
+
+		typedef std::map<String, MovableObject*> MovableObjectMap;
+		typedef std::map<String, MovableObjectMap*> MovableObjectCollectionMap;
+		MovableObjectCollectionMap mMovableObjectCollectionMap;
+		MovableObjectMap* getMovableObjectMap(const String& typeName);
 
         /** Internal method for initialising the render queue.
         @remarks
             Subclasses can use this to install their own RenderQueue implementation.
         */
         virtual void initRenderQueue(void);
-        /** Internal method for setting up the renderstate for a rendering pass.
-            @param
-                pass The Pass details to set.
-            @returns
-                A Pass object that was used instead of the one passed in, can
-                happen when rendering shadow passes
-        */
-        virtual Pass* setPass(Pass* pass);
         /// A pass designed to let us render shadow colour on white for texture shadows
         Pass* mShadowCasterPlainBlackPass;
         /// A pass designed to let us render shadow receivers for texture shadows
@@ -243,7 +329,7 @@ namespace Ogre {
             and fudge the AutpoParamDataSource to set black lighting for
             passes with vertex programs. 
         */
-        Pass* deriveShadowCasterPass(Pass* pass);
+        const Pass* deriveShadowCasterPass(const Pass* pass);
         /** Internal method for turning a regular pass into a shadow receiver pass.
         @remarks
         This is only used for texture shadows, basically we're trying to
@@ -252,7 +338,7 @@ namespace Ogre {
         all fixed function passes, but will merge in a vertex program
         for passes with vertex programs. 
         */
-        Pass* deriveShadowReceiverPass(Pass* pass);
+        const Pass* deriveShadowReceiverPass(const Pass* pass);
     
         /** Internal method to validate whether a Pass should be allowed to render.
         @remarks
@@ -260,7 +346,7 @@ namespace Ogre {
             allow the SceneManager to omit it if required. A return value of false
             skips this pass. 
         */
-        bool validatePassForRendering(Pass* pass);
+        bool validatePassForRendering(const Pass* pass);
 
         /** Internal method to validate whether a Renderable should be allowed to render.
         @remarks
@@ -268,7 +354,7 @@ namespace Ogre {
         allow the SceneManager to omit it if required. A return value of false
         skips it. 
         */
-        bool validateRenderableForRendering(Pass* pass, Renderable* rend);
+        bool validateRenderableForRendering(const Pass* pass, const Renderable* rend);
 
         enum BoxPlane
         {
@@ -305,26 +391,43 @@ namespace Ogre {
         AnimationList mAnimationsList;
         AnimationStateSet mAnimationStates;
 
-        /** Internal method used by _renderVisibleObjects to deal with renderables
+        /** Internal method used by _renderSingleObject to deal with renderables
             which override the camera's own view / projection materices. */
-        void useRenderableViewProjMode(Renderable* pRend);
-
-        /// Controller flag for determining if we need to set view/proj matrices
-        bool mCamChanged;
+        void useRenderableViewProjMode(const Renderable* pRend);
+        
+        /** Internal method used by _renderSingleObject to deal with renderables
+            which override the camera's own view / projection matrices. */
+        void resetViewProjMode(void);
 
         typedef std::vector<RenderQueueListener*> RenderQueueListenerList;
         RenderQueueListenerList mRenderQueueListeners;
 
+        typedef std::vector<ShadowListener*> ShadowListenerList;
+        ShadowListenerList mShadowListeners;
         /// Internal method for firing the queue start event, returns true if queue is to be skipped
-        bool fireRenderQueueStarted(RenderQueueGroupID id);
+        bool fireRenderQueueStarted(uint8 id, const String& invocation);
         /// Internal method for firing the queue end event, returns true if queue is to be repeated
-        bool fireRenderQueueEnded(RenderQueueGroupID id);
+        bool fireRenderQueueEnded(uint8 id, const String& invocation);
 
+		/// Internal method for firing the texture shadows updated event
+        void fireShadowTexturesUpdated(size_t numberOfShadowTextures);
+		/// Internal method for firing the pre caster texture shadows event
+        void fireShadowTexturesPreCaster(Light* light, Camera* camera);
+		/// Internal method for firing the pre receiver texture shadows event
+        void fireShadowTexturesPreReceiver(Light* light, Frustum* f);
         /** Internal method for setting the destination viewport for the next render. */
         virtual void setViewport(Viewport *vp);
 
 		/** Flag that indicates if all of the scene node's bounding boxes should be shown as a wireframe. */
-		bool mShowBoundingBoxes;       
+		bool mShowBoundingBoxes;      
+
+		/** Internal method for rendering all objects using the default queue sequence. */
+		virtual void renderVisibleObjectsDefaultSequence(void);
+		/** Internal method for rendering all objects using a custom queue sequence. */
+		virtual void renderVisibleObjectsCustomSequence(RenderQueueInvocationSequence* s);
+		/** Internal method for preparing the render queue for use with each render. */
+		virtual void prepareRenderQueue(void);
+
 
         /** Internal utility method for rendering a single object. 
         @remarks
@@ -338,8 +441,8 @@ namespace Ogre {
             method allows you to pass in a previously determined set of lights
             which will be used for a single render of this object.
         */
-        virtual void renderSingleObject(Renderable* rend, Pass* pass, bool doLightIteration, 
-            const LightList* manualLightList = 0);
+        virtual void renderSingleObject(const Renderable* rend, const Pass* pass, 
+			bool doLightIteration, const LightList* manualLightList = 0);
 
         /// Utility class for calculating automatic parameters for gpu programs
         AutoParamDataSource mAutoParamDataSource;
@@ -360,10 +463,13 @@ namespace Ogre {
         unsigned short mShadowTextureSize;
         unsigned short mShadowTextureCount;
 		PixelFormat mShadowTextureFormat;
-        typedef std::vector<RenderTexture*> ShadowTextureList;
+        typedef std::vector<TexturePtr> ShadowTextureList;
         ShadowTextureList mShadowTextures;
-        RenderTexture* mCurrentShadowTexture;
+		typedef std::vector<Camera*> ShadowTextureCameraList;
+		ShadowTextureCameraList mShadowTextureCameras;
+        Texture* mCurrentShadowTexture;
 		bool mShadowUseInfiniteFarPlane;
+
         /** Internal method for locating a list of lights which could be affecting the frustum. 
         @remarks
             Custom scene managers are encouraged to override this method to make use of their
@@ -411,10 +517,19 @@ namespace Ogre {
 		Pass* mShadowTextureCustomReceiverPass;
 		String mShadowTextureCustomCasterVertexProgram;
 		String mShadowTextureCustomReceiverVertexProgram;
+		String mShadowTextureCustomReceiverFragmentProgram;
 		GpuProgramParametersSharedPtr mShadowTextureCustomCasterVPParams;
 		GpuProgramParametersSharedPtr mShadowTextureCustomReceiverVPParams;
-		bool mShadowTextureCasterVPDirty;
-		bool mShadowTextureReceiverVPDirty;
+		GpuProgramParametersSharedPtr mShadowTextureCustomReceiverFPParams;
+
+		/// Visibility mask used to show / hide objects
+		uint32 mVisibilityMask;
+		bool mFindVisibleObjects;
+
+		/// Suppress render state changes?
+		bool mSuppressRenderStateChanges;
+		/// Suppress shadows?
+		bool mSuppressShadows;
 
 
         GpuProgramParametersSharedPtr mInfiniteExtrusionParams;
@@ -462,43 +577,101 @@ namespace Ogre {
         */
         virtual const ShadowCasterList& findShadowCastersForLight(const Light* light, 
             const Camera* camera);
-		/** Render the objects in a given queue group 
-		*/
-		virtual void renderQueueGroupObjects(RenderQueueGroup* group);
         /** Render a group in the ordinary way */
-        virtual void renderBasicQueueGroupObjects(RenderQueueGroup* pGroup);
+		virtual void renderBasicQueueGroupObjects(RenderQueueGroup* pGroup, 
+			QueuedRenderableCollection::OrganisationMode om);
 		/** Render a group with the added complexity of additive stencil shadows. */
-		virtual void renderAdditiveStencilShadowedQueueGroupObjects(RenderQueueGroup* group);
-		/** Render a group with the added complexity of additive stencil shadows. */
-		virtual void renderModulativeStencilShadowedQueueGroupObjects(RenderQueueGroup* group);
+		virtual void renderAdditiveStencilShadowedQueueGroupObjects(RenderQueueGroup* group, 
+			QueuedRenderableCollection::OrganisationMode om);
+		/** Render a group with the added complexity of modulative stencil shadows. */
+		virtual void renderModulativeStencilShadowedQueueGroupObjects(RenderQueueGroup* group, 
+			QueuedRenderableCollection::OrganisationMode om);
         /** Render a group rendering only shadow casters. */
-        virtual void renderTextureShadowCasterQueueGroupObjects(RenderQueueGroup* group);
+		virtual void renderTextureShadowCasterQueueGroupObjects(RenderQueueGroup* group, 
+			QueuedRenderableCollection::OrganisationMode om);
         /** Render a group rendering only shadow receivers. */
-        virtual void renderTextureShadowReceiverQueueGroupObjects(RenderQueueGroup* group);
-        /** Render a group with the added complexity of additive stencil shadows. */
-        virtual void renderModulativeTextureShadowedQueueGroupObjects(RenderQueueGroup* group);
+		virtual void renderTextureShadowReceiverQueueGroupObjects(RenderQueueGroup* group, 
+			QueuedRenderableCollection::OrganisationMode om);
+        /** Render a group with the added complexity of modulative texture shadows. */
+		virtual void renderModulativeTextureShadowedQueueGroupObjects(RenderQueueGroup* group, 
+			QueuedRenderableCollection::OrganisationMode om);
+
+		/** Render a group with additive texture shadows. */
+		virtual void renderAdditiveTextureShadowedQueueGroupObjects(RenderQueueGroup* group, 
+			QueuedRenderableCollection::OrganisationMode om);
 		/** Render a set of objects, see renderSingleObject for param definitions */
-		virtual void renderObjects(const RenderPriorityGroup::SolidRenderablePassMap& objs, 
-            bool doLightIteration, const LightList* manualLightList = 0);
-        /** Render a set of objects, see renderSingleObject for param definitions */
-		virtual void renderObjects(const RenderPriorityGroup::TransparentRenderablePassList& objs, 
+		virtual void renderObjects(const QueuedRenderableCollection& objs, 
+			QueuedRenderableCollection::OrganisationMode om, 
             bool doLightIteration, const LightList* manualLightList = 0);
 		/** Render those objects in the transparent pass list which have shadow casting forced on
 		@remarks
 			This function is intended to be used to render the shadows of transparent objects which have
 			transparency_casts_shadows set to 'on' in their material
 		*/
-		virtual void renderTransparentShadowCasterObjects(const RenderPriorityGroup::TransparentRenderablePassList& objs, 
+		virtual void renderTransparentShadowCasterObjects(const QueuedRenderableCollection& objs, 
+			QueuedRenderableCollection::OrganisationMode om, 
 			bool doLightIteration, const LightList* manualLightList = 0);
 
+		/** Update the state of the global render queue splitting based on a shadow
+		option change. */
+		virtual void updateRenderQueueSplitOptions(void);
+		/** Update the state of the render queue group splitting based on a shadow
+		option change. */
+		virtual void updateRenderQueueGroupSplitOptions(RenderQueueGroup* group, 
+			bool suppressShadows, bool suppressRenderState);
+
+		/** Inner helper class to implement the visitor pattern for rendering objects
+			in a queue. 
+		*/
+		class _OgreExport SceneMgrQueuedRenderableVisitor : public QueuedRenderableVisitor
+		{
+		protected:
+			/// Pass that was actually used at the grouping level
+			const Pass* mUsedPass;
+		public:
+			SceneMgrQueuedRenderableVisitor() 
+				:transparentShadowCastersMode(false) {}
+			~SceneMgrQueuedRenderableVisitor() {}
+			void visit(const Renderable* r);
+			bool visit(const Pass* p);
+			void visit(const RenderablePass* rp);
+
+			/// Target SM to send renderables to
+			SceneManager* targetSceneMgr;
+			/// Are we in transparent shadow caster mode?
+			bool transparentShadowCastersMode;
+			/// Automatic light handling?
+			bool autoLights;
+			/// Manual light list
+			const LightList* manualLightList;
+
+		};
+		/// Allow visitor helper to access protected methods
+		friend class SceneMgrQueuedRenderableVisitor;
+		/// The active renderable visitor class - subclasses could override this
+		SceneMgrQueuedRenderableVisitor* mActiveQueuedRenderableVisitor;
+		/// Storage for default renderable visitor
+		SceneMgrQueuedRenderableVisitor mDefaultQueuedRenderableVisitor;
+
     public:
-        /** Default constructor.
+        /** Constructor.
         */
-        SceneManager();
+        SceneManager(const String& instanceName);
 
         /** Default destructor.
         */
         virtual ~SceneManager();
+
+		/** Return the instance name of this SceneManager. */
+		const String& getName(void) const { return mName; }
+
+		/** Retrieve the type name of this scene manager.
+		@remarks
+			This method has to be implemented by subclasses. It should
+			return the type name of this SceneManager which agrees with 
+			the type name of the SceneManagerFactory which created it.
+		*/
+		virtual const String& getTypeName(void) const = 0;
 
         /** Creates a camera to be managed by this scene manager.
             @remarks
@@ -510,8 +683,13 @@ namespace Ogre {
         virtual Camera* createCamera(const String& name);
 
         /** Retrieves a pointer to the named camera.
+		@note Throws an exception if the named instance does not exist
         */
         virtual Camera* getCamera(const String& name);
+
+		/** Returns whether a camera with the given name exists.
+		*/
+		virtual bool hasCamera(const String& name) const;
 
         /** Removes a camera from the scene.
             @remarks
@@ -521,14 +699,14 @@ namespace Ogre {
             @param
                 cam Pointer to the camera to remove
         */
-        virtual void removeCamera(Camera *cam);
+        virtual void destroyCamera(Camera *cam);
 
         /** Removes a camera from the scene.
             @remarks
                 This method removes an camera from the scene based on the
                 camera's name rather than a pointer.
         */
-        virtual void removeCamera(const String& name);
+        virtual void destroyCamera(const String& name);
 
         /** Removes (and destroys) all cameras from the scene.
             @remarks
@@ -538,7 +716,7 @@ namespace Ogre {
                 technique other than texture-based, which will destroy all internal
                 created shadow cameras and textures.
         */
-        virtual void removeAllCameras(void);
+        virtual void destroyAllCameras(void);
 
         /** Creates a light for use in the scene.
             @remarks
@@ -553,23 +731,28 @@ namespace Ogre {
         virtual Light* createLight(const String& name);
 
         /** Returns a pointer to the named Light which has previously been added to the scene.
+		@note Throws an exception if the named instance does not exist
         */
         virtual Light* getLight(const String& name);
 
-        /** Removes the named light from the scene and destroys it.
+		/** Returns whether a light with the given name exists.
+		*/
+		virtual bool hasLight(const String& name) const;
+
+		/** Removes the named light from the scene and destroys it.
             @remarks
                 Any pointers held to this light after calling this method will be invalid.
         */
-        virtual void removeLight(const String& name);
+        virtual void destroyLight(const String& name);
 
         /** Removes the light from the scene and destroys it based on a pointer.
             @remarks
                 Any pointers held to this light after calling this method will be invalid.
         */
-        virtual void removeLight(Light* light);
+        virtual void destroyLight(Light* light);
         /** Removes and destroys all lights in the scene.
         */
-        virtual void removeAllLights(void);
+        virtual void destroyAllLights(void);
 
         /** Populate a light list with an ordered set of the lights which are closest
         to the position specified.
@@ -657,8 +840,14 @@ namespace Ogre {
             If you chose to name a SceneNode as you created it, or if you
             happened to make a note of the generated name, you can look it
             up wherever it is in the scene graph using this method.
+			@note Throws an exception if the named instance does not exist
         */
         virtual SceneNode* getSceneNode(const String& name) const;
+
+		/** Returns whether a scene node with the given name exists.
+		*/
+		virtual bool hasSceneNode(const String& name) const;
+
 
         /** Create an Entity (instance of a discrete mesh).
             @param
@@ -686,8 +875,13 @@ namespace Ogre {
                 ptype The prefab type.
         */
         virtual Entity* createEntity(const String& entityName, PrefabType ptype);
-        /** Retrieves a pointer to the named Entity. */
+        /** Retrieves a pointer to the named Entity. 
+		@note Throws an exception if the named instance does not exist
+		*/
         virtual Entity* getEntity(const String& name);
+		/** Returns whether an entity with the given name exists.
+		*/
+		virtual bool hasEntity(const String& name) const;
 
         /** Removes & destroys an Entity from the SceneManager.
             @warning
@@ -697,7 +891,7 @@ namespace Ogre {
             @see
                 SceneManager::clearScene
         */
-        virtual void removeEntity(Entity* ent);
+        virtual void destroyEntity(Entity* ent);
 
         /** Removes & destroys an Entity from the SceneManager by name.
             @warning
@@ -707,7 +901,7 @@ namespace Ogre {
             @see
                 SceneManager::clearScene
         */
-        virtual void removeEntity(const String& name);
+        virtual void destroyEntity(const String& name);
 
         /** Removes & destroys all Entities.
             @warning
@@ -718,9 +912,141 @@ namespace Ogre {
             @see
                 SceneManager::clearScene
         */
-        virtual void removeAllEntities(void);
+        virtual void destroyAllEntities(void);
 
-        /** Empties the entire scene, inluding all SceneNodes, Entities, Lights, 
+        /** Create a ManualObject, an object which you populate with geometry
+			manually through a GL immediate-mode style interface.
+        @param
+            name The name to be given to the object (must be unique).
+        */
+        virtual ManualObject* createManualObject(const String& name);
+        /** Retrieves a pointer to the named ManualObject. 
+		@note Throws an exception if the named instance does not exist
+		*/
+        virtual ManualObject* getManualObject(const String& name);
+		/** Returns whether a manual object with the given name exists.
+		*/
+		virtual bool hasManualObject(const String& name) const;
+
+        /** Removes & destroys a ManualObject from the SceneManager.
+        */
+        virtual void destroyManualObject(ManualObject* obj);
+		/** Removes & destroys a ManualObject from the SceneManager.
+		*/
+		virtual void destroyManualObject(const String& name);
+		/** Removes & destroys all ManualObjects from the SceneManager.
+		*/
+		virtual void destroyAllManualObjects(void);
+        /** Create a BillboardChain, an object which you can use to render
+            a linked chain of billboards.
+        @param
+            name The name to be given to the object (must be unique).
+        */
+        virtual BillboardChain* createBillboardChain(const String& name);
+        /** Retrieves a pointer to the named BillboardChain. 
+		@note Throws an exception if the named instance does not exist
+		*/
+        virtual BillboardChain* getBillboardChain(const String& name);
+		/** Returns whether a billboard chain with the given name exists.
+		*/
+		virtual bool hasBillboardChain(const String& name) const;
+
+        /** Removes & destroys a BillboardChain from the SceneManager.
+        */
+        virtual void destroyBillboardChain(BillboardChain* obj);
+		/** Removes & destroys a BillboardChain from the SceneManager.
+		*/
+		virtual void destroyBillboardChain(const String& name);
+		/** Removes & destroys all BillboardChains from the SceneManager.
+		*/
+		virtual void destroyAllBillboardChains(void);		
+        /** Create a RibbonTrail, an object which you can use to render
+            a linked chain of billboards which follows one or more nodes.
+        @param
+            name The name to be given to the object (must be unique).
+        */
+        virtual RibbonTrail* createRibbonTrail(const String& name);
+        /** Retrieves a pointer to the named RibbonTrail. 
+		@note Throws an exception if the named instance does not exist
+		*/
+        virtual RibbonTrail* getRibbonTrail(const String& name);
+		/** Returns whether a ribbon trail with the given name exists.
+		*/
+		virtual bool hasRibbonTrail(const String& name) const;
+
+        /** Removes & destroys a RibbonTrail from the SceneManager.
+        */
+        virtual void destroyRibbonTrail(RibbonTrail* obj);
+		/** Removes & destroys a RibbonTrail from the SceneManager.
+		*/
+		virtual void destroyRibbonTrail(const String& name);
+		/** Removes & destroys all RibbonTrails from the SceneManager.
+		*/
+		virtual void destroyAllRibbonTrails(void);		
+
+        /** Creates a particle system based on a template.
+        @remarks
+            This method creates a new ParticleSystem instance based on the named template
+			(defined through ParticleSystemManager::createTemplate) and returns a 
+            pointer to the caller. The caller should not delete this object, it will be freed at system shutdown, 
+            or can be released earlier using the destroyParticleSystem method.
+        @par
+            Each system created from a template takes the template's settings at the time of creation, 
+            but is completely separate from the template from there on. 
+        @par
+            Creating a particle system does not make it a part of the scene. As with other MovableObject
+            subclasses, a ParticleSystem is not rendered until it is attached to a SceneNode. 
+        @par
+            This is probably the more useful particle system creation method since it does not require manual
+            setup of the system. Note that the initial quota is based on the template but may be changed later.
+        @param 
+            name The name to give the new particle system instance.
+        @param 
+            templateName The name of the template to base the new instance on.
+        */
+        virtual ParticleSystem* createParticleSystem(const String& name,
+			const String& templateName);
+        /** Create a blank particle system.
+        @remarks
+            This method creates a new, blank ParticleSystem instance and returns a pointer to it.
+            The caller should not delete this object, it will be freed at system shutdown, or can
+            be released earlier using the destroyParticleSystem method.
+        @par
+            The instance returned from this method won't actually do anything because on creation a
+            particle system has no emitters. The caller should manipulate the instance through it's 
+            ParticleSystem methods to actually create a real particle effect. 
+        @par
+            Creating a particle system does not make it a part of the scene. As with other MovableObject
+            subclasses, a ParticleSystem is not rendered until it is attached to a SceneNode. 
+        @param
+            name The name to give the ParticleSystem.
+        @param 
+            quota The maximum number of particles to allow in this system. 
+        @param
+            resourceGroup The resource group which will be used to load dependent resources
+        */
+        virtual ParticleSystem* createParticleSystem(const String& name,
+			size_t quota = 500, 
+            const String& resourceGroup = ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+        /** Retrieves a pointer to the named ParticleSystem. 
+		@note Throws an exception if the named instance does not exist
+		*/
+        virtual ParticleSystem* getParticleSystem(const String& name);
+		/** Returns whether a particle system with the given name exists.
+		*/
+		virtual bool hasParticleSystem(const String& name) const;
+
+        /** Removes & destroys a ParticleSystem from the SceneManager.
+        */
+        virtual void destroyParticleSystem(ParticleSystem* obj);
+		/** Removes & destroys a ParticleSystem from the SceneManager.
+		*/
+		virtual void destroyParticleSystem(const String& name);
+		/** Removes & destroys all ParticleSystems from the SceneManager.
+		*/
+		virtual void destroyAllParticleSystems(void);		
+
+		/** Empties the entire scene, inluding all SceneNodes, Entities, Lights, 
             BillboardSets etc. Cameras are not deleted at this stage since
             they are still referenced by viewports, which are not destroyed during
             this process.
@@ -756,11 +1082,26 @@ namespace Ogre {
                 SceneManager cannot handle any sort of world geometry and so will always
                 throw an exception. However subclasses like BspSceneManager can load
                 particular types of world geometry e.g. "q3dm1.bsp".
-            @par
-                World geometry will be loaded via the 'common' resource paths and archives set in the
-                ResourceManager class.
         */
         virtual void setWorldGeometry(const String& filename);
+
+        /** Sets the source of the 'world' geometry, i.e. the large, mainly 
+			static geometry making up the world e.g. rooms, landscape etc.
+            @remarks
+                Depending on the type of SceneManager (subclasses will be 
+				specialised for particular world geometry types) you have 
+				requested via the Root or SceneManagerEnumerator classes, you 
+				can pass a stream to this method and it will attempt to load 
+				the world-level geometry for use. If the manager can only 
+				handle one input format the typeName parameter is not required.
+				The stream passed will be read (and it's state updated). 
+			@param stream Data stream containing data to load
+			@param typeName String identifying the type of world geometry
+				contained in the stream - not required if this manager only 
+				supports one type of world geometry.
+        */
+		virtual void setWorldGeometry(DataStreamPtr& stream, 
+			const String& typeName = StringUtil::BLANK);
 
         /** Estimate the number of loading stages required to load the named
             world geometry. 
@@ -776,6 +1117,20 @@ namespace Ogre {
         */
         virtual size_t estimateWorldGeometry(const String& filename) { return 0; }
 
+        /** Estimate the number of loading stages required to load the named
+            world geometry. 
+        @remarks
+			Operates just like the version of this method which takes a
+			filename, but operates on a stream instead. Note that since the
+			stream is updated, you'll need to reset the stream or reopen it
+			when it comes to loading it for real.
+		@param stream Data stream containing data to load
+		@param typeName String identifying the type of world geometry
+			contained in the stream - not required if this manager only 
+			supports one type of world geometry.
+		*/		
+        virtual size_t estimateWorldGeometry(DataStreamPtr& stream, 
+			const String& typeName = StringUtil::BLANK) { return 0; }
         /** Asks the SceneManager to provide a suggested viewpoint from which the scene should be viewed.
             @remarks
                 Typically this method returns the origin unless a) world geometry has been loaded using
@@ -984,7 +1339,10 @@ namespace Ogre {
 		virtual bool isSkyPlaneEnabled(void) const { return mSkyPlaneEnabled; }
 
 		/** Get the sky plane node, if enabled. */
-		virtual SceneNode* getSkyPlaneNode(void) { return mSkyPlaneNode; }		
+		virtual SceneNode* getSkyPlaneNode(void) const { return mSkyPlaneNode; }
+
+		/** Get the parameters used to construct the SkyPlane, if any **/
+		virtual const SkyPlaneGenParameters& getSkyPlaneGenParameters(void) const { return mSkyPlaneGenParameters; }
 
         /** Enables / disables a 'sky box' i.e. a 6-sided box at constant
             distance from the camera representing the sky.
@@ -1038,7 +1396,10 @@ namespace Ogre {
 		/** Get the skybox node, if enabled. */
 		virtual SceneNode* getSkyBoxNode(void) const { return mSkyBoxNode; }
 
-        /** Enables / disables a 'sky dome' i.e. an illusion of a curved sky.
+		/** Get the parameters used to generate the current SkyBox, if any */
+		virtual const SkyBoxGenParameters& getSkyBoxGenParameters(void) const { return mSkyBoxGenParameters; }
+
+		/** Enables / disables a 'sky dome' i.e. an illusion of a curved sky.
             @remarks
                 A sky dome is actually formed by 5 sides of a cube, but with
                 texture coordinates generated such that the surface appears
@@ -1104,7 +1465,10 @@ namespace Ogre {
 		virtual bool isSkyDomeEnabled(void) const { return mSkyDomeEnabled; }
 
 		/** Get the sky dome node, if enabled. */
-		virtual SceneNode* getSkyDomeNode(void) { return mSkyDomeNode; }		
+		virtual SceneNode* getSkyDomeNode(void) const { return mSkyDomeNode; }
+
+		/** Get the parameters used to generate the current SkyDome, if any */
+		virtual const SkyDomeGenParameters& getSkyDomeGenParameters(void) const { return mSkyDomeGenParameters; }
 
 		/** Sets the fogging mode applied to the scene.
             @remarks
@@ -1175,8 +1539,12 @@ namespace Ogre {
         virtual BillboardSet* createBillboardSet(const String& name, unsigned int poolSize = 20);
 
         /** Retrieves a pointer to the named BillboardSet.
+		@note Throws an exception if the named instance does not exist
         */
         virtual BillboardSet* getBillboardSet(const String& name);
+		/** Returns whether a billboardset with the given name exists.
+		*/
+		virtual bool hasBillboardSet(const String& name) const;
 
         /** Removes & destroys an BillboardSet from the SceneManager.
             @warning
@@ -1184,7 +1552,7 @@ namespace Ogre {
                 to a SceneNode. It may be safer to wait to clear the whole
                 scene. If you are unsure, use clearScene.
         */
-        virtual void removeBillboardSet(BillboardSet* set);
+        virtual void destroyBillboardSet(BillboardSet* set);
 
         /** Removes & destroys an BillboardSet from the SceneManager by name.
             @warning
@@ -1192,7 +1560,7 @@ namespace Ogre {
                 to a SceneNode. It may be safer to wait to clear the whole
                 scene. If you are unsure, use clearScene.
         */
-        virtual void removeBillboardSet(const String& name);
+        virtual void destroyBillboardSet(const String& name);
 
         /** Removes & destroys all BillboardSets.
         @warning
@@ -1203,7 +1571,7 @@ namespace Ogre {
         @see
         SceneManager::clearScene
         */
-        virtual void removeAllBillboardSets(void);
+        virtual void destroyAllBillboardSets(void);
 
         /** Tells the SceneManager whether it should render the SceneNodes which 
             make up the scene as well as the objects in the scene.
@@ -1213,6 +1581,8 @@ namespace Ogre {
             the orientation of the nodes.
         */
         virtual void setDisplaySceneNodes(bool display);
+        /** Returns true if all scene nodes axis are to be displayed */
+        virtual bool getDisplaySceneNodes(void) const {return mDisplayNodes;}
 
         /** Creates an animation which can be used to animate scene nodes.
         @remarks
@@ -1236,8 +1606,13 @@ namespace Ogre {
         */
         virtual Animation* createAnimation(const String& name, Real length);
 
-        /** Looks up an Animation object previously created with createAnimation. */
+        /** Looks up an Animation object previously created with createAnimation. 
+		@note Throws an exception if the named instance does not exist
+		*/
         virtual Animation* getAnimation(const String& name) const;
+		/** Returns whether an animation with the given name exists.
+		*/
+		virtual bool hasAnimation(const String& name) const;
 
         /** Destroys an Animation. 
         @remarks
@@ -1274,8 +1649,13 @@ namespace Ogre {
         */
         virtual AnimationState* createAnimationState(const String& animName);
 
-        /** Retrieves animation state as previously created using createAnimationState */
+        /** Retrieves animation state as previously created using createAnimationState. 
+		@note Throws an exception if the named instance does not exist
+		*/
         virtual AnimationState* getAnimationState(const String& animName);
+		/** Returns whether an animation state with the given name exists.
+		*/
+		virtual bool hasAnimationState(const String& name) const;
 
         /** Destroys an AnimationState. 
         @remarks
@@ -1347,13 +1727,13 @@ namespace Ogre {
 		@param qid The identifier of the queue which should be added to the
 			special case list. Nothing happens if the queue is already in the list.
 		*/
-		virtual void addSpecialCaseRenderQueue(RenderQueueGroupID qid);
+		virtual void addSpecialCaseRenderQueue(uint8 qid);
 		/** Removes an item to the 'special case' render queue list.
 		@see SceneManager::addSpecialCaseRenderQueue
 		@param qid The identifier of the queue which should be removed from the
 			special case list. Nothing happens if the queue is not in the list.
 		*/
-		virtual void removeSpecialCaseRenderQueue(RenderQueueGroupID qid);
+		virtual void removeSpecialCaseRenderQueue(uint8 qid);
 		/** Clears the 'special case' render queue list.
 		@see SceneManager::addSpecialCaseRenderQueue
 		*/
@@ -1371,7 +1751,7 @@ namespace Ogre {
 		@param qid The identifier of the queue which should be tested
 		@returns true if the queue will be rendered, false otherwise
 		*/
-		virtual bool isRenderQueueToBeProcessed(RenderQueueGroupID qid);
+		virtual bool isRenderQueueToBeProcessed(uint8 qid);
 
 		/** Sets the render queue that the world geometry (if any) this SceneManager
 			renders will be associated with.
@@ -1388,7 +1768,7 @@ namespace Ogre {
 			by the SceneManager. If the SceneManager feeds world geometry into
 			the queues, however, the ordering will be affected. 
 		*/
-		virtual void setWorldGeometryRenderQueue(RenderQueueGroupID qid);
+		virtual void setWorldGeometryRenderQueue(uint8 qid);
 		/** Gets the render queue that the world geometry (if any) this SceneManager
 			renders will be associated with.
 		@remarks
@@ -1399,7 +1779,7 @@ namespace Ogre {
 			world geometry, it should still pick a queue to represent it's manual
 			rendering, and check isRenderQueueToBeProcessed before rendering.
 		*/
-		virtual RenderQueueGroupID getWorldGeometryRenderQueue(void);
+		virtual uint8 getWorldGeometryRenderQueue(void);
 
 		/** Allows all bounding boxes of scene nodes to be displayed. */
 		virtual void showBoundingBoxes(bool bShow);
@@ -1487,27 +1867,12 @@ namespace Ogre {
         /** Destroys a scene query of any type. */
         virtual void destroyQuery(SceneQuery* query);
 
-        typedef MapIterator<SceneLightList> LightIterator;
-        typedef MapIterator<EntityList> EntityIterator;
         typedef MapIterator<CameraList> CameraIterator;
-        typedef MapIterator<BillboardSetList> BillboardSetIterator;
         typedef MapIterator<AnimationList> AnimationIterator;
 
-        /** Returns a specialised MapIterator over all lights in the scene. */
-        LightIterator getLightIterator(void) {
-            return LightIterator(mLights.begin(), mLights.end());
-        }
-        /** Returns a specialised MapIterator over all entities in the scene. */
-        EntityIterator getEntityIterator(void) {
-            return EntityIterator(mEntities.begin(), mEntities.end());
-        }
         /** Returns a specialised MapIterator over all cameras in the scene. */
         CameraIterator getCameraIterator(void) {
             return CameraIterator(mCameras.begin(), mCameras.end());
-        }
-        /** Returns a specialised MapIterator over all BillboardSets in the scene. */
-        BillboardSetIterator getBillboardSetIterator(void) {
-            return BillboardSetIterator(mBillboardSets.begin(), mBillboardSets.end());
         }
         /** Returns a specialised MapIterator over all animations in the scene. */
         AnimationIterator getAnimationIterator(void) {
@@ -1515,7 +1880,7 @@ namespace Ogre {
         }
         /** Returns a specialised MapIterator over all animation states in the scene. */
         AnimationStateIterator getAnimationStateIterator(void) {
-            return AnimationStateIterator(mAnimationStates.begin(), mAnimationStates.end());
+            return mAnimationStates.getAnimationStateIterator();
         }
 
         /** Sets the general shadow technique to be used in this scene.
@@ -1725,8 +2090,8 @@ namespace Ogre {
 			this case you might want to enable this option.
 		@param selfShadow Whether to attempt self-shadowing with texture shadows
 		*/
-		virtual void setShadowTextureSelfShadow(bool selfShadow) 
-		{ mShadowTextureSelfShadow = selfShadow; }
+		virtual void setShadowTextureSelfShadow(bool selfShadow); 
+
 		/// Gets whether or not texture shadows attempt to self-shadow.
 		virtual bool getShadowTextureSelfShadow(void) const 
 		{ return mShadowTextureSelfShadow; }
@@ -1813,6 +2178,30 @@ namespace Ogre {
         virtual void setShadowUseInfiniteFarPlane(bool enable) {
             mShadowUseInfiniteFarPlane = enable; }
 
+		/** Is there a stencil shadow based shadowing technique in use? */
+		virtual bool isShadowTechniqueStencilBased(void) const 
+		{ return (mShadowTechnique & SHADOWDETAILTYPE_STENCIL) != 0; }
+		/** Is there a texture shadow based shadowing technique in use? */
+		virtual bool isShadowTechniqueTextureBased(void) const 
+		{ return (mShadowTechnique & SHADOWDETAILTYPE_TEXTURE) != 0; }
+		/** Is there a modulative shadowing technique in use? */
+		virtual bool isShadowTechniqueModulative(void) const 
+		{ return (mShadowTechnique & SHADOWDETAILTYPE_MODULATIVE) != 0; }
+		/** Is there an additive shadowing technique in use? */
+		virtual bool isShadowTechniqueAdditive(void) const 
+		{ return (mShadowTechnique & SHADOWDETAILTYPE_ADDITIVE) != 0; }
+		/** Is there any shadowing technique in use? */
+		virtual bool isShadowTechniqueInUse(void) const 
+		{ return mShadowTechnique != SHADOWTYPE_NONE; }
+
+		/** Add a shadow listener which will get called back on shadow
+			events.
+		*/
+		virtual void addShadowListener(ShadowListener* s);
+		/** Remove a shadow listener
+		*/
+		virtual void removeShadowListener(ShadowListener* s);
+
 		/** Creates a StaticGeometry instance suitable for use with this
 			SceneManager.
 		@remarks
@@ -1823,16 +2212,195 @@ namespace Ogre {
 		@returns The new StaticGeometry instance
 		*/
 		virtual StaticGeometry* createStaticGeometry(const String& name);
-		/** Retrieve a previously created StaticGeometry instance. */
+		/** Retrieve a previously created StaticGeometry instance. 
+		@note Throws an exception if the named instance does not exist
+		*/
 		virtual StaticGeometry* getStaticGeometry(const String& name) const;
+		/** Returns whether a static geometry instance with the given name exists. */
+		virtual bool hasStaticGeometry(const String& name) const;
 		/** Remove & destroy a StaticGeometry instance. */
-		virtual void removeStaticGeometry(StaticGeometry* geom);
+		virtual void destroyStaticGeometry(StaticGeometry* geom);
 		/** Remove & destroy a StaticGeometry instance. */
-		virtual void removeStaticGeometry(const String& name);
+		virtual void destroyStaticGeometry(const String& name);
 		/** Remove & destroy all StaticGeometry instances. */
-		virtual void removeAllStaticGeometry(void);
+		virtual void destroyAllStaticGeometry(void);
 
+
+		/** Create a movable object of the type specified.
+		@remarks
+			This is the generalised form of MovableObject creation where you can
+			create a MovableObject of any specialised type generically, including
+			any new types registered using plugins.
+		@param name The name to give the object. Must be unique within type.
+		@param typeName The type of object to create
+		@param params Optional name/value pair list to give extra parameters to
+			the created object.
+		*/
+		virtual MovableObject* createMovableObject(const String& name, 
+			const String& typeName, const NameValuePairList* params = 0);
+		/** Destroys a MovableObject with the name specified, of the type specified.
+		@remarks
+			The MovableObject will automatically detach itself from any nodes
+			on destruction.
+		*/
+		virtual void destroyMovableObject(const String& name, const String& typeName);
+		/** Destroys a MovableObject.
+		@remarks
+			The MovableObject will automatically detach itself from any nodes
+			on destruction.
+		*/
+		virtual void destroyMovableObject(MovableObject* m);
+		/** Destroy all MovableObjects of a given type. */
+		virtual void destroyAllMovableObjectsByType(const String& typeName);
+		/** Destroy all MovableObjects. */
+		virtual void destroyAllMovableObjects(void);
+		/** Get a reference to a previously created MovableObject. 
+		@note Throws an exception if the named instance does not exist
+		*/
+		virtual MovableObject* getMovableObject(const String& name, const String& typeName);
+		/** Returns whether a movable object instance with the given name exists. */
+		virtual bool hasMovableObject(const String& name, const String& typeName) const;
+		typedef MapIterator<MovableObjectMap> MovableObjectIterator;
+		/** Get an iterator over all MovableObect instances of a given type. */
+		virtual MovableObjectIterator getMovableObjectIterator(const String& typeName);
+		/** Inject a MovableObject instance created externally.
+		@remarks
+			This method 'injects' a MovableObject instance created externally into
+			the MovableObject instance registry held in the SceneManager. You
+			might want to use this if you have a MovableObject which you don't
+			want to register a factory for; for example a MovableObject which 
+			cannot be generally constructed by clients. 
+		@note
+			It is important that the MovableObject has a unique name for the type,
+			and that its getMovableType() method returns a proper type name.
+		*/
+		virtual void injectMovableObject(MovableObject* m);
+		/** Extract a previously injected MovableObject.
+		@remarks
+			Essentially this does the same as destroyMovableObject, but only
+			removes the instance from the internal lists, it does not attempt
+			to destroy it.
+		*/
+		virtual void extractMovableObject(const String& name, const String& typeName);
+		/** Extract a previously injected MovableObject.
+		@remarks
+			Essentially this does the same as destroyMovableObject, but only
+			removes the instance from the internal lists, it does not attempt
+			to destroy it.
+		*/
+		virtual void extractMovableObject(MovableObject* m);
+		/** Extract all injected MovableObjects of a given type.
+		@remarks
+			Essentially this does the same as destroyAllMovableObjectsByType, 
+			but only removes the instances from the internal lists, it does not 
+			attempt to destroy them.
+		*/
+		virtual void extractAllMovableObjectsByType(const String& typeName);
+
+		/** Sets a mask which is bitwise 'and'ed with objects own visibility masks
+			to determine if the object is visible.
+		*/
+		virtual void setVisibilityMask(uint32 vmask) { mVisibilityMask = vmask; }
+
+		/** Gets a mask which is bitwise 'and'ed with objects own visibility masks
+			to determine if the object is visible.
+		*/
+		virtual uint32 getVisibilityMask(void) { return mVisibilityMask; }
+
+		/** Sets whether the SceneManager should search for visible objects, or
+            whether they are being manually handled.
+        @remarks
+            This is an advanced function, you should not use this unless you know
+            what you are doing.
+		*/
+		virtual void setFindVisibleObjects(bool find) { mFindVisibleObjects = find; }
+
+		/** Gets whether the SceneManager should search for visible objects, or
+            whether they are being manually handled.
+ 		*/
+		virtual bool getFindVisibleObjects(void) { return mFindVisibleObjects; }
+
+		/** Render something as if it came from the current queue.
+			@param pass		Material pass to use for setting up this quad.
+			@param rend		Renderable to render
+			@param shadowDerivation Whether passes should be replaced with shadow caster / receiver passes
+		 */
+		virtual void _injectRenderWithPass(Pass *pass, Renderable *rend, bool shadowDerivation = true);
+
+		/** Indicates to the SceneManager whether it should suppress changing
+			the RenderSystem states when rendering objects.
+		@remarks
+			This method allows you to tell the SceneManager not to change any
+			RenderSystem state until you tell it to. This method is only 
+			intended for advanced use, don't use it if you're unsure of the 
+			effect. The only RenderSystems calls made are to set the world 
+			matrix for each object (note - view an projection matrices are NOT
+			SET - they are under your control) and to render the object; it is up to 
+			the caller to do everything else, including enabling any vertex / 
+			fragment programs and updating their parameter state, and binding
+			parameters to the RenderSystem.
+		@note
+			Calling this implicitly disables shadow processing since no shadows
+			can be rendered without changing state.
+		@param suppress If true, no RenderSystem state changes will be issued
+			until this method is called again with a parameter of false.
+		*/
+		virtual void _suppressRenderStateChanges(bool suppress);
 		
+		/** Are render state changes suppressed? 
+		@see _suppressRenderStateChanges
+		*/
+		virtual bool _areRenderStateChangesSuppressed(void) const
+		{ return mSuppressRenderStateChanges; }
+
+        /** Internal method for setting up the renderstate for a rendering pass.
+            @param pass The Pass details to set.
+			@param evenIfSuppressed Sets the pass details even if render state
+				changes are suppressed; if you are using this to manually set state
+				when render state changes are suppressed, you should set this to 
+				true.
+			@param shadowDerivation If false, disables the derivation of shadow
+				passes from original passes
+            @returns
+                A Pass object that was used instead of the one passed in, can
+                happen when rendering shadow passes
+        */
+        virtual const Pass* _setPass(const Pass* pass, 
+			bool evenIfSuppressed = false, bool shadowDerivation = true);
+
+
+		/** Indicates to the SceneManager whether it should suppress the 
+			active shadow rendering technique until told otherwise.
+		@remarks
+			This is a temporary alternative to setShadowTechnique to suppress
+			the rendering of shadows and forcing all processing down the 
+			standard rendering path. This is intended for internal use only.
+		@param suppress If true, no shadow rendering will occur until this
+			method is called again with a parameter of false.
+		*/
+		virtual void _suppressShadows(bool suppress); 
+
+		/** Are shadows suppressed? 
+		@see _suppressShadows
+		*/
+		virtual bool _areShadowsSuppressed(void) const
+		{ return mSuppressShadows; }
+
+		/** Render the objects in a given queue group 
+		@remarks You should only call this from a RenderQueueInvocation implementation
+		*/
+		virtual void _renderQueueGroupObjects(RenderQueueGroup* group, 
+			QueuedRenderableCollection::OrganisationMode om);
+
+		/** Get the rendersystem subclass to which the output of this Scene Manager
+			gets sent
+		*/
+		RenderSystem *getDestinationRenderSystem();
+
+		/** Gets the current viewport being rendered (advanced use only, only 
+			valid during viewport update. */
+		Viewport* getCurrentViewport(void) { return mCurrentViewport; }
+
     };
 
     /** Default implementation of IntersectionSceneQuery. */
@@ -1888,6 +2456,68 @@ namespace Ogre {
         void execute(SceneQueryListener* listener);
     };
     
+
+	/// Bitmask containing scene types
+	typedef uint16 SceneTypeMask;
+
+	/** Classification of a scene to allow a decision of what type of
+	SceenManager to provide back to the application.
+	*/
+	enum SceneType
+	{
+		ST_GENERIC = 1,
+		ST_EXTERIOR_CLOSE = 2,
+		ST_EXTERIOR_FAR = 4,
+		ST_EXTERIOR_REAL_FAR = 8,
+		ST_INTERIOR = 16
+	};
+
+	/** Structure containing information about a scene manager. */
+	struct SceneManagerMetaData
+	{
+		/// A globally unique string identifying the scene manager type
+		String typeName;
+		/// A text description of the scene manager
+		String description;
+		/// A mask describing which sorts of scenes this manager can handle
+		SceneTypeMask sceneTypeMask;
+		/// Flag indicating whether world geometry is supported
+		bool worldGeometrySupported;
+	};
+
+
+
+	/** Class which will create instances of a given SceneManager. */
+	class _OgreExport SceneManagerFactory
+	{
+	protected:
+		mutable SceneManagerMetaData mMetaData;
+		mutable bool mMetaDataInit;
+		/// Internal method to initialise the metadata, must be implemented
+		virtual void initMetaData(void) const = 0;
+	public:
+		SceneManagerFactory() : mMetaDataInit(true) {}
+		virtual ~SceneManagerFactory() {}
+		/** Get information about the SceneManager type created by this factory. */
+		virtual const SceneManagerMetaData& getMetaData(void) const 
+		{
+			if (mMetaDataInit)
+			{
+				initMetaData();
+				mMetaDataInit = false;
+			}
+			return mMetaData; 
+		}
+		/** Create a new instance of a SceneManager.
+		@remarks
+		Don't call directly, use SceneManagerEnumerator::createSceneManager.
+		*/
+		virtual SceneManager* createInstance(const String& instanceName) = 0;
+		/** Destroy an instance of a SceneManager. */
+		virtual void destroyInstance(SceneManager* instance) = 0;
+
+	};
+
 
 
 } // Namespace

@@ -93,10 +93,17 @@ namespace Ogre {
         void applyDefaults(void);
 
         typedef std::vector<Technique*> Techniques;
+		/// All techniques, supported and unsupported
         Techniques mTechniques;
+		/// Supported techniques of any sort
         Techniques mSupportedTechniques;
-        typedef std::map<unsigned short, Technique*> BestTechniqueList;
-        BestTechniqueList mBestTechniqueList;
+		typedef std::map<unsigned short, Technique*> LodTechniques;
+        typedef std::map<unsigned short, LodTechniques*> BestTechniquesBySchemeList;
+		/** Map of scheme -> list of LOD techniques. 
+			Current scheme is set on MaterialManager,
+			and can be set per Viewport for auto activation.
+		*/
+        BestTechniquesBySchemeList mBestTechniquesBySchemeList;
 
         LodDistanceList mLodDistances;
         bool mReceiveShadows;
@@ -104,12 +111,12 @@ namespace Ogre {
         /// Does this material require compilation?
         bool mCompilationRequired;
 
-        /** Fixup the best technique list guarantees no gaps inside.
-        @remarks
-            Iterate over the best technique list, looking for gaps and filling them in
-            guarantees we've got a sequential list with entries in all indexes
-        */
-        void fixupBestTechniqueList(void);
+		/** Insert a supported technique into the local collections. */
+		void insertSupportedTechnique(Technique* t);
+
+		/** Clear the best technique list.
+		*/
+		void clearBestTechniqueList(void);
 
 		/** Overridden from Resource.
 		*/
@@ -185,6 +192,10 @@ namespace Ogre {
         Technique* createTechnique(void);
         /** Gets the indexed technique. */
         Technique* getTechnique(unsigned short index);
+        /** searches for the named technique.
+            Return 0 if technique with name is not found
+        */
+        Technique* getTechnique(const String& name);
 		/** Retrieves the number of techniques. */
         unsigned short getNumTechniques(void) const;
         /** Removes the technique at the given index. */		
@@ -207,13 +218,18 @@ namespace Ogre {
 		/** Retrieves the number of supported techniques. */
         unsigned short getNumSupportedTechniques(void) const;
 
-        /** Gets the number of levels-of-detail this material has, based on 
-            Technique::setLodIndex. 
+        /** Gets the number of levels-of-detail this material has in the 
+			given scheme, based on Technique::setLodIndex. 
         @remarks
             Note that this will not be up to date until the material has been compiled.
         */
-        unsigned short getNumLodLevels(void) const { 
-            return static_cast<unsigned short>(mBestTechniqueList.size()); }
+        unsigned short getNumLodLevels(unsigned short schemeIndex) const;
+        /** Gets the number of levels-of-detail this material has in the 
+			given scheme, based on Technique::setLodIndex. 
+        @remarks
+            Note that this will not be up to date until the material has been compiled.
+        */
+        unsigned short getNumLodLevels(const String& schemeName) const;
 
         /** Gets the best supported technique. 
         @remarks
@@ -264,6 +280,17 @@ namespace Ogre {
         // The following methods are to make migration from previous versions simpler
         // and to make code easier to write when dealing with simple materials
         // They set the properties which have been moved to Pass for all Techniques and all Passes
+
+        /** Sets the point size properties for every Pass in every Technique.
+        @note
+            This property has been moved to the Pass class, which is accessible via the 
+            Technique. For simplicity, this method allows you to set these properties for 
+            every current Technique, and for every current Pass within those Techniques. If 
+            you need more precision, retrieve the Technique and Pass instances and set the
+            property there.
+        @see Pass::setPointSize
+        */
+        void setPointSize(Real ps);
 
         /** Sets the ambient colour reflectance properties for every Pass in every Technique.
         @note
@@ -559,6 +586,19 @@ namespace Ogre {
             // call superclass
             Resource::touch();
         }
+        
+        /** Applies texture names to Texture Unit State with matching texture name aliases.
+            All techniques, passes, and Texture Unit States within the material are checked.
+            If matching texture aliases are found then true is returned.
+
+        @param
+            aliasList is a map container of texture alias, texture name pairs
+        @param
+            apply set true to apply the texture aliases else just test to see if texture alias matches are found.
+        @return
+            True if matching texture aliases were found in the material.
+        */
+        bool applyTextureAliases(const AliasTextureNamePairList& aliasList, const bool apply = true) const;
 
 	    /** Gets the compilation status of the material.
         @return True if the material needs recompilation.
@@ -586,14 +626,17 @@ namespace Ogre {
 		MaterialPtr(const ResourcePtr& r) : SharedPtr<Material>()
 		{
 			// lock & copy other mutex pointer
-			OGRE_LOCK_MUTEX(*r.OGRE_AUTO_MUTEX_NAME)
-			OGRE_COPY_AUTO_SHARED_MUTEX(r.OGRE_AUTO_MUTEX_NAME)
-			pRep = static_cast<Material*>(r.getPointer());
-			pUseCount = r.useCountPointer();
-			if (pUseCount)
-			{
-				++(*pUseCount);
-			}
+            OGRE_MUTEX_CONDITIONAL(r.OGRE_AUTO_MUTEX_NAME)
+            {
+			    OGRE_LOCK_MUTEX(*r.OGRE_AUTO_MUTEX_NAME)
+			    OGRE_COPY_AUTO_SHARED_MUTEX(r.OGRE_AUTO_MUTEX_NAME)
+			    pRep = static_cast<Material*>(r.getPointer());
+			    pUseCount = r.useCountPointer();
+			    if (pUseCount)
+			    {
+				    ++(*pUseCount);
+			    }
+            }
 		}
 
 		/// Operator used to convert a ResourcePtr to a MaterialPtr
@@ -603,14 +646,17 @@ namespace Ogre {
 				return *this;
 			release();
 			// lock & copy other mutex pointer
-			OGRE_LOCK_MUTEX(*r.OGRE_AUTO_MUTEX_NAME)
-			OGRE_COPY_AUTO_SHARED_MUTEX(r.OGRE_AUTO_MUTEX_NAME)
-			pRep = static_cast<Material*>(r.getPointer());
-			pUseCount = r.useCountPointer();
-			if (pUseCount)
-			{
-				++(*pUseCount);
-			}
+            OGRE_MUTEX_CONDITIONAL(r.OGRE_AUTO_MUTEX_NAME)
+            {
+			    OGRE_LOCK_MUTEX(*r.OGRE_AUTO_MUTEX_NAME)
+			    OGRE_COPY_AUTO_SHARED_MUTEX(r.OGRE_AUTO_MUTEX_NAME)
+			    pRep = static_cast<Material*>(r.getPointer());
+			    pUseCount = r.useCountPointer();
+			    if (pUseCount)
+			    {
+				    ++(*pUseCount);
+			    }
+            }
 			return *this;
 		}
 	};

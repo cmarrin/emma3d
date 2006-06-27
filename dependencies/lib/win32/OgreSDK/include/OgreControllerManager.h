@@ -52,7 +52,13 @@ namespace Ogre {
         ControllerList mControllers;
 
         /// Global predefined controller
-        SharedPtr< ControllerValue<Real> > mFrameTimeController;
+        ControllerValueRealPtr mFrameTimeController;
+        
+		/// Global predefined controller
+		ControllerFunctionRealPtr mPassthroughFunction;
+
+		// Last frame number updated
+        unsigned long mLastFrameNumber;
 
     public:
         ControllerManager();
@@ -62,6 +68,11 @@ namespace Ogre {
         */
         Controller<Real>* createController(const ControllerValueRealPtr& src,
             const ControllerValueRealPtr& dest, const ControllerFunctionRealPtr& func);
+
+        /** Creates a new controller use frame time source and passthrough controller function.
+        */
+        Controller<Real>* createFrameTimePassthroughController(
+            const ControllerValueRealPtr& dest);
 
         /** Destroys all the controllers in existence.
         */
@@ -83,6 +94,9 @@ namespace Ogre {
         */
         const ControllerValueRealPtr& getFrameTimeSource(void) const;
 
+		/** Retrieve a simple passthrough controller function. */
+		const ControllerFunctionRealPtr& getPassthroughControllerFunction(void) const;
+
         /** Creates a texture layer animator controller.
             @remarks
                 This helper method creates the Controller, ControllerValue and ControllerFunction classes required
@@ -94,19 +108,43 @@ namespace Ogre {
         */
         Controller<Real>* createTextureAnimator(TextureUnitState* layer, Real sequenceTime);
 
-        /** Creates a basic time-based texture coordinate modifier designed for creating scrolling textures.
+		/** Creates a basic time-based texture uv coordinate modifier designed for creating scrolling textures.
             @remarks
-                This simple method allows you to easily create constant-speed scrolling textures. If you want more
+                This simple method allows you to easily create constant-speed uv scrolling textures. If you want to 
+				specify different speed values for horizontal and vertical scroll, use the specific methods
+				ControllerManager::createTextureUScroller and ControllerManager::createTextureVScroller.
+				If you want more control, look up the ControllerManager::createTextureWaveTransformer 
+				for more complex wave-based scrollers / stretchers / rotaters.
+            @param
+                layer The texture layer to animate.
+            @param
+                speed Speed of horizontal (u-coord) and vertical (v-coord) scroll, in complete wraps per second
+        */
+        Controller<Real>* createTextureUVScroller(TextureUnitState* layer, Real speed);
+
+        /** Creates a basic time-based texture u coordinate modifier designed for creating scrolling textures.
+            @remarks
+                This simple method allows you to easily create constant-speed u scrolling textures. If you want more
                 control, look up the ControllerManager::createTextureWaveTransformer for more complex wave-based
                 scrollers / stretchers / rotaters.
             @param
                 layer The texture layer to animate.
             @param
                 uSpeed Speed of horizontal (u-coord) scroll, in complete wraps per second
+        */
+        Controller<Real>* createTextureUScroller(TextureUnitState* layer, Real uSpeed);
+
+		/** Creates a basic time-based texture v coordinate modifier designed for creating scrolling textures.
+            @remarks
+                This simple method allows you to easily create constant-speed v scrolling textures. If you want more
+                control, look up the ControllerManager::createTextureWaveTransformer for more complex wave-based
+                scrollers / stretchers / rotaters.
+            @param
+                layer The texture layer to animate.            
             @param
                 vSpeed Speed of vertical (v-coord) scroll, in complete wraps per second
         */
-        Controller<Real>* createTextureScroller(TextureUnitState* layer, Real uSpeed, Real vSpeed);
+        Controller<Real>* createTextureVScroller(TextureUnitState* layer, Real vSpeed);
 
         /** Creates a basic time-based texture coordinate modifier designed for creating rotating textures.
             @return
@@ -172,7 +210,26 @@ namespace Ogre {
 		*/
 		void setTimeFactor(Real tf);
 
-        /** Return the elapsed time.
+		/** Gets the constant that is added to time lapsed between each frame.
+		@remarks
+			See setFrameDelay for full information on the meaning of this value.
+		*/
+		Real getFrameDelay(void) const;
+
+		/** Sets a constant frame rate.
+		@remarks
+			This function is useful when rendering a sequence to
+			files that should create a film clip with constant frame
+			rate.
+			It will ensure that scrolling textures and animations
+			move at a constant frame rate.
+		@param fd The delay in seconds wanted between each frame 
+			(1.0f / 25.0f means a seconds worth of animation is done 
+			in 25 frames).
+		*/
+		void setFrameDelay(Real fd);
+
+		/** Return the elapsed time.
         @remarks
             See setElapsedTime for full information on the meaning of this value.
         */

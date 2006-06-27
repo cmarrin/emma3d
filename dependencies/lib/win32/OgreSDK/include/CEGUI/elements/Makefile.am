@@ -1,16 +1,21 @@
 pkgincludedir=$(prefix)/include/CEGUI/elements
 pkginclude_HEADERS = CEGUIButtonBase.h \
-		     CEGUIButtonBaseProperties.h \
+                     CEGUIButtonBaseProperties.h \
                      CEGUICheckbox.h \
-		     CEGUICheckboxProperties.h \
+                     CEGUICheckboxProperties.h \
                      CEGUIComboDropList.h \
                      CEGUICombobox.h \
                      CEGUIComboboxProperties.h \
+                     CEGUIDragContainer.h \
+                     CEGUIDragContainerProperties.h \
                      CEGUIEditbox.h \
-		     CEGUIEditboxProperties.h \
+                     CEGUIEditboxProperties.h \
                      CEGUIFrameWindow.h \
                      CEGUIFrameWindowProperties.h \
                      CEGUIGUISheet.h \
+                     CEGUIItemEntry.h \
+                     CEGUIItemListBase.h \
+                     CEGUIItemListBaseProperties.h \
                      CEGUIListHeader.h \
                      CEGUIListHeaderProperties.h \
                      CEGUIListbox.h \
@@ -21,31 +26,48 @@ pkginclude_HEADERS = CEGUIButtonBase.h \
                      CEGUIListHeaderProperties.h \
                      CEGUIListHeaderSegment.h \
                      CEGUIListHeaderSegmentProperties.h \
+                     CEGUIMenubar.h \
+                     CEGUIMenuBase.h \
+                     CEGUIMenuBaseProperties.h \
+                     CEGUIMenuItem.h \
+                     CEGUIMenuItemProperties.h \
                      CEGUIMultiColumnList.h \
                      CEGUIMultiColumnListProperties.h \
-		     CEGUIMultiLineEditbox.h \
-		     CEGUIMultiLineEditboxProperties.h \
+                     CEGUIMultiLineEditbox.h \
+                     CEGUIMultiLineEditboxProperties.h \
+                     CEGUIPopupMenu.h \
+                     CEGUIPopupMenuProperties.h \
                      CEGUIProgressBar.h \
                      CEGUIProgressBarProperties.h \
                      CEGUIPushButton.h \
+                     CEGUIPushButtonProperties.h \
                      CEGUIRadioButton.h \
                      CEGUIRadioButtonProperties.h \
+                     CEGUIScrollablePane.h \
+                     CEGUIScrollablePaneProperties.h \
                      CEGUIScrollbar.h \
                      CEGUIScrollbarProperties.h \
+                     CEGUIScrolledContainer.h \
+                     CEGUIScrolledContainerProperties.h \
                      CEGUISlider.h \
                      CEGUISliderProperties.h \
+                     CEGUISpinner.h \
+                     CEGUISpinnerProperties.h \
                      CEGUIStatic.h \
                      CEGUIStaticImage.h \
                      CEGUIStaticImageProperties.h \
                      CEGUIStaticProperties.h \
                      CEGUIStaticText.h \
                      CEGUIStaticTextProperties.h \
-		     CEGUITabButton.h \
-		     CEGUITabControl.h \
-		     CEGUITabControlProperties.h \
-		     CEGUITabPane.h \
+                     CEGUITabButton.h \
+                     CEGUITabControl.h \
+                     CEGUITabControlProperties.h \
+                     CEGUITabPane.h \
+                     CEGUITextItem.h \
+                     CEGUITextItemProperties.h \
                      CEGUIThumb.h \
                      CEGUIThumbProperties.h \
                      CEGUITitlebar.h \
-                     CEGUITitlebarProperties.h
-
+                     CEGUITitlebarProperties.h \
+                     CEGUITooltip.h \
+                     CEGUITooltipProperties.h

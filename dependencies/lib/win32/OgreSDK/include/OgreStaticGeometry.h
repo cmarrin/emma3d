@@ -28,7 +28,6 @@ http://www.gnu.org/copyleft/lesser.txt.
 #include "OgrePrerequisites.h"
 #include "OgreMovableObject.h"
 #include "OgreRenderable.h"
-#include "OgreEdgeListBuilder.h"
 
 namespace Ogre {
 
@@ -103,6 +102,9 @@ namespace Ogre {
 		option of providing you with a specialised version of this class if it
 		wishes, and also handles the memory management for you like other 
 		classes.
+	@note
+		Warning: this class only works with triangle lists at the moment,
+		do not pass it triangle strips, fans or lines / points.
 	*/
 	class _OgreExport StaticGeometry
 	{
@@ -174,7 +176,7 @@ namespace Ogre {
 			the same vertex & index format is stored. It also acts as the 
 			renderable.
 		*/
-		class _OgreExport GeometryBucket : public Renderable
+		class _OgreExport GeometryBucket :	public Renderable
 		{
 		protected:
 			/// Geometry which has been queued up pre-build (not for deallocation)
@@ -274,7 +276,7 @@ namespace Ogre {
 			/// Build
 			void build(bool stencilShadows);
 			/// Add children to the render queue
-			void addRenderables(RenderQueue* queue, RenderQueueGroupID group, 
+			void addRenderables(RenderQueue* queue, uint8 group, 
 				Real camSquaredDist);
 			/// Get the material for this bucket
 			const MaterialPtr& getMaterial(void) const { return mMaterial; }
@@ -321,7 +323,7 @@ namespace Ogre {
 			/// Build
 			void build(bool stencilShadows);
 			/// Add children to the render queue
-			void addRenderables(RenderQueue* queue, RenderQueueGroupID group, 
+			void addRenderables(RenderQueue* queue, uint8 group, 
 				Real camSquaredDistance);
 			/// Iterator over the materials in this LOD
 			typedef MapIterator<MaterialBucketMap> MaterialIterator;
@@ -372,8 +374,6 @@ namespace Ogre {
 			};
 			/// Parent static geometry
 			StaticGeometry* mParent;
-			/// Generated name
-			String mName;
 			/// Scene manager link
 			SceneManager* mSceneMgr;
 			/// Scene node
@@ -400,8 +400,6 @@ namespace Ogre {
 			mutable LightList mLightList;
 			/// The last frame that this light list was updated in
 			mutable ulong mLightListUpdated;
-			/// Hidden because of distance?
-			bool mBeyondFarDistance;
 			/// Edge list, used if stencil shadow casting is enabled 
 			EdgeData* mEdgeList;
 			/// List of shadow renderables
@@ -425,13 +423,13 @@ namespace Ogre {
 			uint32 getID(void) const { return mRegionID; }
 			/// Get the centre point of the region
 			const Vector3& getCentre(void) const { return mCentre; }
-			const String& getName(void) const;
 			const String& getMovableType(void) const;
 			void _notifyCurrentCamera(Camera* cam);
 			const AxisAlignedBox& getBoundingBox(void) const;
 			Real getBoundingRadius(void) const;
 			void _updateRenderQueue(RenderQueue* queue);
 			bool isVisible(void) const;
+			uint32 getTypeFlags(void) const;
 
 			typedef VectorIterator<LODBucketList> LODIterator;
 			/// Get an iterator over the LODs in this region
@@ -472,7 +470,7 @@ namespace Ogre {
 		Vector3 mOrigin;
 		bool mVisible;
         /// The render queue to use when rendering this object
-        RenderQueueGroupID mRenderQueueID;
+        uint8 mRenderQueueID;
 		/// Flags whether the RenderQueue's default should be used.
 		bool mRenderQueueIDSet;
 
@@ -723,10 +721,10 @@ namespace Ogre {
             See RenderQueue for more details.
         @param queueID Enumerated value of the queue group to use.
         */
-        virtual void setRenderQueueGroup(RenderQueueGroupID queueID);
+        virtual void setRenderQueueGroup(uint8 queueID);
 
         /** Gets the queue group for this entity, see setRenderQueueGroup for full details. */
-        virtual RenderQueueGroupID getRenderQueueGroup(void) const;
+        virtual uint8 getRenderQueueGroup(void) const;
 		
 		/// Iterator for iterating over contained regions
 		typedef MapIterator<RegionMap> RegionIterator;

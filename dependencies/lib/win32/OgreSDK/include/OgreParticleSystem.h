@@ -32,6 +32,9 @@ http://www.gnu.org/copyleft/lesser.txt.
 #include "OgreParticleIterator.h"
 #include "OgreStringInterface.h"
 #include "OgreMovableObject.h"
+#include "OgreRadixSort.h"
+#include "OgreController.h"
+
 
 namespace Ogre {
 
@@ -45,9 +48,10 @@ namespace Ogre {
         with a shared local origin for emission. The visual aspect of the 
         particles is handled by a ParticleSystemRenderer instance.
     @par
-        Particle systems are created using the ParticleSystemManager methods, never directly.
-        In addition, like all subclasses of MovableObject, the ParticleSystem will only be considered for
-        rendering once it has been attached to a SceneNode. 
+        Particle systems are created using the SceneManager, never directly.
+        In addition, like all subclasses of MovableObject, the ParticleSystem 
+		will only be considered for rendering once it has been attached to a 
+		SceneNode. 
     */
     class _OgreExport ParticleSystem : public StringInterface, public MovableObject
     {
@@ -95,6 +99,34 @@ namespace Ogre {
             String doGet(const void* target) const;
             void doSet(void* target, const String& val);
         };
+		/** Command object for sorting (see ParamCommand).*/
+		class CmdSorted : public ParamCommand
+		{
+		public:
+			String doGet(const void* target) const;
+			void doSet(void* target, const String& val);
+		};
+		/** Command object for local space (see ParamCommand).*/
+		class CmdLocalSpace : public ParamCommand
+		{
+		public:
+			String doGet(const void* target) const;
+			void doSet(void* target, const String& val);
+		};
+		/** Command object for iteration interval(see ParamCommand).*/
+		class CmdIterationInterval : public ParamCommand
+		{
+		public:
+			String doGet(const void* target) const;
+			void doSet(void* target, const String& val);
+		};
+		/** Command object for nonvisible timeout (see ParamCommand).*/
+		class CmdNonvisibleTimeout : public ParamCommand
+		{
+		public:
+			String doGet(const void* target) const;
+			void doSet(void* target, const String& val);
+		};
 
         /// Default constructor required for STL creation in manager
         ParticleSystem();
@@ -317,9 +349,6 @@ namespace Ogre {
         */
         virtual void _updateRenderQueue(RenderQueue* queue);
 
-        /** Overridden from MovableObject */
-        const String& getName(void) const { return mName; }
-
         /** Fast-forwards this system by the required number of seconds.
         @remarks
             This method allows you to fast-forward a system so that it effectively looks like
@@ -348,8 +377,65 @@ namespace Ogre {
 		*/
 		Real getSpeedFactor(void) const { return mSpeedFactor; }
 
+        /** Sets a 'iteration interval' on this particle system.
+        @remarks
+            The default Particle system update interval, based on elapsed frame time,
+			will cause different behavior between low frame-rate and high frame-rate. 
+			By using this option, you can make the particle system update at
+			a fixed interval, keeping the behavior the same no matter what frame-rate 
+			is.
+        @par
+            When iteration interval is set to zero, it means the update occurs based 
+			on an elapsed frame time, otherwise each iteration will take place 
+			at the given interval, repeating until it has used up all the elapsed 
+			frame time.
+        @param
+            iterationInterval The iteration interval, default to zero.
+        */
+        void setIterationInterval(Real iterationInterval);
 
-        /** Overridden from MovableObject */
+        /** Gets a 'iteration interval' on this particle system.
+        */
+        Real getIterationInterval(void) const { return mIterationInterval; }
+
+		/** Set the default iteration interval for all ParticleSystem instances.
+		*/
+        static void setDefaultIterationInterval(Real iterationInterval) { msDefaultIterationInterval = iterationInterval; }
+
+		/** Get the default iteration interval for all ParticleSystem instances.
+		*/
+        static Real getDefaultIterationInterval(void) { return msDefaultIterationInterval; }
+
+		/** Sets when the particle system should stop updating after it hasn't been
+			visible for a while.
+		@remarks
+			By default, visible particle systems update all the time, even when 
+			not in view. This means that they are guaranteed to be consistent when 
+			they do enter view. However, this comes at a cost, updating particle
+			systems can be expensive, especially if they are perpetual.
+		@par
+			This option lets you set a 'timeout' on the particle system, so that
+			if it isn't visible for this amount of time, it will stop updating
+			until it is next visible.
+		@param timeout The time after which the particle system will be disabled
+			if it is no longer visible. 0 to disable the timeout and always update.
+		*/
+		void setNonVisibleUpdateTimeout(Real timeout);
+		/** Gets when the particle system should stop updating after it hasn't been
+			visible for a while.
+		*/
+		Real getNonVisibleUpdateTimeout(void) const { return mNonvisibleTimeout; }
+
+		/** Set the default nonvisible timeout for all ParticleSystem instances.
+		*/
+		static void setDefaultNonVisibleUpdateTimeout(Real timeout) 
+		{ msDefaultNonvisibleTimeout = timeout; }
+
+		/** Get the default nonvisible timeout for all ParticleSystem instances.
+		*/
+		static Real getDefaultNonVisibleUpdateTimeout(void) { return msDefaultNonvisibleTimeout; }
+
+		/** Overridden from MovableObject */
         const String& getMovableType(void) const;
 
         /** Internal callback used by Particles to notify their parent that they have been resized.
@@ -416,7 +502,17 @@ namespace Ogre {
 		void _notifyOrigin(const String& origin) { mOrigin = origin; }
 
 		/** @copydoc MovableObject::setRenderQueueGroup */
-		void setRenderQueueGroup(RenderQueueGroupID queueID);
+		void setRenderQueueGroup(uint8 queueID);
+
+		/** Set whether or not particles are sorted according to the camera.
+		@remarks
+			Enabling sorting alters the order particles are sent to the renderer.
+			When enabled, particles are sent to the renderer in order of 
+			furthest distance from the camera.
+		*/
+		void setSortingEnabled(bool enabled) { mSorted = enabled; }
+		/// Gets whether particles are sorted relative to the camera.
+		bool getSortingEnabled(void) const { return mSorted; }
 
         /** Set the (initial) bounds of the particle system manually. 
         @remarks
@@ -447,6 +543,22 @@ namespace Ogre {
         */
         void setBoundsAutoUpdated(bool autoUpdate, Real stopIn = 0.0f);
 
+		/** Sets whether particles (and any affector effects) remain relative 
+			to the node the particle system is attached to.
+		@remarks
+			By defalt particles are in world space once emitted, so they are not
+			affected by movement in the parent node of the particle system. This
+			makes the most sense when dealing with completely independent particles, 
+			but if you want to constrain them to follow local motion too, you
+			can set this to true.
+		*/
+		void setKeepParticlesInLocalSpace(bool keepLocal);
+
+		/** Gets whether particles (and any affector effects) remain relative 
+			to the node the particle system is attached to.
+		*/
+		bool getKeepParticlesInLocalSpace(void) const { return mLocalSpace; }
+
         /** Internal method for updating the bounds of the particle system.
         @remarks
             This is called automatically for a period of time after the system's
@@ -462,6 +574,8 @@ namespace Ogre {
         */
         void _updateBounds(void);
 
+		/// Override to return specific type flag
+		uint32 getTypeFlags(void) const;
     protected:
 
         /// Command objects
@@ -471,18 +585,21 @@ namespace Ogre {
         static CmdQuota msQuotaCmd;
         static CmdWidth msWidthCmd;
         static CmdRenderer msRendererCmd;
+		static CmdSorted msSortedCmd;
+		static CmdLocalSpace msLocalSpaceCmd;
+		static CmdIterationInterval msIterationIntervalCmd;
+		static CmdNonvisibleTimeout msNonvisibleTimeoutCmd;
 
 
         AxisAlignedBox mAABB;
         Real mBoundingRadius;
         bool mBoundsAutoUpdate;
         Real mBoundsUpdateTime;
+        Real mUpdateRemainTime;
 
         /// World AABB, only used to compare world-space positions to calc bounds
         AxisAlignedBox mWorldAABB;
 
-        /// Name of the system; used for location in the scene.
-        String mName;
         /// Name of the resource group to use to load materials
         String mResourceGroupName;
         /// Name of the material to use
@@ -497,12 +614,52 @@ namespace Ogre {
         Real mDefaultHeight;
 		/// Speed factor
 		Real mSpeedFactor;
+        /// Iteration interval
+        Real mIterationInterval;
+        /// Iteration interval set? Otherwise track default
+        bool mIterationIntervalSet;
+		/// Particles sorted according to camera?
+		bool mSorted;
+		/// Particles in local space?
+		bool mLocalSpace;
+		/// Update timeout when nonvisible (0 for no timeout)
+		Real mNonvisibleTimeout;
+		/// Update timeout when nonvisible set? Otherwise track default
+		bool mNonvisibleTimeoutSet;
+		/// Amount of time non-visible so far
+		Real mTimeSinceLastVisible;
+		/// Last frame in which known to be visible
+		unsigned long mLastVisibleFrame;
+		/// Controller for time update
+		Controller<Real>* mTimeController;
 
         typedef std::list<Particle*> ActiveParticleList;
-        typedef std::deque<Particle*> FreeParticleQueue;
+        typedef std::list<Particle*> FreeParticleList;
         typedef std::vector<Particle*> ParticlePool;
 
-        /** Active particle list.
+        /** Sort by direction functor */
+        struct SortByDirectionFunctor
+        {
+            /// Direction to sort in
+            Vector3 sortDir;
+
+            SortByDirectionFunctor(const Vector3& dir);
+            float operator()(Particle* p) const;
+        };
+
+        /** Sort by distance functor */
+        struct SortByDistanceFunctor
+        {
+            /// Position to sort in
+            Vector3 sortPos;
+
+            SortByDistanceFunctor(const Vector3& pos);
+            float operator()(Particle* p) const;
+        };
+
+		static RadixSort<ActiveParticleList, Particle*, float> mRadixSorter;
+
+		/** Active particle list.
             @remarks
                 This is a linked list of pointers to particles in the particle pool.
             @par
@@ -518,10 +675,11 @@ namespace Ogre {
                 This contains a list of the particles free for use as new instances
                 as required by the set. Particle instances are preconstructed up 
                 to the estimated size in the mParticlePool vector and are 
-                referenced on this deque at startup. As they get used this deque
-                reduces, as they get released back to to the set they get added back to the deque.
+                referenced on this deque at startup. As they get used this list
+                reduces, as they get released back to to the set they get added
+				back to the list.
         */
-        FreeParticleQueue mFreeParticles;
+        FreeParticleList mFreeParticles;
 
         /** Pool of particle instances for use and reuse in the active particle list.
             @remarks
@@ -552,6 +710,10 @@ namespace Ogre {
 		/// Optional origin of this particle system (eg script name)
 		String mOrigin;
 
+        /// Default iteration interval
+        static Real msDefaultIterationInterval;
+        /// Default nonvisible update timeout
+        static Real msDefaultNonvisibleTimeout;
 
         /** Internal method used to expire dead particles. */
         void _expire(Real timeElapsed);
@@ -564,6 +726,9 @@ namespace Ogre {
 
         /** Applies the effects of affectors. */
         void _triggerAffectors(Real timeElapsed);
+
+		/** Sort the particles in the system **/
+		void _sortParticles(Camera* cam);
 
         /** Resize the internal pool of particles. */
         void increasePool(size_t size);
@@ -578,7 +743,6 @@ namespace Ogre {
 		void createVisualParticles(size_t poolstart, size_t poolend);
 		/// Internal method for destroying ParticleVisualData instances for the pool
 		void destroyVisualParticles(size_t poolstart, size_t poolend);
-
 
     };
 

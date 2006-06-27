@@ -21,9 +21,10 @@
 #include <list>
 #include <deque>
 #include <queue>
+#include <bitset>
 
 // Note - not in the original STL, but exists in SGI STL and STLport
-#ifdef EXT_HASH
+#if (OGRE_COMPILER == OGRE_COMPILER_GNUC) && !defined(STLPORT)
 #   include <ext/hash_map>
 #   include <ext/hash_set>
 #else
@@ -57,10 +58,11 @@ extern "C" {
 }
 
 #if OGRE_PLATFORM == OGRE_PLATFORM_WIN32
-
-#undef min
-#undef max
-
+#  undef min
+#  undef max
+#  if defined( __MINGW32__ )
+#    include <unistd.h>
+#  endif
 #endif
 
 #if OGRE_PLATFORM == OGRE_PLATFORM_LINUX

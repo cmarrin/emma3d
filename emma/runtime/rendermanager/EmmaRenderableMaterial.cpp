@@ -33,6 +33,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "FusionDataStream.h"
 
 #include "OgreStringConverter.h"
+#include <OgreMaterialManager.h> 
 
 #include "EmmaOgreApplication.h"
 #include "EmmaOgreInstance.h"
@@ -342,9 +343,9 @@ ResultType RenderableMaterial::_initialize()
 											( url.getSubString( 0, 3) == "http" ) ? "Http" : "FileSystem", 
 											Ogre::String(IInstance::getIInstance()->getRenderManager()->getResourceGroupName())); 
 								}
-								catch(Ogre::Exception&)
+								catch(Ogre::Exception& e)
 								{
-									//IInstance::log(L_WARNING,M_RENDERMANAGER, "Path \"%s\" could not be found! : %hs", resolved.getString(), e.getFullDescription().c_str() );
+									IInstance::log(L_WARNING,M_RENDERMANAGER, "Path \"%s\" could not be found! : %hs", url.getString(), e.getFullDescription().c_str() );
 									return FAILED;
 								}
 

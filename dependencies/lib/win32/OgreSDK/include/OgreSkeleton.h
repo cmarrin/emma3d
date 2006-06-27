@@ -28,9 +28,9 @@ http://www.gnu.org/copyleft/lesser.txt.
 
 #include "OgrePrerequisites.h"
 #include "OgreResource.h"
-#include "OgreAnimationState.h"
 #include "OgreQuaternion.h"
 #include "OgreVector3.h"
+#include "OgreIteratorWrappers.h"
 
 namespace Ogre {
 
@@ -209,6 +209,14 @@ namespace Ogre {
         virtual Animation* getAnimation(const String& name, 
 			const LinkedSkeletonAnimationSource** linker = 0) const;
 
+		/// Internal accessor for animations (returns null if animation does not exist)
+		virtual Animation* _getAnimationImpl(const String& name, 
+			const LinkedSkeletonAnimationSource** linker = 0) const;
+
+
+		/** Returns whether this skeleton contains the named animation. */
+		virtual bool hasAnimation(const String& name);
+
         /** Removes an Animation from this skeleton. */
         virtual void removeAnimation(const String& name);
 
@@ -225,9 +233,6 @@ namespace Ogre {
         */
         virtual void setAnimationState(const AnimationStateSet& animSet);
 
-        /** Gets the last animation state of this skeleton. */
-        virtual const AnimationStateSet& getAnimationState(void) const;
-        
 
         /** Initialise an animation set suitable for use with this skeleton. 
         @remarks
@@ -261,7 +266,7 @@ namespace Ogre {
 
 
 		/** Gets the animation blending mode which this skeleton will use. */
-        virtual SkeletonAnimationBlendMode getBlendMode();
+        virtual SkeletonAnimationBlendMode getBlendMode() const;
         /** Sets the animation blending mode this skeleton will use. */
 		virtual void setBlendMode(SkeletonAnimationBlendMode state);
 
@@ -319,6 +324,16 @@ namespace Ogre {
 		virtual LinkedSkeletonAnimSourceIterator 
 			getLinkedSkeletonAnimationSourceIterator(void) const;
 
+		/// Internal method for marking the manual bones as dirty
+		virtual void _notifyManualBonesDirty(void);
+		/// Internal method for notifying that a bone is manual
+		virtual void _notifyManualBoneStateChange(Bone* bone);
+
+		/// Have manual bones been modified since the skeleton was last updated?
+		virtual bool getManualBonesDirty(void) const { return mManualBonesDirty; }
+		/// Are there any manually controlled bones?
+		virtual bool hasManualBones(void) const { return !mManualBones.empty(); }
+
 	protected:
 		SkeletonAnimationBlendMode mBlendState;
         /// Storage of bones, indexed by bone handle
@@ -332,14 +347,16 @@ namespace Ogre {
         mutable BoneList mRootBones;
         /// Bone automatic handles
         unsigned short mNextAutoHandle;
+		typedef std::set<Bone*> BoneSet;
+		/// Manual bones
+		BoneSet mManualBones;
+		/// Manual bones dirty?
+		bool mManualBonesDirty;
 
 
         /// Storage of animations, lookup by name
         typedef std::map<String, Animation*> AnimationList;
         AnimationList mAnimationsList;
-
-        /// Saved version of last animation
-        AnimationStateSet mLastAnimationState;
 
 		/// List of references to other skeletons to use animations from 
 		mutable LinkedSkeletonAnimSourceList mLinkedSkeletonAnimSourceList;
@@ -381,13 +398,16 @@ namespace Ogre {
         SkeletonPtr(const ResourcePtr& r) : SharedPtr<Skeleton>()
         {
 			// lock & copy other mutex pointer
-			OGRE_LOCK_MUTEX(*r.OGRE_AUTO_MUTEX_NAME)
-			OGRE_COPY_AUTO_SHARED_MUTEX(r.OGRE_AUTO_MUTEX_NAME)
-            pRep = static_cast<Skeleton*>(r.getPointer());
-            pUseCount = r.useCountPointer();
-            if (pUseCount)
+            OGRE_MUTEX_CONDITIONAL(r.OGRE_AUTO_MUTEX_NAME)
             {
-                ++(*pUseCount);
+			    OGRE_LOCK_MUTEX(*r.OGRE_AUTO_MUTEX_NAME)
+			    OGRE_COPY_AUTO_SHARED_MUTEX(r.OGRE_AUTO_MUTEX_NAME)
+                pRep = static_cast<Skeleton*>(r.getPointer());
+                pUseCount = r.useCountPointer();
+                if (pUseCount)
+                {
+                    ++(*pUseCount);
+                }
             }
         }
 
@@ -398,13 +418,16 @@ namespace Ogre {
                 return *this;
             release();
 			// lock & copy other mutex pointer
-			OGRE_LOCK_MUTEX(*r.OGRE_AUTO_MUTEX_NAME)
-			OGRE_COPY_AUTO_SHARED_MUTEX(r.OGRE_AUTO_MUTEX_NAME)
-            pRep = static_cast<Skeleton*>(r.getPointer());
-            pUseCount = r.useCountPointer();
-            if (pUseCount)
+            OGRE_MUTEX_CONDITIONAL(r.OGRE_AUTO_MUTEX_NAME)
             {
-                ++(*pUseCount);
+			    OGRE_LOCK_MUTEX(*r.OGRE_AUTO_MUTEX_NAME)
+			    OGRE_COPY_AUTO_SHARED_MUTEX(r.OGRE_AUTO_MUTEX_NAME)
+                pRep = static_cast<Skeleton*>(r.getPointer());
+                pUseCount = r.useCountPointer();
+                if (pUseCount)
+                {
+                    ++(*pUseCount);
+                }
             }
             return *this;
         }

@@ -62,9 +62,6 @@ namespace Ogre {
     {
     protected:
 
-        // Pointer to resource manager just for singleton management
-        BspResourceManager* mBspResMgr;
-
         // World geometry
         BspLevelPtr mLevel;
 
@@ -112,8 +109,12 @@ namespace Ogre {
         MovablesForRendering mMovablesForRendering;
 
     public:
-        BspSceneManager();
+        BspSceneManager(const String& name);
         ~BspSceneManager();
+
+
+		/// @copydoc SceneManager::getTypeName
+		const String& getTypeName(void) const;
 
         /** Specialised from SceneManager to support Quake3 bsp files. */
         void setWorldGeometry(const String& filename);
@@ -121,7 +122,15 @@ namespace Ogre {
         /** Specialised from SceneManager to support Quake3 bsp files. */
         size_t estimateWorldGeometry(const String& filename);
         
-        /** Tells the manager whether to draw the axis-aligned boxes that surround
+        /** Specialised from SceneManager to support Quake3 bsp files. */
+        void setWorldGeometry(DataStreamPtr& stream, 
+			const String& typeName = StringUtil::BLANK);
+
+        /** Specialised from SceneManager to support Quake3 bsp files. */
+        size_t estimateWorldGeometry(DataStreamPtr& stream, 
+			const String& typeName = StringUtil::BLANK);
+
+		/** Tells the manager whether to draw the axis-aligned boxes that surround
             nodes in the Bsp tree. For debugging purposes.
         */
         void showNodeBoxes(bool show);
@@ -248,6 +257,20 @@ namespace Ogre {
             Real maxDistance = Math::POS_INFINITY, Real traceDistance = 0.0f);
 
     };
+
+	/// Factory for BspSceneManager
+	class BspSceneManagerFactory : public SceneManagerFactory
+	{
+	protected:
+		void initMetaData(void) const;
+	public:
+		BspSceneManagerFactory() {}
+		~BspSceneManagerFactory() {}
+		/// Factory type name
+		static const String FACTORY_TYPE_NAME;
+		SceneManager* createInstance(const String& instanceName);
+		void destroyInstance(SceneManager* instance);
+	};
 }
 
 #endif
