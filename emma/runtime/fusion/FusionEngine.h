@@ -27,6 +27,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "Fusion.h"
 #include "FusionIEngine.h"
 #include "FusionValue.h"
+#include "FusionArgs.h"
 
 struct lua_State;
 
@@ -52,8 +53,62 @@ namespace Fusion {
 		Engine(lua_State*);
 
 		// IEngine methods
-		virtual IObject*		createObject(const String& name) const;
-		virtual IObject*		createObject(const String& name, const Value& val) const;
+		virtual IObject*		createObject(const String& name) const
+		{ Args args(myState); return createObject(name, args, 0); }
+
+		virtual IObject*		createObject(const String& name, const Value& val) const
+		{
+			Args args(myState);
+			args.push(val);
+			return createObject(name, args, 1);
+		}
+		
+		virtual IObject*		createObject(const String& name, const Value& val1, const Value& val2) const
+		{
+			Args args(myState); 
+			args.push(val1); args.push(val2); 
+			return createObject(name, args, 2); 
+		}
+		
+		virtual IObject*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3) const
+		{
+			Args args(myState); 
+			args.push(val1); args.push(val2); args.push(val3); 
+			return createObject(name, args, 3); 
+		}
+		
+		virtual IObject*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3, 
+											 const Value& val4) const
+		{
+			Args args(myState); 
+			args.push(val1); args.push(val2); args.push(val3);  args.push(val4);
+			return createObject(name, args, 4); 
+		}
+		
+		virtual IObject*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3, 
+											 const Value& val4, const Value& val5) const
+		{
+			Args args(myState); 
+			args.push(val1); args.push(val2); args.push(val3);  args.push(val4); args.push(val5);
+			return createObject(name, args, 5); 
+		}
+		
+		virtual IObject*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3, 
+											 const Value& val4, const Value& val5, const Value& val6) const
+		{
+			Args args(myState); 
+			args.push(val1); args.push(val2); args.push(val3);  args.push(val4); args.push(val5); args.push(val6);
+			return createObject(name, args, 6); 
+		}
+		
+		virtual IObject*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3, 
+											 const Value& val4, const Value& val5, const Value& val6, const Value& val7) const
+		{
+			Args args(myState); 
+			args.push(val1); args.push(val2); args.push(val3);  args.push(val4); args.push(val5); args.push(val6); args.push(val7);
+			return createObject(name, args, 7); 
+		}
+		
 		virtual IObject*		createObject(const String& name, Args& args, int32_t nargs) const;
 
 		// set, get or call a property of the global state

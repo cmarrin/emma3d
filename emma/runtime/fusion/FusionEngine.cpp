@@ -521,21 +521,6 @@ Engine::registerGlobalObject(const char* name, Object* obj)
 }
 
 IObject*
-Engine::createObject(const String& name) const
-{
-	Args args(myState);
-	return createObject(name, args, 0);
-}
-
-IObject*
-Engine::createObject(const String& name, const Value& val) const
-{
-	Args args(myState);
-	args.push(val);
-	return createObject(name, args, 1);
-}
-
-IObject*
 Engine::createObject(const String& name, Args& args, int32_t nargs) const
 {
 	Value val;
