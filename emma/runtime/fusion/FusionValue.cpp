@@ -233,6 +233,9 @@ Value::getString(String& s) const
 			}
 			return true;
 		}
+	case T_MATRIX:
+			s = myValue.mat->toString();
+			return true;
 	case T_OBJECT:
 		{
 			Value v;
@@ -292,6 +295,7 @@ Value::getObject() const
 	case T_ROTATION:
 	case T_COLOR3F:
 	case T_COLOR4F:
+	case T_MATRIX:
 		assert(0);
 		return NULL;
 	case T_OBJECT:
@@ -478,10 +482,80 @@ Value::_makeVector() const
 		case T_COLOR4F:
 			val = *(Color4f*) args.getUserData(-3);
 			break;
+		case T_MATRIX:
+			val = *(Matrix*) args.getUserData(-3);
+			break;
 	}
 
 	args.pop(3);
 	return val;
+}
+
+bool
+Value::_setVectorProperty(int32_t i, double v)
+{
+	Args args(myState);
+	if (i < 0 || getType() != T_USERDATA) {
+		return false;
+	}
+	
+	args.pushRef(myValue.i);			// v
+	args.pushMetatable(-1);				// v,mt
+	args.pushProperty(-1, -1);			// v,mt,type
+	if (!args.isNumber(-1)) {
+		args.pop(3);
+		return false;
+	}
+	
+	Value val;
+	bool retval = false;
+	
+	switch((ValueType) (int32_t) args.getNumber(-1)) {
+	case T_VEC2F:
+		if (i < 2) {
+			(*(Vec2f*) args.getUserData(-3))[i] = (float) v;
+			retval = true;
+		}
+		break;
+	case T_VEC3F:
+		if (i < 3) {
+			(*(Vec3f*) args.getUserData(-3))[i] = (float) v;
+			retval = true;
+		}
+		break;
+	case T_VEC4F:
+		if (i < 4) {
+			(*(Vec4f*) args.getUserData(-3))[i] = (float) v;
+			retval = true;
+		}
+		break;
+	case T_ROTATION:
+		if (i < 4) {
+			(*(Rotation*) args.getUserData(-3))[i] = (float) v;
+			retval = true;
+		}
+		break;
+	case T_COLOR3F:
+		if (i < 3) {
+			(*(Color3f*) args.getUserData(-3))[i] = (float) v;
+			retval = true;
+		}
+		break;
+	case T_COLOR4F:
+		if (i < 4) {
+			(*(Color4f*) args.getUserData(-3))[i] = (float) v;
+			retval = true;
+		}
+		break;
+	case T_MATRIX:
+		if (i < 16) {
+			(*(Matrix*) args.getUserData(-3))[0][i] = (float) v;
+			retval = true;
+		}
+		break;
+	}
+	
+	return retval;
 }
 
 uint32_t
@@ -497,6 +571,8 @@ Value::getElementSize() const
 		case T_ROTATION:
 		case T_COLOR4F:
 			return 4;
+		case T_MATRIX:
+			return 16;
 		case T_OBJECT:
 			{
 				Object* obj = dynamic_cast<Object*>(getObject());
@@ -524,6 +600,7 @@ Value::getNum() const
 	case T_VEC4F:
 	case T_ROTATION:
 	case T_COLOR4F:
+	case T_MATRIX:
 		return 1;
 	case T_OBJECT:
 		{
@@ -595,6 +672,14 @@ Value::getProperty(const Id& id, Value& val) const
 		}
 		else
 			return Fusion::FAILED;
+	case T_MATRIX:
+		if (id.isInt() && id.getInt() >= 0 && id.getInt() < 16) {
+			int32_t i = id.getInt();
+			val.setValue((*myValue.mat)[i/4][i%4]);
+			return Fusion::OK;
+		}
+		else
+			return Fusion::FAILED;
 	case T_OBJECT:
 		{
 			ResultType result = myValue.obj->getProperty(id, val);
@@ -649,11 +734,24 @@ Value::setProperty(const Id& id, const Value& val)
 		}
 		else
 			return Fusion::FAILED;
+	case T_MATRIX:
+		if (id.isInt() && id.getInt() >= 0 && id.getInt() < 16) {
+			int32_t i = id.getInt();
+			(*myValue.mat)[i/4][i%4] = (float) val.getNumber();
+			return Fusion::OK;
+		}
+		else
+			return Fusion::FAILED;
 	case T_OBJECT:
 		return myValue.obj->setProperty(id, val);
 	case T_TABLE:
 		_setTableProperty(myValue.i, id, val);
 		return OK;
+	case T_USERDATA:
+		if (!id.isInt() || !val.isNumber())
+			return FAILED;
+		_setVectorProperty(id.getInt(), val.getNumber());
+		break;
 	}
 	return FAILED;
 }
@@ -713,6 +811,8 @@ Value::getFloatV()
 		case T_COLOR3F:
 		case T_COLOR4F:
 			return myValue.vec;
+	case T_MATRIX:
+		return (*myValue.mat)[0];
 		case T_OBJECT:
 			{
 				Object* obj = getObject();
@@ -1049,5 +1149,47 @@ Value::getValue(Color4f& v) const
 		}
 	}
 	v.setValue(0,0,0,0);
+	return false;
+}
+
+bool
+Value::getValue(Matrix& v) const
+{
+	switch(getType()) {
+	case T_UTF8STRING:
+		{
+			Value val;
+			_parseString(myValue.us, val);
+			return val.getValue(v);
+		}
+	case T_OBJECT:
+		{
+			Value val;
+			getObject()->getValue(val, HINT_MATRIX);
+			if (!val.isMatrix())
+				return false;
+			return val.getValue(v);
+		}
+	case T_TABLE:
+		{
+			// get 16 numeric elements
+			Value val;
+			float f;
+			for (uint32_t i = 0; i < 16; ++i) {
+				_getTableProperty(getRef(), i, val);
+				f = (float) val.getNumber();
+				if (IS_NAN(f))
+					return false;
+				v[0][i] = f;
+			}
+		}
+	case T_USERDATA:
+		// convert to a vector obj, if possible
+		{
+			Value val = _makeVector();
+			return val.getValue(v);
+		}
+	}
+	v.makeIdentity();
 	return false;
 }

@@ -23,7 +23,6 @@ Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA or go to
 http://www.gnu.org/copyleft/lesser.txt
 -------------------------------------------------------------------------*/
 
-#include <cmath>
 #include "FusionVec3f.h"
 #include "FusionArgs.h"
 
@@ -317,6 +316,21 @@ static int __mul(lua_State* L)
 	return 1;
 }
 
+static int __div(lua_State* L)
+{
+	Args args(L);
+	Vec3f* v1 = (Vec3f*) args.getUserData(-2);
+	float d = (float) args.getNumber(-1);
+	if (v1 == NULL)
+		return 0;
+	Vec3f v2 = *v1 / d;
+	args.push(v2[0]);
+	args.push(v2[1]);
+	args.push(v2[2]);
+	Vec3f::create(args, 3);
+	return 1;
+}
+
 static int __add(lua_State* L)
 {
 	Args args(L);
@@ -491,6 +505,8 @@ Vec3f::create(Args& args, int32_t nargs)
 		args.setProperty("__unm", -2);
 		args.push(__mul);
 		args.setProperty("__mul", -2);
+		args.push(__div);
+		args.setProperty("__div", -2);
 		args.push(__add);
 		args.setProperty("__add", -2);
 		args.push(__sub);

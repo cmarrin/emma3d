@@ -156,6 +156,14 @@ namespace Fusion {
 			if (--myRefCount <= 0)
 				delete this;
 		}
+		
+		String		getFileBase() const				{ return myFileBase; }
+		void		setFileBase(const String& s)
+		{
+			myFileBase = s;
+			if (myFileBase.getSubString(-2) != "/")
+				myFileBase += "/";
+		}
 
 	protected:
 		lua_State*				getState()		{ return myState; }
@@ -166,6 +174,7 @@ namespace Fusion {
 		ILogger*				myLogger;
 		static tlskey_t			mygTLSKey;
 		int32_t					myRefCount;
+		String					myFileBase;
 
 		struct ACLEntry {
 			String	path;

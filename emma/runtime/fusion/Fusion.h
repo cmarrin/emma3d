@@ -160,6 +160,7 @@ namespace Fusion {
 					HINT_ROTATION,
 					HINT_COLOR3F,
 					HINT_COLOR4F,
+					HINT_MATRIX,
 					HINT_NONE };
 
 	enum SeekType { ST_SET, ST_END, ST_CUR };

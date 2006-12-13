@@ -23,7 +23,6 @@ Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA or go to
 http://www.gnu.org/copyleft/lesser.txt
 -------------------------------------------------------------------------*/
 
-#include <float.h>
 #include <time.h>
 
 extern "C" {
@@ -46,8 +45,6 @@ extern "C" {
 #include "FusionFile.h"
 #include "FusionILogger.h"
 #include "FusionVec2f.h"
-
-#include "initFusionLua.inc"
 
 //#define DEBUG_LEAKS
 
@@ -80,14 +77,7 @@ static const luaL_reg fusionlib[] = {
 
 // Exported function
 extern "C" {
-	FUSION_EXPORT int luaopen_luafusion (lua_State *L) {
-		// make sure we have a good random seed
-		srand((unsigned int)time(NULL));
-
-		// make functions global
-		lua_pushvalue(L, LUA_GLOBALSINDEX);
-		luaL_register(L, NULL, fusionlib);
-
+	FUSION_EXPORT int luaopen_fusion (lua_State *L) {
 		// register functions
 		luaL_register(L, "fusion", fusionlib);
 
@@ -432,6 +422,19 @@ Engine::Engine(lua_State* L) :
 	myLogger(NULL),
 	myRefCount(0)
 {
+	if (L == NULL) {
+		L = lua_open();
+		luaL_openlibs(L);
+		myState = L;
+	}
+		
+	// make sure we have a good random seed
+	srand((unsigned int)time(NULL));
+	
+	// make functions global
+	lua_pushvalue(L, LUA_GLOBALSINDEX);
+	luaL_register(L, NULL, fusionlib);
+
 	// do TLS init
 	setThreadOwner(true);
 
@@ -487,17 +490,17 @@ Engine::Engine(lua_State* L) :
 	args.setProperty("Color3f");
 	Color4f::create(args, 0);
 	args.setProperty("Color4f");
+	Matrix::create(args, 0);
+	args.setProperty("Matrix");
 
 	// put a wide open ACL entry in and let the higher level logic tighten it up
 	addACLEntry("", ACL_ALLOW|ACL_READ|ACL_WRITE|ACL_EXEC|ACL_RENAME|ACL_REMOVE|ACL_DIR);
 
-	// Now load the init.lua file
+	// Now load the initFusion.lua file
 	DataStream ds;
-	String s(::initFusionLua);
-
 	Value val;
 
-	if (ds.openString(s)) {
+	if (ds.open("initFusion.lua")) {
 		load(&ds, val, Value(), "@initFusion.lua");
 		ds.close();
 	}
@@ -709,7 +712,15 @@ static const char *
 luaChunkreaderDataStream(lua_State *L, void *ud, size_t *size)
 {
 	LuaLoadDataStream *ds = (LuaLoadDataStream *) ud;
-	*size = ds->ds->read(ds->buf, sizeof(ds->buf));
+	int32_t sz = ds->ds->read(ds->buf, sizeof(ds->buf));
+	if (sz < 0) {
+		IEngine::getIEngine()->log(L_ERROR,"lua   ","error reading '%s':%s", 
+								   ds->ds->getFileName().getString(), Fusion::DataStream::getErrorString(ds->ds->getErrorCode()).getString());
+		*size = 0;
+	}
+	else {
+		*size = (size_t) sz;
+	}
 	return ds->buf;
 }
 
@@ -771,8 +782,10 @@ Engine::eval(const char* str, Value& val, const Value& env, const Value& self, c
 bool
 Engine::load(const String& filename, Value& val, const Value& env, const char* name)
 {
+	// convert to an absolute path
+	String f = filename.resolveFileName(myFileBase);
 	DataStream ds;
-	ds.open(filename);
+	ds.open(f);
 	return load(&ds, val, env, name);
 }
 
@@ -826,13 +839,11 @@ Engine::log(LogLevelType level, const char* module, const char* fmt, ... )
 		// now format the string
 		String str = String::format("%s:%s: ", strLevel.getString(), strModule);
 		str += String::vformat(fmt, arglist);
-		fprintf(stderr, str.getString());
-		if ( str[str.getLength()-1] != '\n' ) {
-			fprintf(stderr, "\n");
-		}
 
 		Basic::print(str.getString());
-		Basic::print("\n");
+		if ( str[str.getLength()-1] != '\n' ) {
+			Basic::print("\n");
+		}
 	}
 	else {
 		myLogger->log(level, module, fmt, arglist);

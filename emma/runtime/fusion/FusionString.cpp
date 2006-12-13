@@ -25,7 +25,6 @@ http://www.gnu.org/copyleft/lesser.txt
 
 
 #include <errno.h>
-#include <cmath>
 #include <cstdarg>
 
 #include "Fusion.h"
@@ -481,14 +480,14 @@ String::first(int c) const
 	wchar_t s[2];
 	s[0] = c;
 	s[1] = '\0';
-	const char* us = String(UString(s)).getString();
+	String us(UString(s).getString());
 
-	if (us[1] == '\0') {
+	if (us.getString()[1] == '\0') {
 		char* found = strchr(getString(), c);
 		return found ? ((int32_t) (found-getString())) : -1;
 	}
 
-	char* found = strstr(getString(), us);
+	char* found = strstr(getString(), us.getString());
 	return found ? ((int32_t) (found-getString())) : -1;
 }
 
@@ -504,9 +503,9 @@ String::last(int c) const
 	wchar_t s[2];
 	s[0] = c;
 	s[1] = '\0';
-	const char* us = String(UString(s)).getString();
+	String us(UString(s).getString());
 
-	if (us[1] == '\0') {
+	if (us.getString()[1] == '\0') {
 		// do it the fast way
 		char* found = strrchr(getString(), c);
 		return found ? ((int32_t) (found-getString())) : -1;
@@ -516,7 +515,7 @@ String::last(int c) const
 	char* last = NULL;
 
 	while(true) {
-		char* next = strstr(getString(), us);
+		char* next = strstr(getString(), us.getString());
 		if (next == NULL) {
 			return last ? ((int32_t) (last-getString())) : -1;
 		}

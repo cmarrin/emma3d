@@ -146,6 +146,7 @@ DataStream::open(const String& fileName, const char* mode)
 		}
 	}
 
+	errno = 0;
 	if (getFileName().isEmpty()) {
 		myFile = tmpfile();
 	}
@@ -154,7 +155,6 @@ DataStream::open(const String& fileName, const char* mode)
 	}
 
 	myErrorCode = (ResultType) errno;
-	errno = 0;
 
 	if (myFile != NULL) {
 		int32_t ext = fileName.last('.');
@@ -396,9 +396,9 @@ DataStream::read(void* buf, uint32_t size)
 		}
 	}
 	else if (myFile != NULL) {
+		errno = 0;
 		size = (int32_t) fread(buf, 1, size, myFile);
 		myErrorCode = (ResultType) errno;
-		errno = 0;
 		if (myErrorCode != 0) {
 			return -1;
 		}
@@ -439,9 +439,9 @@ DataStream::write(const void* buf, uint32_t size)
 		return -1;
 	}
 
+	errno = 0;
 	int32_t r = (int32_t) fwrite(buf, 1, size, myFile);
 	myErrorCode = (ResultType) errno;
-	errno = 0;
 	return (myErrorCode != 0) ? -1 : r;
 }
 
@@ -508,9 +508,10 @@ DataStream::seek(double n, SeekType t)
 		case ST_END: origin = SEEK_END; break;
 		case ST_CUR: origin = SEEK_CUR; break;
 	}
+	
+	errno = 0;
 	bool r = fseek(myFile, (long) n, origin) == 0;
 	myErrorCode = (ResultType) (r ? 0 : errno);
-	errno = 0;
 	long pos = ftell(myFile);
 	return (myErrorCode != 0) ? -1 : (double) pos;
 }

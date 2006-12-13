@@ -58,6 +58,9 @@ namespace Fusion {
 		Rotation(const Vec2f &rotateFrom, const Vec2f &rotateTo)
 		{ setValue(rotateFrom, rotateTo); }
 		
+		static Rotation fromQuaternion(float q0, float q1, float q2, float q3)
+		{ Rotation r; r.setQuaternion(q0, q1, q2, q3); return r; }
+		
 		// Returns pointer to array of 4 components defining quaternion
 		void		getQuaternion(float quat[4]) const;
 

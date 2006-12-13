@@ -24,7 +24,6 @@ http://www.gnu.org/copyleft/lesser.txt
 -------------------------------------------------------------------------*/
 #pragma once
 
-#include <cmath>
 #include <cstdarg>
 
 #include "Fusion.h"
@@ -513,7 +512,7 @@ namespace Fusion {
 		FUSION_EXPORT static void* _getFuncUpvalue(lua_State* s);
 
 		// include the remainder of the registration functions and thunks
-#include "thunks.inc"
+#include "thunks.h"
 
 	protected:
 		FUSION_EXPORT void pushPrototype(Args& args) const		{ args.pushRef(myPrototype); }

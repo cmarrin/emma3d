@@ -54,13 +54,13 @@ namespace Fusion {
 	// define the thread ID type
 	typedef pthread_t threadid_t;
 
-	#define M_NAN	    (::nan(NULL))
-	#define M_INF	    (::__inf())
-	#define M_MINUS_INF	(-::__inf())
+	#define M_NAN	    (nan(NULL))
+	#define M_INF	    (__inf())
+	#define M_MINUS_INF	(-__inf())
 
-	#define IS_INF(n)   (::__isinfd(n))
+	#define IS_INF(n)   (isinf(n))
 
-	#define IS_NAN(n)	(::__isnand(n))
+	#define IS_NAN(n)	(isnan(n))
 					 
 	// these inlines define the mechanism for creating and accessing
 	// Thread Local Storage (TLS)

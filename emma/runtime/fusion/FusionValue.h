@@ -29,6 +29,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "FusionVec2f.h"
 #include "FusionVec3f.h"
 #include "FusionVec4f.h"
+#include "FusionMatrix.h"
 #include "FusionRotation.h"
 #include "FusionColor3f.h"
 #include "FusionColor4f.h"
@@ -198,8 +199,8 @@ namespace Fusion {
 	public:
 		enum ValueType { T_BOOLEAN, T_INT32, T_INT64, T_NUMBER, T_UTF8STRING, 
 						 T_OBJECT, T_TABLE, T_FUNCTION, T_ID_S, T_ID_I, 
-						 T_VEC2F, T_VEC3F, T_VEC4F, T_ROTATION, T_COLOR3F, T_COLOR4F,
-						 T_USERDATA, T_LIGHTUSERDATA, T_NIL };
+						 T_VEC2F, T_VEC3F, T_VEC4F, T_ROTATION, T_COLOR3F, T_COLOR4F, 
+						 T_MATRIX, T_USERDATA, T_LIGHTUSERDATA, T_NIL };
 
 		Value()						 : myState(NULL), myType(T_INT32)	  { setValue(); }
 		Value(double v)				 : myState(NULL), myType(T_INT32)	  { setValue(v); }
@@ -219,6 +220,7 @@ namespace Fusion {
 		Value(const Rotation& v)	 : myState(NULL), myType(T_INT32)	  { setValue(v); }
 		Value(const Color3f& v)		 : myState(NULL), myType(T_INT32)	  { setValue(v); }
 		Value(const Color4f& v)		 : myState(NULL), myType(T_INT32)	  { setValue(v); }
+		Value(const Matrix& v)		 : myState(NULL), myType(T_INT32)	  { setValue(v); }
 
 		virtual ~Value()	{ _clearValue(); }
 
@@ -253,6 +255,7 @@ namespace Fusion {
 		operator Rotation() const		{ Rotation v; getValue(v); return v; }
 		operator Color3f() const		{ Color3f v; getValue(v); return v; }
 		operator Color4f() const		{ Color4f v; getValue(v); return v; }
+		operator Matrix() const			{ Matrix m; getValue(m); return m; }
 
 		Value &		operator =(const Value& v)
 		{
@@ -278,6 +281,7 @@ namespace Fusion {
 		bool	isRotation() const		{ return getType() == T_ROTATION; }
 		bool	isColor3f() const		{ return getType() == T_COLOR3F; }
 		bool	isColor4f() const		{ return getType() == T_COLOR4F; }
+		bool	isMatrix() const		{ return getType() == T_MATRIX; }
 
 		FUSION_CW_EXPORT virtual uint32_t		getElementSize() const;
 		FUSION_CW_EXPORT virtual uint32_t		getNum() const;
@@ -434,6 +438,19 @@ namespace Fusion {
 			myValue.vec[3] = v[3];
 		}
 
+		virtual void	setValue(const Matrix& m)
+		{
+			// optimization
+			if (getType() == T_MATRIX) {
+				*(myValue.mat) = m;
+			}
+			else {
+				_clearValue();
+				setType(T_MATRIX);
+				myValue.mat = new Matrix(m);
+			}
+		}
+		
 		FUSION_CW_EXPORT virtual void	setValue(Args& args, int32_t i);
 
 		virtual void	setValue(const Value& v)
@@ -461,6 +478,7 @@ namespace Fusion {
 				case T_ROTATION:		memcpy(myValue.vec, v.myValue.vec, sizeof(float)*4); break;
 				case T_COLOR3F:			memcpy(myValue.vec, v.myValue.vec, sizeof(float)*3); break;
 				case T_COLOR4F:			memcpy(myValue.vec, v.myValue.vec, sizeof(float)*4); break;
+				case T_MATRIX:			myValue.mat = new Matrix(*(v.myValue.mat)); break;
 				default:				setValue(v.getObject()); break;
 			}
 		}
@@ -491,6 +509,7 @@ namespace Fusion {
 		FUSION_CW_EXPORT virtual bool			getValue(Rotation& v) const;
 		FUSION_CW_EXPORT virtual bool			getValue(Color3f& v) const;
 		FUSION_CW_EXPORT virtual bool			getValue(Color4f& v) const;
+		FUSION_CW_EXPORT virtual bool			getValue(Matrix& m) const;
 
 		ValueType				getType() const			{ return myType; }
 		void					setType(ValueType t)	{ myType = t; }
@@ -510,11 +529,16 @@ namespace Fusion {
 		uint32_t	_getTableSize(int32_t t) const; 
 
 		Value		_makeVector() const;
+		bool		_setVectorProperty(int32_t i, double v);
 		static void	_parseString(const char* str, Value& val);
 
 		void _clearValue()
 		{
 			switch(myType) {
+				case T_MATRIX:
+					delete myValue.mat;
+					myValue.mat = NULL;
+					break;
 				case T_ID_S:
 				case T_UTF8STRING:
 					if (myValue.us != NULL) {
@@ -540,6 +564,7 @@ namespace Fusion {
 			Object*			obj;
 			void*			ptr;
 			char*			us;
+			Matrix*			mat;
 			float			vec[4];
 		} myValue;
 
