@@ -75,35 +75,6 @@ static const luaL_reg fusionlib[] = {
 	{NULL, NULL}
 };
 
-// Exported function
-extern "C" {
-	FUSION_EXPORT int luaopen_fusion (lua_State *L) {
-		// register functions
-		luaL_register(L, "fusion", fusionlib);
-
-		// TOS now has new table
-		lua_pushvalue(L, -1);
-		lua_setfield(L, -2, "__index");
-		lua_pushvalue(L, -1);
-
-		// we need a userdata to hold a pointer to the engine
-		// so we can put an __gc metamethod on it to delete
-		// the engine when we are done.
-		Fusion::Engine* engine = new Fusion::Engine(L);
-		engine->ref();
-		void* ud = lua_newuserdata(L, sizeof(Fusion::Engine*));
-		*((Fusion::Engine**) ud) = engine;
-
-		// make the fusion table the metatable, because it has a __gc metamethod
-		lua_pushvalue(L, -2);
-		lua_setmetatable(L, -2);
-
-		// and put a pointer to the ud in the table
-		lua_setfield(L, -2, "__fusion");
-		return 1;
-	}
-}
-
 using namespace Fusion;
 
 // This is just like print, except that it expects the first 2 params to 
