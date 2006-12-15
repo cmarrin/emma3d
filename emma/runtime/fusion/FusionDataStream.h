@@ -31,6 +31,8 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "FusionString.h"
 #include "FusionOrderedArray.h"
 
+#define STRING_WRITE_SIZE 1024
+
 namespace Fusion {
 
 	//////////////////////////////////////////////////////////////////////////////
@@ -54,7 +56,6 @@ namespace Fusion {
 			myHandlerFactory(NULL),
 			myIsHandlerAllocated(false),
 			myIsDevice(false),
-			myWriteString(NULL),
 			myStringSize(0),
 			myStringPtr(NULL),
 			myLookahead(-1)
@@ -70,7 +71,8 @@ namespace Fusion {
 
 		FUSION_EXPORT bool		open(const String& fileName, const char* mode = "rb");
 		FUSION_EXPORT bool		openString(const String& s);
-		FUSION_EXPORT bool		openWriteString(String& s);
+		FUSION_EXPORT bool		openString();
+		FUSION_EXPORT bool		reopenString();		// reopen a string that was open for read, for write
 		FUSION_EXPORT void		close();
 
 		FUSION_EXPORT double	seek(double n=0, SeekType t=ST_CUR);
@@ -137,27 +139,28 @@ namespace Fusion {
 		FUSION_EXPORT static void removeProtocolHandler(const String& protocol);
 		FUSION_EXPORT static void addDeviceHandler(const String& protocol, IDataStreamHandlerFactory* h);
 		FUSION_EXPORT static void removeDeviceHandler(const String& protocol);
+		
+		FUSION_EXPORT const char*	getString()			{ return myString; }
 
 	protected:
 
 	private:
-		FILE*			myFile;
-		ResultType		myErrorCode;
+		FILE*		myFile;
+		ResultType	myErrorCode;
 		String		myExt;
 		String		myMimeType;
 		String		myDeviceString;
-		bool			myIsDevice;
+		bool		myIsDevice;
 		String		myProtocol;
 
 		String		myFileBase;
 		String		myFileName;
 		String		myOpenMode;
 
-		char*			myString;
-		char*			myStringPtr;
-		uint32_t		myStringSize;
-		String*		myWriteString;
-		int32_t			myLookahead;
+		char*		myString;
+		char*		myStringPtr;
+		uint32_t	myStringSize;
+		int32_t		myLookahead;
 
 		IDataStreamHandler*			myHandler;
 		IDataStreamHandlerFactory*	myHandlerFactory;

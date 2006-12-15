@@ -178,10 +178,14 @@ DataStream::openString(const String& s)
 }
 
 bool
-DataStream::openWriteString(String& s)
+DataStream::openString()
 {
 	close();
-	myWriteString = &s;
+	
+	// start with a reasonable buffer
+	myStringSize = STRING_WRITE_SIZE;
+	myString = new char[myStringSize+1];
+	myStringPtr = myString;
 	return true;
 }
 
@@ -193,7 +197,6 @@ DataStream::close()
 	if (myHandler != NULL) {
 		assert(myFile == NULL);
 		assert(myString == NULL);
-		assert(myWriteString == NULL);
 
 		myHandler->close();
 		if ( myIsHandlerAllocated && 
@@ -208,7 +211,6 @@ DataStream::close()
 
 	if (myFile != NULL) {
 		assert(myString == NULL);
-		assert(myWriteString == NULL);
 		assert(!myIsDevice);
 
 		if (myFile != stdin && myFile != stdout && myFile != stderr) {
@@ -218,14 +220,12 @@ DataStream::close()
 	}
 
 	if (myString != NULL) {
-		assert(myWriteString == NULL);
 		assert(!myIsDevice);
 
 		delete [] myString;
 		myString = NULL;
 	}
 
-	myWriteString = NULL;
 	myExt = "";
 	myMimeType = "";
 	myFileName = "";
@@ -425,13 +425,26 @@ DataStream::write(const void* buf, uint32_t size)
 		return myHandler->write(buf, size);
 
 	if (myString != NULL) {
-		myErrorCode = NOWRITESTR;
-		return -1;
-	}
-
-	if (myWriteString != NULL) {
-		// TODO: CFM - For now we always append
-		(*myWriteString) += String((char*) buf, size);
+		// for now we can only append to the string
+		int curlen = myStringPtr - myString;
+		uint32_t remain = myStringSize - curlen;
+		if (size > remain) {
+			// alloc some more
+			uint32_t needed = STRING_WRITE_SIZE;
+			if (size > remain+needed)
+				needed = size-remain;
+			
+			char* newstr = new char[myStringSize+needed+1];
+			memcpy(newstr, myString, curlen);
+			myStringSize = myStringSize+needed;
+			delete [ ] myString;
+			myString = newstr;
+			myStringPtr = myString + curlen;
+		}
+		
+		memcpy(myStringPtr, (char*) buf, size);
+		myStringPtr += size;
+		*myStringPtr = '\0';
 	}
 
 	if (myFile == NULL) {
@@ -494,12 +507,12 @@ DataStream::seek(double n, SeekType t)
 				}
 				break;
 		}
-		return true;
+		return (double) (myStringPtr-myString);
 	}
 
 	if (myFile == NULL) {
 		myErrorCode = BADF;
-		return false;
+		return -1;
 	}
 
 	int origin = SEEK_CUR;
@@ -540,8 +553,8 @@ DataStream::getErrorString(ResultType code)
 		case BADDEV:				return "device string syntax is invalid";
 		case DEVNOTSUP:				return "mimetype for device not in list";
 		case PROTNOTSUP:			return "protocol not in list";
-		case NOWRITESTR:			return "write to openString not allowed";
 		case BADFILENAME:			return "invalid filename";
+		case MUSTBEWRITESTRING:		return "file must be a write string";
 	}
 
 	String s("unknown error code(");
