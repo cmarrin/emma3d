@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE layer SYSTEM "emma3d.dtd">
+
+<!--
+/*########################################################################
+#
+#   Description:
+#   Simple Test
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################*/
+-->
+
+<emma xmlns="http://www.emma3d.org/Emma/1.0" version="1.0">
+	<script>
+		print()
+		print()
+		print()
+		print("Simple test")
+		print()
+		print("obj.param1=", obj.param1) 
+		print("obj.param2=", obj.param2) 
+		print("obj.param3=", obj.param3) 
+		print("obj.children.subparam1=", obj.children.subparam1) 
+	</script>
+	
+	<Object id="obj" param1="Hello" param2="123">
+		<param3 value="Another param"/>
+		<Object subparam1="Goodbye"/>
+	</Object>
+</emma>
