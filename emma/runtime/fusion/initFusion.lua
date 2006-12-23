@@ -101,6 +101,64 @@ function initPropsFromTable(self,obj, t)
 	end
 end
 
+-- register and unregister stream handlers
+__streamHandlers = { }
+__streamExtMap = { }
+
+function registerStreamHandler(ext, mimetype, obj)
+	print("*** registering stream handler for ext '", ext, "', mimetype '", mimetype, "', obj=", obj)
+	
+	if mimetype == "" or obj == nil then
+		return
+	end
+		
+	if ext ~= "" then
+		__streamExtMap[ext] = mimetype
+	end
+	
+	__streamHandlers[mimetype] = obj
+end
+
+function getStreamHandler(f)
+	local mimetype = f.mimetype
+	if mimetype == "" then
+		if f.extension == "" then
+			return nil
+		end
+		
+		mimetype = __streamExtMap[f.extension]
+	end
+	
+	return __streamHandlers[mimetype]
+end
+
+-- add some things from the engine to the global namespace
+Object = __engine.Object
+Array = __engine.Array
+Math = __engine.Math
+Date = __engine.Date
+File = __engine.File
+
+Vec2f = __engine.Vec2f
+Vec3f = __engine.Vec3f
+Vec4f = __engine.Vec4f
+Rotation = __engine.Rotation
+Color3f = __engine.Color3f
+Color4f = __engine.Color4f
+Matrix = __engine.Matrix
+
+print = __engine.print
+log = __engine.log
+debugBreak = __engine.debugBreak
+parseInt = __engine.parseInt
+parseFloat = __engine.parseFloat
+isNaN = __engine.isNaN
+isFinite = __engine.isFinite
+
+NaN = __engine.NaN
+Infinity = __engine.Infinity
+undefined = __engine.undefined
+
 -- make io a synonym for File
 io = File
 
@@ -109,4 +167,5 @@ os.remove = File.remove
 os.rename = File.rename
 os.execute = File.execute
 
-
+-- add setenv to os
+os.setenv = File.setenv

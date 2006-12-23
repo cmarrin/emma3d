@@ -25,7 +25,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #pragma once
 
 #include "Fusion.h"
-#include "FusionIEngine.h"
+#include "FusionObject.h"
 #include "FusionValue.h"
 #include "FusionArgs.h"
 
@@ -33,24 +33,39 @@ struct lua_State;
 
 namespace Fusion {
 
-	//////////////////////////////////////////////////////////////////////////////
-	//
-	//  Class: Engine
-	//
-	//  Engine class. This gets instantiated to start the runtime.
-	//	Then you can load() a .lua file and run it
-	//
-	//////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////
+//
+//  Class: Engine
+//
+//  Main engine class. This is what gets instantiated when you 
+//	'require "fusion"'
+//
+//////////////////////////////////////////////////////////////////////////////
+	
+	#ifdef CDK
+	/// Engine is the main engine class.
+	#endif //CDK
 
-	class Engine : public IEngine
+	#ifdef SDK
+	/// Engine is the main engine class.
+	/// @remarks Base class <i>none</i>
+	/// @author Chris Marrin @date 12/20/2006
+	#endif // SDK
+
+	class Engine : public Fusion::Object
 	{
 		friend class Args;
 
-	private:
-		virtual ~Engine();
+protected:
+		FUSION_EXPORT Engine();
+		FUSION_EXPORT virtual ~Engine();
 
-	public:
-		Engine(lua_State*);
+public:
+		DECLARE_CLASS(Engine, Object);
+		
+		static Engine* createEngine(lua_State* L=NULL);
+	
+		Value getGlobal();
 
 		// IEngine methods
 		virtual IObject*		createObject(const String& name) const
@@ -111,16 +126,6 @@ namespace Fusion {
 		
 		virtual IObject*		createObject(const String& name, Args& args, int32_t nargs) const;
 
-		// set, get or call a property of the global state
-		virtual ResultType		setProperty(const Id& id, const Value& val);
-		virtual ResultType		getProperty(const Id& id, Value& val) const;
-		virtual ResultType		callProperty(const Id& id, Value& retval) const;
-		virtual ResultType		callProperty(const Id& id, Value& retval, const Value& val) const;
-		virtual ResultType		callProperty(const Id& id, Value& retval, Args& args, int32_t nargs) const;
-		virtual ResultType		callValue(const Value& func, Value& retval) const;
-		virtual ResultType		callValue(const Value& func, Value& retval, const Value& val) const;
-		virtual ResultType		callValue(const Value& func, Value& retval, Args& args, int32_t nargs) const;
-
 		virtual ResultType		eval(const char* str, Value& val, const Value& env, const Value& self, const char* name, bool showError);
 		virtual bool			load(DataStream* ds, Value& val, const Value& env, const char* name);
 		virtual bool			load(const String& filename, Value& val, const Value& env, const char* name);
@@ -133,9 +138,6 @@ namespace Fusion {
 
 		static ResultType		doCall(const Id& id, Args& args, int32_t nargs, Value& retval);
 
-		void					registerGlobalObject(const char* name, Object* obj);
-
-
 		virtual ILogger*		setLogger(ILogger* logger)
 		{
 			ILogger* oldlogger = myLogger;
@@ -147,30 +149,35 @@ namespace Fusion {
 
 		virtual void			log(LogLevelType, const char* module, const char*, ... );
 
-		virtual void			setThreadOwner(bool take)
-		{
-			if (mygTLSKey == TLS_NOKEY) {
-				mygTLSKey = tlsAlloc();
-			}
-			tlsSetValue(mygTLSKey, take ? ((void*) this) : NULL);
-		}
-
-		static IEngine*			getIEngine()
+		static lua_State*			getStaticState()
 		{
 			if (mygTLSKey == TLS_NOKEY) {
 				return NULL;
 			}
-			return static_cast<IEngine*>(tlsGetValue(mygTLSKey));
-		}
-		static void				setIEngine(IEngine*e)
-		{
-			assert(e);
-			if (mygTLSKey == TLS_NOKEY) {
-				return;
-			}
-			tlsSetValue(mygTLSKey,e);
+			return static_cast<lua_State*>(tlsGetValue(mygTLSKey));
 		}
 
+		static void				setStaticState(lua_State* L)
+		{
+			assert(L);
+			if (mygTLSKey == TLS_NOKEY) {
+				mygTLSKey = tlsAlloc();
+			}
+			tlsSetValue(mygTLSKey, L);
+		}
+
+		static Engine*			getEngine()
+		{
+			lua_State* L = getStaticState();
+			assert(L);
+			if (L == NULL)
+				return NULL;
+			Args args(L);
+			args.pushProperty("__engine");
+			Engine* engine = dynamic_cast<Engine*>(args[-1].getObject());
+			args.pop();
+			return engine;
+		}
 #ifndef CDK
 		/// Global print function
 		static int print(lua_State *L);

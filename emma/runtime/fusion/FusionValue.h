@@ -286,15 +286,35 @@ namespace Fusion {
 		FUSION_CW_EXPORT virtual uint32_t		getElementSize() const;
 		FUSION_CW_EXPORT virtual uint32_t		getNum() const;
 		FUSION_CW_EXPORT virtual void			setNum(uint32_t n);
-		FUSION_CW_EXPORT virtual ResultType		getProperty(const Id& id, Value& val) const;
+		FUSION_CW_EXPORT virtual Value			getProperty(const Id& id) const;
 		FUSION_CW_EXPORT virtual ResultType		setProperty(const Id&, const Value&);
-		FUSION_CW_EXPORT virtual ResultType		callProperty(const Id& id, Value& retval) const;
-		FUSION_CW_EXPORT virtual ResultType		callProperty(const Id& id, Value& retval, const Value& val) const;
-		FUSION_CW_EXPORT virtual ResultType		callProperty(const Id& id, Value& retval, Args& args, int32_t nargs) const;
-		FUSION_CW_EXPORT virtual ResultType		callValue(Value& retval) const;
-		FUSION_CW_EXPORT virtual ResultType		callValue(Value& retval, const Value& val) const;
-		FUSION_CW_EXPORT virtual ResultType		callValue(Value& retval, Args& args, int32_t nargs) const;
-
+		
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id) const;
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, const Value& val1) const;
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, const Value& val1, const Value& val2) const;
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, const Value& val1, const Value& val2, const Value& val3) const;
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, const Value& val1, const Value& val2, const Value& val3, const Value& val4) const;
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+															const Value& val5) const;
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+															const Value& val5, const Value& val6) const;
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+															const Value& val5, const Value& val6, const Value& val7) const;
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, Args& args, int32_t nargs) const;
+		
+		FUSION_CW_EXPORT virtual Value			callValue() const;
+		FUSION_CW_EXPORT virtual Value			callValue(const Value& val1) const;
+		FUSION_CW_EXPORT virtual Value			callValue(const Value& val1, const Value& val2) const;
+		FUSION_CW_EXPORT virtual Value			callValue(const Value& val1, const Value& val2, const Value& val3) const;
+		FUSION_CW_EXPORT virtual Value			callValue(const Value& val1, const Value& val2, const Value& val3, const Value& val4) const;
+		FUSION_CW_EXPORT virtual Value			callValue(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+															const Value& val5) const;
+		FUSION_CW_EXPORT virtual Value			callValue(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+															const Value& val5, const Value& val6) const;
+		FUSION_CW_EXPORT virtual Value			callValue(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+															const Value& val5, const Value& val6, const Value& val7) const;
+		FUSION_CW_EXPORT virtual Value			callValue(Args& args, int32_t nargs) const;
+		
 		virtual void			setValue()						{ _clearValue(); myType = T_NIL; }
 
 		virtual void	setValue(double v)
@@ -519,6 +539,8 @@ namespace Fusion {
 		{
 			return (myType == T_TABLE || myType == T_USERDATA || myType == T_FUNCTION) ? myValue.i : 0;
 		}
+
+		static Value		doCall(const Id& id, Args& args, int32_t nargs);
 
 	protected:
 		int32_t		_copyTable(int32_t t);

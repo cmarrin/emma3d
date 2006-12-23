@@ -57,6 +57,7 @@ namespace Fusion {
 			myIsHandlerAllocated(false),
 			myIsDevice(false),
 			myStringSize(0),
+			myStringAlloc(0),
 			myStringPtr(NULL),
 			myLookahead(-1)
 		{
@@ -72,7 +73,6 @@ namespace Fusion {
 		FUSION_EXPORT bool		open(const String& fileName, const char* mode = "rb");
 		FUSION_EXPORT bool		openString(const String& s);
 		FUSION_EXPORT bool		openString();
-		FUSION_EXPORT bool		reopenString();		// reopen a string that was open for read, for write
 		FUSION_EXPORT void		close();
 
 		FUSION_EXPORT double	seek(double n=0, SeekType t=ST_CUR);
@@ -159,7 +159,7 @@ namespace Fusion {
 
 		char*		myString;
 		char*		myStringPtr;
-		uint32_t	myStringSize;
+		uint32_t	myStringSize, myStringAlloc;
 		int32_t		myLookahead;
 
 		IDataStreamHandler*			myHandler;

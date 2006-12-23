@@ -42,12 +42,12 @@ extern "C" {
 		// TOS now has new table
 		lua_pushvalue(L, -1);
 		lua_setfield(L, -2, "__index");
-		lua_pushvalue(L, -1);
-
+		
+		Fusion::Engine* engine = Fusion::Engine::createEngine(L);
+		
 		// we need a userdata to hold a pointer to the engine
 		// so we can put an __gc metamethod on it to delete
 		// the engine when we are done.
-		Fusion::Engine* engine = new Fusion::Engine(L);
 		engine->ref();
 		void* ud = lua_newuserdata(L, sizeof(Fusion::Engine*));
 		*((Fusion::Engine**) ud) = engine;

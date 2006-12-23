@@ -9,7 +9,7 @@
 ##########################################################################
 ]]
 
-require "emma"
+fusion = require "fusion"
 
 -- check for command line args
 -- TODO: CFM - handle options here (e.g., -c for filterMode)
@@ -34,19 +34,20 @@ while true do
 		end
 	end
 
-	filename = SFURL(filename, File:getcwd()):resolve()
 	oldfilename = filename
 	os.setenv("$CONTAINER_NAME", "standalone")
-	emma:load(filename)
-	emma:createWindow("Emma", 1024, 768, "<<$SYS_DIR>>emmalogo.bmp")
-	local rc = emma:run()
-	
-	if (rc == "QUIT") then
-		break
-	elseif (rc == "OPEN") then
-		filename = nil
-	elseif (rc ~= "RELOAD") then
-		log("ERROR", "sa    ", "Unexpected return code '", rc, "'")
+	local root = fusion:load(filename, File:getcwd())
+	if root and root.run then
+		local rc = root:run()
+		if (rc == "QUIT") then
+			break
+		elseif (rc == "OPEN") then
+			filename = nil
+		elseif (rc ~= "RELOAD") then
+			log("ERROR", "sa    ", "Unexpected return code '", rc, "'")
+			break
+		end
+	else
 		break
 	end
 end

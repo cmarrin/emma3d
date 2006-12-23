@@ -47,28 +47,28 @@ namespace Fusion {
 		virtual ResultType		setProperty(const Id&, const Value&)=0;
 
 		/// Get a property of this object and place it in the passed value. Id can be a string or numeric property.
-		virtual ResultType		getProperty(const Id& id, Value& val) const=0;
+		virtual Value			getProperty(const Id& id) const=0;
 
 		/// Get the value of this object. If this object cannot be converted to a primitive, return
 		/// the object as the value. If HintType is given attempt to convert this object to the 
 		/// passed primitive type. If this is not possible, ignore HintType.
-		virtual ResultType		getValue(Value& s, HintType=HINT_NONE) const=0;
+		virtual Value			getValue(HintType=HINT_NONE) const=0;
 
 		/// Set the value of this object to the passed value, if possible.
 		virtual ResultType		setValue(const Value& val) = 0;
 
 		/// Call the passed property of this object, which is assumed to be a function or callable object.
 		/// Any returned value is placed in retval. No arguments are passed.
-		virtual ResultType		callProperty(const Id& id, Value& retval) const=0;
+		virtual Value			callProperty(const Id& id) const=0;
 
 		/// Call the passed property of this object, which is assumed to be a function or callable object.
 		/// Any returned value is placed in retval. One argument is passed in val.
-		virtual ResultType		callProperty(const Id& id, Value& retval, const Value& val) const=0;
+		virtual Value		callProperty(const Id& id, const Value& val) const=0;
 
 		/// Call the passed property of this object, which is assumed to be a function or callable object.
 		/// Any returned value is placed in retval. The nargs parameter has the number of arguments passed.
 		/// Actual arguments are on the Lua stack, which is referenced in args.
-		virtual ResultType		callProperty(const Id& id, Value& retval, Args& args, int32_t nargs) const=0;
+		virtual Value		callProperty(const Id& id, Args& args, int32_t nargs) const=0;
 
 		/// Convert this object to a primitive value
 		virtual Value			valueOf() const=0;

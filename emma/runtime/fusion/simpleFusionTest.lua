@@ -7,7 +7,7 @@
 #
 ##########################################################################]]
 
-require "fusion"
+fusion = require "fusion"
 
 print();
 print();
@@ -23,3 +23,7 @@ _G.obj.a = 5;
 _G.obj.b = "hello"
 _G.obj.c = Object();
 print("    obj.a=".._G.obj.a..", obj.b=".._G.obj.b..", obj.c=".._G.obj.c);
+
+local f = __engine.XML:toLua(File():open("simpleTest.xml"))
+print("    f=", f)
+

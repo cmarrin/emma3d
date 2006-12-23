@@ -172,6 +172,7 @@ DataStream::openString(const String& s)
 	close();
 	myStringSize = s.getLength();
 	myString = new char[myStringSize+1];
+	myStringAlloc = myStringSize;
 	strcpy(myString, String(s).getString());
 	myStringPtr = myString;
 	return true;
@@ -183,8 +184,9 @@ DataStream::openString()
 	close();
 	
 	// start with a reasonable buffer
-	myStringSize = STRING_WRITE_SIZE;
-	myString = new char[myStringSize+1];
+	myStringAlloc = STRING_WRITE_SIZE;
+	myString = new char[myStringAlloc+1];
+	myStringSize = 0;
 	myStringPtr = myString;
 	return true;
 }
@@ -427,16 +429,17 @@ DataStream::write(const void* buf, uint32_t size)
 	if (myString != NULL) {
 		// for now we can only append to the string
 		int curlen = myStringPtr - myString;
-		uint32_t remain = myStringSize - curlen;
+		uint32_t remain = myStringAlloc - curlen;
 		if (size > remain) {
 			// alloc some more
 			uint32_t needed = STRING_WRITE_SIZE;
 			if (size > remain+needed)
 				needed = size-remain;
 			
-			char* newstr = new char[myStringSize+needed+1];
+			myStringAlloc += needed;
+			char* newstr = new char[myStringAlloc+1];
 			memcpy(newstr, myString, curlen);
-			myStringSize = myStringSize+needed;
+			myStringSize = curlen;
 			delete [ ] myString;
 			myString = newstr;
 			myStringPtr = myString + curlen;
@@ -445,6 +448,9 @@ DataStream::write(const void* buf, uint32_t size)
 		memcpy(myStringPtr, (char*) buf, size);
 		myStringPtr += size;
 		*myStringPtr = '\0';
+		myStringSize += size;
+		myErrorCode = (ResultType) OK;
+		return size;
 	}
 
 	if (myFile == NULL) {

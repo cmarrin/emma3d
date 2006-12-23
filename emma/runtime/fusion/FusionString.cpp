@@ -432,6 +432,24 @@ String::resolveFileName(const String& fileBase) const
 	return path;
 }
 
+String
+String::getFileBase() const
+{
+	int32_t i = last('/');
+	if (i < 0)
+		return "";
+	return getSubString(0, i);
+}
+
+String
+String::getFileTail() const
+{
+	int32_t i = last('/');
+	if (i < 0)
+		return "";
+	return getSubString(i+1);
+}
+
 bool
 String::isspace(uint32_t index) const
 {

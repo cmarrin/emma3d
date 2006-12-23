@@ -161,6 +161,7 @@ namespace Fusion {
 
 	class Object : public IObject {
 		friend class Args;
+		
 	protected:
 		FUSION_EXPORT Object();
 		FUSION_EXPORT virtual ~Object();
@@ -178,22 +179,22 @@ namespace Fusion {
 		FUSION_EXPORT virtual ResultType		finalizeClass();
 		FUSION_EXPORT virtual ResultType		initialize();
 		FUSION_EXPORT virtual ResultType		finalize()											{ return OK; }
-		FUSION_EXPORT virtual ResultType		getProperty(const Id& id, Value& val) const;
+		FUSION_EXPORT virtual Value				getProperty(const Id& id) const;
 		FUSION_EXPORT virtual ResultType		setProperty(const Id& id, const Value& val);
-		FUSION_EXPORT virtual ResultType		callProperty(const Id& id, Value& retval) const;
-		FUSION_EXPORT virtual ResultType		callProperty(const Id& id, Value& retval, const Value& val) const;
-		FUSION_EXPORT virtual ResultType		callProperty(const Id& id, Value& retval, Args& args, int32_t nargs) const;
+		FUSION_EXPORT virtual Value				callProperty(const Id& id) const;
+		FUSION_EXPORT virtual Value				callProperty(const Id& id, const Value& val) const;
+		FUSION_EXPORT virtual Value				callProperty(const Id& id, Args& args, int32_t nargs) const;
 
 		FUSION_EXPORT virtual Fusion::ResultType	preInitialize() { return OK; }
 
-		FUSION_EXPORT virtual ResultType		getValue(Value& s, HintType=HINT_NONE) const		{ return OK; }
+		FUSION_EXPORT virtual Value				getValue(HintType=HINT_NONE) const					{ return OK; }
 		FUSION_EXPORT virtual ResultType		setValue(const Value& val)	{ return OK; }
 		FUSION_EXPORT virtual ResultType		toString(String& s) const;
 		FUSION_EXPORT virtual double			getNumber() const									{ return M_NAN; }
 		FUSION_EXPORT virtual IObject*			create();
 		FUSION_EXPORT virtual IObject*			create(const Value& val);
 		FUSION_EXPORT virtual IObject*			create(Args& args, int32_t nargs);
-		FUSION_EXPORT virtual String		getName() const;
+		FUSION_EXPORT virtual String			getName() const;
 		FUSION_EXPORT virtual uint32_t			getElementSize() const								{ return 1; }
 
 		FUSION_EXPORT virtual float*			getFloatV()				{ return NULL; }
@@ -384,6 +385,8 @@ namespace Fusion {
 		FUSION_EXPORT Engine* getEngine() const	{ return myEngine; }
 
 	protected:
+		void	setEngine(Engine* engine)		{ myEngine = engine; }
+		
 		// For all these functions, the this pointer is a passed object
 		// and (for all but unm) the other param is passed on the Lua stack.
 		// If isop1 is true, this is the left operand and the right operand is
@@ -400,15 +403,7 @@ namespace Fusion {
 		FUSION_EXPORT virtual bool		le(const Value& val, bool isop1) const						{ return false; }
 		FUSION_EXPORT virtual bool		eq(const Value& val, bool isop1) const						{ return false; }
 
-		FUSION_EXPORT static Object* _createClassObject(Object* obj, const char* name, const char* parent)
-		{
-			obj->myIsProto = true;
-			obj->initializeClass();
-			obj->setProperty("__name", name);
-			obj->setPrototype(parent);
-			return obj;
-		}
-
+		FUSION_EXPORT static Object* _createClassObject(Object* obj, const char* name, const char* parent);
 		FUSION_EXPORT static void reportNotFusionObjectError();
 
 		// Virtual function registration
@@ -555,36 +550,8 @@ namespace Fusion {
 			return self->call(l);
 		}
 
-		FUSION_EXPORT static int __gc(lua_State* l)
-		{
-			// userdata is passed on the stack. Get the obj pointer from it
-			// and delete it.
-			Args args(l);
-			Object* self = dynamic_cast<Object*>(args.getObject(1));
-			if (self == NULL) {
-				args.clear();
-				return 0;
-			}
-
-			assert(!self->myIsDeleted);
-			bool isProto = self->hasOwnProperty("__isproto");
-			Value retval;
-
-			if (self->myIsProto || isProto) {
-				self->callProperty("finalizeClass", retval);
-				self->finalizeClass();
-			}
-			else {
-				self->callProperty("finalize", retval);
-				self->finalize();
-			}
-
-			self->myIsDeleted = true;
-			OBJ_UD_OBJ_PTR(self->myUserData) = NULL;
-			delete self;
-			return 0;
-		}
-
+		FUSION_EXPORT static int __gc(lua_State* l);
+		
 		FUSION_EXPORT static int __tostring(lua_State* l)
 		{
 			Args args(l);

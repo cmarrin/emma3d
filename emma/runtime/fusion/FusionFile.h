@@ -53,10 +53,11 @@ namespace Fusion {
 
 class File : public Fusion::Object {
 protected:
-	FUSION_EXPORT virtual ~File() { close(); }
+	FUSION_EXPORT virtual ~File() { if (myFileIsAlloced) { close(); delete myFile; } }
 
 public:
-	FUSION_EXPORT File() : myIsEOF(true), myLoader(NULL) { }
+	FUSION_EXPORT File() : myIsEOF(true), myLoader(NULL), myFile(new DataStream()), myFileIsAlloced(true) { }
+	FUSION_EXPORT File(DataStream* ds) : myIsEOF(true), myLoader(NULL), myFile(ds), myFileIsAlloced(false) { }
 
 	DECLARE_CLASS(File, Object);
 	
@@ -73,39 +74,39 @@ public:
 	static int			_rename(Args& args);
 	static int			_execute(Args& args);
 	FUSION_EXPORT static Object*		tmpfile();
-	FUSION_EXPORT static Value		type(Object* obj);
-	FUSION_EXPORT static String	getErrorString(ResultType code);
-	FUSION_EXPORT static String	openFileDialog(const Value& filter);
-	FUSION_EXPORT static ResultType	remove(const String& filename);
-	FUSION_EXPORT static ResultType	rename(const String& oldname, const String& newname);
-	FUSION_EXPORT static ResultType	execute(const String& cmd);
+	FUSION_EXPORT static Value			type(Object* obj);
+	FUSION_EXPORT static void			setenv(const String& name, const String& value);
+	FUSION_EXPORT static String			getErrorString(ResultType code);
+	FUSION_EXPORT static String			openFileDialog(const Value& filter);
+	FUSION_EXPORT static ResultType		remove(const String& filename);
+	FUSION_EXPORT static ResultType		rename(const String& oldname, const String& newname);
+	FUSION_EXPORT static ResultType		execute(const String& cmd);
 
-	FUSION_EXPORT bool		read(double& v)							{ return myFile.read(v); }
-	FUSION_EXPORT int32_t		read(void* buf, uint32_t size)			{ return myFile.read(buf, size); }
-	FUSION_EXPORT int32_t		write(const void* buf, uint32_t size)	{ return myFile.write(buf, size); }
-	FUSION_EXPORT int32_t		write(const char* buf)					{ return myFile.write(buf); }
-	FUSION_EXPORT int32_t		write(double d)							{ return myFile.write(d); }
-	FUSION_EXPORT int32_t		write(int32_t i)						{ return myFile.write(i); }
+	FUSION_EXPORT bool			read(double& v)							{ return myFile->read(v); }
+	FUSION_EXPORT int32_t		read(void* buf, uint32_t size)			{ return myFile->read(buf, size); }
+	FUSION_EXPORT int32_t		write(const void* buf, uint32_t size)	{ return myFile->write(buf, size); }
+	FUSION_EXPORT int32_t		write(const char* buf)					{ return myFile->write(buf); }
+	FUSION_EXPORT int32_t		write(double d)							{ return myFile->write(d); }
+	FUSION_EXPORT int32_t		write(int32_t i)						{ return myFile->write(i); }
 
 	FUSION_EXPORT bool	open(const String& filename, const String& mode);
 	FUSION_EXPORT bool	close();
 	FUSION_EXPORT double	seek(const String& whence, double offset);
 	FUSION_EXPORT bool	setvbuf(const String& mode, double size);
 
-	FUSION_EXPORT void	flush()		{ myFile.flush(); }
+	FUSION_EXPORT void	flush()		{ myFile->flush(); }
 
 	FUSION_EXPORT String	readline();
 
 	FUSION_EXPORT bool				isEOF() const { return myIsEOF; }
 	FUSION_EXPORT ResultType			getError() const
 	{
-		Value err;
-		getProperty("error", err);
+		Value err = getProperty("error");
 		return (ResultType) err.getInt32();
 	}
 
-	FUSION_EXPORT DataStream* getDataStream()					{ return &myFile; }
-	FUSION_EXPORT const DataStream* getDataStream()	const	{ return &myFile; }
+	FUSION_EXPORT DataStream* getDataStream()					{ return myFile; }
+	FUSION_EXPORT const DataStream* getDataStream()	const	{ return myFile; }
 
 	FUSION_EXPORT bool				isNative() const				{ return myLoader != NULL; }
 	FUSION_EXPORT void*	getSymbol(const String& name);
@@ -117,7 +118,8 @@ protected:
 	static int		_readFile(Args& args, File* f, int32_t first);
 
 private:
-	DataStream	myFile;
+	DataStream*	myFile;
+	bool		myFileIsAlloced;
 	bool		myIsEOF;
 	Loader*		myLoader;
 };

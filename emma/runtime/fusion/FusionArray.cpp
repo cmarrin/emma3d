@@ -103,7 +103,7 @@ Array::setValue(const Value& val)
 	setNum(n);
 	Value v;
 	for (uint32_t i = 0; i < n; ++i) {
-		val.getProperty(i, v);
+		v = val.getProperty(i);
 		setProperty(i, v);
 	}
 	return OK;

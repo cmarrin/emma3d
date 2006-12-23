@@ -65,11 +65,13 @@ Value::getId() const
 		case T_OBJECT:
 			{
 				// convert to a number or string
-				Value val;
-				if (myValue.obj->getValue(val, HINT_STRING) == OK && val.isString()) {
+				Value val = myValue.obj->getValue(HINT_STRING);
+				if (val.isString()) {
 					return Id(val.getString());
 				}
-				if (myValue.obj->getValue(val, HINT_NUMBER) == OK && (val.isInt32() || val.isNumber())) {
+				
+				val = myValue.obj->getValue(HINT_NUMBER);
+				if (val.isInt32() || val.isNumber()) {
 					return Id(val.getInt32());
 				}
 
@@ -97,8 +99,7 @@ Value::getBoolean() const
 		return myValue.i64 != 0;
 	case T_OBJECT:
 		{
-			Value v;
-			myValue.obj->getValue(v, HINT_BOOLEAN);
+			Value v = myValue.obj->getValue(HINT_BOOLEAN);
 			if (!v.isBoolean())
 				return false;
 			return v.getBoolean();
@@ -126,8 +127,7 @@ Value::getNumber() const
 		{
 			if (myValue.obj->isNumber())
 				return myValue.obj->getNumber();
-			Value v;
-			myValue.obj->getValue(v, HINT_NUMBER);
+			Value v = myValue.obj->getValue(HINT_NUMBER);
 			if (!v.isNumber())
 				return M_NAN;
 			return v.getNumber();
@@ -153,8 +153,7 @@ Value::getInt32() const
 		{
 			if (myValue.obj->isNumber())
 				return (int32_t) myValue.obj->getNumber();
-			Value v;
-			myValue.obj->getValue(v, HINT_NUMBER);
+			Value v = myValue.obj->getValue(HINT_NUMBER);
 			if (v.isObject())
 				return -1;
 			return (int32_t) v.getNumber();
@@ -182,8 +181,7 @@ Value::getInt64() const
 		{
 			if (myValue.obj->isNumber())
 				return (int64_t) myValue.obj->getNumber();
-			Value v;
-			myValue.obj->getValue(v, HINT_NUMBER);
+			Value v = myValue.obj->getValue(HINT_NUMBER);
 			if (v.isObject())
 				return -1;
 			return (int64_t) v.getNumber();
@@ -238,8 +236,7 @@ Value::getString(String& s) const
 			return true;
 	case T_OBJECT:
 		{
-			Value v;
-			myValue.obj->getValue(v, HINT_STRING);
+			Value v = myValue.obj->getValue(HINT_STRING);
 			if (!v.isString())
 				return false;
 			s = v.getString();
@@ -435,7 +432,7 @@ Value::_setTableProperty(int32_t t, const Id& id, const Value& val)
 void
 Value::_parseString(const char* str, Value& val)
 {
-	Engine* engine = dynamic_cast<Engine*>(IEngine::getIEngine());
+	Engine* engine = dynamic_cast<Engine*>(Engine::getEngine());
 	if (engine == NULL)
 		return;
 
@@ -604,8 +601,8 @@ Value::getNum() const
 		return 1;
 	case T_OBJECT:
 		{
-			Value v;
-			if ( OK == myValue.obj->getProperty("length", v)) {
+			Value v = myValue.obj->getProperty("length");
+			if (v.isNumber()) {
 				double d = v.getNumber();
 				if (!IS_NAN(d)) {
 					if (d < 0)
@@ -629,8 +626,8 @@ Value::setNum(uint32_t n)
 	}
 }
 
-ResultType
-Value::getProperty(const Id& id, Value& val) const
+Value
+Value::getProperty(const Id& id) const
 {
 	switch(myType) {
 	case T_BOOLEAN:
@@ -641,23 +638,20 @@ Value::getProperty(const Id& id, Value& val) const
 	case T_ID_S:
 	case T_ID_I:
 		if (id.isInt() && id.getInt() == 0) {
-			val.setValue(*this);
-			return OK;
+			return *this;
 		}
 		else
-			return FAILED;
+			return Value();
 	case T_VEC2F:
 		if (id.isInt() && id.getInt() >= 0 && id.getInt() < 2) {
-			val.setValue(myValue.vec[id.getInt()]);
-			return Fusion::OK;
+			return Value(myValue.vec[id.getInt()]);
 		}
 		else
 			return Fusion::FAILED;
 	case T_VEC3F:
 	case T_COLOR3F:
 		if (id.isInt() && id.getInt() >= 0 && id.getInt() < 3) {
-			val.setValue(myValue.vec[id.getInt()]);
-			return Fusion::OK;
+			return Value(myValue.vec[id.getInt()]);
 		}
 		else
 			return Fusion::FAILED;
@@ -666,36 +660,37 @@ Value::getProperty(const Id& id, Value& val) const
 	case T_COLOR4F:
 		if (id.isInt() && id.getInt() >= 0 && id.getInt() < 4) {
 			if (id.getInt() < 4) {
-				val.setValue(myValue.vec[id.getInt()]);
+				return Value(myValue.vec[id.getInt()]);
 			}
-			return Fusion::OK;
+			return Value();
 		}
 		else
-			return Fusion::FAILED;
+			return Value();
 	case T_MATRIX:
 		if (id.isInt() && id.getInt() >= 0 && id.getInt() < 16) {
 			int32_t i = id.getInt();
-			val.setValue((*myValue.mat)[i/4][i%4]);
-			return Fusion::OK;
+			return Value((*myValue.mat)[i/4][i%4]);
 		}
 		else
-			return Fusion::FAILED;
+			return Value();
 	case T_OBJECT:
 		{
-			ResultType result = myValue.obj->getProperty(id, val);
-			if (result == NOTFOUND && id.isInt() && id.getInt() == 0) {
+			Value val = myValue.obj->getProperty(id);
+			if (val.isNil() && id.isInt() && id.getInt() == 0) {
 				// special case, we just want to return the object
-				val = myValue.obj;
-				return OK;
+				return *this;
 			}
-			return result;
+			return val;
 		}
 	case T_TABLE:
 	case T_USERDATA:
-		_getTableProperty(myValue.i, id, val);
-		return OK;
+		{
+			Value val;
+			_getTableProperty(myValue.i, id, val);
+			return val;
+		}
 	}
-	return FAILED;
+	return Value();
 }
 
 ResultType
@@ -756,48 +751,147 @@ Value::setProperty(const Id& id, const Value& val)
 	return FAILED;
 }
 
-ResultType
-Value::callProperty(const Id& id, Value& retval) const
+Value
+Value::callProperty(const Id& id) const
+{ Args args(myState); return callProperty(id, args, 0); }
+
+Value
+Value::callProperty(const Id& id, const Value& val1) const
+{ Args args(myState); args.push(val1); return callProperty(id, args, 1); }
+
+Value
+Value::callProperty(const Id& id, const Value& val1, const Value& val2) const
+{ Args args(myState); args.push(val1); args.push(val2); return callProperty(id, args, 2); }
+
+Value
+Value::callProperty(const Id& id, const Value& val1, const Value& val2, const Value& val3) const
+{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); return callProperty(id, args, 3); }
+
+Value
+Value::callProperty(const Id& id, const Value& val1, const Value& val2, const Value& val3, const Value& val4) const
+{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); args.push(val4); return callProperty(id, args, 4); }
+
+Value
+Value::callProperty(const Id& id, const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+													const Value& val5) const
+{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); args.push(val4); 
+													args.push(val5); return callProperty(id, args, 5); }
+
+Value
+Value::callProperty(const Id& id, const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+													const Value& val5, const Value& val6) const
+{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); args.push(val4); 
+													args.push(val5); args.push(val6); return callProperty(id, args, 6); }
+
+Value
+Value::callProperty(const Id& id, const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+													const Value& val5, const Value& val6, const Value& val7) const
+{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); args.push(val4);
+													args.push(val5); args.push(val6); args.push(val7); return callProperty(id, args, 7); }
+
+Value
+Value::callProperty(const Id& id, Args& args, int32_t nargs) const
 {
-	Args args(myState);
-	return callProperty(id, retval, args, 0);
+	Value val = getProperty(id);
+	return val.callValue(args, nargs);
 }
 
-ResultType
-Value::callProperty(const Id& id, Value& retval, const Value& val) const
+Value
+Value::callValue() const
+{ Args args(myState); return callValue(args, 0); }
+
+Value
+Value::callValue(const Value& val1) const
+{ Args args(myState); args.push(val1); return callValue(args, 1); }
+
+Value
+Value::callValue(const Value& val1, const Value& val2) const
+{ Args args(myState); args.push(val1); args.push(val2); return callValue(args, 1); }
+
+Value
+Value::callValue(const Value& val1, const Value& val2, const Value& val3) const
+{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); return callValue(args, 1); }
+
+Value
+Value::callValue(const Value& val1, const Value& val2, const Value& val3, const Value& val4) const
+{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); args.push(val4); return callValue(args, 1); }
+
+Value
+Value::callValue(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+													const Value& val5) const
+{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); args.push(val4); 
+													args.push(val5); return callValue(args, 1); }
+
+Value
+Value::callValue(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+													const Value& val5, const Value& val6) const
+{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); args.push(val4); 
+													args.push(val5); args.push(val6); return callValue(args, 1); }
+
+Value
+Value::callValue(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+													const Value& val5, const Value& val6, const Value& val7) const
+{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); args.push(val4); 
+													args.push(val5); args.push(val6); args.push(val7); return callValue(args, 1); }
+
+Value
+Value::callValue(Args& args, int32_t nargs) const
 {
-	Args args(myState);
-	args.push(val);
-	return callProperty(id, retval, args, 1);
+	if (isFunction() || isUserData() || isTable() || isObject()) {
+		args.push(*this);
+	}
+	else if (isString()) {
+		int err = args.loadString(getString(), "Value::callValue");
+		if (err != 0) {
+			Value v;
+			args.get(-1, v);
+			args.pop();
+			Engine::getEngine()->log(L_ERROR,"lua   ","parse error:%s", v.getString().getString());
+			return Value();
+		}
+	}
+	else {
+		args.pop(nargs);
+		return Value();
+	}
+
+	// f is now at TOS, move it down before the args
+	args.insert(-(nargs+1));
+	return doCall("", args, nargs);
 }
 
-ResultType
-Value::callProperty(const Id& id, Value& retval, Args& args, int32_t nargs) const
+Value
+Value::doCall(const Id& id, Args& args, int32_t nargs)
 {
-	Value val;
-	getProperty(id, val);
-	return val.callValue(retval, args, nargs);
-}
+	// make sure we have a valid function
+	if (!args.isCallable(-1-nargs)) {
+		args.pop(nargs+1);
+		return Value();
+	}
 
-ResultType
-Value::callValue(Value& retval) const
-{
-	Args args(myState);
-	return callValue(retval, args, 0);
-}
+	int err = args.call(nargs, 1);
+	if (err == 0) {
+		Value v = args[-1];
+		args.pop();
+		return v;
+	}
 
-ResultType
-Value::callValue(Value& retval, const Value& val) const
-{
-	Args args(myState);
-	args.push(val);
-	return callValue(retval, args, 1);
-}
-
-ResultType
-Value::callValue(Value& retval, Args& args, int32_t nargs) const
-{
-	return IEngine::getIEngine()->callValue(*this, retval, args, nargs);
+	// for now we handle all errors the same. TOS has an error message
+	// which we will log and then return false
+	Value errval;
+	args.get(-1, errval);
+	args.pop();
+	String prop = id.isString() ? id.getBuffer() : String(id.getInt()).getString();
+	if (prop.isEmpty()) {
+		Engine::getEngine()->log(L_ERROR,"engine","calling function:%hs", 
+						errval.getString().getString());
+	}
+	else {
+		Engine::getEngine()->log(L_ERROR,"engine","calling property '%hs':%hs", 
+						prop.getString(), errval.getString().getString());
+	}
+	
+	return Value();
 }
 
 float*
@@ -854,8 +948,7 @@ Value::getValue(Vec2f& v) const
 		return true;
 	case T_OBJECT:
 		{
-			Value val;
-			getObject()->getValue(val, HINT_VEC2F);
+			Value val = getObject()->getValue(HINT_VEC2F);
 			if (!val.isVec2f())
 				return false;
 			return val.getValue(v);
@@ -901,8 +994,7 @@ Value::getValue(Vec3f& v) const
 		return true;
 	case T_OBJECT:
 		{
-			Value val;
-			getObject()->getValue(val, HINT_VEC3F);
+			Value val = getObject()->getValue(HINT_VEC3F);
 			if (!val.isVec3f())
 				return false;
 			return val.getValue(v);
@@ -951,8 +1043,7 @@ Value::getValue(Vec4f& v) const
 		return true;
 	case T_OBJECT:
 		{
-			Value val;
-			getObject()->getValue(val, HINT_VEC4F);
+			Value val = getObject()->getValue(HINT_VEC4F);
 			if (!val.isVec4f())
 				return false;
 			return val.getValue(v);
@@ -997,8 +1088,7 @@ Value::getValue(Rotation& v) const
 		return true;
 	case T_OBJECT:
 		{
-			Value val;
-			getObject()->getValue(val, HINT_ROTATION);
+			Value val = getObject()->getValue(HINT_ROTATION);
 			if (!val.isRotation())
 				return false;
 			return val.getValue(v);
@@ -1044,8 +1134,7 @@ Value::getValue(Color3f& v) const
 		return true;
 	case T_OBJECT:
 		{
-			Value val;
-			getObject()->getValue(val, HINT_COLOR3F);
+			Value val = getObject()->getValue(HINT_COLOR3F);
 			if (!val.isColor3f())
 				return false;
 			return val.getValue(v);
@@ -1104,8 +1193,7 @@ Value::getValue(Color4f& v) const
 		return true;
 	case T_OBJECT:
 		{
-			Value val;
-			getObject()->getValue(val, HINT_COLOR4F);
+			Value val = getObject()->getValue(HINT_COLOR4F);
 			if (!val.isColor4f())
 				return false;
 			return val.getValue(v);
@@ -1164,8 +1252,7 @@ Value::getValue(Matrix& v) const
 		}
 	case T_OBJECT:
 		{
-			Value val;
-			getObject()->getValue(val, HINT_MATRIX);
+			Value val = getObject()->getValue(HINT_MATRIX);
 			if (!val.isMatrix())
 				return false;
 			return val.getValue(v);
