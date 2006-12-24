@@ -70,6 +70,46 @@ Engine::finalizeClass()
 	return OK;
 }
 
+int
+Engine::load(lua_State *L)
+{
+	// stack:engine,filename or File,filebase
+	Args args(L);
+	Engine* engine = dynamic_cast<Engine*>(args[1].getObject());
+	if (engine == NULL)
+		return 0;
+	
+	String filebase = args[3].getString();
+	Value val = args[2];
+	if (val.isString()) {
+		// filename
+		Value retval;
+		String name = "@";
+		name += val.getString();
+		if (engine->load(val.getString(), retval, engine, name)) {
+			args.push(retval);
+			return 1;
+		}
+		
+		return 0;
+	}
+	else {
+		File* file = dynamic_cast<File*>(val.getObject());
+		if (file == NULL)
+			return 0;
+		
+		Value retval;
+		String name = "@";
+		name += file->getDataStream()->getFileName();
+		if (engine->load(file->getDataStream(), retval, engine, name)) {
+			args.push(retval);
+			return 1;
+		}
+	}
+	
+	return 0;
+}
+		
 // This is just like print, except that it expects the first 2 params to 
 // be strings. The first is the log level and the second is the subsystem.
 int
@@ -461,6 +501,8 @@ Engine::Engine() :
 	args.setProperty("Matrix", -2);
 	
 	// add the static functions
+	args.push(&Engine::load);
+	args.setProperty("load", -2);
 	args.push(&Engine::print);
 	args.setProperty("print", -2);
 	args.push(&Engine::log);
@@ -645,7 +687,7 @@ Engine::load(DataStream* ds, Value& val, const Value& env, const char* name)
 		Value obj = getGlobal().callProperty("getStreamHandler", Value(ds->getMimeType()), Value(ds->getExtension()));
 		if (obj.isObject()) {
 			File* f = new File(ds);
-			val = obj.callProperty("loadStream", Value(f));
+			val = obj.callProperty("loadStream", obj, Value(f));
 			return true;
 		}
 		return false;

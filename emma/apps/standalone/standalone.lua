@@ -25,7 +25,7 @@ while true do
 					"*.lua;*.luc;*.ema;*.xma",
 					"All Files (*.*)",
 					";*.*" }
-		if (filename == nil) then
+		if (filename == nil or filename == "") then
 			if (oldfilename ~= nil) then
 				filename = oldfilename;
 			else

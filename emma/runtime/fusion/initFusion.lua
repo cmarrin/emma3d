@@ -106,8 +106,6 @@ __streamHandlers = { }
 __streamExtMap = { }
 
 function registerStreamHandler(ext, mimetype, obj)
-	print("*** registering stream handler for ext '", ext, "', mimetype '", mimetype, "', obj=", obj)
-	
 	if mimetype == "" or obj == nil then
 		return
 	end
@@ -119,14 +117,13 @@ function registerStreamHandler(ext, mimetype, obj)
 	__streamHandlers[mimetype] = obj
 end
 
-function getStreamHandler(f)
-	local mimetype = f.mimetype
+function getStreamHandler(mimetype, ext)
 	if mimetype == "" then
-		if f.extension == "" then
+		if ext == "" then
 			return nil
 		end
 		
-		mimetype = __streamExtMap[f.extension]
+		mimetype = __streamExtMap[ext]
 	end
 	
 	return __streamHandlers[mimetype]

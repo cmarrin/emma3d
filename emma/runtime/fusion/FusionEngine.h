@@ -179,6 +179,9 @@ public:
 			return engine;
 		}
 #ifndef CDK
+		/// Global load function
+		static int load(lua_State *L);
+
 		/// Global print function
 		static int print(lua_State *L);
 
