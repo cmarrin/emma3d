@@ -239,6 +239,16 @@ namespace Fusion {
 		FUSION_EXPORT virtual void		ref();
 		FUSION_EXPORT virtual void		unref();
 		FUSION_EXPORT virtual int32_t	getRefCount() const	{ return myRefCount; }
+		
+		FUSION_EXPORT void				setParent(Value parent);
+		FUSION_EXPORT Value				getParent()
+		{
+			Args args(getEngine());
+			args.pushWeakRef(myParent);
+			Value parent = args[-1];
+			args.pop();
+			return parent;
+		}
 
 		FUSION_EXPORT void				setPrototype(const char* name);
 		FUSION_EXPORT void				setPrototype(IObject* obj);
@@ -251,6 +261,8 @@ namespace Fusion {
 		// This method will replace the the C++ instance and table
 		// with the ones in the passed object.
 		FUSION_EXPORT void assimilate(IObject* obj);
+		
+		virtual void	addChild(Object* obj)	{ }
 
 		// These methods are called when the corresponding metamethods are called.
 		// They use the Lua signature and pass values in and out on the Lua stack for
@@ -326,62 +338,22 @@ namespace Fusion {
 		FUSION_EXPORT void shuffle(const Value& src, int32_t srcStart, int32_t srcCount, int32_t srcSkip,
 								int32_t dstStart, int32_t dstDeleteCount, int32_t dstSkip, 
 								int32_t repeatCount);
+		
+		/// find is used to locate objects with the passed name.
+		///
+		/// The name is first searched for in the object. If not found, it is searched for in
+		/// the object's parent (as set in setParent()). This continues up the parent chain
+		/// until the object is found or the parent in NULL. If no object is found, it is
+		/// searched for in the global object. The result is returned.
+		FUSION_EXPORT Value _find(const String& name);
+
+		/// add the passed object as a child of this object
+		FUSION_EXPORT void _addChild(Value& obj);
+
+		/// add the passed object as a child of this object
+		FUSION_EXPORT void _addAttrs(Value& attrs);
 
 	public:
-		/**
-		 * Property iterator class
-		 * Handy class for iterating over all of the properties of an object.
-		 * Example usage:
-		 *   for ( Object::PropertyIter i(this); !i.isDone(); i.next() ) {
-		 *       Value key = i.key();
-		 *       Value val = i.value();
-		 *       ... do something with key and val ...
-		 *   }
-		 */
-		class PropertyIter {
-		public:
-			PropertyIter(const Value& val) : myTable(val)
-			{
-				if (myTable.isObject()) {
-					Args args(myTable.getObject()->getEngine());
-					args.push(myTable);
-					args.pushfenv(-1);
-					myTable = args[-1];
-					args.pop(2);
-				}
-				else if (!myTable.isTable()) {
-					// invalid
-					return;
-				}
-				next();
-			}
-			~PropertyIter() { }
-			
-			bool isDone() { return myCurProp.isNil(); }
-			void next() {
-				if (!myTable.isTable()) {
-					return;
-				}
-				Args args(myTable.getState());
-				args.push(myTable);				// t
-				args.push(myCurProp);			// t,prop
-				if (args.next(-2) == 0) {		// t,[prop,val]
-					myCurProp = Value();
-					args.pop();
-					return;
-				}
-				myCurProp = args[-2];
-				myCurVal = args[-1];
-				args.pop(3);
-			}
-			Value key() { return myCurProp; }
-			Value value() { return myCurVal; }
-				
-		private:
-			Value		myTable;
-			Value		myCurProp, myCurVal;
-		};
-		
 		FUSION_EXPORT Engine* getEngine() const	{ return myEngine; }
 
 	protected:
@@ -766,6 +738,7 @@ namespace Fusion {
 		int32_t		myPrototype;
 		void**		myUserData;
 		Engine*		myEngine;
+		int32_t		myParent;
 
 		// bit flags
 		bool		myIsProto : 1;

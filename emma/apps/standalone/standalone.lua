@@ -36,19 +36,24 @@ while true do
 
 	oldfilename = filename
 	os.setenv("$CONTAINER_NAME", "standalone")
-	local root = fusion:load(filename, File:getcwd())
-	if root and root.run then
-		local rc = root:run()
-		if (rc == "QUIT") then
-			break
-		elseif (rc == "OPEN") then
-			filename = nil
-		elseif (rc ~= "RELOAD") then
-			log("ERROR", "sa    ", "Unexpected return code '", rc, "'")
+	local f = fusion:load(filename, File:getcwd())
+	if not f or type(f) ~= "function" then
+		filename = nil
+	else
+		local root = f()
+		if root and root.run then
+			local rc = root:run()
+			if (rc == "QUIT") then
+				break
+			elseif (rc == "OPEN") then
+				filename = nil
+			elseif (rc ~= "RELOAD") then
+				log("ERROR", "sa    ", "Unexpected return code '", rc, "'")
+				break
+			end
+		else
 			break
 		end
-	else
-		break
 	end
 end
 

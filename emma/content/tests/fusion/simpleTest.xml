@@ -12,7 +12,7 @@
 ##########################################################################*/
 -->
 
-<emma xmlns="http://www.emma3d.org/Emma/1.0" version="1.0">
+<fusion xmlns="http://www.emma3d.org/Emma/1.0" version="1.0">
 	<script>
 		print()
 		print()
@@ -25,8 +25,10 @@
 		print("obj.children.subparam1=", obj.children.subparam1) 
 	</script>
 	
+	<expose id="Object"/>
+	
 	<Object id="obj" param1="Hello" param2="123">
 		<param3 value="Another param"/>
 		<Object subparam1="Goodbye"/>
 	</Object>
-</emma>
+</fusion>

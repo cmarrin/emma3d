@@ -37,6 +37,31 @@ extern "C" {
 
 using namespace Fusion;
 
+// this Property object is used to hold elements not known to the system.
+// Object constructors use these to fill in attributes.
+
+class Property : public Fusion::Object {
+protected:
+	virtual ~Property() { }
+
+public:
+	Property() { }
+
+	DECLARE_CLASS(Property, Object);
+};
+
+ResultType
+Property::initializeClass()
+{
+	return OK;
+}
+
+ResultType
+Property::finalizeClass()
+{
+	return OK;
+}
+
 void
 Object::registerStaticFunction(const char* name, int (*func)(Args& args))
 {
@@ -82,7 +107,8 @@ Object::Object():
 	myIsDeleted(false),
 	myRefCount(0),
 	myPrototype(0),
-	myRef(0)
+	myRef(0),
+	myParent(0)
 {
 	myEngine = dynamic_cast<Engine*>(Engine::getEngine());
 	if (myEngine)
@@ -194,6 +220,9 @@ Object::initializeClass()
 	registerFunction("registerInterface", &Object::registerInterface);
 	registerFunction("queryInterface", &Object::queryInterface);
 	registerFunction("getPrototype", &Object::getPrototype);
+	registerFunction("find", &Object::_find);
+	registerFunction("addChild", &Object::_addChild);
+	registerFunction("addAttrs", &Object::_addAttrs);
 	registerStaticFunction("getautofenv", &Object::pushautofenv);
 	return OK;
 }
@@ -298,7 +327,7 @@ Object::registerInterface(const String& name, const Value& iface, const String& 
 	// TODO: CFM - for now only allow actual functions. Later we will also
 	// allow any object that has a __call function in its metatable
 	Args args(getEngine());
-	for (PropertyIter i(t); !i.isDone(); i.next() ) {
+	for (Value::Iterator i(t); !i.isDone(); i.next() ) {
 		Value f = implobj->getProperty(i.key().getString());
 		if (!f.isFunction()) {
 			Engine::getEngine()->log(L_ERROR,"engine","registerInterface: while registering '%s', property '%s' is not a function", 
@@ -540,6 +569,8 @@ bool
 Object::hasProperty(Args& args, bool& inProto)
 {
 	// stack: prop
+	String s = args[-1].getString();
+	
 	//
 	// default action is to try to get the value from this object and
 	// if it does not exist here, get the value from the prototype
@@ -881,6 +912,51 @@ Object::shuffle(const Value& src, int32_t srcStart, int32_t srcCount, int32_t sr
 	}
 }
 
+Value
+Object::_find(const String& name)
+{
+	// TODO: CFM - for now just look in global
+	Value val = getEngine()->getGlobal().getProperty(name);
+	
+	if (!val.isObject()) {
+		// construct a property object
+		val = new Property();
+	}
+	
+	return val;
+}
+
+void
+Object::_addChild(Value& obj)
+{
+	addChild(obj.getObject());
+}
+
+void
+Object::_addAttrs(Value& attrs)
+{
+	if (attrs.isObject()) {
+		Value v;
+		for (Value::Iterator i(attrs.getObject()); !i.isDone(); i.next()) {
+			String key = Value(i.key()).getString();
+			if (key == "id") {
+				// set the id in the parent
+				Value parent = getParent();
+				if (parent.isObject()) {
+					parent.setProperty(i.value().getString(), Value(this));
+				}
+				continue;
+			}
+			if (!hasOwnProperty(key)) {
+				Engine::getEngine()->log(L_ERROR, "engine", "property '%s' does not exist for this object", key.getString());
+			}
+			else {
+				setProperty(key, i.value());
+			}
+		}
+	}
+}
+
 void
 Object::ref()
 {
@@ -1083,4 +1159,12 @@ Object::pushautofenv(Args& args)
 	}
 
 	return 1;
+}
+
+void
+Object::setParent(Value parent)
+{
+	Args args(getEngine());
+	args.push(parent);
+	myParent = args.weakref();
 }

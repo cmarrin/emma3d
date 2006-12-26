@@ -431,6 +431,7 @@ Engine::createEngine(lua_State* L)
 	
 	Engine::setStaticState(L);
 	Engine* engine = new Engine();
+	engine->setPrototype(engine->getProperty("Object"));
 	return engine;
 }	
 
@@ -635,10 +636,10 @@ _eval(lua_State* L, lua_Chunkreader reader, void* data, Value& val, const Value&
 	}
 
 	// set env as the environment obj
-	if (env.isTable() || env.isObject() || env.isUserData()) {
-		args.push(env);
-		args.setfenv(-2);
-	}
+	//if (env.isTable() || env.isObject() || env.isUserData()) {
+	//	args.push(env);
+	///	args.setfenv(-2);
+	//}
 
 	args.push(self);
 	err = args.call(1,1);

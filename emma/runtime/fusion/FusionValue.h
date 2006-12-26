@@ -541,6 +541,8 @@ namespace Fusion {
 		}
 
 		static Value		doCall(const Id& id, Args& args, int32_t nargs);
+		
+		class Iterator;
 
 	protected:
 		int32_t		_copyTable(int32_t t);
@@ -591,6 +593,30 @@ namespace Fusion {
 		} myValue;
 
 		lua_State* myState;
+	};
+	
+	/**
+	 * Property iterator class
+	 * Handy class for iterating over all of the properties of an object.
+	 * Example usage:
+	 *   for ( Object::Iterator i(this); !i.isDone(); i.next() ) {
+	 *       Value key = i.key();
+	 *       Value val = i.value();
+	 *       ... do something with key and val ...
+	 *   }
+	 */		
+	class Value::Iterator {
+	public:
+		Iterator(const Value& val);		~Iterator() { }
+		
+		bool isDone() { return myCurProp.isNil(); }
+		void next();
+		Value key() { return myCurProp; }
+		Value value() { return myCurVal; }
+			
+	private:
+		Value		myTable;
+		Value		myCurProp, myCurVal;
 	};
 
 } // end namespace Fusion

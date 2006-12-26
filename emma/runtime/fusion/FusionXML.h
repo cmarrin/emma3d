@@ -83,10 +83,11 @@ protected:
 
 private:
 		void	_emitNode(xmlNode* node, int indent);
-		void	_emitProto(xmlNode* node);
+		void	_emitProto(xmlNode* node, int indent);
 
 		xmlDocPtr			myDoc;
 		Fusion::DataStream	myOStream;
+		int					myLine;
 };
 
 }

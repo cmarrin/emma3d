@@ -1280,3 +1280,37 @@ Value::getValue(Matrix& v) const
 	v.makeIdentity();
 	return false;
 }
+
+Value::Iterator::Iterator(const Value& val) : myTable(val)
+{
+	if (myTable.isObject()) {
+		Args args(myTable.getObject()->getEngine());
+		args.push(myTable);
+		args.pushfenv(-1);
+		myTable = args[-1];
+		args.pop(2);
+	}
+	else if (!myTable.isTable()) {
+		// invalid
+		return;
+	}
+	next();
+}
+void
+Value::Iterator::next() {
+	if (!myTable.isTable()) {
+		return;
+	}
+	Args args(myTable.getState());
+	args.push(myTable);				// t
+	args.push(myCurProp);			// t,prop
+	if (args.next(-2) == 0) {		// t,[prop,val]
+		myCurProp = Value();
+		args.pop();
+		return;
+	}
+	myCurProp = args[-2];
+	myCurVal = args[-1];
+	args.pop(3);
+}
+

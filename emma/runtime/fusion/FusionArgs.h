@@ -139,8 +139,11 @@ namespace Fusion {
 
 		FUSION_CW_EXPORT int32_t ref();
 		FUSION_CW_EXPORT void unref(int32_t r);
-
 		FUSION_CW_EXPORT void pushRef(int32_t r);
+
+		FUSION_CW_EXPORT int32_t weakref();
+		FUSION_CW_EXPORT void weakunref(int32_t r);
+		FUSION_CW_EXPORT void pushWeakRef(int32_t r);
 
 		lua_State*	getState() const		{ return myState; }
 
@@ -164,7 +167,7 @@ namespace Fusion {
 
 	private:
 		void		_initialize(Engine* e);
-
+		
 		lua_State*	myState;
 	};
 

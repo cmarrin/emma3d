@@ -251,6 +251,53 @@ Args::pushRef(int32_t r)
 	lua_rawgeti(myState, LUA_REGISTRYINDEX, r);
 }
 
+int32_t
+Args::weakref()
+{
+	pushProperty("__weakRefTable");
+	if (!isTable(-1)) {
+		pop();
+		createTable();
+		push("v");
+		setProperty("__mode", -2, true);
+		dup(-1);
+		setMetatable(-2);
+		dup(-1);
+		setProperty("__weakRefTable");
+	}
+	insert(-2);
+	int32_t i = luaL_ref(myState, -2);
+	pop();
+	return i;
+}
+
+void
+Args::weakunref(int32_t r)
+{
+	pushProperty("__weakRefTable");
+	if (!isTable(-1)) {
+		pop();
+		return;
+	}
+	
+	luaL_unref(myState, -1, r);
+	pop();
+}
+
+void
+Args::pushWeakRef(int32_t r)
+{
+	pushProperty("__weakRefTable");
+	if (!isTable(-1)) {
+		pop();
+		push();
+		return;
+	}
+	
+	lua_rawgeti(myState, -1, r);
+	pop();
+}
+
 bool
 Args::isEqual(const char* s, int32_t i) const
 {
