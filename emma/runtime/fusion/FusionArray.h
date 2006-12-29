@@ -53,11 +53,10 @@ namespace Fusion {
 		virtual ~Array() { }
 
 	public:
-		Array() : myLength(0) { }
+		Array(int32_t nargs);
 
 		DECLARE_CLASS(Array, Object);
 		
-		virtual ResultType	initialize();
 		virtual ResultType	toString(String& s) const;
 
 		virtual int		getIndex(lua_State* l);

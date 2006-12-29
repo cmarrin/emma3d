@@ -295,7 +295,7 @@ Args::pushWeakRef(int32_t r)
 	}
 	
 	lua_rawgeti(myState, -1, r);
-	pop();
+	remove(-2);
 }
 
 bool

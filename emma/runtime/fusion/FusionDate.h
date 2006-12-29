@@ -52,11 +52,10 @@ namespace Fusion {
 		virtual ~Date() { }
 
 	public:
-		Date() : myValue(0) { }
+		Date(int32_t nargs);
 
 		DECLARE_CLASS(Date, Object);
 
-		virtual Fusion::ResultType	initialize();
 		virtual Fusion::ResultType	toString(Fusion::String& s) const	{ s = toLocaleString(); return OK; }
 
 		double	getDate() const;

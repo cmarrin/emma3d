@@ -55,9 +55,10 @@ namespace Fusion {
 	class Engine : public Fusion::Object
 	{
 		friend class Args;
+		friend class Value;
 
 protected:
-		FUSION_EXPORT Engine();
+		FUSION_EXPORT Engine(int32_t args);
 		FUSION_EXPORT virtual ~Engine();
 
 public:

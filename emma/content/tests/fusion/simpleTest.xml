@@ -19,16 +19,17 @@
 		print()
 		print("Simple test")
 		print()
-		print("obj.param1=", obj.param1) 
-		print("obj.param2=", obj.param2) 
-		print("obj.param3=", obj.param3) 
-		print("obj.children.subparam1=", obj.children.subparam1) 
+		local a = Array()
+		print("OBJ.param1=", OBJ.param1) 
+		print("OBJ.param2=", OBJ.param2) 
+		print("OBJ.param3=", OBJ.param3)
+		print("OBJ.children[0].subparam1=", OBJ.children[0].subparam1) 
 	</script>
 	
 	<expose id="Object"/>
 	
-	<Object id="obj" param1="Hello" param2="123">
+	<Object id="OBJ" param1="Hello" param2="123">
 		<param3 value="Another param"/>
-		<Object subparam1="Goodbye"/>
+		<Object id="OBJ2" subparam1="Goodbye"/>
 	</Object>
 </fusion>

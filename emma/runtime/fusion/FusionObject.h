@@ -44,16 +44,16 @@ namespace Fusion {
 #define DECLARE_CLASS(type,parent) \
 	virtual Fusion::ResultType			initializeClass(); \
 	virtual Fusion::ResultType			finalizeClass(); \
-	static Fusion::Object*				newClassObject()	{ return _createClassObject(new type, #type, #parent); } \
-	static const char*					getTypeName()		{ return #type; } \
-	virtual Fusion::Object*				newObject()			{ return new type(); }
+	static Fusion::Object*				newClassObject()			{ return _createClassObject(new type(0), #type, #parent); } \
+	static const char*					getTypeName()				{ return #type; } \
+	virtual Fusion::Object*				newObject(int32_t nargs)	{ return new type(nargs); }
 
 #define DECLARE_CLASS_LINKAGE(linkage, type,parent) \
 	linkage virtual Fusion::ResultType			initializeClass(); \
 	linkage virtual Fusion::ResultType			finalizeClass(); \
-	linkage static Fusion::Object*				newClassObject()	{ return _createClassObject(new type, #type, #parent); } \
-	linkage static const char*					getTypeName()		{ return #type; } \
-	linkage virtual Fusion::Object*				newObject()			{ return new type(); }
+	linkage static Fusion::Object*				newClassObject()			{ return _createClassObject(new type(0), #type, #parent); } \
+	linkage static const char*					getTypeName()				{ return #type; } \
+	linkage virtual Fusion::Object*				newObject(int32_t nargs)	{ return new type(); }
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -163,12 +163,12 @@ namespace Fusion {
 		friend class Args;
 		
 	protected:
-		FUSION_EXPORT Object();
+		FUSION_EXPORT Object(int32_t nargs);
 		FUSION_EXPORT virtual ~Object();
 
 	public:
-		FUSION_EXPORT static Object*			newClassObject()	{ return _createClassObject(new Object, "Object", NULL); } \
-		FUSION_EXPORT virtual Object*			newObject()			{ return new Object(); }
+		FUSION_EXPORT static Object*			newClassObject()			{ return _createClassObject(new Object(0), "Object", NULL); } \
+		FUSION_EXPORT virtual Object*			newObject(int32_t nargs)	{ return new Object(nargs); }
 
 		// implementations from IObject
 
@@ -177,8 +177,6 @@ namespace Fusion {
 		// and defining unnecessary properties of the subclasses
 		FUSION_EXPORT virtual ResultType		initializeClass();
 		FUSION_EXPORT virtual ResultType		finalizeClass();
-		FUSION_EXPORT virtual ResultType		initialize();
-		FUSION_EXPORT virtual ResultType		finalize()											{ return OK; }
 		FUSION_EXPORT virtual Value				getProperty(const Id& id) const;
 		FUSION_EXPORT virtual ResultType		setProperty(const Id& id, const Value& val);
 		FUSION_EXPORT virtual Value				callProperty(const Id& id) const;
@@ -241,15 +239,7 @@ namespace Fusion {
 		FUSION_EXPORT virtual int32_t	getRefCount() const	{ return myRefCount; }
 		
 		FUSION_EXPORT void				setParent(Value parent);
-		FUSION_EXPORT Value				getParent()
-		{
-			Args args(getEngine());
-			args.pushWeakRef(myParent);
-			Value parent = args[-1];
-			args.pop();
-			return parent;
-		}
-
+		FUSION_EXPORT Value				getParent();
 		FUSION_EXPORT void				setPrototype(const char* name);
 		FUSION_EXPORT void				setPrototype(IObject* obj);
 		FUSION_EXPORT Object*			getPrototype() const;
@@ -262,7 +252,8 @@ namespace Fusion {
 		// with the ones in the passed object.
 		FUSION_EXPORT void assimilate(IObject* obj);
 		
-		virtual void	addChild(Object* obj)	{ }
+		virtual void	addChild(Object* obj);
+		virtual Value	getChild(int32_t i);
 
 		// These methods are called when the corresponding metamethods are called.
 		// They use the Lua signature and pass values in and out on the Lua stack for
@@ -348,10 +339,16 @@ namespace Fusion {
 		FUSION_EXPORT Value _find(const String& name);
 
 		/// add the passed object as a child of this object
-		FUSION_EXPORT void _addChild(Value& obj);
+		FUSION_EXPORT void _addChild(const Value& obj);
 
 		/// add the passed object as a child of this object
-		FUSION_EXPORT void _addAttrs(Value& attrs);
+		FUSION_EXPORT void _addAttrs(const Value& attrs);
+
+		/// make this the fenv for the passed function
+		FUSION_EXPORT void _setfenv(const Value& f);
+
+		/// make this the fenv for the passed function
+		FUSION_EXPORT Value _getTable();
 
 	public:
 		FUSION_EXPORT Engine* getEngine() const	{ return myEngine; }
@@ -386,7 +383,7 @@ namespace Fusion {
 			FUSION_EXPORT void registerFunction(const char* name, int (Callee::*func)(Args& args))
 		{
 			Args args(getEngine());
-			_registerSetup(name, reinterpret_cast<BaseFunc>(func), args);
+			_registerSetup(name, *((BaseFunc*) (void**) &func), args);
 			args.push(thunk<Callee>, 1);
 			_registerFinish(args);
 		}
@@ -395,7 +392,7 @@ namespace Fusion {
 			FUSION_EXPORT void registerFunction(const char* name, int (Callee::*func)(Args& args) const)
 		{
 			Args args(getEngine());
-			_registerSetup(name, reinterpret_cast<BaseFunc>(func), args);
+			_registerSetup(name, *((BaseFunc*) (void**) &func), args);
 			args.push(constthunk<Callee>, 1);
 			_registerFinish(args);
 		}
@@ -412,6 +409,7 @@ namespace Fusion {
 		{
 			typedef int (Callee::*F)(Args& args);
 			union { F f; void* p; } u;
+			u.f = NULL;
 			u.p = _getFuncUpvalue(s);
 			Args args(s);
 			Callee *obj = _getCallee<Callee>(args, 1);
@@ -421,13 +419,14 @@ namespace Fusion {
 			}
 			return (obj->*(u.f))(args);
 		}
-
+		
 		template<typename Callee>
 		static int constthunk(lua_State* s)
 		{
 			typedef int (Callee::*F)(Args& args) const;
 			union { F f; void* p; } u;
 			Args args(s);
+			u.f = NULL;
 			u.p = args.getUserData(Args::getUpValueIndex(1));
 			Callee *obj = _getCallee<Callee>(args, 1);
 			if (!_checkObj(obj,args)) {

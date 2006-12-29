@@ -378,18 +378,8 @@ namespace Fusion {
 		virtual void	setValue(const IObject* obj)	{ setValue(reinterpret_cast<Object*>(const_cast<IObject*>(obj))); }
 		virtual void	setValue(IObject* obj)			{ setValue(reinterpret_cast<Object*>(obj)); }
 		virtual void	setValue(const Object* obj)		{ setValue(reinterpret_cast<Object*>(const_cast<Object*>(obj))); }
-		virtual void	setValue(Object* obj)
-		{
-			_clearValue();
-			if (obj == NULL) {
-				setValue();
-			}
-			else {
-				myType = T_OBJECT;
-				myValue.obj = obj;
-			}
-		}
-
+		virtual void	setValue(Object* obj);
+		
 		virtual void	setValue(void* p)
 		{
 			_clearValue();

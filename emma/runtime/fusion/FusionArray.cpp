@@ -46,34 +46,30 @@ Array::finalizeClass()
 	return OK;
 }
 
-ResultType
-Array::initialize()
+Array::Array(int32_t nargs) : Object(nargs), myLength(0)
 {
-	// stack: proto,arg0,...,argn
+	// stack: arg0,...,argn
 	// if there is only one arg and it
 	// is a number, set the Array length
 	// to this number
 	Args args(getEngine());
 
-	int32_t n = args.getNum()-1;
-	args.push(this);
-	args.pushfenv(-1);
-	args.remove(-2);
-	if (n == 1 && args.isNumber(2)) {
+	args.push(this);			// args,this
+	args.pushfenv(-1);			// args,fenv
+	if (nargs == 1 && args.isNumber(-2)) {
 		// passed in a size
-		myLength = (int32_t) args.getNumber(2);
+		myLength = (int32_t) args.getNumber(-2);
 	}
 	else {
-		myLength = n;
+		myLength = nargs;
 
-		for (int32_t i = 0; i < n; ++i) {
-			args.dup(i+2);
+		for (int32_t i = 0; i < nargs; ++i) {
+			args.dup(i-nargs-1);
 			args.setProperty(i, -2);
 		}
 	}
 
-	args.pop();
-	return OK;
+	args.pop(nargs+1);
 }
 
 ResultType

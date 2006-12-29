@@ -68,7 +68,7 @@ protected:
 	FUSION_EXPORT virtual ~XML() { }
 
 public:
-	FUSION_EXPORT XML() : myDoc(NULL) { }
+	FUSION_EXPORT XML(int32_t nargs) : Object(0), myDoc(NULL) { }
 
 	DECLARE_CLASS(XML, Object);
 	

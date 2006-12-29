@@ -28,6 +28,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "FusionValue.h"
 #include "FusionString.h"
 #include "FusionEngine.h"
+#include "FusionArray.h"
 
 extern "C" {
 	#include "lua.h"
@@ -36,31 +37,6 @@ extern "C" {
 }
 
 using namespace Fusion;
-
-// this Property object is used to hold elements not known to the system.
-// Object constructors use these to fill in attributes.
-
-class Property : public Fusion::Object {
-protected:
-	virtual ~Property() { }
-
-public:
-	Property() { }
-
-	DECLARE_CLASS(Property, Object);
-};
-
-ResultType
-Property::initializeClass()
-{
-	return OK;
-}
-
-ResultType
-Property::finalizeClass()
-{
-	return OK;
-}
 
 void
 Object::registerStaticFunction(const char* name, int (*func)(Args& args))
@@ -102,7 +78,7 @@ Object::_createClassObject(Object* obj, const char* name, const char* parent)
 	return obj;
 }
 
-Object::Object():
+Object::Object(int32_t nargs):
 	myIsProto(false),
 	myIsDeleted(false),
 	myRefCount(0),
@@ -159,13 +135,32 @@ Object::Object():
 	// set the metatable on the userdata
 	args.setMetatable(-3);				// this,t
 
+	// make the __index metamethod of the table the global object so
+	// that when it is the fenv, we will resolve properties not
+	// in the table in globals
+	args.dup(-1);						// this,t,t
+	args.dup(LUA_GLOBALSINDEX);			// this,t,t,global
+	args.setProperty("__index", -2);	// this,t,t
+	args.setMetatable(-2);				// this,t
+	
 	// put the table into the fenv
-	args.setfenv(-2);
+	args.setfenv(-2);					// this
 
 	// make sure the object does not go away. This ref will be removed by
 	// the __call function when the pointer is safely back in the stack
 	ref();
 	args.pop(1);
+	
+	// Now deal with args
+	// Stack: parent,attrs,child0,child1,...
+	if (nargs > 0)
+		setParent(args[-nargs].getObject());
+		
+	if (nargs > 1)
+		_addAttrs(args[-nargs+1]);
+		
+	for (int32_t i = 2; i < nargs; ++i)
+		_addChild(args[-nargs+i]);
 }
 
 Object::~Object()
@@ -200,7 +195,6 @@ Object::__gc(lua_State* l)
 	}
 	else {
 		self->callProperty("finalize", retval);
-		self->finalize();
 	}
 
 	self->myIsDeleted = true;
@@ -223,18 +217,14 @@ Object::initializeClass()
 	registerFunction("find", &Object::_find);
 	registerFunction("addChild", &Object::_addChild);
 	registerFunction("addAttrs", &Object::_addAttrs);
+	registerFunction("setfenv", &Object::_setfenv);
+	registerFunction("getTable", &Object::_getTable);
 	registerStaticFunction("getautofenv", &Object::pushautofenv);
 	return OK;
 }
 
 ResultType
 Object::finalizeClass()
-{
-	return OK;
-}
-
-ResultType
-Object::initialize()
 {
 	return OK;
 }
@@ -257,7 +247,7 @@ Object::create(const Value& val)
 IObject*
 Object::create(Args& args, int32_t nargs)
 {
-	Object* obj = newObject();
+	Object* obj = newObject(nargs);
 	obj->setPrototype(this);
 	return obj;
 }
@@ -630,7 +620,7 @@ Object::getIndex(lua_State* l)
 	// Stack: obj,key
 	// Return: value
 	Args args(l);
-
+	
 	bool inProto;
 	if (hasProperty(args, inProto)) {	// obj,key,t,val
 		args.replace(-4);				// val,key,t
@@ -638,7 +628,16 @@ Object::getIndex(lua_State* l)
 		return 1;
 	}
 	
-	args.pop();
+	// if the property is "children" and we have an __children
+	// property, use that
+	if (args[-1].getString() == "children") {
+		Value c = getProperty("__children");
+		if (!c.isNil()) {
+			args.push(c);
+			return 1;
+		}
+	}
+			
 	return 0;
 }
 
@@ -664,15 +663,6 @@ Object::call(lua_State* l)
 	// Stack: proto,args
 	// Return: created object
 	Args args(l);
-
-	// if three params are passed and the last two are nil
-	// it probably means that an Emma object was passed to
-	// for...in. Assume that and generate a warning and
-	// return nil.
-	if (args.getNum() == 3 && args.isNil(-1) && args.isNil(-2)) {
-		getEngine()->log(L_ERROR,"engine","Cannot iterate directly on a Fusion Object, use pairs(obj) instead");
-		return 1;
-	}
 
 	Object* proto = args.getObject(1);
 	Object* obj = dynamic_cast<Object*>(proto->create(args, args.getNum()-1));
@@ -920,24 +910,58 @@ Object::_find(const String& name)
 	
 	if (!val.isObject()) {
 		// construct a property object
-		val = new Property();
+		val = new Object(0);
+		val.setProperty("__FusionPropertyName", name);
 	}
 	
 	return val;
 }
 
 void
-Object::_addChild(Value& obj)
+Object::addChild(Object* obj)
 {
-	addChild(obj.getObject());
+	// default behavior is to add children to a hidden list. This
+	// can be overridden
+	Value c = getProperty("__children");
+	if (c.isNil()) {
+		c = getEngine()->createObject("Array");
+		setProperty("__children", c);
+	}
+	
+	c.callProperty("append", c, obj);
+}
+
+Value
+Object::getChild(int32_t i)
+{
+	// default behavior is to get a child out of the __children list.
+	// This can be overridden
+	Value c = getProperty("__children");
+	if (c.isNil())
+		return Value();
+		
+	return c.getProperty(i);
 }
 
 void
-Object::_addAttrs(Value& attrs)
+Object::_addChild(const Value& obj)
 {
-	if (attrs.isObject()) {
+	// see if this is a property
+	Value prop = obj.getProperty("__FusionPropertyName");
+	if (prop.isNil())
+		addChild(obj.getObject());
+	else {
+		// it is a property object, add it as an attr
+		setProperty(prop, obj.getProperty("value"));
+	}
+}
+
+void
+Object::_addAttrs(const Value& attrs)
+{
+	if (attrs.isObject() || attrs.isTable()) {
 		Value v;
-		for (Value::Iterator i(attrs.getObject()); !i.isDone(); i.next()) {
+		for (Value::Iterator i(attrs); !i.isDone(); i.next()) {
 			String key = Value(i.key()).getString();
 			if (key == "id") {
 				// set the id in the parent
@@ -947,14 +971,34 @@ Object::_addAttrs(Value& attrs)
 				}
 				continue;
 			}
-			if (!hasOwnProperty(key)) {
-				Engine::getEngine()->log(L_ERROR, "engine", "property '%s' does not exist for this object", key.getString());
-			}
-			else {
+			//if (!hasOwnProperty(key)) {
+			//	Engine::getEngine()->log(L_ERROR, "engine", "property '%s' does not exist for this object", key.getString());
+			//}
+			//else {
 				setProperty(key, i.value());
-			}
+			//}
 		}
 	}
+}
+
+void
+Object::_setfenv(const Value& f)
+{
+	// stack:func or index
+	Value t = _getTable();
+	getEngine()->getGlobal().callProperty("setfenv", f, t);
+}
+
+Value
+Object::_getTable()
+{
+	// stack:func or index
+	Args args(getEngine());
+	args.push(this);			// this
+	args.pushfenv(-1);			// this,t
+	Value t = args[-1];
+	args.pop(2);
+	return t;
 }
 
 void
@@ -1168,3 +1212,14 @@ Object::setParent(Value parent)
 	args.push(parent);
 	myParent = args.weakref();
 }
+
+Value
+Object::getParent()
+{
+	Args args(getEngine());
+	args.pushWeakRef(myParent);
+	Value parent = args[-1];
+	args.pop();
+	return parent;
+}
+

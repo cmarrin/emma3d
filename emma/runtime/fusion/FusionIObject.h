@@ -37,12 +37,6 @@ namespace Fusion {
 		/// Finalize this class before it is destroyed.
 		virtual ResultType		finalizeClass()=0;
 
-		/// Initialize this instance
-		virtual ResultType		initialize()=0;
-
-		/// Finalize this instance before it is destroyed
-		virtual ResultType		finalize()=0;
-
 		/// Set a property of this object to the passed value. Id can be a string or numeric property.
 		virtual ResultType		setProperty(const Id&, const Value&)=0;
 

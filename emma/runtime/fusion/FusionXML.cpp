@@ -311,7 +311,7 @@ XML::_emitNode(xmlNode* node, int indent)
 	_indent(myOStream, indent, ++myLine);
 	myOStream.write("container:find(\"");
 	myOStream.write((char*) node->name);
-	myOStream.write("\")(self, {");
+	myOStream.write("\")(obj, {");
 	
 	// write the attrs
 	bool needComma = false;
@@ -402,17 +402,20 @@ XML::_emitProto(xmlNode* node, int indent)
 	if (isRoot)
 		myOStream.write("local proto");
 	else {
-		myOStream.write("self.");
+		myOStream.write("obj.");
 		myOStream.write(protoName.getString());
 	}
 	
 	myOStream.write(" = function(container, attr, ...)\n");
 	_indent(myOStream, indent+1, ++myLine);
-	myOStream.write("if not container then container = _G end\n");
+	myOStream.write("if not container then container = fusion end\n");
 	_indent(myOStream, indent+1, ++myLine);
 	myOStream.write("local obj = container:find(\"");
 	myOStream.write(exposeName.getString());
 	myOStream.write("\")()\n");
+	
+	_indent(myOStream, indent+1, ++myLine);
+	myOStream.write("setfenv(1, obj:getTable())\n");
 	
 	// find all the nested protos and emit them
     for (xmlNode* protonode = node->children; protonode; protonode = protonode->next) {
@@ -508,12 +511,12 @@ XML::_emitProto(xmlNode* node, int indent)
 	}
 	
 	// write the contents
-	for (node = node->children; node; node = node->next) {
-        if (node->type == XML_ELEMENT_NODE && String((char*) node->name) != "expose" && String((char*) node->name) != "property" &&
-				String((char*) node->name) != "script" && String((char*) node->name) != "proto") {
+	for (exposenode = node->children; exposenode; exposenode = exposenode->next) {
+        if (exposenode->type == XML_ELEMENT_NODE && String((char*) exposenode->name) != "expose" && String((char*) exposenode->name) != "property" &&
+				String((char*) exposenode->name) != "script" && String((char*) exposenode->name) != "proto") {
 			_indent(myOStream, indent+1, ++myLine);
 			myOStream.write("obj:addChild(\n");
-			_emitNode(node, indent+2);
+			_emitNode(exposenode, indent+2);
 			myOStream.write("\n");
 			_indent(myOStream, indent+1, ++myLine);
 			myOStream.write(")\n");
@@ -524,12 +527,33 @@ XML::_emitProto(xmlNode* node, int indent)
 	_indent(myOStream, indent+1, ++myLine);
 	myOStream.write("obj:addAttrs(attr)\n");
 	_indent(myOStream, indent+1, ++myLine);
-	myOStream.write("for i = 2, #(...), 1 do\n");
+	myOStream.write("for i = 2, #{...}, 1 do\n");
 	_indent(myOStream, indent+2, ++myLine);
-	myOStream.write("obj:addChild((...)[i])\n");
+	myOStream.write("obj:addChild(({...})[i])\n");
 	_indent(myOStream, indent+1, ++myLine);
 	myOStream.write("end\n");
-	_indent(myOStream, indent+1, ++myLine);
+	_indent(myOStream, indent, ++myLine);
+	
+	// now go find all the top-level scripts and emit them
+    for (exposenode = node->children; exposenode; exposenode = exposenode->next) {
+        if (exposenode->type == XML_ELEMENT_NODE && String((char*) exposenode->name) == "script") {
+			for (xmlNode* text = exposenode->children; text; text = text->next) {
+				if ((text->type == XML_TEXT_NODE || text->type == XML_CDATA_SECTION_NODE) && text->content != NULL) {
+					String content = String((char*) text->content);
+					Vector<String> array;
+					content.split("\n", array);
+					for (int i = 0; i < array.getNum(); ++i) {
+						myOStream.write(array[i].getString());
+						myOStream.write("\n");
+						_indent(myOStream, indent, ++myLine);
+					}
+				}
+			}
+		}
+    }
+	
+	myOStream.write("\n");
+	_indent(myOStream, indent, ++myLine);
 	myOStream.write("return obj\n");
 	_indent(myOStream, indent, ++myLine);
 	myOStream.write("end\n");

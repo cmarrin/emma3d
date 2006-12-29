@@ -321,6 +321,21 @@ Value::getUserData() const
 }
 
 void
+Value::setValue(Object* obj)
+{
+	_clearValue();
+	if (obj == NULL) {
+		setValue();
+	}
+	else {
+		myType = T_OBJECT;
+		myValue.obj = obj;
+		myState = obj->getEngine()->getState();
+	}
+}
+
+
+void
 Value::setValue(Args& args, int32_t i)
 {
 	_clearValue();
