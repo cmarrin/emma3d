@@ -309,7 +309,7 @@ XML::_emitNode(xmlNode* node, int indent)
 		
 	// write the node
 	_indent(myOStream, indent, ++myLine);
-	myOStream.write("container:find(\"");
+	myOStream.write("obj:find(\"");
 	myOStream.write((char*) node->name);
 	myOStream.write("\")(obj, {");
 	
@@ -465,17 +465,17 @@ XML::_emitProto(xmlNode* node, int indent)
 		
 		if (!dostr.isEmpty()) {
 			_indent(myOStream, indent+1, ++myLine);
-			myOStream.write("obj.addEventProperty(obj, \"");
+			myOStream.write("obj:addEventProperty(obj, \"");
 			myOStream.write(propid.getString());
-			myOStream.write("\", function(self, node, value) ");
+			myOStream.write("\", function(self, value) ");
 			myOStream.write(dostr.getString());
 			myOStream.write(" end)\n");
 		}
 		else if (!tostr.isEmpty()) {
 			_indent(myOStream, indent+1, ++myLine);
-			myOStream.write("obj.addEventProperty(obj, \"");
+			myOStream.write("obj:addEventProperty(obj, \"");
 			myOStream.write(propid.getString());
-			myOStream.write("\", function(self, node, value) ");
+			myOStream.write("\", function(self, value) ");
 			myOStream.write(tostr.getString());
 			myOStream.write(" = value end)\n");
 		}
@@ -496,18 +496,18 @@ XML::_emitProto(xmlNode* node, int indent)
 				myOStream.write("\"\n");
 			}
 		}
-	}
 	
-	// write the contents of the expose
-	for (exposenode = exposenode->children; exposenode; exposenode = exposenode->next) {
-        if (exposenode->type != XML_ELEMENT_NODE)
-			continue;
-		_indent(myOStream, indent+1, ++myLine);
-		myOStream.write("obj:addChild(\n");
-		_emitNode(node, indent+2);
-		myOStream.write("\n");
-		_indent(myOStream, indent+1, ++myLine);
-		myOStream.write(")\n");
+		// write the contents of the expose
+		for (exposenode = exposenode->children; exposenode; exposenode = exposenode->next) {
+			if (exposenode->type != XML_ELEMENT_NODE)
+				continue;
+			_indent(myOStream, indent+1, ++myLine);
+			myOStream.write("obj:addChild(\n");
+			_emitNode(node, indent+2);
+			myOStream.write("\n");
+			_indent(myOStream, indent+1, ++myLine);
+			myOStream.write(")\n");
+		}
 	}
 	
 	// write the contents
@@ -553,7 +553,7 @@ XML::_emitProto(xmlNode* node, int indent)
     }
 	
 	myOStream.write("\n");
-	_indent(myOStream, indent, ++myLine);
+	_indent(myOStream, indent+1, ++myLine);
 	myOStream.write("return obj\n");
 	_indent(myOStream, indent, ++myLine);
 	myOStream.write("end\n");

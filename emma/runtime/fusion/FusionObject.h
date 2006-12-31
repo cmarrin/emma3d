@@ -29,6 +29,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "Fusion.h"
 #include "FusionIObject.h"
 #include "FusionArgs.h"
+#include "FusionOrderedArray.h"
 
 namespace Fusion {
 
@@ -349,6 +350,12 @@ namespace Fusion {
 
 		/// make this the fenv for the passed function
 		FUSION_EXPORT Value _getTable();
+		
+		/// add the passed function to be called when the passed property is set
+		FUSION_EXPORT void	addEventProperty(Value& container, const String& prop, Value& func);
+
+		/// remove the passsed property from the event list
+		FUSION_EXPORT void removeEventProperty(const Fusion::String& prop);
 
 	public:
 		FUSION_EXPORT Engine* getEngine() const	{ return myEngine; }
@@ -502,6 +509,7 @@ namespace Fusion {
 		FUSION_EXPORT static int __newindex(lua_State* l)
 		{
 			Args args(l);
+			
 			Object* self = dynamic_cast<Object*>(args.getObject(1));
 			if (self == NULL) {
 				args.clear();
@@ -738,6 +746,8 @@ namespace Fusion {
 		void**		myUserData;
 		Engine*		myEngine;
 		int32_t		myParent;
+		
+		OrderedArray<String,Value>*	myEventList;
 
 		// bit flags
 		bool		myIsProto : 1;

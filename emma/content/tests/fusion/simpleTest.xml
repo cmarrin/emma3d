@@ -13,7 +13,7 @@
 -->
 
 <fusion xmlns="http://www.emma3d.org/Emma/1.0" version="1.0">
-	<script>
+	<script><![CDATA[
 		print()
 		print()
 		print()
@@ -24,7 +24,7 @@
 		print("OBJ.param2=", OBJ.param2) 
 		print("OBJ.param3=", OBJ.param3)
 		print("OBJ.children[0].subparam1=", OBJ.children[0].subparam1) 
-	</script>
+	]]></script>
 	
 	<expose id="Object"/>
 	

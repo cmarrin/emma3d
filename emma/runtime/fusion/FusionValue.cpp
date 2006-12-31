@@ -821,33 +821,33 @@ Value::callValue(const Value& val1) const
 
 Value
 Value::callValue(const Value& val1, const Value& val2) const
-{ Args args(myState); args.push(val1); args.push(val2); return callValue(args, 1); }
+{ Args args(myState); args.push(val1); args.push(val2); return callValue(args, 2); }
 
 Value
 Value::callValue(const Value& val1, const Value& val2, const Value& val3) const
-{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); return callValue(args, 1); }
+{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); return callValue(args, 3); }
 
 Value
 Value::callValue(const Value& val1, const Value& val2, const Value& val3, const Value& val4) const
-{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); args.push(val4); return callValue(args, 1); }
+{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); args.push(val4); return callValue(args, 4); }
 
 Value
 Value::callValue(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
 													const Value& val5) const
 { Args args(myState); args.push(val1); args.push(val2); args.push(val3); args.push(val4); 
-													args.push(val5); return callValue(args, 1); }
+													args.push(val5); return callValue(args, 5); }
 
 Value
 Value::callValue(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
 													const Value& val5, const Value& val6) const
 { Args args(myState); args.push(val1); args.push(val2); args.push(val3); args.push(val4); 
-													args.push(val5); args.push(val6); return callValue(args, 1); }
+													args.push(val5); args.push(val6); return callValue(args, 6); }
 
 Value
 Value::callValue(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
 													const Value& val5, const Value& val6, const Value& val7) const
 { Args args(myState); args.push(val1); args.push(val2); args.push(val3); args.push(val4); 
-													args.push(val5); args.push(val6); args.push(val7); return callValue(args, 1); }
+													args.push(val5); args.push(val6); args.push(val7); return callValue(args, 7); }
 
 Value
 Value::callValue(Args& args, int32_t nargs) const

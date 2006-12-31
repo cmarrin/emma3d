@@ -12,7 +12,7 @@
 ##########################################################################*/
 -->
 
-<caml xmlns="http://www.apple.com/Cassoulet/1.0">
+<fusion xmlns="http://www.emma3d.org/Emma/1.0" version="1.0">
 	<script><![CDATA[
 		print()
 		print()
@@ -20,31 +20,13 @@
 		print("Proto test")
 		print()
 		
-		/*
-		// testing
-		this.MyLayer = function(container, attr) {
-			var obj = Cas.find(container, "Layer")()
-			obj.addEventProperty(obj, "color", function(node, value) { this.backgroundColor = value })
-			obj.position = "100 100"
-			obj.size = "800 800"
-			obj.addAttrs(attr)
-			for (var i = 2; i < arguments.length; ++i)
-				obj.addChild(arguments[i])
-			return obj
-		}
-		*/
-		]]>
+	]]>
 	</script>
 
-	<proto id="MyLayer">
-		<expose id="Layer" position="100 100" size= "800 800"/>
-		<property id="color" to="this.backgroundColor"/>
+	<proto id="MyObject">
+		<expose id="Object"/>
+		<property id="color" do="print('color was set to ', value)"/>
 	</proto>
 	
-	<Layer backgroundColor="0 1 0 1" position="40 40" size="800 600" cornerRadius="10">
-		<sublayers>
-			<MyLayer id="L" color="1 0 0 1" cornerRadius="5"/>
-			<Layer position="750 550" size="40 40" backgroundColor="0 0 1 1" cornerRadius="20"/>
-		</sublayers>
-	</Layer>
-</caml>
+	<MyObject id="O" color="1 0 0 1"/>
+</fusion>

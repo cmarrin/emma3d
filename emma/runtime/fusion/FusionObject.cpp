@@ -84,7 +84,8 @@ Object::Object(int32_t nargs):
 	myRefCount(0),
 	myPrototype(0),
 	myRef(0),
-	myParent(0)
+	myParent(0),
+	myEventList(NULL)
 {
 	myEngine = dynamic_cast<Engine*>(Engine::getEngine());
 	if (myEngine)
@@ -219,6 +220,8 @@ Object::initializeClass()
 	registerFunction("addAttrs", &Object::_addAttrs);
 	registerFunction("setfenv", &Object::_setfenv);
 	registerFunction("getTable", &Object::_getTable);
+	registerFunction("addEventProperty", &Object::addEventProperty);
+	registerFunction("removeEventProperty", &Object::removeEventProperty);
 	registerStaticFunction("getautofenv", &Object::pushautofenv);
 	return OK;
 }
@@ -649,6 +652,16 @@ Object::setIndex(lua_State* l)
 	// default action is to place the value on TOS into the given key
 	Args args(l);
 
+	// see if we need to handle events
+	if (myEventList != NULL) {
+		int32_t i = myEventList->find(args[2].getString());
+		if (i >= 0) {
+			// we have something, execute it
+			Value func = (*myEventList)[i];
+			func.callValue(Value(this), args[3]);
+		}
+	}
+
 	// object is actually userdata, we need the table
 	args.pushfenv(-3);					// obj,key,value,t
 	args.replace(-4);					// t,key,value
@@ -905,15 +918,26 @@ Object::shuffle(const Value& src, int32_t srcStart, int32_t srcCount, int32_t sr
 Value
 Object::_find(const String& name)
 {
-	// TODO: CFM - for now just look in global
-	Value val = getEngine()->getGlobal().getProperty(name);
-	
-	if (!val.isObject()) {
-		// construct a property object
-		val = new Object(0);
-		val.setProperty("__FusionPropertyName", name);
+	// look in this and then up the parent chain
+	Value val = getProperty(name);
+	if (val.isObject() || val.isFunction())
+		return val;
+		
+	for (Value parent = getParent(); parent.isObject(); parent = parent.getObject()->getParent()) {
+		val = parent.getProperty(name);
+		if (val.isObject() || val.isFunction())
+			return val;
 	}
 	
+	// not found in the chain, look in global
+	val = getEngine()->getGlobal().getProperty(name);
+	
+	if (val.isObject() || val.isFunction())
+		return val;
+		
+	// construct a property object
+	val = new Object(0);
+	val.setProperty("__FusionPropertyName", name);
 	return val;
 }
 
@@ -1223,3 +1247,42 @@ Object::getParent()
 	return parent;
 }
 
+void
+Object::addEventProperty(Fusion::Value& container, const Fusion::String& prop, Fusion::Value& func)
+{
+	if (myEventList == NULL)
+		myEventList = new OrderedArray<Fusion::String, Fusion::Value>;
+	
+	// set the fenv of the function to the passed container
+	if (container.isObject()) {
+		Value t = container.getObject()->_getTable();
+		Args args(getEngine());
+		args.push(func);
+		args.push(t);
+		args.setfenv(-2);
+		args.pop();
+	}
+	
+	// Save the name so it doesn't get tossed
+	Fusion::String internalName = "__";
+	internalName += prop;
+	setProperty(internalName, func);
+	
+	myEventList->insert(prop, func);
+}
+
+void
+Object::removeEventProperty(const String& prop)
+{
+	if (myEventList == NULL)
+		return;
+		
+	int32_t i = myEventList->find(prop);
+	if (i < 0)
+		return;
+		
+	String internalName = "__";
+	internalName += prop;
+	setProperty(internalName, Value());
+	myEventList->removeIndex(i);
+}

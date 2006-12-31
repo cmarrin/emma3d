@@ -655,6 +655,7 @@
 				OTHER_LDFLAGS = (
 					"-L../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/",
 					"-llua",
+					"-lxml2",
 				);
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
@@ -695,11 +696,11 @@
 				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/Carbon.framework/Headers/Carbon.h";
-				INFOPLIST_FILE = "fusion-Info.plist";
+				INFOPLIST_FILE = Info.plist;
 				INSTALL_PATH = "$(HOME)/Library/Bundles";
 				OTHER_LDFLAGS = (
-					"-framework",
-					Carbon,
+					"-L../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/",
+					"-llua",
 				);
 				PREBINDING = NO;
 				PRODUCT_NAME = fusion;
