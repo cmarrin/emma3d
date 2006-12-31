@@ -692,6 +692,11 @@ Engine::load(DataStream* ds, Value& val, const Value& env, const char* name)
 			val = obj.callProperty("loadStream", obj, Value(f));
 			return true;
 		}
+		
+		if (ds->getMimeType().isEmpty())
+			Engine::getEngine()->log(L_ERROR,"lua   ","file extension '%s' not recognized", ds->getExtension().getString());
+		else
+			Engine::getEngine()->log(L_ERROR,"lua   ","file type '%s' not recognized", ds->getMimeType().getString());
 		return false;
 	}
 	

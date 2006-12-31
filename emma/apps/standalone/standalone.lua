@@ -35,10 +35,17 @@ while true do
 	end
 
 	oldfilename = filename
+	local file,errmsg,errcode = File.open(filename, "r")
+	if not file then
+		log("ERROR", "sa    ", "Error opening '", filename, "': ", errmsg)
+		break
+	end
+	
 	os.setenv("$CONTAINER_NAME", "standalone")
-	local f = fusion:load(filename, File:getcwd())
+	local f = fusion:load(file)
 	if not f or type(f) ~= "function" then
-		filename = nil
+		log("ERROR", "sa    ", "Error loading '", filename, "' (see above)")
+		break
 	else
 		local root = f()
 		if root and root.run then
