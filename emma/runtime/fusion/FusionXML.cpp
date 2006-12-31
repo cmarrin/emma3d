@@ -118,7 +118,7 @@ XML::_toLua(const Value& file)
 }
 
 static void
-_indent(DataStream& stream, int i, int line)
+_indent(DataStream& stream, int i, int line, int xmlline)
 {
 	stream.write("--[[");
 	if (line < 10)
@@ -130,6 +130,20 @@ _indent(DataStream& stream, int i, int line)
 	if (line < 10000)
 		stream.write(" ");
 	stream.write(line);
+	stream.write(":");
+	if (xmlline < 0) 
+		stream.write("-----");
+	else {
+		if (xmlline < 10)
+			stream.write(" ");
+		if (xmlline < 100)
+			stream.write(" ");
+		if (xmlline < 1000)
+			stream.write(" ");
+		if (xmlline < 10000)
+			stream.write(" ");
+		stream.write(xmlline);
+	}
 	stream.write("]] ");
 	while (i-- > 0) stream.write("    ");
 }
@@ -147,6 +161,7 @@ XML::toLua(DataStream* stream)
      * to allow encoding detection when creating the parser but this
      * is optional.
      */
+	xmlLineNumbersDefault(1);
     xmlParserCtxtPtr ctxt = xmlCreatePushParserCtxt(NULL, NULL, chars, size, stream->getFileName());
 	
     // parse the doc
@@ -260,9 +275,9 @@ XML::toLua(DataStream* stream)
 	*/
 	
 	// finish up
-	_indent(myOStream, 0, ++myLine);
+	_indent(myOStream, 0, ++myLine, -1);
 	myOStream.write("\n");
-	_indent(myOStream, 0, ++myLine);
+	_indent(myOStream, 0, ++myLine, -1);
 	myOStream.write("return proto\n");
 	
 #if 1
@@ -308,7 +323,7 @@ XML::_emitNode(xmlNode* node, int indent)
 		return;
 		
 	// write the node
-	_indent(myOStream, indent, ++myLine);
+	_indent(myOStream, indent, ++myLine, node->line);
 	myOStream.write("obj:find(\"");
 	myOStream.write((char*) node->name);
 	myOStream.write("\")(obj, {");
@@ -344,7 +359,7 @@ XML::_emitNode(xmlNode* node, int indent)
 			else if (node->type == XML_TEXT_NODE && node->content != NULL) {
 				String text = _stripwhite((char*) node->content);
 				if (!text.isEmpty()) {
-					_indent(myOStream, indent+1, ++myLine);
+					_indent(myOStream, indent+1, ++myLine, node->line);
 					myOStream.write("\"");
 					myOStream.write(text.getString());
 					myOStream.write("\"");
@@ -398,7 +413,7 @@ XML::_emitProto(xmlNode* node, int indent)
 	}
 	
 	// write the proto
-	_indent(myOStream, indent, ++myLine);
+	_indent(myOStream, indent, ++myLine, node->line);
 	if (isRoot)
 		myOStream.write("local proto");
 	else {
@@ -407,14 +422,14 @@ XML::_emitProto(xmlNode* node, int indent)
 	}
 	
 	myOStream.write(" = function(container, attr, ...)\n");
-	_indent(myOStream, indent+1, ++myLine);
+	_indent(myOStream, indent+1, ++myLine, node->line);
 	myOStream.write("if not container then container = fusion end\n");
-	_indent(myOStream, indent+1, ++myLine);
+	_indent(myOStream, indent+1, ++myLine, node->line);
 	myOStream.write("local obj = container:find(\"");
 	myOStream.write(exposeName.getString());
 	myOStream.write("\")()\n");
 	
-	_indent(myOStream, indent+1, ++myLine);
+	_indent(myOStream, indent+1, ++myLine, node->line);
 	myOStream.write("setfenv(1, obj:getTable())\n");
 	
 	// find all the nested protos and emit them
@@ -455,7 +470,7 @@ XML::_emitProto(xmlNode* node, int indent)
 		
 		// write the prop line(s). If there is both a do and a to, ignore the to
 		if (!valuestr.isEmpty()) {
-			_indent(myOStream, indent+1, ++myLine);
+			_indent(myOStream, indent+1, ++myLine, propnode->line);
 			myOStream.write("obj.");
 			myOStream.write(propid.getString());
 			myOStream.write(" = ");
@@ -464,7 +479,7 @@ XML::_emitProto(xmlNode* node, int indent)
 		}
 		
 		if (!dostr.isEmpty()) {
-			_indent(myOStream, indent+1, ++myLine);
+			_indent(myOStream, indent+1, ++myLine, propnode->line);
 			myOStream.write("obj:addEventProperty(obj, \"");
 			myOStream.write(propid.getString());
 			myOStream.write("\", function(self, value) ");
@@ -472,7 +487,7 @@ XML::_emitProto(xmlNode* node, int indent)
 			myOStream.write(" end)\n");
 		}
 		else if (!tostr.isEmpty()) {
-			_indent(myOStream, indent+1, ++myLine);
+			_indent(myOStream, indent+1, ++myLine, propnode->line);
 			myOStream.write("obj:addEventProperty(obj, \"");
 			myOStream.write(propid.getString());
 			myOStream.write("\", function(self, value) ");
@@ -488,7 +503,7 @@ XML::_emitProto(xmlNode* node, int indent)
 				continue;
 				
 			if (attr->children != NULL && attr->children->content != NULL) {
-				_indent(myOStream, indent+1, ++myLine);
+				_indent(myOStream, indent+1, ++myLine, exposenode->line);
 				myOStream.write("obj.");
 				myOStream.write((char*) attr->name);
 				myOStream.write(" = \"");
@@ -501,11 +516,11 @@ XML::_emitProto(xmlNode* node, int indent)
 		for (exposenode = exposenode->children; exposenode; exposenode = exposenode->next) {
 			if (exposenode->type != XML_ELEMENT_NODE)
 				continue;
-			_indent(myOStream, indent+1, ++myLine);
+			_indent(myOStream, indent+1, ++myLine, exposenode->line);
 			myOStream.write("obj:addChild(\n");
 			_emitNode(node, indent+2);
 			myOStream.write("\n");
-			_indent(myOStream, indent+1, ++myLine);
+			_indent(myOStream, indent+1, ++myLine, exposenode->line);
 			myOStream.write(")\n");
 		}
 	}
@@ -514,25 +529,24 @@ XML::_emitProto(xmlNode* node, int indent)
 	for (exposenode = node->children; exposenode; exposenode = exposenode->next) {
         if (exposenode->type == XML_ELEMENT_NODE && String((char*) exposenode->name) != "expose" && String((char*) exposenode->name) != "property" &&
 				String((char*) exposenode->name) != "script" && String((char*) exposenode->name) != "proto") {
-			_indent(myOStream, indent+1, ++myLine);
+			_indent(myOStream, indent+1, ++myLine, exposenode->line);
 			myOStream.write("obj:addChild(\n");
 			_emitNode(exposenode, indent+2);
 			myOStream.write("\n");
-			_indent(myOStream, indent+1, ++myLine);
+			_indent(myOStream, indent+1, ++myLine, exposenode->line);
 			myOStream.write(")\n");
 		}
 	}
 	
 	// write the incoming param setting stuff
-	_indent(myOStream, indent+1, ++myLine);
+	_indent(myOStream, indent+1, ++myLine, node->line);
 	myOStream.write("obj:addAttrs(attr)\n");
-	_indent(myOStream, indent+1, ++myLine);
+	_indent(myOStream, indent+1, ++myLine, node->line);
 	myOStream.write("for i = 2, #{...}, 1 do\n");
-	_indent(myOStream, indent+2, ++myLine);
+	_indent(myOStream, indent+2, ++myLine, node->line);
 	myOStream.write("obj:addChild(({...})[i])\n");
-	_indent(myOStream, indent+1, ++myLine);
+	_indent(myOStream, indent+1, ++myLine, node->line);
 	myOStream.write("end\n");
-	_indent(myOStream, indent, ++myLine);
 	
 	// now go find all the top-level scripts and emit them
     for (exposenode = node->children; exposenode; exposenode = exposenode->next) {
@@ -542,10 +556,11 @@ XML::_emitProto(xmlNode* node, int indent)
 					String content = String((char*) text->content);
 					Vector<String> array;
 					content.split("\n", array);
+					int xmlline = exposenode->line;
 					for (int i = 0; i < array.getNum(); ++i) {
+						_indent(myOStream, indent, ++myLine, xmlline++);
 						myOStream.write(array[i].getString());
 						myOStream.write("\n");
-						_indent(myOStream, indent, ++myLine);
 					}
 				}
 			}
@@ -553,9 +568,9 @@ XML::_emitProto(xmlNode* node, int indent)
     }
 	
 	myOStream.write("\n");
-	_indent(myOStream, indent+1, ++myLine);
+	_indent(myOStream, indent+1, ++myLine, node->line);
 	myOStream.write("return obj\n");
-	_indent(myOStream, indent, ++myLine);
+	_indent(myOStream, indent, ++myLine, node->line);
 	myOStream.write("end\n");
 }
 
