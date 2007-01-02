@@ -558,7 +558,7 @@ Engine::getGlobal()
 	return args[LUA_GLOBALSINDEX];
 }
 
-IObject*
+Object*
 Engine::createObject(const String& name, Args& args, int32_t nargs) const
 {
 	Value objval = getProperty(name);

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE layer SYSTEM "Fusion-1.0.dtd">
+
+<!--
+/*########################################################################
+#
+#   Description:
+#   Test of emmacore
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################*/
+-->
+
+<fusion xmlns="http://www.emma3d.org/Emma/1.0" version="1.0"
+		xmlns:emmacore="http://www.emma3d.org/emmacore/1.0"
+		profile="emmacore">
+	<script><![CDATA[ 
+		print()
+		print()
+		print()
+		print("Test of emmacore.")
+		print()		
+		print("You should see an image on the screen.")
+		print()		
+	]]>
+	</script>
+
+	<emmacore:Window>
+		<emmacore:Media src="../assets/Sky_Water3.jpg"/>
+	</emmacore:Window>
+</fusion>

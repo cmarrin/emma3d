@@ -210,7 +210,6 @@ namespace Fusion {
 		Value(const String& s)	 : myState(NULL), myType(T_INT32)	  { setValue(s); }
 		Value(const char* s)		 : myState(NULL), myType(T_INT32)	  { setValue(s); }
 		Value(bool v)				 : myState(NULL), myType(T_INT32)	  { setValue(v); }
-		Value(IObject* obj)			 : myState(NULL), myType(T_INT32)	  { setValue(obj); }
 		Value(Object* obj)			 : myState(NULL), myType(T_INT32)	  { setValue(obj); }
 		Value(void* v)				 : myState(NULL), myType(T_INT32)	  { setValue(v); }
 		Value(const Value& v)		 : myState(NULL), myType(T_INT32)	  { setValue(v); }
@@ -375,8 +374,6 @@ namespace Fusion {
 			myValue.i = v ? 1 : 0;
 		}
 
-		virtual void	setValue(const IObject* obj)	{ setValue(reinterpret_cast<Object*>(const_cast<IObject*>(obj))); }
-		virtual void	setValue(IObject* obj)			{ setValue(reinterpret_cast<Object*>(obj)); }
 		virtual void	setValue(const Object* obj)		{ setValue(reinterpret_cast<Object*>(const_cast<Object*>(obj))); }
 		virtual void	setValue(Object* obj);
 		

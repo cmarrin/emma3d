@@ -69,31 +69,31 @@ public:
 		Value getGlobal();
 
 		// IEngine methods
-		virtual IObject*		createObject(const String& name) const
+		virtual Object*		createObject(const String& name) const
 		{ Args args(myState); return createObject(name, args, 0); }
 
-		virtual IObject*		createObject(const String& name, const Value& val) const
+		virtual Object*		createObject(const String& name, const Value& val) const
 		{
 			Args args(myState);
 			args.push(val);
 			return createObject(name, args, 1);
 		}
 		
-		virtual IObject*		createObject(const String& name, const Value& val1, const Value& val2) const
+		virtual Object*		createObject(const String& name, const Value& val1, const Value& val2) const
 		{
 			Args args(myState); 
 			args.push(val1); args.push(val2); 
 			return createObject(name, args, 2); 
 		}
 		
-		virtual IObject*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3) const
+		virtual Object*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3) const
 		{
 			Args args(myState); 
 			args.push(val1); args.push(val2); args.push(val3); 
 			return createObject(name, args, 3); 
 		}
 		
-		virtual IObject*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3, 
+		virtual Object*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3, 
 											 const Value& val4) const
 		{
 			Args args(myState); 
@@ -101,7 +101,7 @@ public:
 			return createObject(name, args, 4); 
 		}
 		
-		virtual IObject*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3, 
+		virtual Object*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3, 
 											 const Value& val4, const Value& val5) const
 		{
 			Args args(myState); 
@@ -109,7 +109,7 @@ public:
 			return createObject(name, args, 5); 
 		}
 		
-		virtual IObject*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3, 
+		virtual Object*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3, 
 											 const Value& val4, const Value& val5, const Value& val6) const
 		{
 			Args args(myState); 
@@ -117,7 +117,7 @@ public:
 			return createObject(name, args, 6); 
 		}
 		
-		virtual IObject*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3, 
+		virtual Object*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3, 
 											 const Value& val4, const Value& val5, const Value& val6, const Value& val7) const
 		{
 			Args args(myState); 
@@ -125,7 +125,7 @@ public:
 			return createObject(name, args, 7); 
 		}
 		
-		virtual IObject*		createObject(const String& name, Args& args, int32_t nargs) const;
+		virtual Object*		createObject(const String& name, Args& args, int32_t nargs) const;
 
 		virtual ResultType		eval(const char* str, Value& val, const Value& env, const Value& self, const char* name, bool showError);
 		virtual bool			load(DataStream* ds, Value& val, const Value& env, const char* name);

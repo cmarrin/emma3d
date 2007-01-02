@@ -72,8 +72,6 @@ public:
 
 	DECLARE_CLASS(XML, Object);
 	
-	FUSION_EXPORT virtual int		getIndex(lua_State* l);
-
 	Value	parse(DataStream* ds);
 	Value	toLua(DataStream* ds);
 

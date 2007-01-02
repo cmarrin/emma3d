@@ -177,7 +177,6 @@ namespace Fusion {
 
 	// forward class declarations
 	// this reduces cross-dependencies a lot
-	class IObject;
 	class IEngine;
 	class ILogger;
 	class UString;

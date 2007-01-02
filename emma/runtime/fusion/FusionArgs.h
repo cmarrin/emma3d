@@ -61,8 +61,6 @@ namespace Fusion {
 		FUSION_CW_EXPORT void	push(const Value& val);
 		FUSION_CW_EXPORT void	push(Object* obj);
 		void					push(const Object* obj)		{ push(const_cast<Object*>(obj)); }
-		void					push(IObject* obj)			{ push((Object*) obj); }
-		void					push(const IObject* obj)	{ push((Object*) const_cast<IObject*>(obj)); }
 
 		FUSION_CW_EXPORT void	push(lua_CFunction f, int32_t nupvalues = 0);
 		FUSION_CW_EXPORT void	pushProperty(const char* s);

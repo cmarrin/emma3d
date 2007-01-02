@@ -232,14 +232,14 @@ Object::finalizeClass()
 	return OK;
 }
 
-IObject*
+Object*
 Object::create()
 {
 	Args args(getEngine());
 	return create(args, 0);
 }
 
-IObject*
+Object*
 Object::create(const Value& val)
 {
 	Args args(getEngine());
@@ -247,7 +247,7 @@ Object::create(const Value& val)
 	return create(args, 1);
 }
 
-IObject*
+Object*
 Object::create(Args& args, int32_t nargs)
 {
 	Object* obj = newObject(nargs);
@@ -287,7 +287,7 @@ Object::registerInterface(const String& name, const Value& iface, const String& 
 
 	// now check the interface
 	// First see if the impl object implements this interface
-	IObject* implobj = this;
+	Object* implobj = this;
 	if (impl != "") {
 		Value val = getProperty(impl);
 		implobj = val.getObject();
@@ -329,11 +329,11 @@ Object::registerInterface(const String& name, const Value& iface, const String& 
 	}
 }
 
-IObject*
+Object*
 Object::queryInterface(const String& name)
 {
-	IObject* retObject = NULL;
-	IObject* retParentInterfaceObject = NULL;
+	Object* retObject = NULL;
+	Object* retParentInterfaceObject = NULL;
 
 	Value interfaces = getProperty("__interfaces");
 	if (interfaces.isNil()) {
@@ -389,7 +389,7 @@ Object::setPrototype(const char* name)
 }
 
 void
-Object::setPrototype(IObject* obj)
+Object::setPrototype(Object* obj)
 {
 	if (obj == NULL) {
 		return;
@@ -461,7 +461,7 @@ Object::valueOf() const
 }
 
 bool
-Object::isPrototypeOf(IObject* obj) const
+Object::isPrototypeOf(Object* obj) const
 {
 	Object* _obj = dynamic_cast<Object*>(obj);
 
@@ -690,7 +690,7 @@ Object::call(lua_State* l)
 }
 
 void
-Object::assimilate(IObject* obj)
+Object::assimilate(Object* obj)
 {
 	Object* _obj = dynamic_cast<Object*>(obj);
 	if (_obj == NULL) {
@@ -741,7 +741,7 @@ Object::_getFuncUpvalue(lua_State* s)
 }
 
 int
-Object::push(IObject* obj, Args& args)
+Object::push(Object* obj, Args& args)
 {
 	Value val = obj->getProperty("length");
 	int32_t len = val.getInt32();

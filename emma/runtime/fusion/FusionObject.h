@@ -27,7 +27,6 @@ http://www.gnu.org/copyleft/lesser.txt
 #include <cstdarg>
 
 #include "Fusion.h"
-#include "FusionIObject.h"
 #include "FusionArgs.h"
 #include "FusionOrderedArray.h"
 
@@ -160,7 +159,7 @@ namespace Fusion {
 	/// @author Chris Marrin @date 3/17/2005
 	#endif // SDK
 
-	class Object : public IObject {
+	class Object {
 		friend class Args;
 		
 	protected:
@@ -170,8 +169,6 @@ namespace Fusion {
 	public:
 		FUSION_EXPORT static Object*			newClassObject()			{ return _createClassObject(new Object(0), "Object", NULL); } \
 		FUSION_EXPORT virtual Object*			newObject(int32_t nargs)	{ return new Object(nargs); }
-
-		// implementations from IObject
 
 		// EVERY object subclass must define an initializeClass() method which at least
 		// simply returns OK. This is to prevent the base class method from running
@@ -190,9 +187,9 @@ namespace Fusion {
 		FUSION_EXPORT virtual ResultType		setValue(const Value& val)	{ return OK; }
 		FUSION_EXPORT virtual ResultType		toString(String& s) const;
 		FUSION_EXPORT virtual double			getNumber() const									{ return M_NAN; }
-		FUSION_EXPORT virtual IObject*			create();
-		FUSION_EXPORT virtual IObject*			create(const Value& val);
-		FUSION_EXPORT virtual IObject*			create(Args& args, int32_t nargs);
+		FUSION_EXPORT virtual Object*			create();
+		FUSION_EXPORT virtual Object*			create(const Value& val);
+		FUSION_EXPORT virtual Object*			create(Args& args, int32_t nargs);
 		FUSION_EXPORT virtual String			getName() const;
 		FUSION_EXPORT virtual uint32_t			getElementSize() const								{ return 1; }
 
@@ -214,7 +211,7 @@ namespace Fusion {
 
 		FUSION_EXPORT virtual Value			valueOf() const;
 
-		FUSION_EXPORT virtual bool			isPrototypeOf(IObject* obj) const;
+		FUSION_EXPORT virtual bool			isPrototypeOf(Object* obj) const;
 
 		FUSION_EXPORT virtual String		toString() const
 		{
@@ -242,16 +239,16 @@ namespace Fusion {
 		FUSION_EXPORT void				setParent(Value parent);
 		FUSION_EXPORT Value				getParent();
 		FUSION_EXPORT void				setPrototype(const char* name);
-		FUSION_EXPORT void				setPrototype(IObject* obj);
+		FUSION_EXPORT void				setPrototype(Object* obj);
 		FUSION_EXPORT Object*			getPrototype() const;
 
 		// Interface methods
 		FUSION_EXPORT virtual void			registerInterface(const String& name, const Value& iface, const String& imp);
-		FUSION_EXPORT virtual IObject*	queryInterface(const String& name);
+		FUSION_EXPORT virtual Object*	queryInterface(const String& name);
 
 		// This method will replace the the C++ instance and table
 		// with the ones in the passed object.
-		FUSION_EXPORT void assimilate(IObject* obj);
+		FUSION_EXPORT void assimilate(Object* obj);
 		
 		virtual void	addChild(Object* obj);
 		virtual Value	getChild(int32_t i);
@@ -492,7 +489,7 @@ namespace Fusion {
 		FUSION_EXPORT void* getUserData() const					{ return myUserData; }
 
 		// common array access methods
-		FUSION_EXPORT static int push(IObject* obj, Args& args);
+		FUSION_EXPORT static int push(Object* obj, Args& args);
 
 		// Lua metamethods
 		FUSION_EXPORT static int __index(lua_State* l)
