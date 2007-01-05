@@ -35,6 +35,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
 #include "luafusion/FusionObject.h"
+#include "VisibleWindow.h"
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -57,10 +58,17 @@ POSSIBILITY OF SUCH DAMAGE.
 class Window : public Fusion::Object
 {
 protected:
-	Window(int32_t args);
+	Window() : myWindow(NULL) { }
 	virtual ~Window();
 
 public:
 	DECLARE_CLASS(Window, Object);
+	
+	virtual Fusion::ResultType	initialize(int32_t nargs);
+		
+	static int run(Fusion::Args& args);
+	
+private:
+	VisibleWindow* myWindow;
 };
 

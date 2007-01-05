@@ -44,9 +44,9 @@ namespace Fusion {
 #define DECLARE_CLASS(type,parent) \
 	virtual Fusion::ResultType			initializeClass(); \
 	virtual Fusion::ResultType			finalizeClass(); \
-	static Fusion::Object*				newClassObject()			{ return _createClassObject(new type(0), #type, #parent); } \
+	static Fusion::Object*				newClassObject()			{ return _createClassObject(new type(), #type, #parent); } \
 	static const char*					getTypeName()				{ return #type; } \
-	virtual Fusion::Object*				newObject(int32_t nargs)	{ return new type(nargs); }
+	virtual Fusion::Object*				newObject(int32_t nargs)	{ return new type(); }
 
 #define DECLARE_CLASS_LINKAGE(linkage, type,parent) \
 	linkage virtual Fusion::ResultType			initializeClass(); \
@@ -163,18 +163,19 @@ namespace Fusion {
 		friend class Args;
 		
 	protected:
-		FUSION_EXPORT Object(int32_t nargs);
+		FUSION_EXPORT Object();
 		FUSION_EXPORT virtual ~Object();
 
 	public:
-		FUSION_EXPORT static Object*			newClassObject()			{ return _createClassObject(new Object(0), "Object", NULL); } \
-		FUSION_EXPORT virtual Object*			newObject(int32_t nargs)	{ return new Object(nargs); }
+		FUSION_EXPORT static Object*			newClassObject()			{ return _createClassObject(new Object(), "Object", NULL); } \
+		FUSION_EXPORT virtual Object*			newObject(int32_t nargs)	{ return new Object(); }
 
 		// EVERY object subclass must define an initializeClass() method which at least
 		// simply returns OK. This is to prevent the base class method from running
 		// and defining unnecessary properties of the subclasses
 		FUSION_EXPORT virtual ResultType		initializeClass();
 		FUSION_EXPORT virtual ResultType		finalizeClass();
+		FUSION_EXPORT virtual ResultType		initialize(int32_t nargs);
 		FUSION_EXPORT virtual Value				getProperty(const Id& id) const;
 		FUSION_EXPORT virtual ResultType		setProperty(const Id& id, const Value& val);
 		FUSION_EXPORT virtual Value				callProperty(const Id& id) const;

@@ -33,13 +33,16 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 
+#include "luafusion/FusionEngine.h"
 #include "Window.h"
 
-Fusion::ResultType
+using namespace Fusion;
+
+ResultType
 Window::initializeClass()
 {
-	//registerFunction("getDate", &Date::getDate);
-	return Fusion::OK;
+	registerStaticFunction("run", &Window::run);
+	return OK;
 }
 
 Fusion::ResultType
@@ -48,12 +51,63 @@ Window::finalizeClass()
 	return Fusion::OK;
 }
 
-Window::Window(int32_t args) : Fusion::Object(args)
+ResultType
+Window::initialize(int32_t nargs)
 {
-	// Create a window, using the properties set. If all are default
-	// create a default window using SDL.
+	Object::initialize(nargs);
+	
+	String title = getProperty("title").getString();
+	double width = getProperty("width").getNumber();
+	double height = getProperty("height").getNumber();
+	String icon = getProperty("icon");
+
+	if (width <= 0 || IS_NAN(width)) {
+		width = 1024;
+	}
+
+	if (height <= 0 || IS_NAN(height)) {
+		height = 768;
+	}
+	
+	if (title.isEmpty())
+		title = "Fusion";
+
+	String bmp = icon.resolveFileName(getEngine()->getFileBase());
+	
+	// create the window
+	myWindow = VisibleWindow::create(VisibleWindow::VWNormal, -1,-1,width, height);
+	myWindow->setTitle(title);
+	
+	// install the run loop
+	Object* parent = getParent(),getObject();
+	if (parent) {
+		parent->setProperty("__window", this);
+		parent->setProperty("run", getProperty("run"));
+	}
+		
+	return OK;
 }
 
 Window::~Window()
 {
+	if (myWindow != NULL)
+		delete myWindow;
 }
+
+int
+Window::run(Args& args)
+{
+	// stack:root
+	String retval = "QUIT";
+	
+	Object* root = args[1].getObject();
+	if (root != NULL) {
+		Window* win = dynamic_cast<Window*>(root->getProperty("__window").getObject());
+		if (win != NULL && win->myWindow != NULL)
+			retval = win->myWindow->run();
+	}
+	
+	args.push(retval);
+	return 1;
+}
+

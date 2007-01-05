@@ -56,11 +56,13 @@ protected:
 	FUSION_EXPORT virtual ~File() { if (myFileIsAlloced) { close(); delete myFile; } }
 
 public:
-	FUSION_EXPORT File(int32_t nargs) : Object(0), myIsEOF(true), myLoader(NULL), myFile(new DataStream()), myFileIsAlloced(true) { }
-	FUSION_EXPORT File(DataStream* ds) : Object(0), myIsEOF(true), myLoader(NULL), myFile(ds), myFileIsAlloced(false) { }
+	FUSION_EXPORT File() : myIsEOF(true), myLoader(NULL), myFile(new DataStream()), myFileIsAlloced(true) { }
+	FUSION_EXPORT File(DataStream* ds) : myIsEOF(true), myLoader(NULL), myFile(ds), myFileIsAlloced(false) { }
 
 	DECLARE_CLASS(File, Object);
 	
+	virtual ResultType	initialize(int32_t nargs);
+		
 	FUSION_EXPORT virtual int		getIndex(lua_State* l);
 
 	static int			_open(Args& args);

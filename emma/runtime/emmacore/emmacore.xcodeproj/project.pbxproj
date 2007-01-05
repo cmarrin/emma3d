@@ -13,6 +13,7 @@
 		494E9D100B4A12EF0032DC20 /* luafusion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 494E9D0F0B4A12EF0032DC20 /* luafusion.framework */; };
 		494E9D590B4A18520032DC20 /* Media.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 494E9D550B4A18520032DC20 /* Media.cpp */; };
 		494E9D5A0B4A18520032DC20 /* Window.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 494E9D570B4A18520032DC20 /* Window.cpp */; };
+		494E9ECD0B4D48210032DC20 /* VisibleWindowMac.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 494E9ECC0B4D48210032DC20 /* VisibleWindowMac.cpp */; };
 		8D01CCCA0486CAD60068D4B7 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 089C167DFE841241C02AAC07 /* InfoPlist.strings */; };
 		8D01CCCE0486CAD60068D4B7 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 08EA7FFBFE8413EDC02AAC07 /* Carbon.framework */; };
 /* End PBXBuildFile section */
@@ -30,6 +31,9 @@
 		494E9D560B4A18520032DC20 /* Media.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Media.h; sourceTree = "<group>"; };
 		494E9D570B4A18520032DC20 /* Window.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Window.cpp; sourceTree = "<group>"; };
 		494E9D580B4A18520032DC20 /* Window.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Window.h; sourceTree = "<group>"; };
+		494E9ECB0B4D48210032DC20 /* VisibleWindow.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = VisibleWindow.h; sourceTree = "<group>"; };
+		494E9ECC0B4D48210032DC20 /* VisibleWindowMac.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = VisibleWindowMac.cpp; sourceTree = "<group>"; };
+		494E9ED00B4D4BB50032DC20 /* VisibleWindowMac.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = VisibleWindowMac.h; sourceTree = "<group>"; };
 		8D01CCD10486CAD60068D4B7 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8D01CCD20486CAD60068D4B7 /* emmacore.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = emmacore.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -83,6 +87,9 @@
 		08FB77ADFE841716C02AAC07 /* Source */ = {
 			isa = PBXGroup;
 			children = (
+				494E9ED00B4D4BB50032DC20 /* VisibleWindowMac.h */,
+				494E9ECB0B4D48210032DC20 /* VisibleWindow.h */,
+				494E9ECC0B4D48210032DC20 /* VisibleWindowMac.cpp */,
 				494E9D550B4A18520032DC20 /* Media.cpp */,
 				494E9D560B4A18520032DC20 /* Media.h */,
 				494E9D570B4A18520032DC20 /* Window.cpp */,
@@ -157,6 +164,7 @@
 				494E9CD20B4A10AC0032DC20 /* emmacore.cpp in Sources */,
 				494E9D590B4A18520032DC20 /* Media.cpp in Sources */,
 				494E9D5A0B4A18520032DC20 /* Window.cpp in Sources */,
+				494E9ECD0B4D48210032DC20 /* VisibleWindowMac.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

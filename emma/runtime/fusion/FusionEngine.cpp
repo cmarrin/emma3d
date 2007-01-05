@@ -430,13 +430,12 @@ Engine::createEngine(lua_State* L)
 	}
 	
 	Engine::setStaticState(L);
-	Engine* engine = new Engine(0);
+	Engine* engine = new Engine();
 	engine->setPrototype(engine->getProperty("Object"));
 	return engine;
 }	
 
-Engine::Engine(int32_t nargs) :
-	Object(nargs),
+Engine::Engine() :
 	myState(getStaticState()),
 	myLogger(NULL),
 	myRefCount(0)

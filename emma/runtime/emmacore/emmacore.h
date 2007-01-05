@@ -57,7 +57,6 @@ POSSIBILITY OF SUCH DAMAGE.
 class emmacore : public Fusion::Object
 {
 protected:
-	emmacore(int32_t args) : Fusion::Object(args)	{ }
 	virtual ~emmacore()		{ }
 
 public:

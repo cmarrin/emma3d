@@ -339,7 +339,8 @@ Date::finalizeClass()
 	return OK;
 }
 
-Date::Date(int32_t nargs) : Object(nargs), myValue(0)
+ResultType
+Date::initialize(int32_t nargs)
 {
 	// init myLocalTZA. This is done with some hackery. We take the current time
 	// and convert it into a date string. Then we parse that string and the result
@@ -363,7 +364,7 @@ Date::Date(int32_t nargs) : Object(nargs), myValue(0)
 
 	if (nargs <= 0) {
 		myValue = _getCurrentTime();
-		return;
+		return OK;
 	}
 
 	if (nargs <= 1) {
@@ -374,7 +375,7 @@ Date::Date(int32_t nargs) : Object(nargs), myValue(0)
 		else {
 			myValue = val.getNumber();
 		}
-		return;
+		return OK;
 	}
 
 	int32_t year, month;
@@ -404,6 +405,8 @@ Date::Date(int32_t nargs) : Object(nargs), myValue(0)
 	}
 
 	myValue = UTCTime(MakeDate(MakeDay(date, month, year), MakeTime(hours, minutes, seconds, ms)));
+	
+	return OK;
 }
 
 double

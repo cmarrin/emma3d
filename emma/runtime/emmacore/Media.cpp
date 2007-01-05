@@ -48,12 +48,17 @@ Media::finalizeClass()
 	return Fusion::OK;
 }
 
-Media::Media(int32_t args) : Fusion::Object(args)
+Fusion::ResultType
+Media::initialize(int32_t nargs)
 {
+	Object::initialize(nargs);
+	
 	// create a media asset, using the 'src' property. Media is loaded using the 
 	// getStreamHandler() function, which returns an object representing the media
 	// asset. For assets like images, this object controls a cached version of the
 	// image, which can be rendered into a Window or Layer.
+	
+	return Fusion::OK;
 }
 
 Media::~Media()

@@ -57,9 +57,11 @@ POSSIBILITY OF SUCH DAMAGE.
 class Media : public Fusion::Object
 {
 protected:
-	Media(int32_t args);
+	Media()		{ }
 	virtual ~Media();
 
 public:
 	DECLARE_CLASS(Media, Object);
+	
+	virtual Fusion::ResultType	initialize(int32_t nargs);
 };

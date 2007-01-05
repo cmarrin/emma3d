@@ -46,7 +46,8 @@ Array::finalizeClass()
 	return OK;
 }
 
-Array::Array(int32_t nargs) : Object(nargs), myLength(0)
+ResultType
+Array::initialize(int32_t nargs)
 {
 	// stack: arg0,...,argn
 	// if there is only one arg and it
@@ -70,6 +71,8 @@ Array::Array(int32_t nargs) : Object(nargs), myLength(0)
 	}
 
 	args.pop(nargs+1);
+	
+	return OK;
 }
 
 ResultType

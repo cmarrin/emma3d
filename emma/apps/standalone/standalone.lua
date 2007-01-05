@@ -50,7 +50,7 @@ while true do
 		local root = f()
 		if root and root.run then
 			local rc = root:run()
-			if (rc == "QUIT") then
+			if (rc == "QUIT" or rc == nil) then
 				break
 			elseif (rc == "OPEN") then
 				filename = nil

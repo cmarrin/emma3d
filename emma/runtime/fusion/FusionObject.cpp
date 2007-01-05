@@ -78,7 +78,7 @@ Object::_createClassObject(Object* obj, const char* name, const char* parent)
 	return obj;
 }
 
-Object::Object(int32_t nargs):
+Object::Object():
 	myIsProto(false),
 	myIsDeleted(false),
 	myRefCount(0),
@@ -151,9 +151,13 @@ Object::Object(int32_t nargs):
 	// the __call function when the pointer is safely back in the stack
 	ref();
 	args.pop(1);
-	
-	// Now deal with args
+}
+
+ResultType
+Object::initialize(int32_t nargs)
+{
 	// Stack: parent,attrs,child0,child1,...
+	Args args(getEngine());
 	if (nargs > 0)
 		setParent(args[-nargs].getObject());
 		
@@ -162,6 +166,8 @@ Object::Object(int32_t nargs):
 		
 	for (int32_t i = 2; i < nargs; ++i)
 		_addChild(args[-nargs+i]);
+		
+	return OK;
 }
 
 Object::~Object()
@@ -252,6 +258,7 @@ Object::create(Args& args, int32_t nargs)
 {
 	Object* obj = newObject(nargs);
 	obj->setPrototype(this);
+	obj->initialize(nargs);
 	return obj;
 }
 
@@ -936,7 +943,7 @@ Object::_find(const String& name)
 		return val;
 		
 	// construct a property object
-	val = new Object(0);
+	val = new Object();
 	val.setProperty("__FusionPropertyName", name);
 	return val;
 }

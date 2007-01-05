@@ -52,8 +52,6 @@ protected:
 	virtual ~Math() { }
 
 public:
-	Math(int32_t nargs) : Object(nargs) { }
-
 	DECLARE_CLASS(Math, Object);
 	
 	double	abs(double x);

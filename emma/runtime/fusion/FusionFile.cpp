@@ -119,6 +119,13 @@ File::finalizeClass()
 	return OK;
 }
 
+ResultType
+File::initialize(int32_t nargs)
+{
+	// do this later...
+	return OK;
+}
+
 int
 File::getIndex(lua_State* l)
 {
