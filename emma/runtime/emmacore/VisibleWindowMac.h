@@ -67,6 +67,8 @@ class VisibleWindowMac : public VisibleWindow
 		
 		OSStatus				_handleEvent(EventHandlerCallRef inRef, EventRef inEvent);
 		
+		bool					reportGLError();
+		
 	protected:
 		void			init(WindowRef window);
 		
@@ -78,8 +80,11 @@ class VisibleWindowMac : public VisibleWindow
 		void			resized();
 		void			moved();
 
+		bool			_setWindowAsDrawableObject(WindowRef window);
+		
 	private:
 		WindowRef		myWindow;
 		CGrafPtr		myPort;
 		EventHandlerRef	myHandler;
+		AGLContext		myAGLContext;
 };

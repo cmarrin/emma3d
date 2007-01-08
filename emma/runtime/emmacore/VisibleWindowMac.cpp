@@ -33,6 +33,13 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 
+#include "AGL/agl.h"
+#include <OpenGL/OpenGL.h>
+#include <OpenGL/gl.h>
+#include <OpenGL/glu.h>
+#include <OpenGL/glext.h>
+
+#include "luafusion/FusionEngine.h"
 #include "VisibleWindowMac.h"
 
 using namespace Fusion;
@@ -42,7 +49,7 @@ static const EventTypeSpec kEvents[] =
 	{ kEventClassWindow, kEventWindowClose },
 	{ kEventClassWindow, kEventWindowActivated },
 	{ kEventClassWindow, kEventWindowDeactivated },
-	{ kEventClassWindow, kEventWindowDrawContent },
+	{ kEventClassWindow, kEventWindowUpdate },
 	{ kEventClassWindow, kEventWindowBoundsChanged },
 	{ kEventClassWindow, kEventWindowGetIdealSize },
 	{ kEventClassCommand, kEventCommandProcess },
@@ -55,7 +62,7 @@ VisibleWindow::create(VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_
 	return new VisibleWindowMac(attrs, x, y, width, height);
 }
 
-VisibleWindowMac::VisibleWindowMac(VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height) 
+VisibleWindowMac::VisibleWindowMac(VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height) : myAGLContext(NULL)
 {
 	OSStatus			err;
 	WindowRef			window;
@@ -74,6 +81,7 @@ VisibleWindowMac::VisibleWindowMac(VWAttrs attrs, int32_t x, int32_t y, int32_t 
 	
 	size(width, height);
 	show();
+	//draw();
 }
 
 static pascal OSStatus
@@ -105,6 +113,8 @@ VisibleWindowMac::init(WindowRef window)
 	InstallWindowEventHandler(myWindow, handlerProc, GetEventTypeCount(kEvents), kEvents, this, &myHandler);
 
 	GetWindowClass(myWindow, &theClass);
+	
+	_setWindowAsDrawableObject(myWindow);
 }
 
 VisibleWindowMac::~VisibleWindowMac()
@@ -238,11 +248,73 @@ VisibleWindowMac::updateCommandStatus(const HICommand& command)
 void
 VisibleWindowMac::draw()
 {
+	// do a sample render
+	aglSetCurrentContext(myAGLContext);
+	
+	Rect rectPort;
+	GetWindowPortBounds(myWindow, &rectPort);
+	short w = rectPort.right - rectPort.left;
+	short h = rectPort.bottom - rectPort.top;
+	
+	// Prevent a divide by zero
+	if(h == 0)
+		h = 1;
+	GLfloat fAspect = (GLfloat) w / (GLfloat) h;
+
+	// Set Viewport to window dimensions
+	glViewport (0, 0, (GLsizei) w, (GLsizei) h);
+	glMatrixMode (GL_PROJECTION);
+
+	// Reset coordinate system
+	glLoadIdentity ();
+
+	// Setup perspective for viewing
+	gluPerspective (45.0, fAspect, 0.1, 15);
+
+	GLfloat mat_ambient[] = {0.329412, 0.223529, 0.027451, 1.0};
+	GLfloat mat_diffuse[] = {0.780392, 0.568627, 0.113725, 1.0};
+	GLfloat mat_specular[] = {0.992157, 0.941176, 0.807843, 1.0};
+	GLfloat mat_shininess[] = {27.8974};
+
+	GLfloat position[4] = {7.0,-7.0,12.0,0.0};
+	GLfloat ambient[4]  = {0.2,0.2,0.2,1.0};
+	GLfloat diffuse[4]  = {0.9,0.9,0.9,1.0};
+	GLfloat specular[4] = {1.0,1.0,1.0,1.0};
+	
+	glMaterialfv (GL_FRONT, GL_AMBIENT, mat_ambient);
+	glMaterialfv (GL_FRONT, GL_DIFFUSE, mat_diffuse);
+	glMaterialfv (GL_FRONT, GL_SPECULAR, mat_specular);
+	glMaterialfv (GL_FRONT, GL_SHININESS, mat_shininess);
+	
+	glLightfv(GL_LIGHT0,GL_POSITION,position);
+	glLightfv(GL_LIGHT0,GL_AMBIENT,ambient);
+	glLightfv(GL_LIGHT0,GL_DIFFUSE,diffuse);
+	glLightfv(GL_LIGHT0,GL_SPECULAR,specular);
+	glEnable(GL_LIGHT0);
+	glEnable(GL_LIGHTING);
+	
+	glColor3f(0.0, 1.0, 0.0);         /* Drawing color */
+	glClearColor(0.2, 0.0, 0.0, 1.0); /* set clear color */
+	glClear (GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+	
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+
+	glBegin(GL_TRIANGLES);
+	glVertex3f(-1.0, -1.0, -10.0);
+	glVertex3f(-1.0, 1.0, -10.0); 
+	glVertex3f(1.0, 1.0, -10.0); 
+	glEnd();
+
+	glFlush();
+	
+	aglSwapBuffers(myAGLContext);
 }
 
 void
 VisibleWindowMac::activated()
 {
+	draw();
 }
 
 void
@@ -253,11 +325,17 @@ VisibleWindowMac::deactivated()
 void
 VisibleWindowMac::resized()
 {
+	Rect rectPort;
+	GetWindowPortBounds(myWindow, &rectPort);
+	invalidateArea(0, 0, rectPort.right - rectPort.left, rectPort.bottom - rectPort.top);
 }
 
 void
 VisibleWindowMac::moved()
 {
+	Rect rectPort;
+	GetWindowPortBounds(myWindow, &rectPort);
+	invalidateArea(0, 0, rectPort.right - rectPort.left, rectPort.bottom - rectPort.top);
 }
 
 OSStatus
@@ -296,7 +374,7 @@ VisibleWindowMac::_handleEvent(EventHandlerCallRef inRef, EventRef event)
 					result = noErr;
 					break;
 				
-				case kEventWindowDrawContent:
+				case kEventWindowUpdate:
 					::CallNextEventHandler(inRef, event);
 					draw();
 					result = noErr;
@@ -315,7 +393,8 @@ VisibleWindowMac::_handleEvent(EventHandlerCallRef inRef, EventRef event)
 					break;
 				
 				case kEventWindowBoundsChanged:
-					if (GetEventParameter(event, kEventParamAttributes, typeUInt32, NULL, sizeof(UInt32), NULL, &attributes)) {
+					aglUpdateContext(myAGLContext);
+					if (GetEventParameter(event, kEventParamAttributes, typeUInt32, NULL, sizeof(UInt32), NULL, &attributes) == noErr) {
 						if (attributes & kWindowBoundsChangeSizeChanged) {
 							resized();
 							result = noErr;
@@ -324,6 +403,7 @@ VisibleWindowMac::_handleEvent(EventHandlerCallRef inRef, EventRef event)
 							moved();
 							result = noErr;
 						}
+						draw();
 					}
 					break;
 				
@@ -345,3 +425,52 @@ VisibleWindowMac::_handleEvent(EventHandlerCallRef inRef, EventRef event)
 	return result;
 }
 
+bool
+VisibleWindowMac::_setWindowAsDrawableObject(WindowRef window)
+{
+    OSStatus err = noErr;
+    GLint attributes[] =  { AGL_RGBA,
+                        AGL_DOUBLEBUFFER, 
+                        AGL_DEPTH_SIZE, 24, 
+                        AGL_NONE };
+    myAGLContext = NULL;
+    AGLPixelFormat pixelFormat;
+ 
+    pixelFormat = aglChoosePixelFormat (NULL, 0, attributes);
+    if (reportGLError())
+		return false;
+		
+    if (pixelFormat) {
+        myAGLContext = aglCreateContext (pixelFormat, NULL);
+		if (reportGLError()) {
+			aglDestroyPixelFormat(pixelFormat);
+			return false;
+		}
+    }
+    if (! aglSetDrawable (myAGLContext, GetWindowPort (window))) {
+		if (reportGLError()) {
+			aglDestroyPixelFormat(pixelFormat);		
+			return false;
+		}
+	}
+    if (!aglSetCurrentContext (myAGLContext)) {
+		if (reportGLError()) {
+			aglDestroyPixelFormat(pixelFormat);
+			return false;
+		}
+	}
+	aglDestroyPixelFormat(pixelFormat);
+    return err == noErr;
+}
+ 
+bool
+VisibleWindowMac::reportGLError()
+{
+    GLenum err = aglGetError();
+    if (AGL_NO_ERROR != err) { 
+        char errStr[256];
+        sprintf (errStr, "AGL: %s",(char *) aglErrorString(err));
+        Fusion::Engine::getEngine()->log(L_ERROR,"emcore","AGL: %s", (char *) aglErrorString(err));
+    }
+    return err != AGL_NO_ERROR;
+}
