@@ -96,9 +96,9 @@ namespace Fusion {
 						NOTFOUND=1005, 
 						NOTENOUGHDATA=1006, 
 						FINISHED=1007, 
-						NOT_IMPLEMENTED_YET=1008,
-						NOT_IMPLEMENTED=1009,
-						NO_CHANGE=1010,
+						NOTIMPLEMENTEDYET=1008,
+						NOTIMPLEMENTED=1009,
+						NOCHANGE=1010,
 
 						// these are device related error codes returned by DataStream
 						BADDEV=1011,				// device string syntax is invalid

@@ -65,11 +65,10 @@ namespace Fusion {
 
 class XML : public Fusion::Object {
 protected:
+	FUSION_EXPORT XML() : myDoc(NULL) { }
 	FUSION_EXPORT virtual ~XML() { }
 
 public:
-	FUSION_EXPORT XML() : myDoc(NULL) { }
-
 	DECLARE_CLASS(XML, Object);
 	
 	Value	parse(DataStream* ds);

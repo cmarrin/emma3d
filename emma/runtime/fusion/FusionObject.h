@@ -42,18 +42,30 @@ namespace Fusion {
 #define OBJ_UD_OBJ_PTR(ud)	(*(Object**)(ud+1))
 
 #define DECLARE_CLASS(type,parent) \
+public: \
 	virtual Fusion::ResultType			initializeClass(); \
 	virtual Fusion::ResultType			finalizeClass(); \
-	static Fusion::Object*				newClassObject()			{ return _createClassObject(new type(), #type, #parent); } \
+	static Fusion::Object*				getClassObject()			{ return _getClassObject(_newObject, #type, #parent, (void*) &create); } \
 	static const char*					getTypeName()				{ return #type; } \
-	virtual Fusion::Object*				newObject(int32_t nargs)	{ return new type(); }
+	static type*						create(int32_t nargs)		{ return (type*) _createObject(new type(), getClassObject(), nargs); } \
+protected: \
+	virtual Fusion::Object*				newObject()					{ return new type(); } \
+private: \
+	static Fusion::Object*				_newObject()				{ return new type(); } \
+public:
 
 #define DECLARE_CLASS_LINKAGE(linkage, type,parent) \
+public: \
 	linkage virtual Fusion::ResultType			initializeClass(); \
 	linkage virtual Fusion::ResultType			finalizeClass(); \
-	linkage static Fusion::Object*				newClassObject()			{ return _createClassObject(new type(0), #type, #parent); } \
+	linkage static Fusion::Object*				getClassObject()			{ return _getClassObject(_newObject, #type, #parent, (void*) &create); } \
 	linkage static const char*					getTypeName()				{ return #type; } \
-	linkage virtual Fusion::Object*				newObject(int32_t nargs)	{ return new type(); }
+	linkage static type*						create(int32_t nargs)		{ return (type*) _createObject(new type(), getClassObject(), nargs); } \
+protected: \
+	linkage virtual Fusion::Object*				newObject()					{ return new type(); } \
+private: \
+	linkage static Fusion::Object*				_newObject()				{ return new type(); } \
+public:
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -167,8 +179,14 @@ namespace Fusion {
 		FUSION_EXPORT virtual ~Object();
 
 	public:
-		FUSION_EXPORT static Object*			newClassObject()			{ return _createClassObject(new Object(), "Object", NULL); } \
-		FUSION_EXPORT virtual Object*			newObject(int32_t nargs)	{ return new Object(); }
+		FUSION_EXPORT static Object*			getClassObject()			{ return _getClassObject(_newObject, "Object", NULL, (void*) &create); } \
+		FUSION_EXPORT virtual Object*			newObject()					{ return new Object(); }
+		FUSION_EXPORT static Object*			create(int32_t nargs)		{ return _createObject(new Object(), getClassObject(), nargs); }
+		
+	private:
+		static Object* _newObject()	{ return new Object(); }
+		
+	public:
 
 		// EVERY object subclass must define an initializeClass() method which at least
 		// simply returns OK. This is to prevent the base class method from running
@@ -184,13 +202,10 @@ namespace Fusion {
 
 		FUSION_EXPORT virtual Fusion::ResultType	preInitialize() { return OK; }
 
-		FUSION_EXPORT virtual Value				getValue(HintType=HINT_NONE) const					{ return OK; }
+		FUSION_EXPORT virtual Value				getValue(HintType=HINT_NONE) const;
 		FUSION_EXPORT virtual ResultType		setValue(const Value& val)	{ return OK; }
 		FUSION_EXPORT virtual ResultType		toString(String& s) const;
 		FUSION_EXPORT virtual double			getNumber() const									{ return M_NAN; }
-		FUSION_EXPORT virtual Object*			create();
-		FUSION_EXPORT virtual Object*			create(const Value& val);
-		FUSION_EXPORT virtual Object*			create(Args& args, int32_t nargs);
 		FUSION_EXPORT virtual String			getName() const;
 		FUSION_EXPORT virtual uint32_t			getElementSize() const								{ return 1; }
 
@@ -377,7 +392,8 @@ namespace Fusion {
 		FUSION_EXPORT virtual bool		le(const Value& val, bool isop1) const						{ return false; }
 		FUSION_EXPORT virtual bool		eq(const Value& val, bool isop1) const						{ return false; }
 
-		FUSION_EXPORT static Object* _createClassObject(Object* obj, const char* name, const char* parent);
+		FUSION_EXPORT static Object* _createObject(Object* obj, Object* proto, int32_t nargs);
+		FUSION_EXPORT static Object* _getClassObject(Object* (*objfunc)(), const char* name, const char* parent, void* id);
 		FUSION_EXPORT static void reportNotFusionObjectError();
 
 		// Virtual function registration

@@ -43,7 +43,7 @@ extern "C" {
 	// Exported function
 	FUSION_EXPORT int luaopen_emmacore (lua_State *L) {
 		Fusion::Args args(L);
-		Fusion::Object* obj = emmacore::newClassObject();
+		Fusion::Object* obj = emmacore::getClassObject();
 		args.push(obj);
 		return 1;
 	}
@@ -54,8 +54,8 @@ emmacore::initializeClass()
 {
 	SDL_Init(SDL_INIT_AUDIO);
 	
-	setProperty("Window", Window::newClassObject());
-	setProperty("Media", Media::newClassObject());
+	setProperty("Window", Window::getClassObject());
+	setProperty("Media", Media::getClassObject());
 	return Fusion::OK;
 }
 

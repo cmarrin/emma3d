@@ -93,19 +93,19 @@ File::initializeClass()
 
 	// make File object wrappers for stdin, stdout and stderr
 	// also set the default input (index 1) and default output (index 2) props
-	File* f = dynamic_cast<File*>(create());
+	File* f = create(0);
 	if (f != NULL) {
 		f->myFile->open("device:@stdout");
 		setProperty("stdout", f);
 		setProperty(2, f);
 	}
-	f = dynamic_cast<File*>(create());
+	f = create(0);
 	if (f != NULL) {
 		f->myFile->open("device:@stdin");
 		setProperty("stdin", f);
 		setProperty(1, f);
 	}
-	f = dynamic_cast<File*>(create());
+	f = create(0);
 	if (f != NULL) {
 		f->myFile->open("device:@stderr");
 		setProperty("stderr", f);
@@ -185,9 +185,7 @@ File::_open(Args& args)
 	}
 
 	if (f == NULL) {
-		args.pushProperty("File");
-		Object* proto = args.getObject(-1);
-		f = dynamic_cast<File*>(proto->create());
+		f = create(0);
 	}
 
 	if (f == NULL) {
@@ -524,7 +522,7 @@ File::seek(const String& mode, double offset)
 	}
 
 	if (myLoader != NULL) {
-		setProperty("error", Value((int32_t) NOT_IMPLEMENTED));
+		setProperty("error", Value((int32_t) NOTIMPLEMENTED));
 		return false;
 	}
 
@@ -578,7 +576,7 @@ File::_lines(Args& args)
 			f = dynamic_cast<File*>(val.getObject());
 		}
 		else {
-			f = dynamic_cast<File*>(proto->create());
+			f = create(0);
 			if (!f->open(filename, "r")) {
 				Engine::getEngine()->log(L_ERROR,"base  ","io.lines(): could not open '%s'", 
 																		filename.getString());
@@ -605,7 +603,7 @@ String
 File::readline()
 {
 	if (myLoader != NULL) {
-		setProperty("error", Value((int32_t) NOT_IMPLEMENTED));
+		setProperty("error", Value((int32_t) NOTIMPLEMENTED));
 		return "";
 	}
 
@@ -687,7 +685,7 @@ File::_setDefaultFile(Args& args, const char* name, int32_t i, const String& mod
 
 	String filename = args[1].getString();
 	if (filename != "") {
-		File* f = dynamic_cast<File*>(proto->create());
+		File* f = create(0);
 		if (f != NULL) {
 			if (!f->open(filename, mode)) {
 				Engine::getEngine()->log(L_ERROR,"base  ","could not open '%s' as default %s file", 
@@ -722,11 +720,7 @@ File::_setDefaultFile(Args& args, const char* name, int32_t i, const String& mod
 Object*
 File::tmpfile()
 {
-	Value val = Engine::getEngine()->getProperty("File");
-	Object* proto = val.getObject();
-	if (proto == NULL)
-		return NULL;
-	File* f = dynamic_cast<File*>(proto->create());
+	File* f = create(0);
 	if (f == NULL)
 		return NULL;
 	f->myFile->open("", "a");

@@ -53,12 +53,11 @@ namespace Fusion {
 
 class File : public Fusion::Object {
 protected:
+	FUSION_EXPORT File() : myIsEOF(true), myLoader(NULL), myFile(new DataStream()), myFileIsAlloced(true) { }
+
 	FUSION_EXPORT virtual ~File() { if (myFileIsAlloced) { close(); delete myFile; } }
 
 public:
-	FUSION_EXPORT File() : myIsEOF(true), myLoader(NULL), myFile(new DataStream()), myFileIsAlloced(true) { }
-	FUSION_EXPORT File(DataStream* ds) : myIsEOF(true), myLoader(NULL), myFile(ds), myFileIsAlloced(false) { }
-
 	DECLARE_CLASS(File, Object);
 	
 	virtual ResultType	initialize(int32_t nargs);
@@ -107,13 +106,15 @@ public:
 		return (ResultType) err.getInt32();
 	}
 
-	FUSION_EXPORT DataStream* getDataStream()					{ return myFile; }
-	FUSION_EXPORT const DataStream* getDataStream()	const	{ return myFile; }
+	FUSION_EXPORT DataStream* getDataStream()						{ return myFile; }
+	FUSION_EXPORT const DataStream* getDataStream()	const			{ return myFile; }
 
 	FUSION_EXPORT bool				isNative() const				{ return myLoader != NULL; }
 	FUSION_EXPORT void*	getSymbol(const String& name);
 
 	FUSION_EXPORT static String		getcwd()						{ return Basic::getcwd(); }
+	
+	FUSION_EXPORT void				setDataStream(DataStream* ds)	{ if (myFileIsAlloced) { close(); delete myFile; } myFile = ds; myFileIsAlloced = false; }
 
 protected:
 	static int		_setDefaultFile(Args& args, const char* name, int32_t i, const String& mode);

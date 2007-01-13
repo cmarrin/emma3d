@@ -766,6 +766,90 @@ Value::setProperty(const Id& id, const Value& val)
 	return FAILED;
 }
 
+Object*
+Value::create() const
+{ Args args(myState); return create(args, 0); }
+
+Object*
+Value::create(const Value& val1) const
+{ Args args(myState); args.push(val1); return create(args, 1); }
+
+Object*
+Value::create(const Value& val1, const Value& val2) const
+{ Args args(myState); args.push(val1); args.push(val2); return create(args, 2); }
+
+Object*
+Value::create(const Value& val1, const Value& val2, const Value& val3) const
+{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); return create(args, 3); }
+
+Object*
+Value::create(const Value& val1, const Value& val2, const Value& val3, const Value& val4) const
+{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); args.push(val4); return create(args, 4); }
+
+Object*
+Value::create(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+													const Value& val5) const
+{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); args.push(val4); 
+													args.push(val5); return create(args, 5); }
+
+Object*
+Value::create(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+													const Value& val5, const Value& val6) const
+{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); args.push(val4); 
+													args.push(val5); args.push(val6); return create(args, 6); }
+
+Object*
+Value::create(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+													const Value& val5, const Value& val6, const Value& val7) const
+{ Args args(myState); args.push(val1); args.push(val2); args.push(val3); args.push(val4); 
+													args.push(val5); args.push(val6); args.push(val7); return create(args, 7); }
+
+Object*
+Value::create(Args& args, int32_t nargs) const
+{
+	if (!isObject())
+		return NULL;
+		
+	Object* proto = getObject()->getPrototype();
+	if (proto == NULL)
+		proto = getObject();
+		
+	Object* obj = proto->newObject();
+	obj->setPrototype(proto);
+	obj->initialize(nargs);
+	return obj;
+}
+
+bool
+Value::hasProperty(const Id& id) const
+{
+	if (myState == NULL || !isObject())
+		return false;
+		
+	Args args(myState);
+	args.push(id);
+	bool inProto;
+	if (getObject()->hasProperty(args, inProto)) {
+		args.pop(3);
+		return true;
+	}
+	args.pop();
+	return false;
+}
+
+bool
+Value::isCallable() const
+{
+	if (myState == NULL)
+		return false;
+		
+	Args args(myState);
+	args.push(this);
+	bool f = args.isCallable(-1);
+	args.pop();
+	return f;
+}
+
 Value
 Value::callProperty(const Id& id) const
 { Args args(myState); return callProperty(id, args, 0); }
@@ -807,8 +891,16 @@ Value::callProperty(const Id& id, const Value& val1, const Value& val2, const Va
 Value
 Value::callProperty(const Id& id, Args& args, int32_t nargs) const
 {
+	if (args.getState() == NULL) {
+		Engine::getEngine()->log(L_ERROR,"lua   ","Cannot call '%s', object is nil", id.isString() ? id.getBuffer() : String(id.getInt()).getString());
+		return Value();
+	}
 	Value val = getProperty(id);
-	return val.callValue(args, nargs);
+	Value retval;
+	ResultType result = val._callValue(args, nargs, retval);
+	if (result == NOTFOUND)
+		Engine::getEngine()->log(L_ERROR,"lua   ","Cannot call '%s', property does not exist", id.isString() ? id.getBuffer() : String(id.getInt()).getString());
+	return retval;
 }
 
 Value
@@ -852,6 +944,13 @@ Value::callValue(const Value& val1, const Value& val2, const Value& val3, const 
 Value
 Value::callValue(Args& args, int32_t nargs) const
 {
+	Value retval;
+	return (_callValue(args, nargs, retval) == OK) ? retval : Value();
+}
+
+ResultType
+Value::_callValue(Args& args, int32_t nargs, Value& retval) const
+{
 	if (isFunction() || isUserData() || isTable() || isObject()) {
 		args.push(*this);
 	}
@@ -862,33 +961,33 @@ Value::callValue(Args& args, int32_t nargs) const
 			args.get(-1, v);
 			args.pop();
 			Engine::getEngine()->log(L_ERROR,"lua   ","parse error:%s", v.getString().getString());
-			return Value();
+			return FAILED;
 		}
 	}
 	else {
 		args.pop(nargs);
-		return Value();
+		return NOTFOUND;
 	}
 
 	// f is now at TOS, move it down before the args
 	args.insert(-(nargs+1));
-	return doCall("", args, nargs);
+	return doCall("", args, nargs, retval);;
 }
 
-Value
-Value::doCall(const Id& id, Args& args, int32_t nargs)
+ResultType
+Value::doCall(const Id& id, Args& args, int32_t nargs, Value& retval)
 {
 	// make sure we have a valid function
 	if (!args.isCallable(-1-nargs)) {
 		args.pop(nargs+1);
-		return Value();
+		return NOTFOUND;
 	}
 
 	int err = args.call(nargs, 1);
 	if (err == 0) {
-		Value v = args[-1];
+		retval = args[-1];
 		args.pop();
-		return v;
+		return OK;
 	}
 
 	// for now we handle all errors the same. TOS has an error message
@@ -906,7 +1005,7 @@ Value::doCall(const Id& id, Args& args, int32_t nargs)
 						prop.getString(), errval.getString().getString());
 	}
 	
-	return Value();
+	return FAILED;
 }
 
 float*

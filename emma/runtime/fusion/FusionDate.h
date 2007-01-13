@@ -49,11 +49,10 @@ namespace Fusion {
 
 	class Date : public Object {
 	protected:
+		Date() : myValue(0) { }
 		virtual ~Date() { }
 
 	public:
-		Date() : myValue(0) { }
-
 		DECLARE_CLASS(Date, Object);
 
 		virtual ResultType	initialize(int32_t nargs);

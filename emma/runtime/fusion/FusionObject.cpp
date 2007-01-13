@@ -69,13 +69,47 @@ inline void setMTFunction(Args& args, const char* name, lua_CFunction func)
 }
 
 Object*
-Object::_createClassObject(Object* obj, const char* name, const char* parent)
+Object::_createObject(Object* obj, Object* proto, int32_t nargs)
 {
-	obj->myIsProto = true;
-	obj->setProperty("__name", name);
-	obj->setPrototype(parent);
-	obj->initializeClass();
+	obj->setPrototype(proto);
+	obj->initialize(nargs);
 	return obj;
+}
+
+Object*
+Object::_getClassObject(Object* (*objfunc)(), const char* name, const char* parent, void* id)
+{
+	// see if the proto exists, if not create it.
+	// Protos are kept in a __prototypes list in the engine
+	Args args(Engine::getEngine());
+	args.push(Engine::getEngine());				// engine
+	args.pushProperty("__prototypes",-1);		// engine,list
+	if (args.isNil(-1)) {
+		args.pop();								// engine
+		args.createTable();						// engine,list
+		args.dup(-1);							// engine,list,list
+		args.setProperty("__prototypes", -3);	// engine,list
+	}
+	
+	args.push(id);								// engine,list,id
+	args.pushTable(-2, true);					// engine,list,entry
+	if (args.isNil(-1)) {
+		// not found, create it
+		Object* obj = objfunc();
+		obj->myIsProto = true;
+		obj->setProperty("__name", name);
+		obj->setPrototype(parent);
+		args.pop();								// engine,list
+		args.push(obj);							// engine,list,entry
+		args.push(id);							// engine,list,entry,id
+		args.dup(-2);							// engine,list,entry,id,entry
+		args.setTable(-4, true);				// engine,list,entry
+		obj->initializeClass();
+	}
+	
+	Object* proto = args[-1].getObject();		// engine,list,entry
+	args.pop(3);
+	return proto;
 }
 
 Object::Object():
@@ -186,27 +220,30 @@ Object::__gc(lua_State* l)
 	// userdata is passed on the stack. Get the obj pointer from it
 	// and delete it.
 	Args args(l);
-	Object* self = dynamic_cast<Object*>(args.getObject(1));
-	if (self == NULL) {
+	Value selfval = args[1];
+	Object* selfobj = selfval.getObject();
+	if (selfobj == NULL) {
 		args.clear();
 		return 0;
 	}
 
-	assert(!self->myIsDeleted);
-	bool isProto = self->hasOwnProperty("__isproto");
+	assert(!selfobj->myIsDeleted);
+	bool isProto = selfobj->hasOwnProperty("__isproto");
 	Value retval;
 
-	if (self->myIsProto || isProto) {
-		self->callProperty("finalizeClass", retval);
-		self->finalizeClass();
+	if (selfobj->myIsProto || isProto) {
+		if (selfval.isPropertyCallable("finalizeClass"))
+			selfval.callProperty("finalizeClass", retval);
+		selfobj->finalizeClass();
 	}
 	else {
-		self->callProperty("finalize", retval);
+		if (selfval.isPropertyCallable("finalize"))
+			selfval.callProperty("finalize", retval);
 	}
 
-	self->myIsDeleted = true;
-	OBJ_UD_OBJ_PTR(self->myUserData) = NULL;
-	delete self;
+	selfobj->myIsDeleted = true;
+	OBJ_UD_OBJ_PTR(selfobj->myUserData) = NULL;
+	delete selfobj;
 	return 0;
 }
 
@@ -236,30 +273,6 @@ ResultType
 Object::finalizeClass()
 {
 	return OK;
-}
-
-Object*
-Object::create()
-{
-	Args args(getEngine());
-	return create(args, 0);
-}
-
-Object*
-Object::create(const Value& val)
-{
-	Args args(getEngine());
-	args.push(val);
-	return create(args, 1);
-}
-
-Object*
-Object::create(Args& args, int32_t nargs)
-{
-	Object* obj = newObject(nargs);
-	obj->setPrototype(this);
-	obj->initialize(nargs);
-	return obj;
 }
 
 void
@@ -683,9 +696,8 @@ Object::call(lua_State* l)
 	// Stack: proto,args
 	// Return: created object
 	Args args(l);
-
-	Object* proto = args.getObject(1);
-	Object* obj = dynamic_cast<Object*>(proto->create(args, args.getNum()-1));
+	
+	Object* obj = _createObject(newObject(), args[1].getObject(), args.getNum()-1);
 	args.push(obj);
 
 	// now we can toss the ref on the new object since it is in the stack
@@ -793,7 +805,7 @@ Object::splice(Args& args)
 	// remove deleteCount items starting at start, and
 	// then insert the passed items in the same place. If
 	// start is negative, set start to length-start.
-	Value src = getPrototype()->create();
+	Value src = create(0);
 	int32_t n = (int32_t) args.getNum() - 3;
 	if (n < 0) {
 		return 0;
@@ -871,7 +883,7 @@ Object::shuffle(const Value& src, int32_t srcStart, int32_t srcCount, int32_t sr
 	}
 	else {
 		// create a new array and copy it over
-		Value newvec = getPrototype()->create();
+		Value newvec = create(0);
 		newvec.setNum(size);
 		int32_t dsti = 0;
 
@@ -1293,3 +1305,10 @@ Object::removeEventProperty(const String& prop)
 	setProperty(internalName, Value());
 	myEventList->removeIndex(i);
 }
+
+Value
+Object::getValue(HintType type) const
+{
+	return (type == HINT_STRING) ? Value(toString()) : Value();
+}
+

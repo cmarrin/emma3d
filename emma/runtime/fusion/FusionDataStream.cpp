@@ -343,7 +343,7 @@ DataStream::readline(String& s, int32_t n)
 	}
 
 	if (myString != NULL) {
-		myErrorCode = NOT_IMPLEMENTED_YET;
+		myErrorCode = NOTIMPLEMENTEDYET;
 		return false;
 	}
 
@@ -553,9 +553,9 @@ DataStream::getErrorString(ResultType code)
 		case NOTFOUND:				return "not found";
 		case NOTENOUGHDATA:			return "not enough data";
 		case FINISHED:				return "finished";
-		case NOT_IMPLEMENTED_YET:	return "not implemented yet";
-		case NOT_IMPLEMENTED:		return "not implemented";
-		case NO_CHANGE:				return "no change";
+		case NOTIMPLEMENTEDYET:		return "not implemented yet";
+		case NOTIMPLEMENTED:		return "not implemented";
+		case NOCHANGE:				return "no change";
 		case BADDEV:				return "device string syntax is invalid";
 		case DEVNOTSUP:				return "mimetype for device not in list";
 		case PROTNOTSUP:			return "protocol not in list";

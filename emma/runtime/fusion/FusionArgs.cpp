@@ -67,6 +67,9 @@ Args::upvalueindex(int32_t i)
 void
 Args::push(const Fusion::Value& v)
 {
+	if (myState == NULL)
+		return;
+		
 	switch(v.getType()) {
 		case Value::T_BOOLEAN:		lua_pushboolean(myState, v.getBoolean()); return;
 		case Value::T_INT32:

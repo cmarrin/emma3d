@@ -50,11 +50,10 @@ namespace Fusion {
 
 	class Array : public Object {
 	protected:
+		Array() : myLength(0) { }
 		virtual ~Array() { }
 
 	public:
-		Array() : myLength(0) { }
-
 		DECLARE_CLASS(Array, Object);
 		
 		virtual ResultType	initialize(int32_t nargs);

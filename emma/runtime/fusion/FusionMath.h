@@ -49,6 +49,7 @@ namespace Fusion {
 
 class Math : public Object {
 protected:
+	Math()			{ }
 	virtual ~Math() { }
 
 public:

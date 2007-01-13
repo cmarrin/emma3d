@@ -477,11 +477,11 @@ Engine::Engine() :
 	lua_pop(myState, 2);
 
 	// add base classes
-	setProperty("Object", Object::newClassObject());
-	setProperty("Array", Array::newClassObject());
-	setProperty("Math", Math::newClassObject());
-	setProperty("Date", Date::newClassObject());
-	setProperty("File", File::newClassObject());
+	setProperty("Object", Object::getClassObject());
+	setProperty("Array", Array::getClassObject());
+	setProperty("Math", Math::getClassObject());
+	setProperty("Date", Date::getClassObject());
+	setProperty("File", File::getClassObject());
 	
 	// instantiate light object protos
 	Args args(getState());
@@ -543,7 +543,7 @@ Engine::Engine() :
 	}
 	
 	// the XML object uses things in initFusion, so create it here.
-	setProperty("XML", XML::newClassObject());	
+	setProperty("XML", XML::getClassObject());	
 }
 
 Engine::~Engine()
@@ -687,7 +687,8 @@ Engine::load(DataStream* ds, Value& val, const Value& env, const char* name)
 		// use generic loader
 		Value obj = getGlobal().callProperty("getStreamHandler", Value(ds->getMimeType()), Value(ds->getExtension()));
 		if (obj.isObject()) {
-			File* f = new File(ds);
+			File* f = File::create(0);
+			f->setDataStream(ds);
 			val = obj.callProperty("loadStream", obj, Value(f));
 			return true;
 		}
