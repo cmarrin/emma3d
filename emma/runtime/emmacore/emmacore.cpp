@@ -33,8 +33,6 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 
-#include "SDL/sdl.h"
-
 #include "emmacore.h"
 #include "Window.h"
 #include "Media.h"
@@ -52,8 +50,6 @@ extern "C" {
 Fusion::ResultType
 emmacore::initializeClass()
 {
-	SDL_Init(SDL_INIT_AUDIO);
-	
 	setProperty("Window", Window::getClassObject());
 	setProperty("Media", Media::getClassObject());
 	return Fusion::OK;

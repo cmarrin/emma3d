@@ -55,6 +55,8 @@ POSSIBILITY OF SUCH DAMAGE.
 /// @author Chris Marrin @date 1/1/2006
 #endif // SDK
 
+#define RENDER_INTERVAL 0.017
+
 class Window : public Fusion::Object
 {
 protected:
@@ -67,6 +69,10 @@ public:
 	virtual Fusion::ResultType	initialize(int32_t nargs);
 		
 	static int run(Fusion::Args& args);
+	
+	virtual void renderTimerFired();
+		
+
 	
 private:
 	VisibleWindow* myWindow;

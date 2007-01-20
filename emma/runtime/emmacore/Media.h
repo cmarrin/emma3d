@@ -34,7 +34,7 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 #pragma once
 
-#include "luafusion/FusionObject.h"
+#include "RenderableNode.h"
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -54,14 +54,16 @@ POSSIBILITY OF SUCH DAMAGE.
 /// @author Chris Marrin @date 1/1/2006
 #endif // SDK
 
-class Media : public Fusion::Object
+class Media : public RenderableNode
 {
 protected:
 	Media()		{ }
 	virtual ~Media();
 
 public:
-	DECLARE_CLASS(Media, Object);
+	DECLARE_CLASS(Media, RenderableNode);
 	
 	virtual Fusion::ResultType	initialize(int32_t nargs);
+	
+	virtual void render(Window* window);
 };

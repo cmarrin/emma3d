@@ -974,6 +974,12 @@ Object::addChild(Object* obj)
 	c.callProperty("append", c, obj);
 }
 
+uint32_t
+Object::getNumChildren() const
+{
+	return getProperty("__children").getNum();
+}
+
 Value
 Object::getChild(int32_t i)
 {

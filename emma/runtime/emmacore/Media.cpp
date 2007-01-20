@@ -33,6 +33,7 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 
+#include "emmacore.h"
 #include "Media.h"
 
 Fusion::ResultType
@@ -64,3 +65,17 @@ Media::initialize(int32_t nargs)
 Media::~Media()
 {
 }
+
+void
+Media::render(Window* window)
+{
+	glBegin(GL_TRIANGLES);
+	glVertex3f(-1.0, -1.0, 0);
+	glVertex3f(1.0, -1.0, 0); 
+	glVertex3f(1.0, 1.0, 0); 
+	glVertex3f(-1.0, -1.0, 0);
+	glVertex3f(1.0, 1.0, 0); 
+	glVertex3f(-1.0, 1.0, 0); 
+	glEnd();
+}
+

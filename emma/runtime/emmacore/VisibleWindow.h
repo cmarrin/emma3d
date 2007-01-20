@@ -36,6 +36,8 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #include "luafusion/FusionString.h"
 
+class Window;
+
 class VisibleWindow
 {
 	public:
@@ -62,5 +64,8 @@ class VisibleWindow
 		
 		virtual void			update() = 0;
 		
-		static VisibleWindow*	create(VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height);
+		static VisibleWindow*	create(Window* window, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height);
+		
+		virtual void			preRender() = 0;
+		virtual void			postRender() = 0;
 };

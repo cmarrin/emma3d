@@ -34,6 +34,7 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 #pragma once
 
+#include "Window.h"
 #include "VisibleWindow.h"
 
 class VisibleWindowMac : public VisibleWindow
@@ -41,7 +42,7 @@ class VisibleWindowMac : public VisibleWindow
 	friend class VisibleWindow;
 	
 	protected:
-		VisibleWindowMac(VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height);
+		VisibleWindowMac(Window* window, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height);
 		
 	public:
 		virtual ~VisibleWindowMac();
@@ -65,6 +66,9 @@ class VisibleWindowMac : public VisibleWindow
 		
 		virtual void			update();
 		
+		virtual void			preRender();
+		virtual void			postRender();
+		
 		OSStatus				_handleEvent(EventHandlerCallRef inRef, EventRef inEvent);
 		
 		bool					reportGLError();
@@ -82,9 +86,18 @@ class VisibleWindowMac : public VisibleWindow
 
 		bool			_setWindowAsDrawableObject(WindowRef window);
 		
+		static pascal void _timerAction(EventLoopTimerRef timer, void* userData)
+		{
+			VisibleWindowMac* win = (VisibleWindowMac*) userData;
+			if (win->myParentWindow)
+				win->myParentWindow->renderTimerFired();
+		}
+		
 	private:
-		WindowRef		myWindow;
-		CGrafPtr		myPort;
-		EventHandlerRef	myHandler;
-		AGLContext		myAGLContext;
+		Window*				myParentWindow;
+		WindowRef			myWindow;
+		CGrafPtr			myPort;
+		EventHandlerRef		myHandler;
+		AGLContext			myAGLContext;
+		EventLoopTimerRef	myTimer;
 };

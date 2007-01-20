@@ -34,11 +34,7 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 
 #include "AGL/agl.h"
-#include <OpenGL/OpenGL.h>
-#include <OpenGL/gl.h>
-#include <OpenGL/glu.h>
-#include <OpenGL/glext.h>
-
+#include "emmacore.h"
 #include "luafusion/FusionEngine.h"
 #include "VisibleWindowMac.h"
 
@@ -57,12 +53,12 @@ static const EventTypeSpec kEvents[] =
 };
 
 VisibleWindow*
-VisibleWindow::create(VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height)
+VisibleWindow::create(Window* window, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height)
 {
-	return new VisibleWindowMac(attrs, x, y, width, height);
+	return new VisibleWindowMac(window, attrs, x, y, width, height);
 }
 
-VisibleWindowMac::VisibleWindowMac(VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height) : myAGLContext(NULL)
+VisibleWindowMac::VisibleWindowMac(Window* win, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height) : myParentWindow(win), myAGLContext(NULL)
 {
 	OSStatus			err;
 	WindowRef			window;
@@ -135,6 +131,7 @@ VisibleWindowMac::close()
 String
 VisibleWindowMac::run()
 {
+	InstallEventLoopTimer (GetMainEventLoop(), 0, RENDER_INTERVAL, NewEventLoopTimerUPP(_timerAction), this, &myTimer);
 	RunApplicationEventLoop();
 	return "QUIT";
 }
@@ -248,7 +245,11 @@ VisibleWindowMac::updateCommandStatus(const HICommand& command)
 void
 VisibleWindowMac::draw()
 {
-	// do a sample render
+}
+
+void
+VisibleWindowMac::preRender()
+{
 	aglSetCurrentContext(myAGLContext);
 	
 	Rect rectPort;
@@ -270,13 +271,14 @@ VisibleWindowMac::draw()
 
 	// Setup perspective for viewing
 	gluPerspective (45.0, fAspect, 0.1, 15);
+	glTranslatef(0,0,-10);
 
-	GLfloat mat_ambient[] = {0.329412, 0.223529, 0.027451, 1.0};
-	GLfloat mat_diffuse[] = {0.780392, 0.568627, 0.113725, 1.0};
-	GLfloat mat_specular[] = {0.992157, 0.941176, 0.807843, 1.0};
-	GLfloat mat_shininess[] = {27.8974};
+	GLfloat mat_ambient[] = {0.2, 0.2, 0.2, 1.0};
+	GLfloat mat_diffuse[] = {0.8, 0.8, 0.8, 1.0};
+	GLfloat mat_specular[] = {0, 0, 0, 1.0};
+	GLfloat mat_shininess[] = {0.2};
 
-	GLfloat position[4] = {7.0,-7.0,12.0,0.0};
+	GLfloat position[4] = {0.0,0.0,10,0.0};
 	GLfloat ambient[4]  = {0.2,0.2,0.2,1.0};
 	GLfloat diffuse[4]  = {0.9,0.9,0.9,1.0};
 	GLfloat specular[4] = {1.0,1.0,1.0,1.0};
@@ -293,21 +295,18 @@ VisibleWindowMac::draw()
 	glEnable(GL_LIGHT0);
 	glEnable(GL_LIGHTING);
 	
-	glColor3f(0.0, 1.0, 0.0);         /* Drawing color */
-	glClearColor(0.2, 0.0, 0.0, 1.0); /* set clear color */
+	glColor3f(1, 1, 1);         /* Drawing color */
+	glClearColor(0, 0.0, 0.0, 1.0); /* set clear color */
 	glClear (GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
+}
 
-	glBegin(GL_TRIANGLES);
-	glVertex3f(-1.0, -1.0, -10.0);
-	glVertex3f(-1.0, 1.0, -10.0); 
-	glVertex3f(1.0, 1.0, -10.0); 
-	glEnd();
-
-	glFlush();
-	
+void
+VisibleWindowMac::postRender()
+{
+	glFlush();	
 	aglSwapBuffers(myAGLContext);
 }
 

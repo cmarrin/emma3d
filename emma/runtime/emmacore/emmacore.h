@@ -36,6 +36,15 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #include "luafusion/FusionObject.h"
 
+#ifdef MACOS
+#include <OpenGL/OpenGL.h>
+#include <OpenGL/gl.h>
+#include <OpenGL/glu.h>
+#include <OpenGL/glext.h>
+#else
+#error Platform not supported
+#endif
+
 //////////////////////////////////////////////////////////////////////////////
 //
 //  Class: emmacore

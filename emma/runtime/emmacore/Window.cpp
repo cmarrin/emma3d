@@ -35,6 +35,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #include "luafusion/FusionEngine.h"
 #include "Window.h"
+#include "RenderableNode.h"
 
 using namespace Fusion;
 
@@ -75,7 +76,7 @@ Window::initialize(int32_t nargs)
 	String bmp = icon.resolveFileName(getEngine()->getFileBase());
 	
 	// create the window
-	myWindow = VisibleWindow::create(VisibleWindow::VWNormal, -1,-1,width, height);
+	myWindow = VisibleWindow::create(this, VisibleWindow::VWNormal, -1,-1,width, height);
 	myWindow->setTitle(title);
 	
 	// install the run loop
@@ -110,4 +111,21 @@ Window::run(Args& args)
 	args.push(retval);
 	return 1;
 }
+
+void
+Window::renderTimerFired()
+{
+	myWindow->preRender();
+	
+	uint32_t n = getNumChildren();
+	for (uint32_t i = 0; i < n; ++i) {
+		RenderableNode* node = dynamic_cast<RenderableNode*>(getChild(i).getObject());
+		if (node)
+			node->render(this);
+	}
+	
+	myWindow->postRender();
+}
+
+
 

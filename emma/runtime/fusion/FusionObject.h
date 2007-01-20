@@ -266,8 +266,9 @@ public:
 		// with the ones in the passed object.
 		FUSION_EXPORT void assimilate(Object* obj);
 		
-		virtual void	addChild(Object* obj);
-		virtual Value	getChild(int32_t i);
+		virtual void		addChild(Object* obj);
+		virtual Value		getChild(int32_t i);
+		virtual uint32_t	getNumChildren() const;
 
 		// These methods are called when the corresponding metamethods are called.
 		// They use the Lua signature and pass values in and out on the Lua stack for
