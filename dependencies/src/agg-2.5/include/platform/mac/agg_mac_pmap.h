@@ -28,7 +28,7 @@
 
 
 #include <stdio.h>
-#include <Carbon.h>
+#include <Carbon/Carbon.h>
 
 
 namespace agg

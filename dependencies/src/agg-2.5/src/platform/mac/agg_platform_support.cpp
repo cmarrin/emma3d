@@ -30,7 +30,7 @@
 // HB
 //----------------------------------------------------------------------------
 
-#include <Carbon.h>
+#include <Carbon/Carbon.h>
 #if defined(__MWERKS__)
 #include "console.h"
 #endif
@@ -490,12 +490,13 @@ pascal void DoPeriodicTask (EventLoopTimerRef theTimer, void* userData);
     //------------------------------------------------------------------------
     void platform_support::message(const char* msg)
     {
-		SInt16 item;
-		Str255 p_msg;
+		//SInt16 item;
+		//Str255 p_msg;
 		
-		::CopyCStringToPascal (msg, p_msg);
-		::StandardAlert (kAlertPlainAlert, (const unsigned char*) "\013AGG Message", p_msg, NULL, &item);
+		//::CopyCStringToPascal (msg, p_msg);
+		//::StandardAlert (kAlertPlainAlert, (const unsigned char*) "\013AGG Message", p_msg, NULL, &item);
 		//::StandardAlert (kAlertPlainAlert, (const unsigned char*) "\pAGG Message", p_msg, NULL, &item);
+		printf(msg);
     }
 
 
@@ -565,12 +566,10 @@ pascal void DoPeriodicTask (EventLoopTimerRef theTimer, void* userData);
 		InstallApplicationEventHandler (handlerUPP, 1, &eventType, this, nil);
 
 		WindowAttributes	windowAttrs;
-		Rect				bounds;
+		Rect				bounds = { 0, 0, width+100, height+100 };
 
 		// window
 		windowAttrs = kWindowCloseBoxAttribute | kWindowCollapseBoxAttribute | kWindowStandardHandlerAttribute;
-		SetRect (&bounds, 0, 0, width, height);
-		OffsetRect (&bounds, 100, 100);
 		CreateNewWindow (kDocumentWindowClass, windowAttrs, &bounds, &m_specific->m_window);
 
         if(m_specific->m_window == nil)
@@ -704,13 +703,12 @@ pascal void DoPeriodicTask (EventLoopTimerRef theTimer, void* userData);
     //------------------------------------------------------------------------
     void platform_support::force_redraw()
     {
-    	Rect	bounds;
+    	Rect	bounds = { 0, 0, m_rbuf_window.width(), m_rbuf_window.height() };
     	
         m_specific->m_redraw_flag = true;
         // on_ctrl_change ();
 		on_draw();
 
-    	SetRect(&bounds, 0, 0, m_rbuf_window.width(), m_rbuf_window.height());
     	InvalWindowRect(m_specific->m_window, &bounds);
     }
 

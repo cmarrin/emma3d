@@ -7,8 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		494E9CCA0B4A10650032DC20 /* SDL_image.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 494E9CC80B4A10650032DC20 /* SDL_image.framework */; };
-		494E9CCB0B4A10650032DC20 /* SDL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 494E9CC90B4A10650032DC20 /* SDL.framework */; };
 		494E9CD20B4A10AC0032DC20 /* emmacore.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 494E9CD10B4A10AC0032DC20 /* emmacore.cpp */; };
 		494E9D100B4A12EF0032DC20 /* luafusion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 494E9D0F0B4A12EF0032DC20 /* luafusion.framework */; };
 		494E9D590B4A18520032DC20 /* Media.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 494E9D550B4A18520032DC20 /* Media.cpp */; };
@@ -24,8 +22,6 @@
 		089C167EFE841241C02AAC07 /* English */ = {isa = PBXFileReference; fileEncoding = 10; lastKnownFileType = text.plist.strings; name = English; path = English.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		08EA7FFBFE8413EDC02AAC07 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = /System/Library/Frameworks/Carbon.framework; sourceTree = "<absolute>"; };
 		32BAE0B30371A71500C91783 /* emmacore_Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = emmacore_Prefix.pch; sourceTree = "<group>"; };
-		494E9CC80B4A10650032DC20 /* SDL_image.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SDL_image.framework; path = ../../../../../Library/Frameworks/SDL_image.framework; sourceTree = SOURCE_ROOT; };
-		494E9CC90B4A10650032DC20 /* SDL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SDL.framework; path = ../../../../../Library/Frameworks/SDL.framework; sourceTree = SOURCE_ROOT; };
 		494E9CD00B4A10AC0032DC20 /* emmacore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = emmacore.h; sourceTree = "<group>"; };
 		494E9CD10B4A10AC0032DC20 /* emmacore.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = emmacore.cpp; sourceTree = "<group>"; };
 		494E9D0F0B4A12EF0032DC20 /* luafusion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = luafusion.framework; path = ../fusion/build/Debug/luafusion.framework; sourceTree = SOURCE_ROOT; };
@@ -48,8 +44,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				8D01CCCE0486CAD60068D4B7 /* Carbon.framework in Frameworks */,
-				494E9CCA0B4A10650032DC20 /* SDL_image.framework in Frameworks */,
-				494E9CCB0B4A10650032DC20 /* SDL.framework in Frameworks */,
 				494E9D100B4A12EF0032DC20 /* luafusion.framework in Frameworks */,
 				499D05160B4FFCE500D50379 /* AGL.framework in Frameworks */,
 				499D05190B4FFCFA00D50379 /* OpenGL.framework in Frameworks */,
@@ -76,8 +70,6 @@
 				499D05180B4FFCFA00D50379 /* OpenGL.framework */,
 				499D05150B4FFCE500D50379 /* AGL.framework */,
 				494E9D0F0B4A12EF0032DC20 /* luafusion.framework */,
-				494E9CC80B4A10650032DC20 /* SDL_image.framework */,
-				494E9CC90B4A10650032DC20 /* SDL.framework */,
 				08EA7FFBFE8413EDC02AAC07 /* Carbon.framework */,
 			);
 			name = "External Frameworks and Libraries";

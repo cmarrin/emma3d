@@ -10,7 +10,7 @@
 #include "agg_conv_contour.h"
 #include "agg_pixfmt_rgb.h"
 #include "agg_gamma_lut.h"
-#include "agg_font_win32_tt.h"
+#include "agg_font_freetype.h"
 #include "platform/agg_platform_support.h"
 
 #include "ctrl/agg_slider_ctrl.h"
@@ -148,7 +148,7 @@ class the_application : public agg::platform_support
     typedef agg::renderer_base<pixfmt_type> base_ren_type;
     typedef agg::renderer_scanline_aa_solid<base_ren_type> renderer_solid;
     typedef agg::renderer_scanline_bin_solid<base_ren_type> renderer_bin;
-    typedef agg::font_engine_win32_tt_int32 font_engine_type;
+    typedef agg::font_engine_freetype_int32 font_engine_type;
     typedef agg::font_cache_manager<font_engine_type> font_manager_type;
 
     agg::rbox_ctrl<agg::rgba8>   m_ren_type;

@@ -7,15 +7,15 @@
 #include "agg_renderer_scanline.h"
 #include "agg_conv_bspline.h"
 #include "agg_conv_segmentator.h"
-#include "agg_font_win32_tt.h"
+#include "agg_font_freetype.h"
 #include "agg_trans_single_path.h"
 #include "ctrl/agg_cbox_ctrl.h"
 #include "ctrl/agg_slider_ctrl.h"
 #include "platform/agg_platform_support.h"
 #include "interactive_polygon.h"
 
-#define AGG_BGR24 
-//#define AGG_RGB24
+//#define AGG_BGR24 
+#define AGG_RGB24
 //#define AGG_BGRA32 
 //#define AGG_RGBA32 
 //#define AGG_ARGB32 
@@ -46,7 +46,7 @@ public:
     typedef agg::renderer_base<pixfmt> renderer_base;
     typedef agg::renderer_scanline_aa_solid<renderer_base> renderer_solid;
     typedef agg::scanline_p8 scanline_type;
-    typedef agg::font_engine_win32_tt_int16 font_engine_type;
+    typedef agg::font_engine_freetype_int16 font_engine_type;
     typedef agg::font_cache_manager<font_engine_type> font_manager_type;
 
     font_engine_type             m_feng;
@@ -61,9 +61,9 @@ public:
     double                       m_dy[6];
     bool                         m_prev_animate;
 
-    the_application(HDC dc, agg::pix_format_e format, bool flip_y) :
+    the_application(agg::pix_format_e format, bool flip_y) :
         agg::platform_support(format, flip_y),
-        m_feng(dc),
+        m_feng(),
         m_fman(m_feng),
         m_poly(6, 5.0),
         m_num_points      (5.0, 5.0, 340.0, 12.0, !flip_y),
@@ -143,7 +143,7 @@ public:
         m_feng.height(40.0);
         //m_feng.italic(true);
 
-        if(m_feng.create_font("Times New Roman", agg::glyph_ren_outline))
+        if(m_feng.load_font(full_file_name("timesi.ttf"), 0, agg::glyph_ren_outline))
         {
             double x = 0.0;
             double y = 3.0;
@@ -302,15 +302,13 @@ public:
 
 int agg_main(int argc, char* argv[])
 {
-    HDC dc = ::GetDC(0);
-    the_application app(dc, pix_format, flip_y);
+    the_application app(pix_format, flip_y);
     app.caption("AGG Example. Non-linear \"Along-A-Curve\" Transformer");
 
     if(app.init(600, 600, agg::window_resize))
     {
         return app.run();
     }
-    ::ReleaseDC(0, dc);
     return 1;
 }
 

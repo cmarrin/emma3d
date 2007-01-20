@@ -10,9 +10,9 @@
 //----------------------------------------------------------------------------
 
 #include <string.h>
-#include <Carbon.h>
-#include <QuickTimeComponents.h>
-#include <ImageCompression.h>
+#include <Carbon/Carbon.h>
+#include <QuickTime/QuickTimeComponents.h>
+#include <QuickTime/ImageCompression.h>
 #include "platform/mac/agg_mac_pmap.h"
 #include "agg_basics.h"
 

@@ -73,6 +73,45 @@
 namespace agg
 {
 
+    //----------------------------------------------------------font_encoding_e
+    // Platform independent font encodings. Happens to be the same as 
+	// FreeType
+#define FONT_ENC_TAG( value, a, b, c, d )         \
+          value = ( ( (unsigned)(a) << 24 ) |  \
+                    ( (unsigned)(b) << 16 ) |  \
+                    ( (unsigned)(c) <<  8 ) |  \
+                      (unsigned)(d)         )
+					  
+    enum font_encoding_e
+    {
+		FONT_ENC_TAG( FONT_ENCODING_NONE, 0, 0, 0, 0 ),
+
+		FONT_ENC_TAG( FONT_ENCODING_MS_SYMBOL,  's', 'y', 'm', 'b' ),
+		FONT_ENC_TAG( FONT_ENCODING_UNICODE,    'u', 'n', 'i', 'c' ),
+
+		FONT_ENC_TAG( FONT_ENCODING_SJIS,    's', 'j', 'i', 's' ),
+		FONT_ENC_TAG( FONT_ENCODING_GB2312,  'g', 'b', ' ', ' ' ),
+		FONT_ENC_TAG( FONT_ENCODING_BIG5,    'b', 'i', 'g', '5' ),
+		FONT_ENC_TAG( FONT_ENCODING_WANSUNG, 'w', 'a', 'n', 's' ),
+		FONT_ENC_TAG( FONT_ENCODING_JOHAB,   'j', 'o', 'h', 'a' ),
+
+		/* for backwards compatibility */
+		FONT_ENCODING_MS_SJIS    = FONT_ENCODING_SJIS,
+		FONT_ENCODING_MS_GB2312  = FONT_ENCODING_GB2312,
+		FONT_ENCODING_MS_BIG5    = FONT_ENCODING_BIG5,
+		FONT_ENCODING_MS_WANSUNG = FONT_ENCODING_WANSUNG,
+		FONT_ENCODING_MS_JOHAB   = FONT_ENCODING_JOHAB,
+
+		FONT_ENC_TAG( FONT_ENCODING_ADOBE_STANDARD, 'A', 'D', 'O', 'B' ),
+		FONT_ENC_TAG( FONT_ENCODING_ADOBE_EXPERT,   'A', 'D', 'B', 'E' ),
+		FONT_ENC_TAG( FONT_ENCODING_ADOBE_CUSTOM,   'A', 'D', 'B', 'C' ),
+		FONT_ENC_TAG( FONT_ENCODING_ADOBE_LATIN_1,  'l', 'a', 't', '1' ),
+
+		FONT_ENC_TAG( FONT_ENCODING_OLD_LATIN_2, 'l', 'a', 't', '2' ),
+
+		FONT_ENC_TAG( FONT_ENCODING_APPLE_ROMAN, 'a', 'r', 'm', 'n' )
+    };
+
     //----------------------------------------------------------window_flag_e
     // These are flags used in method init(). Not all of them are
     // applicable on different platforms, for example the win32_api
