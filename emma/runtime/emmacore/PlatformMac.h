@@ -34,38 +34,70 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 #pragma once
 
-#include "luafusion/FusionString.h"
+#include "Window.h"
+#include "Platform.h"
 
-class Window;
-
-class VisibleWindow
+class WindowImplMac : public WindowImpl
 {
-	public:
-		enum VWAttrs { VWNormal };
+	friend class WindowImpl;
 	
-		virtual ~VisibleWindow()															{ }
+	protected:
+		WindowImplMac(Window* window, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height);
 		
-		virtual void			setTitle(const Fusion::String& title) = 0;
-		virtual Fusion::String	getTitle() const = 0;
+	public:
+		virtual ~WindowImplMac();
 		
-		virtual Fusion::String	run() = 0;
+		virtual Fusion::String	run();
 		
-		virtual void			close() = 0;
-		virtual void			show() = 0;
-		virtual void			hide() = 0;
-		virtual bool			isVisible() const = 0;
+		virtual void			setTitle(const Fusion::String& title );
+		virtual Fusion::String	getTitle() const;
 		
-		virtual void			select() = 0;
+		virtual void			close();
+		virtual void			show();
+		virtual void			hide();
+		virtual bool			isVisible() const;
 		
-		virtual void			move(int32_t x, int32_t y) = 0;
-		virtual void			size(int32_t x, int32_t y) = 0;
+		virtual void			select();
 		
-		virtual void			invalidateArea(int32_t x, int32_t y, int32_t width, int32_t height) = 0;
+		virtual void			move(int32_t x, int32_t y);
+		virtual void			size(int32_t x, int32_t y);
 		
-		virtual void			update() = 0;
+		virtual void			invalidateArea(int32_t x, int32_t y, int32_t width, int32_t height);
 		
-		static VisibleWindow*	create(Window* window, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height);
+		virtual void			update();
 		
-		virtual void			preRender() = 0;
-		virtual void			postRender() = 0;
+		virtual void			preRender();
+		virtual void			postRender();
+		
+		OSStatus				_handleEvent(EventHandlerCallRef inRef, EventRef inEvent);
+		
+		bool					reportGLError();
+		
+	protected:
+		void			init(WindowRef window);
+		
+		bool			handleCommand(const HICommand& command);
+		bool			updateCommandStatus(const HICommand& command);
+		void			draw();
+		void			activated();
+		void			deactivated();
+		void			resized();
+		void			moved();
+
+		bool			_setWindowAsDrawableObject(WindowRef window);
+		
+		static pascal void _timerAction(EventLoopTimerRef timer, void* userData)
+		{
+			WindowImplMac* win = (WindowImplMac*) userData;
+			if (win->myParentWindow)
+				win->myParentWindow->renderTimerFired();
+		}
+		
+	private:
+		Window*				myParentWindow;
+		WindowRef			myWindow;
+		CGrafPtr			myPort;
+		EventHandlerRef		myHandler;
+		AGLContext			myAGLContext;
+		EventLoopTimerRef	myTimer;
 };

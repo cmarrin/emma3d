@@ -36,7 +36,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "AGL/agl.h"
 #include "emmacore.h"
 #include "luafusion/FusionEngine.h"
-#include "VisibleWindowMac.h"
+#include "PlatformMac.h"
 
 using namespace Fusion;
 
@@ -52,13 +52,13 @@ static const EventTypeSpec kEvents[] =
 	{ kEventClassCommand, kEventCommandUpdateStatus }
 };
 
-VisibleWindow*
-VisibleWindow::create(Window* window, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height)
+WindowImpl*
+WindowImpl::create(Window* window, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height)
 {
-	return new VisibleWindowMac(window, attrs, x, y, width, height);
+	return new WindowImplMac(window, attrs, x, y, width, height);
 }
 
-VisibleWindowMac::VisibleWindowMac(Window* win, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height) : myParentWindow(win), myAGLContext(NULL)
+WindowImplMac::WindowImplMac(Window* win, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height) : myParentWindow(win), myAGLContext(NULL)
 {
 	OSStatus			err;
 	WindowRef			window;
@@ -83,13 +83,13 @@ VisibleWindowMac::VisibleWindowMac(Window* win, VWAttrs attrs, int32_t x, int32_
 static pascal OSStatus
 EventHandlerProc(EventHandlerCallRef handler, EventRef event, void* userData)
 {
-	VisibleWindowMac*		window = (VisibleWindowMac*) userData;
+	WindowImplMac*		window = (WindowImplMac*) userData;
 	
 	return window->_handleEvent(handler, event );
 }
 
 void
-VisibleWindowMac::init(WindowRef window)
+WindowImplMac::init(WindowRef window)
 {
 	WindowClass		theClass;
 	
@@ -113,13 +113,13 @@ VisibleWindowMac::init(WindowRef window)
 	_setWindowAsDrawableObject(myWindow);
 }
 
-VisibleWindowMac::~VisibleWindowMac()
+WindowImplMac::~WindowImplMac()
 {
 	close();
 }
 
 void
-VisibleWindowMac::close()
+WindowImplMac::close()
 {
 	hide();
 	if (myWindow) {
@@ -129,7 +129,7 @@ VisibleWindowMac::close()
 }
 
 String
-VisibleWindowMac::run()
+WindowImplMac::run()
 {
 	InstallEventLoopTimer (GetMainEventLoop(), 0, RENDER_INTERVAL, NewEventLoopTimerUPP(_timerAction), this, &myTimer);
 	RunApplicationEventLoop();
@@ -137,7 +137,7 @@ VisibleWindowMac::run()
 }
 
 void
-VisibleWindowMac::setTitle(const String& title )
+WindowImplMac::setTitle(const String& title )
 {
 	CFStringRef s = CFStringCreateWithCString(kCFAllocatorDefault,title.getString(),kCFStringEncodingUTF8);
 	SetWindowTitleWithCFString(myWindow, s);
@@ -145,7 +145,7 @@ VisibleWindowMac::setTitle(const String& title )
 }
 
 String
-VisibleWindowMac::getTitle() const
+WindowImplMac::getTitle() const
 {
 	CFStringRef	t;
 	
@@ -156,7 +156,7 @@ VisibleWindowMac::getTitle() const
 }
 
 void
-VisibleWindowMac::show()
+WindowImplMac::show()
 {
 	ShowWindow(myWindow);
 	
@@ -171,44 +171,44 @@ VisibleWindowMac::show()
 }
 
 void
-VisibleWindowMac::hide()
+WindowImplMac::hide()
 {
 	HideWindow(myWindow);
 }
 
 bool
-VisibleWindowMac::isVisible() const
+WindowImplMac::isVisible() const
 {
 	return IsWindowVisible(myWindow);
 }
 
 void
-VisibleWindowMac::select()
+WindowImplMac::select()
 {
 	SelectWindow(myWindow);
 }
 
 void
-VisibleWindowMac::move(int32_t x, int32_t y)
+WindowImplMac::move(int32_t x, int32_t y)
 {
 	MoveWindow(myWindow, x, y, false);
 }
 
 void
-VisibleWindowMac::size(int32_t x, int32_t y)
+WindowImplMac::size(int32_t x, int32_t y)
 {
 	SizeWindow(myWindow, x, y, true);
 }
 
 void
-VisibleWindowMac::invalidateArea(int32_t x, int32_t y, int32_t width, int32_t height)
+WindowImplMac::invalidateArea(int32_t x, int32_t y, int32_t width, int32_t height)
 {
 	Rect rect = { x, y, width, height };
 	InvalWindowRect(myWindow, &rect);
 }
 
 void
-VisibleWindowMac::update()
+WindowImplMac::update()
 {
 	if (IsWindowUpdatePending(myWindow))
 	{
@@ -231,24 +231,24 @@ VisibleWindowMac::update()
 }
 
 bool
-VisibleWindowMac::handleCommand(const HICommand& command)
+WindowImplMac::handleCommand(const HICommand& command)
 {
 	return false;
 }
 
 bool
-VisibleWindowMac::updateCommandStatus(const HICommand& command)
+WindowImplMac::updateCommandStatus(const HICommand& command)
 {
 	return false;
 }
 
 void
-VisibleWindowMac::draw()
+WindowImplMac::draw()
 {
 }
 
 void
-VisibleWindowMac::preRender()
+WindowImplMac::preRender()
 {
 	aglSetCurrentContext(myAGLContext);
 	
@@ -304,25 +304,25 @@ VisibleWindowMac::preRender()
 }
 
 void
-VisibleWindowMac::postRender()
+WindowImplMac::postRender()
 {
 	glFlush();	
 	aglSwapBuffers(myAGLContext);
 }
 
 void
-VisibleWindowMac::activated()
+WindowImplMac::activated()
 {
 	draw();
 }
 
 void
-VisibleWindowMac::deactivated()
+WindowImplMac::deactivated()
 {
 }
 
 void
-VisibleWindowMac::resized()
+WindowImplMac::resized()
 {
 	Rect rectPort;
 	GetWindowPortBounds(myWindow, &rectPort);
@@ -330,7 +330,7 @@ VisibleWindowMac::resized()
 }
 
 void
-VisibleWindowMac::moved()
+WindowImplMac::moved()
 {
 	Rect rectPort;
 	GetWindowPortBounds(myWindow, &rectPort);
@@ -338,7 +338,7 @@ VisibleWindowMac::moved()
 }
 
 OSStatus
-VisibleWindowMac::_handleEvent(EventHandlerCallRef inRef, EventRef event)
+WindowImplMac::_handleEvent(EventHandlerCallRef inRef, EventRef event)
 {
 	OSStatus	result = eventNotHandledErr;
 	UInt32		attributes;
@@ -425,7 +425,7 @@ VisibleWindowMac::_handleEvent(EventHandlerCallRef inRef, EventRef event)
 }
 
 bool
-VisibleWindowMac::_setWindowAsDrawableObject(WindowRef window)
+WindowImplMac::_setWindowAsDrawableObject(WindowRef window)
 {
     OSStatus err = noErr;
     GLint attributes[] =  { AGL_RGBA,
@@ -463,7 +463,7 @@ VisibleWindowMac::_setWindowAsDrawableObject(WindowRef window)
 }
  
 bool
-VisibleWindowMac::reportGLError()
+WindowImplMac::reportGLError()
 {
     GLenum err = aglGetError();
     if (AGL_NO_ERROR != err) { 

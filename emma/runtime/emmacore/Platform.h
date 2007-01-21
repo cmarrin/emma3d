@@ -34,70 +34,38 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 #pragma once
 
-#include "Window.h"
-#include "VisibleWindow.h"
+#include "luafusion/FusionString.h"
 
-class VisibleWindowMac : public VisibleWindow
+class Window;
+
+class WindowImpl
 {
-	friend class VisibleWindow;
-	
-	protected:
-		VisibleWindowMac(Window* window, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height);
-		
 	public:
-		virtual ~VisibleWindowMac();
+		enum VWAttrs { VWNormal };
+	
+		virtual ~WindowImpl()															{ }
 		
-		virtual Fusion::String	run();
+		virtual void			setTitle(const Fusion::String& title) = 0;
+		virtual Fusion::String	getTitle() const = 0;
 		
-		virtual void			setTitle(const Fusion::String& title );
-		virtual Fusion::String	getTitle() const;
+		virtual Fusion::String	run() = 0;
 		
-		virtual void			close();
-		virtual void			show();
-		virtual void			hide();
-		virtual bool			isVisible() const;
+		virtual void			close() = 0;
+		virtual void			show() = 0;
+		virtual void			hide() = 0;
+		virtual bool			isVisible() const = 0;
 		
-		virtual void			select();
+		virtual void			select() = 0;
 		
-		virtual void			move(int32_t x, int32_t y);
-		virtual void			size(int32_t x, int32_t y);
+		virtual void			move(int32_t x, int32_t y) = 0;
+		virtual void			size(int32_t x, int32_t y) = 0;
 		
-		virtual void			invalidateArea(int32_t x, int32_t y, int32_t width, int32_t height);
+		virtual void			invalidateArea(int32_t x, int32_t y, int32_t width, int32_t height) = 0;
 		
-		virtual void			update();
+		virtual void			update() = 0;
 		
-		virtual void			preRender();
-		virtual void			postRender();
+		static WindowImpl*	create(Window* window, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height);
 		
-		OSStatus				_handleEvent(EventHandlerCallRef inRef, EventRef inEvent);
-		
-		bool					reportGLError();
-		
-	protected:
-		void			init(WindowRef window);
-		
-		bool			handleCommand(const HICommand& command);
-		bool			updateCommandStatus(const HICommand& command);
-		void			draw();
-		void			activated();
-		void			deactivated();
-		void			resized();
-		void			moved();
-
-		bool			_setWindowAsDrawableObject(WindowRef window);
-		
-		static pascal void _timerAction(EventLoopTimerRef timer, void* userData)
-		{
-			VisibleWindowMac* win = (VisibleWindowMac*) userData;
-			if (win->myParentWindow)
-				win->myParentWindow->renderTimerFired();
-		}
-		
-	private:
-		Window*				myParentWindow;
-		WindowRef			myWindow;
-		CGrafPtr			myPort;
-		EventHandlerRef		myHandler;
-		AGLContext			myAGLContext;
-		EventLoopTimerRef	myTimer;
+		virtual void			preRender() = 0;
+		virtual void			postRender() = 0;
 };
