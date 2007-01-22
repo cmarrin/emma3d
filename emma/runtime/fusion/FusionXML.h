@@ -85,6 +85,7 @@ private:
 		xmlDocPtr			myDoc;
 		Fusion::DataStream	myOStream;
 		int					myLine;
+		Fusion::String		myFileBase;
 };
 
 }

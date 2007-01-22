@@ -54,10 +54,12 @@ POSSIBILITY OF SUCH DAMAGE.
 /// @author Chris Marrin @date 1/1/2006
 #endif // SDK
 
+class ImageImpl;
+
 class Media : public RenderableNode
 {
 protected:
-	Media()		{ }
+	Media() : myImage(NULL)		{ }
 	virtual ~Media();
 
 public:
@@ -65,5 +67,10 @@ public:
 	
 	virtual Fusion::ResultType	initialize(int32_t nargs);
 	
+	virtual int setIndex(lua_State* l);
+	
 	virtual void render(Window* window);
+	
+private:
+	ImageImpl* myImage;
 };

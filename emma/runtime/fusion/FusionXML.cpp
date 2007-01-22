@@ -131,6 +131,8 @@ _indent(DataStream& stream, int i, int line, int xmlline)
 Value
 XML::toLua(DataStream* stream)
 {
+	myFileBase = stream->getResolvedFileName().getFileBase();
+	
     char* chars = new char[1024];
     int32_t size = stream->read(chars, 4);
 	
@@ -399,8 +401,15 @@ XML::_emitProto(xmlNode* node, int indent)
 		myOStream.write("()\n");
 	}
 	
+	// set the fenv to this object
 	_indent(myOStream, indent+1, ++myLine, node->line);
 	myOStream.write("setfenv(1, obj:getTable())\n");
+	
+	// set the fileBase
+	_indent(myOStream, indent+1, ++myLine, node->line);
+	myOStream.write("obj.__fileBase = \"");
+	myOStream.write(myFileBase.getString());
+	myOStream.write("\"\n");
 	
 	// find all the nested protos and emit them
     for (xmlNode* protonode = node->children; protonode; protonode = protonode->next) {

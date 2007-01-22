@@ -69,3 +69,14 @@ class WindowImpl
 		virtual void			preRender() = 0;
 		virtual void			postRender() = 0;
 };
+
+class ImageImpl
+{
+	public:
+		virtual ~ImageImpl()		{ }
+		
+		static ImageImpl*	create(const Fusion::String& src);
+		
+		virtual void setTexture() = 0;
+};
+

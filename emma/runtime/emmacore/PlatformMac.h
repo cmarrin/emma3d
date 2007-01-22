@@ -34,6 +34,7 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 #pragma once
 
+#include "luafusion/FusionDataStream.h"
 #include "Window.h"
 #include "Platform.h"
 
@@ -101,3 +102,45 @@ class WindowImplMac : public WindowImpl
 		AGLContext			myAGLContext;
 		EventLoopTimerRef	myTimer;
 };
+
+class ImageImplMac : public ImageImpl
+{
+	friend class ImageImpl;
+	
+	protected:
+		ImageImplMac(const Fusion::String& src);
+		
+	public:
+		virtual ~ImageImplMac()		{ }
+		
+		static ImageImpl*	create(const Fusion::String& src);
+		
+		virtual void setTexture();
+		
+	private:
+		GLuint	myTextureName;
+		size_t	myWidth, myHeight;
+		void*	myData;
+};
+
+class DataStreamMac : public Fusion::DataStream
+{
+	public:
+		CGDataProviderRef createDataProvider()
+		{
+			CGDataProviderCallbacks cb = { _getBytes, _skipBytes, _rewind, _releaseProvider };
+			return CGDataProviderCreate(this, &cb);
+		}
+		
+		static size_t _getBytes(void *info, void *buffer, size_t count)
+		{ return (size_t) ((DataStreamMac*) info)->read(buffer, (uint32_t) count); }
+		
+		static void _skipBytes(void *info, size_t count)
+		{ ((DataStreamMac*) info)->seek((double) count); }
+		
+		static void _rewind(void *info)
+		{ ((DataStreamMac*) info)->seek(0, Fusion::ST_SET); }
+		
+		static void _releaseProvider(void *info) { }
+};
+

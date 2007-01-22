@@ -35,6 +35,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #include "emmacore.h"
 #include "Media.h"
+#include "Platform.h"
 
 Fusion::ResultType
 Media::initializeClass()
@@ -66,15 +67,49 @@ Media::~Media()
 {
 }
 
+int
+Media::setIndex(lua_State* l)
+{
+	// Stack: self,key,value
+	Fusion::Args args(l);
+
+	if (args.isString(-2)) {
+		const char* prop = args.getString(-2);
+		
+		if (strcmp(prop, "src") == 0) {
+			// create the image
+			if (myImage)
+				delete myImage;
+			
+			Fusion::Value parent = getParent();
+			Fusion::String path = args.getString(-1);
+			
+			if (parent.isObject()) {
+				Fusion::String fb = parent.getProperty("__fileBase").getString();
+				path = path.resolveFileName(fb);
+			}
+			myImage = ImageImpl::create(path);
+		}
+	}
+
+	return Object::setIndex(l);
+}
+
 void
 Media::render(Window* window)
 {
-	glBegin(GL_TRIANGLES);
+	if (myImage == NULL)
+		return;
+		
+	myImage->setTexture();
+	glBegin(GL_QUADS);
+	glTexCoord2f(0,1);
 	glVertex3f(-1.0, -1.0, 0);
+	glTexCoord2f(1,1);
 	glVertex3f(1.0, -1.0, 0); 
+	glTexCoord2f(1,0);
 	glVertex3f(1.0, 1.0, 0); 
-	glVertex3f(-1.0, -1.0, 0);
-	glVertex3f(1.0, 1.0, 0); 
+	glTexCoord2f(0,0);
 	glVertex3f(-1.0, 1.0, 0); 
 	glEnd();
 }

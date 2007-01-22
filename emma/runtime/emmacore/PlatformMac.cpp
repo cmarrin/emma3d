@@ -473,3 +473,64 @@ WindowImplMac::reportGLError()
     }
     return err != AGL_NO_ERROR;
 }
+
+ImageImpl*
+ImageImpl::create(const String& src)
+{
+	return new ImageImplMac(src);
+}
+
+ImageImplMac::ImageImplMac(const String& src) : myTextureName(0), myData(NULL)
+{
+	DataStreamMac ds;
+	ds.open(src, "r");
+	CGDataProviderRef dataProvider = ds.createDataProvider();
+	
+	CGImageSourceRef imageSourceRef = CGImageSourceCreateWithDataProvider(dataProvider, nil);
+	CGImageRef imageRef = CGImageSourceCreateImageAtIndex (imageSourceRef, 0, nil);
+	myWidth = CGImageGetWidth(imageRef);
+	myHeight = CGImageGetHeight(imageRef);
+	CGRect rect = {{0, 0}, {myWidth, myHeight}};
+	
+	if (myData != NULL)
+		free(myData);
+	myData = calloc(myWidth * 4, myHeight);
+	
+	CGColorSpaceRef space = CGColorSpaceCreateDeviceRGB();
+	CGContextRef bitmapContext = CGBitmapContextCreate (myData, myWidth, myHeight, 8, myWidth*4, space, kCGImageAlphaPremultipliedFirst);
+	CGContextDrawImage(bitmapContext, rect, imageRef);
+	CGContextRelease(bitmapContext);
+}
+
+void
+ImageImplMac::setTexture()
+{
+	if (myTextureName == 0) {
+		if (myData != NULL) {
+			glPixelStorei(GL_UNPACK_ROW_LENGTH, myWidth);
+			glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+			glGenTextures(1, &myTextureName);
+			glBindTexture(GL_TEXTURE_2D, myTextureName);
+			glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
+			glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
+			glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+			glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+
+			glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, myWidth, myHeight,
+								0, GL_BGRA_EXT, GL_UNSIGNED_INT_8_8_8_8_REV, myData);
+			glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+			glDisable(GL_TEXTURE_GEN_S);
+			glDisable(GL_TEXTURE_GEN_T);
+			free(myData);
+			myData = NULL;
+		}
+	}
+
+	if (myTextureName == 0)
+		glDisable(GL_TEXTURE_2D);
+	else
+		glEnable(GL_TEXTURE_2D);
+
+	glBindTexture(GL_TEXTURE_RECTANGLE_ARB, myTextureName);
+}
+
