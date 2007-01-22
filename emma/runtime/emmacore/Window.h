@@ -35,7 +35,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
 #include "luafusion/FusionObject.h"
-#include "Platform.h"
+#include "PlatformWindow.h"
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -75,6 +75,6 @@ public:
 
 	
 private:
-	WindowImpl* myWindow;
+	PlatformWindow* myWindow;
 };
 

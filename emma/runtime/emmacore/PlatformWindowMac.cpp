@@ -36,7 +36,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "AGL/agl.h"
 #include "emmacore.h"
 #include "luafusion/FusionEngine.h"
-#include "PlatformMac.h"
+#include "PlatformWindowMac.h"
 
 using namespace Fusion;
 
@@ -52,13 +52,13 @@ static const EventTypeSpec kEvents[] =
 	{ kEventClassCommand, kEventCommandUpdateStatus }
 };
 
-WindowImpl*
-WindowImpl::create(Window* window, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height)
+PlatformWindow*
+PlatformWindow::create(Window* window, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height)
 {
-	return new WindowImplMac(window, attrs, x, y, width, height);
+	return new PlatformWindowMac(window, attrs, x, y, width, height);
 }
 
-WindowImplMac::WindowImplMac(Window* win, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height) : myParentWindow(win), myAGLContext(NULL)
+PlatformWindowMac::PlatformWindowMac(Window* win, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height) : myParentWindow(win), myAGLContext(NULL)
 {
 	OSStatus			err;
 	WindowRef			window;
@@ -83,13 +83,13 @@ WindowImplMac::WindowImplMac(Window* win, VWAttrs attrs, int32_t x, int32_t y, i
 static pascal OSStatus
 EventHandlerProc(EventHandlerCallRef handler, EventRef event, void* userData)
 {
-	WindowImplMac*		window = (WindowImplMac*) userData;
+	PlatformWindowMac*		window = (PlatformWindowMac*) userData;
 	
 	return window->_handleEvent(handler, event );
 }
 
 void
-WindowImplMac::init(WindowRef window)
+PlatformWindowMac::init(WindowRef window)
 {
 	WindowClass		theClass;
 	
@@ -113,13 +113,13 @@ WindowImplMac::init(WindowRef window)
 	_setWindowAsDrawableObject(myWindow);
 }
 
-WindowImplMac::~WindowImplMac()
+PlatformWindowMac::~PlatformWindowMac()
 {
 	close();
 }
 
 void
-WindowImplMac::close()
+PlatformWindowMac::close()
 {
 	hide();
 	if (myWindow) {
@@ -129,7 +129,7 @@ WindowImplMac::close()
 }
 
 String
-WindowImplMac::run()
+PlatformWindowMac::run()
 {
 	InstallEventLoopTimer (GetMainEventLoop(), 0, RENDER_INTERVAL, NewEventLoopTimerUPP(_timerAction), this, &myTimer);
 	RunApplicationEventLoop();
@@ -137,7 +137,7 @@ WindowImplMac::run()
 }
 
 void
-WindowImplMac::setTitle(const String& title )
+PlatformWindowMac::setTitle(const String& title )
 {
 	CFStringRef s = CFStringCreateWithCString(kCFAllocatorDefault,title.getString(),kCFStringEncodingUTF8);
 	SetWindowTitleWithCFString(myWindow, s);
@@ -145,7 +145,7 @@ WindowImplMac::setTitle(const String& title )
 }
 
 String
-WindowImplMac::getTitle() const
+PlatformWindowMac::getTitle() const
 {
 	CFStringRef	t;
 	
@@ -156,7 +156,7 @@ WindowImplMac::getTitle() const
 }
 
 void
-WindowImplMac::show()
+PlatformWindowMac::show()
 {
 	ShowWindow(myWindow);
 	
@@ -171,44 +171,44 @@ WindowImplMac::show()
 }
 
 void
-WindowImplMac::hide()
+PlatformWindowMac::hide()
 {
 	HideWindow(myWindow);
 }
 
 bool
-WindowImplMac::isVisible() const
+PlatformWindowMac::isVisible() const
 {
 	return IsWindowVisible(myWindow);
 }
 
 void
-WindowImplMac::select()
+PlatformWindowMac::select()
 {
 	SelectWindow(myWindow);
 }
 
 void
-WindowImplMac::move(int32_t x, int32_t y)
+PlatformWindowMac::move(int32_t x, int32_t y)
 {
 	MoveWindow(myWindow, x, y, false);
 }
 
 void
-WindowImplMac::size(int32_t x, int32_t y)
+PlatformWindowMac::size(int32_t x, int32_t y)
 {
 	SizeWindow(myWindow, x, y, true);
 }
 
 void
-WindowImplMac::invalidateArea(int32_t x, int32_t y, int32_t width, int32_t height)
+PlatformWindowMac::invalidateArea(int32_t x, int32_t y, int32_t width, int32_t height)
 {
 	Rect rect = { x, y, width, height };
 	InvalWindowRect(myWindow, &rect);
 }
 
 void
-WindowImplMac::update()
+PlatformWindowMac::update()
 {
 	if (IsWindowUpdatePending(myWindow))
 	{
@@ -231,24 +231,24 @@ WindowImplMac::update()
 }
 
 bool
-WindowImplMac::handleCommand(const HICommand& command)
+PlatformWindowMac::handleCommand(const HICommand& command)
 {
 	return false;
 }
 
 bool
-WindowImplMac::updateCommandStatus(const HICommand& command)
+PlatformWindowMac::updateCommandStatus(const HICommand& command)
 {
 	return false;
 }
 
 void
-WindowImplMac::draw()
+PlatformWindowMac::draw()
 {
 }
 
 void
-WindowImplMac::preRender()
+PlatformWindowMac::preRender()
 {
 	aglSetCurrentContext(myAGLContext);
 	
@@ -304,25 +304,25 @@ WindowImplMac::preRender()
 }
 
 void
-WindowImplMac::postRender()
+PlatformWindowMac::postRender()
 {
 	glFlush();	
 	aglSwapBuffers(myAGLContext);
 }
 
 void
-WindowImplMac::activated()
+PlatformWindowMac::activated()
 {
 	draw();
 }
 
 void
-WindowImplMac::deactivated()
+PlatformWindowMac::deactivated()
 {
 }
 
 void
-WindowImplMac::resized()
+PlatformWindowMac::resized()
 {
 	Rect rectPort;
 	GetWindowPortBounds(myWindow, &rectPort);
@@ -330,7 +330,7 @@ WindowImplMac::resized()
 }
 
 void
-WindowImplMac::moved()
+PlatformWindowMac::moved()
 {
 	Rect rectPort;
 	GetWindowPortBounds(myWindow, &rectPort);
@@ -338,7 +338,7 @@ WindowImplMac::moved()
 }
 
 OSStatus
-WindowImplMac::_handleEvent(EventHandlerCallRef inRef, EventRef event)
+PlatformWindowMac::_handleEvent(EventHandlerCallRef inRef, EventRef event)
 {
 	OSStatus	result = eventNotHandledErr;
 	UInt32		attributes;
@@ -425,7 +425,7 @@ WindowImplMac::_handleEvent(EventHandlerCallRef inRef, EventRef event)
 }
 
 bool
-WindowImplMac::_setWindowAsDrawableObject(WindowRef window)
+PlatformWindowMac::_setWindowAsDrawableObject(WindowRef window)
 {
     OSStatus err = noErr;
     GLint attributes[] =  { AGL_RGBA,
@@ -463,7 +463,7 @@ WindowImplMac::_setWindowAsDrawableObject(WindowRef window)
 }
  
 bool
-WindowImplMac::reportGLError()
+PlatformWindowMac::reportGLError()
 {
     GLenum err = aglGetError();
     if (AGL_NO_ERROR != err) { 
@@ -472,65 +472,5 @@ WindowImplMac::reportGLError()
         Fusion::Engine::getEngine()->log(L_ERROR,"emcore","AGL: %s", (char *) aglErrorString(err));
     }
     return err != AGL_NO_ERROR;
-}
-
-ImageImpl*
-ImageImpl::create(const String& src)
-{
-	return new ImageImplMac(src);
-}
-
-ImageImplMac::ImageImplMac(const String& src) : myTextureName(0), myData(NULL)
-{
-	DataStreamMac ds;
-	ds.open(src, "r");
-	CGDataProviderRef dataProvider = ds.createDataProvider();
-	
-	CGImageSourceRef imageSourceRef = CGImageSourceCreateWithDataProvider(dataProvider, nil);
-	CGImageRef imageRef = CGImageSourceCreateImageAtIndex (imageSourceRef, 0, nil);
-	myWidth = CGImageGetWidth(imageRef);
-	myHeight = CGImageGetHeight(imageRef);
-	CGRect rect = {{0, 0}, {myWidth, myHeight}};
-	
-	if (myData != NULL)
-		free(myData);
-	myData = calloc(myWidth * 4, myHeight);
-	
-	CGColorSpaceRef space = CGColorSpaceCreateDeviceRGB();
-	CGContextRef bitmapContext = CGBitmapContextCreate (myData, myWidth, myHeight, 8, myWidth*4, space, kCGImageAlphaPremultipliedFirst);
-	CGContextDrawImage(bitmapContext, rect, imageRef);
-	CGContextRelease(bitmapContext);
-}
-
-void
-ImageImplMac::setTexture()
-{
-	if (myTextureName == 0) {
-		if (myData != NULL) {
-			glPixelStorei(GL_UNPACK_ROW_LENGTH, myWidth);
-			glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-			glGenTextures(1, &myTextureName);
-			glBindTexture(GL_TEXTURE_2D, myTextureName);
-			glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
-			glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
-			glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-			glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-
-			glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, myWidth, myHeight,
-								0, GL_BGRA_EXT, GL_UNSIGNED_INT_8_8_8_8_REV, myData);
-			glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-			glDisable(GL_TEXTURE_GEN_S);
-			glDisable(GL_TEXTURE_GEN_T);
-			free(myData);
-			myData = NULL;
-		}
-	}
-
-	if (myTextureName == 0)
-		glDisable(GL_TEXTURE_2D);
-	else
-		glEnable(GL_TEXTURE_2D);
-
-	glBindTexture(GL_TEXTURE_RECTANGLE_ARB, myTextureName);
 }
 

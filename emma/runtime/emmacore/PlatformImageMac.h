@@ -34,49 +34,24 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 #pragma once
 
-#include "luafusion/FusionString.h"
+#include "PlatformImage.h"
 
-class Window;
-
-class WindowImpl
+class PlatformImageMac : public PlatformImage
 {
-	public:
-		enum VWAttrs { VWNormal };
+	friend class PlatformImage;
 	
-		virtual ~WindowImpl()															{ }
+	protected:
+		PlatformImageMac(const Fusion::String& src);
 		
-		virtual void			setTitle(const Fusion::String& title) = 0;
-		virtual Fusion::String	getTitle() const = 0;
-		
-		virtual Fusion::String	run() = 0;
-		
-		virtual void			close() = 0;
-		virtual void			show() = 0;
-		virtual void			hide() = 0;
-		virtual bool			isVisible() const = 0;
-		
-		virtual void			select() = 0;
-		
-		virtual void			move(int32_t x, int32_t y) = 0;
-		virtual void			size(int32_t x, int32_t y) = 0;
-		
-		virtual void			invalidateArea(int32_t x, int32_t y, int32_t width, int32_t height) = 0;
-		
-		virtual void			update() = 0;
-		
-		static WindowImpl*	create(Window* window, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height);
-		
-		virtual void			preRender() = 0;
-		virtual void			postRender() = 0;
-};
-
-class ImageImpl
-{
 	public:
-		virtual ~ImageImpl()		{ }
+		virtual ~PlatformImageMac()		{ }
 		
-		static ImageImpl*	create(const Fusion::String& src);
+		static PlatformImage*	create(const Fusion::String& src);
 		
-		virtual void setTexture() = 0;
+		virtual void setTexture();
+		
+	private:
+		GLuint	myTextureName;
+		size_t	myWidth, myHeight;
+		void*	myData;
 };
-

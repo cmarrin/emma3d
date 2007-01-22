@@ -32,85 +32,74 @@ CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE 
 POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
+#pragma once
 
-#include "emmacore.h"
-#include "Media.h"
-#include "Platform.h"
+#include "luafusion/FusionDataStream.h"
+#include "Window.h"
+#include "PlatformWindow.h"
 
-Fusion::ResultType
-Media::initializeClass()
+class PlatformWindowMac : public PlatformWindow
 {
-	//registerFunction("getDate", &Date::getDate);
-	return Fusion::OK;
-}
-
-Fusion::ResultType
-Media::finalizeClass()
-{
-	return Fusion::OK;
-}
-
-Fusion::ResultType
-Media::initialize(int32_t nargs)
-{
-	Object::initialize(nargs);
+	friend class PlatformWindow;
 	
-	// create a media asset, using the 'src' property. Media is loaded using the 
-	// getStreamHandler() function, which returns an object representing the media
-	// asset. For assets like images, this object controls a cached version of the
-	// image, which can be rendered into a Window or Layer.
-	
-	return Fusion::OK;
-}
-
-Media::~Media()
-{
-}
-
-int
-Media::setIndex(lua_State* l)
-{
-	// Stack: self,key,value
-	Fusion::Args args(l);
-
-	if (args.isString(-2)) {
-		const char* prop = args.getString(-2);
+	protected:
+		PlatformWindowMac(Window* window, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height);
 		
-		if (strcmp(prop, "src") == 0) {
-			// create the image
-			if (myImage)
-				delete myImage;
-			
-			Fusion::Value parent = getParent();
-			Fusion::String path = args.getString(-1);
-			
-			if (parent.isObject()) {
-				Fusion::String fb = parent.getProperty("__fileBase").getString();
-				path = path.resolveFileName(fb);
-			}
-			myImage = ImageImpl::create(path);
+	public:
+		virtual ~PlatformWindowMac();
+		
+		virtual Fusion::String	run();
+		
+		virtual void			setTitle(const Fusion::String& title );
+		virtual Fusion::String	getTitle() const;
+		
+		virtual void			close();
+		virtual void			show();
+		virtual void			hide();
+		virtual bool			isVisible() const;
+		
+		virtual void			select();
+		
+		virtual void			move(int32_t x, int32_t y);
+		virtual void			size(int32_t x, int32_t y);
+		
+		virtual void			invalidateArea(int32_t x, int32_t y, int32_t width, int32_t height);
+		
+		virtual void			update();
+		
+		virtual void			preRender();
+		virtual void			postRender();
+		
+		OSStatus				_handleEvent(EventHandlerCallRef inRef, EventRef inEvent);
+		
+		bool					reportGLError();
+		
+	protected:
+		void			init(WindowRef window);
+		
+		bool			handleCommand(const HICommand& command);
+		bool			updateCommandStatus(const HICommand& command);
+		void			draw();
+		void			activated();
+		void			deactivated();
+		void			resized();
+		void			moved();
+
+		bool			_setWindowAsDrawableObject(WindowRef window);
+		
+		static pascal void _timerAction(EventLoopTimerRef timer, void* userData)
+		{
+			PlatformWindowMac* win = (PlatformWindowMac*) userData;
+			if (win->myParentWindow)
+				win->myParentWindow->renderTimerFired();
 		}
-	}
-
-	return Object::setIndex(l);
-}
-
-void
-Media::render(Window* window)
-{
-	if (myImage == NULL)
-		return;
 		
-	myImage->setTexture();
-	glBegin(GL_QUADS);
-	glTexCoord2f(0,1);
-	glVertex3f(-1.0, -1.0, 0);
-	glTexCoord2f(1,1);
-	glVertex3f(1.0, -1.0, 0); 
-	glTexCoord2f(1,0);
-	glVertex3f(1.0, 1.0, 0); 
-	glTexCoord2f(0,0);
-	glVertex3f(-1.0, 1.0, 0); 
-	glEnd();
-}
+	private:
+		Window*				myParentWindow;
+		WindowRef			myWindow;
+		CGrafPtr			myPort;
+		EventHandlerRef		myHandler;
+		AGLContext			myAGLContext;
+		EventLoopTimerRef	myTimer;
+};
 

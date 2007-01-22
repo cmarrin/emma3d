@@ -76,7 +76,7 @@ Window::initialize(int32_t nargs)
 	String bmp = icon.resolveFileName(getEngine()->getFileBase());
 	
 	// create the window
-	myWindow = WindowImpl::create(this, WindowImpl::VWNormal, -1,-1,width, height);
+	myWindow = PlatformWindow::create(this, PlatformWindow::VWNormal, -1,-1,width, height);
 	myWindow->setTitle(title);
 	
 	// install the run loop

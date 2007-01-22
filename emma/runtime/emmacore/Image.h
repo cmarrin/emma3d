@@ -38,32 +38,32 @@ POSSIBILITY OF SUCH DAMAGE.
 
 //////////////////////////////////////////////////////////////////////////////
 //
-//  Class: Media
+//  Class: Image
 //
-//  media object (image, video, audio)
+//  image object
 //
 //////////////////////////////////////////////////////////////////////////////
 	
 #ifdef CDK
-/// Media is a media object.
+/// Image is an image object.
 #endif //CDK
 
 #ifdef SDK
-/// Media is a media object.
+/// Image is an image object.
 /// @remarks Base class <i>Object</i>
 /// @author Chris Marrin @date 1/1/2006
 #endif // SDK
 
-class ImageImpl;
+class PlatformImage;
 
-class Media : public RenderableNode
+class Image : public RenderableNode
 {
 protected:
-	Media() : myImage(NULL)		{ }
-	virtual ~Media();
+	Image() : myImage(NULL)		{ }
+	virtual ~Image();
 
 public:
-	DECLARE_CLASS(Media, RenderableNode);
+	DECLARE_CLASS(Image, RenderableNode);
 	
 	virtual Fusion::ResultType	initialize(int32_t nargs);
 	
@@ -72,5 +72,5 @@ public:
 	virtual void render(Window* window);
 	
 private:
-	ImageImpl* myImage;
+	PlatformImage* myImage;
 };

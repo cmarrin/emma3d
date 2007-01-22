@@ -9,10 +9,11 @@
 /* Begin PBXBuildFile section */
 		494E9CD20B4A10AC0032DC20 /* emmacore.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 494E9CD10B4A10AC0032DC20 /* emmacore.cpp */; };
 		494E9D100B4A12EF0032DC20 /* luafusion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 494E9D0F0B4A12EF0032DC20 /* luafusion.framework */; };
-		494E9D590B4A18520032DC20 /* Media.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 494E9D550B4A18520032DC20 /* Media.cpp */; };
 		494E9D5A0B4A18520032DC20 /* Window.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 494E9D570B4A18520032DC20 /* Window.cpp */; };
 		4999E7880B62BA8B00FD1A3D /* RenderableNode.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4999E7860B62BA8B00FD1A3D /* RenderableNode.cpp */; };
-		4999E7D70B62ED6700FD1A3D /* PlatformMac.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4999E7D50B62ED6700FD1A3D /* PlatformMac.cpp */; };
+		4999E98B0B643D3000FD1A3D /* PlatformImageMac.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4999E9860B643D3000FD1A3D /* PlatformImageMac.cpp */; };
+		4999E98C0B643D3000FD1A3D /* PlatformWindowMac.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4999E9890B643D3000FD1A3D /* PlatformWindowMac.cpp */; };
+		4999E9CC0B643F9800FD1A3D /* Image.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4999E9CA0B643F9800FD1A3D /* Image.cpp */; };
 		499D05160B4FFCE500D50379 /* AGL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 499D05150B4FFCE500D50379 /* AGL.framework */; };
 		499D05190B4FFCFA00D50379 /* OpenGL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 499D05180B4FFCFA00D50379 /* OpenGL.framework */; };
 		8D01CCCA0486CAD60068D4B7 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 089C167DFE841241C02AAC07 /* InfoPlist.strings */; };
@@ -26,15 +27,19 @@
 		494E9CD00B4A10AC0032DC20 /* emmacore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = emmacore.h; sourceTree = "<group>"; };
 		494E9CD10B4A10AC0032DC20 /* emmacore.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = emmacore.cpp; sourceTree = "<group>"; };
 		494E9D0F0B4A12EF0032DC20 /* luafusion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = luafusion.framework; path = ../fusion/build/Debug/luafusion.framework; sourceTree = SOURCE_ROOT; };
-		494E9D550B4A18520032DC20 /* Media.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Media.cpp; sourceTree = "<group>"; };
-		494E9D560B4A18520032DC20 /* Media.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Media.h; sourceTree = "<group>"; };
 		494E9D570B4A18520032DC20 /* Window.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Window.cpp; sourceTree = "<group>"; };
 		494E9D580B4A18520032DC20 /* Window.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Window.h; sourceTree = "<group>"; };
 		4999E7860B62BA8B00FD1A3D /* RenderableNode.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = RenderableNode.cpp; sourceTree = "<group>"; };
 		4999E7870B62BA8B00FD1A3D /* RenderableNode.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = RenderableNode.h; sourceTree = "<group>"; };
-		4999E7D40B62ED6700FD1A3D /* Platform.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Platform.h; sourceTree = "<group>"; };
-		4999E7D50B62ED6700FD1A3D /* PlatformMac.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = PlatformMac.cpp; sourceTree = "<group>"; };
-		4999E7D60B62ED6700FD1A3D /* PlatformMac.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = PlatformMac.h; sourceTree = "<group>"; };
+		4999E9840B643D3000FD1A3D /* DataStreamMac.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = DataStreamMac.h; sourceTree = "<group>"; };
+		4999E9850B643D3000FD1A3D /* PlatformImage.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = PlatformImage.h; sourceTree = "<group>"; };
+		4999E9860B643D3000FD1A3D /* PlatformImageMac.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = PlatformImageMac.cpp; sourceTree = "<group>"; };
+		4999E9870B643D3000FD1A3D /* PlatformImageMac.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = PlatformImageMac.h; sourceTree = "<group>"; };
+		4999E9880B643D3000FD1A3D /* PlatformWindow.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = PlatformWindow.h; sourceTree = "<group>"; };
+		4999E9890B643D3000FD1A3D /* PlatformWindowMac.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = PlatformWindowMac.cpp; sourceTree = "<group>"; };
+		4999E98A0B643D3000FD1A3D /* PlatformWindowMac.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = PlatformWindowMac.h; sourceTree = "<group>"; };
+		4999E9CA0B643F9800FD1A3D /* Image.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Image.cpp; sourceTree = "<group>"; };
+		4999E9CB0B643F9800FD1A3D /* Image.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Image.h; sourceTree = "<group>"; };
 		499D05150B4FFCE500D50379 /* AGL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AGL.framework; path = /System/Library/Frameworks/AGL.framework; sourceTree = "<absolute>"; };
 		499D05180B4FFCFA00D50379 /* OpenGL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGL.framework; path = /System/Library/Frameworks/OpenGL.framework; sourceTree = "<absolute>"; };
 		8D01CCD10486CAD60068D4B7 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -90,13 +95,17 @@
 		08FB77ADFE841716C02AAC07 /* Source */ = {
 			isa = PBXGroup;
 			children = (
-				4999E7D40B62ED6700FD1A3D /* Platform.h */,
-				4999E7D50B62ED6700FD1A3D /* PlatformMac.cpp */,
-				4999E7D60B62ED6700FD1A3D /* PlatformMac.h */,
+				4999E9CA0B643F9800FD1A3D /* Image.cpp */,
+				4999E9CB0B643F9800FD1A3D /* Image.h */,
+				4999E9840B643D3000FD1A3D /* DataStreamMac.h */,
+				4999E9850B643D3000FD1A3D /* PlatformImage.h */,
+				4999E9860B643D3000FD1A3D /* PlatformImageMac.cpp */,
+				4999E9870B643D3000FD1A3D /* PlatformImageMac.h */,
+				4999E9880B643D3000FD1A3D /* PlatformWindow.h */,
+				4999E9890B643D3000FD1A3D /* PlatformWindowMac.cpp */,
+				4999E98A0B643D3000FD1A3D /* PlatformWindowMac.h */,
 				4999E7860B62BA8B00FD1A3D /* RenderableNode.cpp */,
 				4999E7870B62BA8B00FD1A3D /* RenderableNode.h */,
-				494E9D550B4A18520032DC20 /* Media.cpp */,
-				494E9D560B4A18520032DC20 /* Media.h */,
 				494E9D570B4A18520032DC20 /* Window.cpp */,
 				494E9D580B4A18520032DC20 /* Window.h */,
 				32BAE0B30371A71500C91783 /* emmacore_Prefix.pch */,
@@ -167,10 +176,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				494E9CD20B4A10AC0032DC20 /* emmacore.cpp in Sources */,
-				494E9D590B4A18520032DC20 /* Media.cpp in Sources */,
 				494E9D5A0B4A18520032DC20 /* Window.cpp in Sources */,
 				4999E7880B62BA8B00FD1A3D /* RenderableNode.cpp in Sources */,
-				4999E7D70B62ED6700FD1A3D /* PlatformMac.cpp in Sources */,
+				4999E98B0B643D3000FD1A3D /* PlatformImageMac.cpp in Sources */,
+				4999E98C0B643D3000FD1A3D /* PlatformWindowMac.cpp in Sources */,
+				4999E9CC0B643F9800FD1A3D /* Image.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
