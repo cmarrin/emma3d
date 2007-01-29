@@ -45,7 +45,7 @@ namespace Fusion {
 public: \
 	virtual Fusion::ResultType			initializeClass(); \
 	virtual Fusion::ResultType			finalizeClass(); \
-	static Fusion::Object*				getClassObject()			{ return _getClassObject(_newObject, #type, #parent, (void*) &create); } \
+	static Fusion::Object*				getClassObject()			{ return _getClassObject(_newObject, #type, parent::getClassObject(), (void*) &create); } \
 	static const char*					getTypeName()				{ return #type; } \
 	static type*						create(int32_t nargs)		{ return (type*) _createObject(new type(), getClassObject(), nargs); } \
 protected: \
@@ -58,7 +58,7 @@ public:
 public: \
 	linkage virtual Fusion::ResultType			initializeClass(); \
 	linkage virtual Fusion::ResultType			finalizeClass(); \
-	linkage static Fusion::Object*				getClassObject()			{ return _getClassObject(_newObject, #type, #parent, (void*) &create); } \
+	linkage static Fusion::Object*				getClassObject()			{ return _getClassObject(_newObject, #type, parent::getClassObject(), (void*) &create); } \
 	linkage static const char*					getTypeName()				{ return #type; } \
 	linkage static type*						create(int32_t nargs)		{ return (type*) _createObject(new type(), getClassObject(), nargs); } \
 protected: \
@@ -254,7 +254,6 @@ public:
 		
 		FUSION_EXPORT void				setParent(Value parent);
 		FUSION_EXPORT Value				getParent();
-		FUSION_EXPORT void				setPrototype(const char* name);
 		FUSION_EXPORT void				setPrototype(Object* obj);
 		FUSION_EXPORT Object*			getPrototype() const;
 
@@ -266,7 +265,7 @@ public:
 		// with the ones in the passed object.
 		FUSION_EXPORT void assimilate(Object* obj);
 		
-		virtual void		addChild(Object* obj);
+		virtual void		addChild(const Value& val);
 		virtual Value		getChild(int32_t i);
 		virtual uint32_t	getNumChildren() const;
 
@@ -394,7 +393,7 @@ public:
 		FUSION_EXPORT virtual bool		eq(const Value& val, bool isop1) const						{ return false; }
 
 		FUSION_EXPORT static Object* _createObject(Object* obj, Object* proto, int32_t nargs);
-		FUSION_EXPORT static Object* _getClassObject(Object* (*objfunc)(), const char* name, const char* parent, void* id);
+		FUSION_EXPORT static Object* _getClassObject(Object* (*objfunc)(), const char* name, Object* parent, void* id);
 		FUSION_EXPORT static void reportNotFusionObjectError();
 
 		// Virtual function registration

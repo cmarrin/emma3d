@@ -45,57 +45,80 @@ PlatformImage::create(const String& src)
 	return new PlatformImageMac(src);
 }
 
-PlatformImageMac::PlatformImageMac(const String& src) : myTextureName(0), myData(NULL)
+PlatformImage*
+PlatformImage::create(int32_t width, int32_t height, PixelFormat pixfmt)
 {
+	return new PlatformImageMac(width, height, pixfmt);
+}
+
+PlatformImageMac::PlatformImageMac(const String& src)
+{
+	// create an image from an image file
 	DataStreamMac ds;
 	ds.open(src, "r");
 	CGDataProviderRef dataProvider = ds.createDataProvider();
 	
 	CGImageSourceRef imageSourceRef = CGImageSourceCreateWithDataProvider(dataProvider, nil);
 	CGImageRef imageRef = CGImageSourceCreateImageAtIndex (imageSourceRef, 0, nil);
-	myWidth = CGImageGetWidth(imageRef);
-	myHeight = CGImageGetHeight(imageRef);
-	CGRect rect = {{0, 0}, {myWidth, myHeight}};
+	setWidth(CGImageGetWidth(imageRef));
+	setHeight(CGImageGetHeight(imageRef));
+	CGRect rect = {{0, 0}, {getWidth(), getHeight()}};
 	
-	if (myData != NULL)
-		free(myData);
-	myData = calloc(myWidth * 4, myHeight);
+	setData(calloc(getWidth() * 4, getHeight()), true);
 	
 	CGColorSpaceRef space = CGColorSpaceCreateDeviceRGB();
-	CGContextRef bitmapContext = CGBitmapContextCreate (myData, myWidth, myHeight, 8, myWidth*4, space, kCGImageAlphaPremultipliedFirst);
+	CGContextRef bitmapContext = CGBitmapContextCreate (getData(), getWidth(), getHeight(), 8, getWidth()*4, space, kCGImageAlphaPremultipliedFirst);
 	CGContextDrawImage(bitmapContext, rect, imageRef);
 	CGContextRelease(bitmapContext);
+}
+
+PlatformImageMac::PlatformImageMac(int32_t width, int32_t height, PixelFormat pixfmt)
+{
+	// create an agg render buffer
+	if (width == 0)  width = 1;
+	if (height == 0) height = 1;
+	
+	setWidth(width);
+	setHeight(height);
+	
+	int32_t rowlen = 1;
+	switch(pixfmt) {
+		case PF_BGRA32:		rowlen = width << 2; break;
+	}
+	
+	setData(malloc(rowlen*height), false);
+	getAGGRenderBuffer().attach((agg::int8u*) getData(), getWidth(), getHeight(), rowlen);
 }
 
 void
 PlatformImageMac::setTexture()
 {
-	if (myTextureName == 0) {
-		if (myData != NULL) {
-			glPixelStorei(GL_UNPACK_ROW_LENGTH, myWidth);
+	if (getTextureName() == 0) {
+		if (getData() != NULL) {
+			glPixelStorei(GL_UNPACK_ROW_LENGTH, getWidth());
 			glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-			glGenTextures(1, &myTextureName);
-			glBindTexture(GL_TEXTURE_2D, myTextureName);
-			glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
-			glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
-			glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-			glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+			GLuint tn;
+			glGenTextures(1, &tn);
+			setTextureName(tn);
+			glBindTexture(GL_TEXTURE_RECTANGLE_ARB, tn);
+			glTexParameterf(GL_TEXTURE_RECTANGLE_ARB, GL_TEXTURE_WRAP_S, GL_CLAMP);
+			glTexParameterf(GL_TEXTURE_RECTANGLE_ARB, GL_TEXTURE_WRAP_T, GL_CLAMP);
+			glTexParameterf(GL_TEXTURE_RECTANGLE_ARB, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+			glTexParameterf(GL_TEXTURE_RECTANGLE_ARB, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 
-			glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, myWidth, myHeight,
-								0, GL_BGRA_EXT, GL_UNSIGNED_INT_8_8_8_8_REV, myData);
+			glTexImage2D(GL_TEXTURE_RECTANGLE_ARB, 0, GL_RGBA8, getWidth(), getHeight(),
+								0, GL_BGRA_EXT, GL_UNSIGNED_INT_8_8_8_8_REV, getData());
 			glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
 			glDisable(GL_TEXTURE_GEN_S);
 			glDisable(GL_TEXTURE_GEN_T);
-			free(myData);
-			myData = NULL;
+			freeDataIfNeeded();
 		}
 	}
 
-	if (myTextureName == 0)
-		glDisable(GL_TEXTURE_2D);
+	if (getTextureName() == 0)
+		glDisable(GL_TEXTURE_RECTANGLE_ARB);
 	else
-		glEnable(GL_TEXTURE_2D);
+		glEnable(GL_TEXTURE_RECTANGLE_ARB);
 
-	glBindTexture(GL_TEXTURE_RECTANGLE_ARB, myTextureName);
+	glBindTexture(GL_TEXTURE_RECTANGLE_ARB, getTextureName());
 }
-

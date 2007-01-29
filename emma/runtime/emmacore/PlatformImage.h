@@ -34,15 +34,55 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 #pragma once
 
+#include "OpenGL/gl.h"
 #include "luafusion/FusionString.h"
+#include "agg_rendering_buffer.h"
 
 class PlatformImage
 {
 	public:
-		virtual ~PlatformImage()		{ }
+		enum PixelFormat { PF_BGRA32 };
+		
+		PlatformImage() : myTextureName(0), myWidth(0), myHeight(0), myData(NULL), myIsDataTemp(false) { }
+		virtual ~PlatformImage()			{ }
 		
 		static PlatformImage*	create(const Fusion::String& src);
+		static PlatformImage*	create(int32_t width, int32_t height, PixelFormat pixfmt);
 		
-		virtual void setTexture() = 0;
+		virtual void			setTexture() = 0;
+		
+		void					setWidth(size_t w)		{ myWidth = w; }
+		size_t					getWidth() const		{ return myWidth; }
+		void					setHeight(size_t h)		{ myHeight = h; }
+		size_t					getHeight() const		{ return myHeight; }
+		
+		void					setTextureName(GLuint t){ myTextureName = t; }
+		GLuint					getTextureName() const	{ return myTextureName; }
+		
+		void					setData(void* d, bool istemp)
+		{
+			if (myData)
+				free(myData);
+			myData = d;
+			myIsDataTemp = istemp;
+		}
+		void*					getData()				{ return myData; }
+		
+		void					freeDataIfNeeded()
+		{
+			if (myIsDataTemp) {
+				free(myData);
+				myData = NULL;
+			}
+		}
+		
+		agg::rendering_buffer&	getAGGRenderBuffer()	{ return myBuffer; }
+		
+	private:
+		agg::rendering_buffer	myBuffer;
+		GLuint					myTextureName;
+		size_t					myWidth, myHeight;
+		void*					myData;
+		bool					myIsDataTemp;
 };
 

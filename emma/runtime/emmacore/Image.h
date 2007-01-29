@@ -50,7 +50,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #ifdef SDK
 /// Image is an image object.
-/// @remarks Base class <i>Object</i>
+/// @remarks Base class <i>RenderableNode</i>
 /// @author Chris Marrin @date 1/1/2006
 #endif // SDK
 

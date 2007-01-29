@@ -36,6 +36,9 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #include "luafusion/FusionObject.h"
 #include "PlatformWindow.h"
+#include "agg_pixfmt_rgba.h"
+#include "agg_renderer_base.h"
+#include "agg_renderer_scanline.h"
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -57,10 +60,12 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #define RENDER_INTERVAL 0.017
 
+class PlatformImage;
+
 class Window : public Fusion::Object
 {
 protected:
-	Window() : myWindow(NULL) { }
+	Window() : myWindow(NULL)  { }
 	virtual ~Window();
 
 public:
@@ -71,10 +76,12 @@ public:
 	static int run(Fusion::Args& args);
 	
 	virtual void renderTimerFired();
-		
-
+	
+	PlatformImage* getRenderBuffer2D()	{ return myRenderBuffer2D; }
 	
 private:
 	PlatformWindow* myWindow;
+	
+	PlatformImage*		myRenderBuffer2D;
 };
 

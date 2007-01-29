@@ -42,16 +42,12 @@ class PlatformImageMac : public PlatformImage
 	
 	protected:
 		PlatformImageMac(const Fusion::String& src);
+		PlatformImageMac(int32_t width, int32_t height, PixelFormat pixfmt);
 		
 	public:
 		virtual ~PlatformImageMac()		{ }
 		
-		static PlatformImage*	create(const Fusion::String& src);
-		
-		virtual void setTexture();
+		virtual void					setTexture();
 		
 	private:
-		GLuint	myTextureName;
-		size_t	myWidth, myHeight;
-		void*	myData;
 };

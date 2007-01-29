@@ -24,6 +24,8 @@
 //#define AGG_RGB555
 #include "pixel_formats.h"
 
+#include "freetype/ftmac.h"
+
 enum flip_y_e { flip_y = true };
 
 
@@ -167,7 +169,35 @@ public:
         fsegm.approximation_scale(3.0);
         fcurves.approximation_scale(5.0);
 
-        if(m_feng.load_font(full_file_name("timesi.ttf"), 0, agg::glyph_ren_outline))
+
+
+ATSFontIterator it;
+ATSFontIteratorCreate(kATSFontContextGlobal, NULL, NULL, kATSOptionFlagsUnRestrictedScope, &it);
+ATSFontRef fontRef;
+while (ATSFontIteratorNext(it, &fontRef) == noErr) {
+	CFStringRef stringRef;
+	ATSFontGetName(fontRef, kATSOptionFlagsDefault, &stringRef);
+	char str[256];
+	CFStringGetCString(stringRef, str, 255, kCFStringEncodingUTF8);
+	printf("font: '%s'\n", str);
+	CFRelease(stringRef);
+}
+	
+    CFStringRef cf_fontName = CFStringCreateWithCString( NULL, "American Typewriter Condensed Bold",
+                                             kCFStringEncodingMacRoman );
+    ATSFontRef ats_font_id = ATSFontFindFromName( cf_fontName,
+                                       kATSOptionFlagsUnRestrictedScope );
+									   
+	FSSpec fsspec;
+	OSStatus stat = ATSFontGetFileSpecification(ats_font_id, &fsspec );
+	FSRef fsref;
+	FSpMakeFSRef(&fsspec, &fsref);
+	UInt8 path[256];
+	FSRefMakePath(&fsref, path, 255);
+									
+								
+        if(m_feng.load_font(full_file_name((char*) path), 0, agg::glyph_ren_outline))
+        //if(m_feng.load_font(full_file_name("timesi.ttf"), 0, agg::glyph_ren_outline))
         {
             double x = 0.0;
             double y = 3.0;

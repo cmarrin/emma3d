@@ -16,6 +16,8 @@
 		4999E9CC0B643F9800FD1A3D /* Image.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4999E9CA0B643F9800FD1A3D /* Image.cpp */; };
 		499D05160B4FFCE500D50379 /* AGL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 499D05150B4FFCE500D50379 /* AGL.framework */; };
 		499D05190B4FFCFA00D50379 /* OpenGL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 499D05180B4FFCFA00D50379 /* OpenGL.framework */; };
+		49B061070B67321C00DF39D1 /* PlatformMac.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49B061060B67321C00DF39D1 /* PlatformMac.cpp */; };
+		49B061990B6CEFAD00DF39D1 /* Text.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49B061970B6CEFAD00DF39D1 /* Text.cpp */; };
 		8D01CCCA0486CAD60068D4B7 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 089C167DFE841241C02AAC07 /* InfoPlist.strings */; };
 		8D01CCCE0486CAD60068D4B7 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 08EA7FFBFE8413EDC02AAC07 /* Carbon.framework */; };
 /* End PBXBuildFile section */
@@ -42,6 +44,10 @@
 		4999E9CB0B643F9800FD1A3D /* Image.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Image.h; sourceTree = "<group>"; };
 		499D05150B4FFCE500D50379 /* AGL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AGL.framework; path = /System/Library/Frameworks/AGL.framework; sourceTree = "<absolute>"; };
 		499D05180B4FFCFA00D50379 /* OpenGL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGL.framework; path = /System/Library/Frameworks/OpenGL.framework; sourceTree = "<absolute>"; };
+		49B061050B67321C00DF39D1 /* Platform.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Platform.h; sourceTree = "<group>"; };
+		49B061060B67321C00DF39D1 /* PlatformMac.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = PlatformMac.cpp; sourceTree = "<group>"; };
+		49B061970B6CEFAD00DF39D1 /* Text.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Text.cpp; sourceTree = "<group>"; };
+		49B061980B6CEFAD00DF39D1 /* Text.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Text.h; sourceTree = "<group>"; };
 		8D01CCD10486CAD60068D4B7 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8D01CCD20486CAD60068D4B7 /* emmacore.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = emmacore.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -95,6 +101,10 @@
 		08FB77ADFE841716C02AAC07 /* Source */ = {
 			isa = PBXGroup;
 			children = (
+				49B061970B6CEFAD00DF39D1 /* Text.cpp */,
+				49B061980B6CEFAD00DF39D1 /* Text.h */,
+				49B061050B67321C00DF39D1 /* Platform.h */,
+				49B061060B67321C00DF39D1 /* PlatformMac.cpp */,
 				4999E9CA0B643F9800FD1A3D /* Image.cpp */,
 				4999E9CB0B643F9800FD1A3D /* Image.h */,
 				4999E9840B643D3000FD1A3D /* DataStreamMac.h */,
@@ -181,6 +191,8 @@
 				4999E98B0B643D3000FD1A3D /* PlatformImageMac.cpp in Sources */,
 				4999E98C0B643D3000FD1A3D /* PlatformWindowMac.cpp in Sources */,
 				4999E9CC0B643F9800FD1A3D /* Image.cpp in Sources */,
+				49B061070B67321C00DF39D1 /* PlatformMac.cpp in Sources */,
+				49B061990B6CEFAD00DF39D1 /* Text.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -201,6 +213,7 @@
 		4FADC23408B4156C00ABE55E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = i386;
 				COPY_PHASE_STRIP = NO;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -227,8 +240,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = (
-					ppc,
 					i386,
+					ppc,
 				);
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -255,8 +268,22 @@
 				GCC_PREPROCESSOR_DEFINITIONS = MACOS;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				LIBRARY_SEARCH_PATHS = "../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/";
-				OTHER_LDFLAGS = "-llua";
+				HEADER_SEARCH_PATHS = (
+					"../../../dependencies/src/agg-2.5/include",
+					"../../../dependencies/src/agg-2.5/font_freetype",
+					/usr/local/include,
+					/usr/local/include/freetype2,
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"../../../dependencies/src/agg-2.5/build/${CONFIGURATION}/",
+					"../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/",
+					/usr/local/lib,
+				);
+				OTHER_LDFLAGS = (
+					"-llua",
+					"-lagg",
+					"-lfreetype",
+				);
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
 			};
@@ -269,8 +296,22 @@
 				GCC_PREPROCESSOR_DEFINITIONS = MACOS;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				LIBRARY_SEARCH_PATHS = "../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/";
-				OTHER_LDFLAGS = "-llua";
+				HEADER_SEARCH_PATHS = (
+					"../../../dependencies/src/agg-2.5/include",
+					"../../../dependencies/src/agg-2.5/font_freetype",
+					/usr/local/include,
+					/usr/local/include/freetype2,
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"../../../dependencies/src/agg-2.5/build/${CONFIGURATION}/",
+					"../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/",
+					/usr/local/lib,
+				);
+				OTHER_LDFLAGS = (
+					"-llua",
+					"-lagg",
+					"-lfreetype",
+				);
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
 			};

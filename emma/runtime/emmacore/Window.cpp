@@ -36,6 +36,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "luafusion/FusionEngine.h"
 #include "Window.h"
 #include "RenderableNode.h"
+#include "PlatformImage.h"
 
 using namespace Fusion;
 
@@ -78,6 +79,9 @@ Window::initialize(int32_t nargs)
 	// create the window
 	myWindow = PlatformWindow::create(this, PlatformWindow::VWNormal, -1,-1,width, height);
 	myWindow->setTitle(title);
+	
+	// create an agg render buffer
+	myRenderBuffer2D = PlatformImage::create(width, height, PlatformImage::PF_BGRA32);
 	
 	// install the run loop
 	Object* parent = getParent(),getObject();

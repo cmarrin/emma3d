@@ -36,6 +36,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "emmacore.h"
 #include "Window.h"
 #include "Image.h"
+#include "Text.h"
 
 extern "C" {
 	// Exported function
@@ -52,6 +53,7 @@ emmacore::initializeClass()
 {
 	setProperty("Window", Window::getClassObject());
 	setProperty("Image", Image::getClassObject());
+	setProperty("Text", Text::getClassObject());
 	return Fusion::OK;
 }
 

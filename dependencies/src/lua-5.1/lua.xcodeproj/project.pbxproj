@@ -253,10 +253,7 @@
 		1DEB928708733DD80010E9CD /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = (
-					ppc,
-					i386,
-				);
+				ARCHS = i386;
 				DEPLOYMENT_LOCATION = NO;
 				DSTROOT = "";
 				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;

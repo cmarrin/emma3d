@@ -77,7 +77,7 @@ Object::_createObject(Object* obj, Object* proto, int32_t nargs)
 }
 
 Object*
-Object::_getClassObject(Object* (*objfunc)(), const char* name, const char* parent, void* id)
+Object::_getClassObject(Object* (*objfunc)(), const char* name, Object* parent, void* id)
 {
 	// see if the proto exists, if not create it.
 	// Protos are kept in a __prototypes list in the engine
@@ -391,21 +391,6 @@ Object::queryInterface(const String& name)
 	}
 
 	return retObject;
-}
-
-void
-Object::setPrototype(const char* name)
-{
-	if (name == NULL || name[0] == '\0')
-		return;
-
-	Value val = getEngine()->getProperty(name);
-	if (val.isObject()) {
-		setPrototype(val.getObject());
-	}
-	else {
-		Engine::getEngine()->log(L_ERROR,"engine","'%hs' is not a valid prototype", name);
-	}
 }
 
 void
@@ -764,6 +749,8 @@ Object::push(Object* obj, Args& args)
 {
 	Value val = obj->getProperty("length");
 	int32_t len = val.getInt32();
+	if (len < 0)
+		len = 0;
 	int32_t newlen = args.getNum() - 1 + len;
 	obj->setProperty("length", newlen);
 
@@ -961,17 +948,20 @@ Object::_find(const String& name)
 }
 
 void
-Object::addChild(Object* obj)
+Object::addChild(const Value& val)
 {
 	// default behavior is to add children to a hidden list. This
 	// can be overridden
+	if (!val.isObject())
+		return;
+		
 	Value c = getProperty("__children");
 	if (c.isNil()) {
 		c = getEngine()->createObject("Array");
 		setProperty("__children", c);
 	}
 	
-	c.callProperty("append", c, obj);
+	c.callProperty("append", c, val.getObject());
 }
 
 uint32_t
@@ -998,7 +988,7 @@ Object::_addChild(const Value& obj)
 	// see if this is a property
 	Value prop = obj.getProperty("__FusionPropertyName");
 	if (prop.isNil())
-		addChild(obj.getObject());
+		addChild(obj);
 	else {
 		// it is a property object, add it as an attr
 		setProperty(prop, obj.getProperty("value"));

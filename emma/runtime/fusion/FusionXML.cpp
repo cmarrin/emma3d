@@ -293,6 +293,7 @@ XML::_emitNode(xmlNode* node, int indent)
 			else if (node->type == XML_TEXT_NODE && node->content != NULL) {
 				String text = _stripwhite((char*) node->content);
 				if (!text.isEmpty()) {
+					myOStream.write(",\n");
 					_indent(myOStream, indent+1, ++myLine, node->line);
 					myOStream.write("\"");
 					myOStream.write(text.getString());
