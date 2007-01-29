@@ -67,6 +67,7 @@ class PlatformImage
 			myIsDataTemp = istemp;
 		}
 		void*					getData()				{ return myData; }
+		bool					isDataTemp() const		{ return myIsDataTemp; }
 		
 		void					freeDataIfNeeded()
 		{

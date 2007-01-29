@@ -93,6 +93,9 @@ PlatformImageMac::PlatformImageMac(int32_t width, int32_t height, PixelFormat pi
 void
 PlatformImageMac::setTexture()
 {
+	// This is a temporary hack.
+	GLint tex = isDataTemp() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB;
+		
 	if (getTextureName() == 0) {
 		if (getData() != NULL) {
 			glPixelStorei(GL_UNPACK_ROW_LENGTH, getWidth());
@@ -100,13 +103,13 @@ PlatformImageMac::setTexture()
 			GLuint tn;
 			glGenTextures(1, &tn);
 			setTextureName(tn);
-			glBindTexture(GL_TEXTURE_RECTANGLE_ARB, tn);
-			glTexParameterf(GL_TEXTURE_RECTANGLE_ARB, GL_TEXTURE_WRAP_S, GL_CLAMP);
-			glTexParameterf(GL_TEXTURE_RECTANGLE_ARB, GL_TEXTURE_WRAP_T, GL_CLAMP);
-			glTexParameterf(GL_TEXTURE_RECTANGLE_ARB, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-			glTexParameterf(GL_TEXTURE_RECTANGLE_ARB, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+			glBindTexture(tex, tn);
+			glTexParameterf(tex, GL_TEXTURE_WRAP_S, GL_CLAMP);
+			glTexParameterf(tex, GL_TEXTURE_WRAP_T, GL_CLAMP);
+			glTexParameterf(tex, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+			glTexParameterf(tex, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 
-			glTexImage2D(GL_TEXTURE_RECTANGLE_ARB, 0, GL_RGBA8, getWidth(), getHeight(),
+			glTexImage2D(tex, 0, GL_RGBA8, getWidth(), getHeight(),
 								0, GL_BGRA_EXT, GL_UNSIGNED_INT_8_8_8_8_REV, getData());
 			glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
 			glDisable(GL_TEXTURE_GEN_S);
@@ -116,9 +119,9 @@ PlatformImageMac::setTexture()
 	}
 
 	if (getTextureName() == 0)
-		glDisable(GL_TEXTURE_RECTANGLE_ARB);
+		glDisable(tex);
 	else
-		glEnable(GL_TEXTURE_RECTANGLE_ARB);
+		glEnable(tex);
 
-	glBindTexture(GL_TEXTURE_RECTANGLE_ARB, getTextureName());
+	glBindTexture(tex, getTextureName());
 }
