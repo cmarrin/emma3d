@@ -74,9 +74,7 @@ Image::setIndex(lua_State* l)
 	Fusion::Args args(l);
 
 	if (args.isString(-2)) {
-		const char* prop = args.getString(-2);
-		
-		if (strcmp(prop, "src") == 0) {
+		if (args.isEqual("src", -2)) {
 			// create the image
 			if (myImage)
 				delete myImage;

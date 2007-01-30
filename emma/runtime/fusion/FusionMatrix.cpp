@@ -951,8 +951,8 @@ Matrix::setValue(const Vec3f& translation, const Rotation& rotation, const Vec3f
     // all the per vertex calculations and pixel filling should swamp
     // the cost of the few extra multiplies
     // The cost is further diminished by the fact that these calculations
-    // are only performed one time, unless the BnTransform node is
-    // changing.  There should be relatively few modified BnTransform
+    // are only performed one time, unless the Transform node is
+    // changing.  There should be relatively few modified Transform
     // nodes per frame
     
     Matrix tmpMat;

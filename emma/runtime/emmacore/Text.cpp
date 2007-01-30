@@ -85,7 +85,7 @@ Text::setIndex(lua_State* l)
 	// Stack: self,key,value
 	Fusion::Args args(l);
 
-	return Object::setIndex(l);
+	return RenderableNode::setIndex(l);
 }
 
 void
@@ -119,9 +119,20 @@ Text::render(Window* window)
 		getEngine()->log(Fusion::L_ERROR, "emcore", "could not find font '%s'", fontname.getString());
 		return;
 	}
+	
+	PlatformImage* img = window->getRenderBuffer2D();
+	float width = (float) img->getWidth();
+	float height = (float) img->getHeight();
+	
+	Fusion::Vec2f pos;
+	
+	if (hasMatrix())
+		getMatrix().multVecMatrix(pos, pos);
 
-	double x = 0.0;
-	double y = 3.0;
+	window->getCameraMatrix().multVecMatrix(pos, pos);
+
+	double x = (pos[0]+1) * (width/2);
+	double y = (pos[1]+1) * (height/2);
 
 	myFontEngine.hinting(false);
 	myFontEngine.height(40);
@@ -161,16 +172,16 @@ Text::render(Window* window)
 		}
 	}
 
-	PlatformImage* img = window->getRenderBuffer2D();
 	img->setTexture();
-	float width = (float) img->getWidth()-1;
-	float height = (float) img->getHeight()-1;
+	width -=1;
+	height -=1;
 	
 	// setup for a pixel perfect viewing matrix
 	glMatrixMode(GL_PROJECTION);
 	glPushMatrix();
 	glLoadIdentity();
 	glOrtho(0, width, 0, height, -1, 1);
+	glMatrixMode(GL_MODELVIEW);
 	
 	glBegin(GL_QUADS);
 	glTexCoord2f(0,0);

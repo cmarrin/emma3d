@@ -1123,6 +1123,8 @@ Value::getValue(Vec3f& v) const
 			v[1] = (float) val.getNumber();
 			_getTableProperty(getRef(), 2, val);
 			v[2] = (float) val.getNumber();
+			if (IS_NAN(v[2]))
+				v[2] = 0;
 			return !IS_NAN(v[0]) && !IS_NAN(v[1]) && !IS_NAN(v[2]);
 		}
 	case T_USERDATA:
@@ -1174,6 +1176,10 @@ Value::getValue(Vec4f& v) const
 			v[2] = (float) val.getNumber();
 			_getTableProperty(getRef(), 3, val);
 			v[3] = (float) val.getNumber();
+			if (IS_NAN(v[2]))
+				v[2] = 0;
+			if (IS_NAN(v[3]))
+				v[3] = 1;
 			return !IS_NAN(v[0]) && !IS_NAN(v[1]) && !IS_NAN(v[2]) && !IS_NAN(v[3]);
 		}
 	case T_USERDATA:
@@ -1300,7 +1306,7 @@ Value::getValue(Color4f& v) const
 			return val.getValue(v);
 		}
 	case T_COLOR3F:
-		v.setValue(myValue.vec[0], myValue.vec[1], myValue.vec[2], 0);
+		v.setValue(myValue.vec[0], myValue.vec[1], myValue.vec[2], 1);
 		return true;
 	case T_COLOR4F:
 		v.setValue(myValue.vec[0], myValue.vec[1], myValue.vec[2], myValue.vec[3]);

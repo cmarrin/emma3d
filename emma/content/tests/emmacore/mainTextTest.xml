@@ -27,7 +27,7 @@
 	</script>
 
 	<emmacore:Window>
-		<emmacore:Text family="Eurostile">
+		<emmacore:Text family="Eurostile" translation="-1 -1">
 			Hello World
 		</emmacore:Text>
 	</emmacore:Window>

@@ -197,6 +197,7 @@ PlatformWindowMac::move(int32_t x, int32_t y)
 void
 PlatformWindowMac::size(int32_t x, int32_t y)
 {
+	myWidth = x; myHeight = y;
 	SizeWindow(myWindow, x, y, true);
 }
 
@@ -251,27 +252,6 @@ void
 PlatformWindowMac::preRender()
 {
 	aglSetCurrentContext(myAGLContext);
-	
-	Rect rectPort;
-	GetWindowPortBounds(myWindow, &rectPort);
-	short w = rectPort.right - rectPort.left;
-	short h = rectPort.bottom - rectPort.top;
-	
-	// Prevent a divide by zero
-	if(h == 0)
-		h = 1;
-	GLfloat fAspect = (GLfloat) w / (GLfloat) h;
-
-	// Set Viewport to window dimensions
-	glViewport (0, 0, (GLsizei) w, (GLsizei) h);
-	glMatrixMode (GL_PROJECTION);
-
-	// Reset coordinate system
-	glLoadIdentity ();
-
-	// Setup perspective for viewing
-	gluPerspective (45.0, fAspect, 0.1, 15);
-	glTranslatef(0,0,-10);
 
 	GLfloat mat_ambient[] = {0.2, 0.2, 0.2, 1.0};
 	GLfloat mat_diffuse[] = {0.8, 0.8, 0.8, 1.0};

@@ -63,6 +63,9 @@ class PlatformWindowMac : public PlatformWindow
 		virtual void			move(int32_t x, int32_t y);
 		virtual void			size(int32_t x, int32_t y);
 		
+		virtual uint32_t		getWidth() const		{ return  myWidth; }
+		virtual uint32_t		getHeight() const		{ return myHeight; }
+		
 		virtual void			invalidateArea(int32_t x, int32_t y, int32_t width, int32_t height);
 		
 		virtual void			update();
@@ -95,6 +98,7 @@ class PlatformWindowMac : public PlatformWindow
 		}
 		
 	private:
+		uint32_t			myWidth, myHeight;
 		Window*				myParentWindow;
 		WindowRef			myWindow;
 		CGrafPtr			myPort;

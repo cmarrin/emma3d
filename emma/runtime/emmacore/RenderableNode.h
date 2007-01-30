@@ -59,7 +59,7 @@ class Window;
 class RenderableNode : public Fusion::Object
 {
 protected:
-	RenderableNode()		{ }
+	RenderableNode() : myTransform(NULL)		{ }
 	virtual ~RenderableNode();
 
 public:
@@ -67,5 +67,18 @@ public:
 	
 	virtual Fusion::ResultType	initialize(int32_t nargs);
 	
+	virtual int setIndex(lua_State* l);
+
 	virtual void render(Window* window) { }
+	
+protected:
+	const Fusion::Matrix&	getMatrix();
+	bool					hasMatrix() const	{ return myTransform != NULL; }
+	
+private:
+	class Transform;
+
+	Transform*	getTransform();
+	
+	Transform*	myTransform;
 };

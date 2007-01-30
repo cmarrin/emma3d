@@ -33,6 +33,7 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 
+#include "OpenGL/glu.h"
 #include "luafusion/FusionEngine.h"
 #include "Window.h"
 #include "RenderableNode.h"
@@ -120,6 +121,31 @@ void
 Window::renderTimerFired()
 {
 	myWindow->preRender();
+	
+	// setup the camera
+	uint32_t w = myWindow->getWidth();
+	uint32_t h = myWindow->getHeight();
+	
+	// Prevent a divide by zero
+	if(h == 0)
+		h = 1;
+	GLfloat fAspect = (GLfloat) w / (GLfloat) h;
+
+	// Set Viewport to window dimensions
+	glViewport (0, 0, (GLsizei) w, (GLsizei) h);
+	glMatrixMode (GL_PROJECTION);
+
+	// Reset coordinate system
+	glLoadIdentity ();
+
+	// Setup perspective for viewing
+	gluPerspective (45.0, fAspect, 0.1, 15);
+	glTranslatef(0,0,-10);
+	float m[16];
+	glGetFloatv(GL_PROJECTION_MATRIX, m);
+	myCameraMatrix.setValue(m);
+	
+	glMatrixMode(GL_MODELVIEW);
 	
 	uint32_t n = getNumChildren();
 	for (uint32_t i = 0; i < n; ++i) {

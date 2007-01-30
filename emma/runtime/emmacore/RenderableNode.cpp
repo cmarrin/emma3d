@@ -34,6 +34,41 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 
 #include "RenderableNode.h"
+#include "luaFusion/FusionEngine.h"
+
+class RenderableNode::Transform {
+public:
+	Transform() : myScale(1,1,1), myNeedsUpdate(false) { }
+	
+	Fusion::Vec3f&		modifyTranslation()				{ myNeedsUpdate = true; return myTranslation; }
+	Fusion::Vec3f&		modifyScale()					{ myNeedsUpdate = true; return myScale; }
+	Fusion::Vec3f&		modifyCenter()					{ myNeedsUpdate = true; return myCenter; }
+	Fusion::Rotation&	modifyRotation()				{ myNeedsUpdate = true; return myRotation; }
+	Fusion::Rotation&	modifyScaleOrientation()		{ myNeedsUpdate = true; return myScaleOrientation; }
+	
+	const Fusion::Vec3f&	getTranslation() const		{ return myTranslation; }
+	const Fusion::Vec3f&	getScale() const			{ return myScale; }
+	const Fusion::Vec3f&	getCenter() const			{ return myCenter; }
+	const Fusion::Rotation&	getRotation() const			{ return myRotation; }
+	const Fusion::Rotation&	getScaleOrientation() const	{ return myScaleOrientation; }
+
+	Fusion::Matrix&		getMatrix()
+	{
+		if (myNeedsUpdate) {
+			myMatrix.setValue(myTranslation, myRotation, myScale, myScaleOrientation, myCenter);
+			myNeedsUpdate = false;
+		}
+		return myMatrix;
+	}
+	
+private:
+	Fusion::Vec3f		myTranslation, myScale, myCenter;
+	Fusion::Rotation	myRotation, myScaleOrientation;
+	Fusion::Matrix		myMatrix;
+	bool				myNeedsUpdate;
+};
+	
+
 
 Fusion::ResultType
 RenderableNode::initializeClass()
@@ -58,3 +93,64 @@ RenderableNode::initialize(int32_t nargs)
 RenderableNode::~RenderableNode()
 {
 }
+
+int
+RenderableNode::setIndex(lua_State* l)
+{
+	// Stack: self,key,value
+	Fusion::Args args(l);
+	
+	if (args.isString(-2)) {
+		if (args.isEqual("translation", -2)) {
+			if (!args[-1].getValue(getTransform()->modifyTranslation())) {
+				getEngine()->log(Fusion::L_ERROR, "emcore", "invalid translation value '%s'", args[-1].getString().getString());
+				getTransform()->modifyTranslation().setValue(0,0,0);
+			}
+		}
+		if (args.isEqual("rotation", -2)) {
+			if (!args[-1].getValue(getTransform()->modifyRotation())) {
+				getEngine()->log(Fusion::L_ERROR, "emcore", "invalid rotation value '%s'", args[-1].getString().getString());
+				getTransform()->modifyRotation().setValue(Fusion::Vec3f(0,0,1),0);
+			}
+		}
+		if (args.isEqual("scale", -2)) {
+			if (!args[-1].getValue(getTransform()->modifyScale())) {
+				getEngine()->log(Fusion::L_ERROR, "emcore", "invalid scale value '%s'", args[-1].getString().getString());
+				getTransform()->modifyScale().setValue(1,1,1);
+			}
+			// this protects against setting a vec2f value into scale
+			if (getTransform()->getScale()[2] == 0)
+				getTransform()->modifyScale()[2] = 1;
+		}
+		if (args.isEqual("scaleOrientation", -2)) {
+			if (!args[-1].getValue(getTransform()->modifyScaleOrientation())) {
+				getEngine()->log(Fusion::L_ERROR, "emcore", "invalid scaleOrientation value '%s'", args[-1].getString().getString());
+				getTransform()->modifyScaleOrientation().setValue(Fusion::Vec3f(0,0,1),0);
+			}
+		}
+		if (args.isEqual("center", -2)) {
+			if (!args[-1].getValue(getTransform()->modifyCenter())) {
+				getEngine()->log(Fusion::L_ERROR, "emcore", "invalid center value '%s'", args[-1].getString().getString());
+				getTransform()->modifyCenter().setValue(0,0,0);
+			}
+		}
+	}
+
+	return Object::setIndex(l);
+}
+
+RenderableNode::Transform*
+RenderableNode::getTransform()
+{
+	if (myTransform == NULL)
+		myTransform = new Transform();
+	return myTransform;
+}
+
+const Fusion::Matrix&
+RenderableNode::getMatrix()
+{
+	static Fusion::Matrix identityMatrix;
+	return myTransform ? myTransform->getMatrix() : identityMatrix;
+}
+
