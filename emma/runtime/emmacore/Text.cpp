@@ -113,7 +113,13 @@ Text::render(Window* window)
 	scanline_type sl;
 	agg::rasterizer_scanline_aa<> ras;
 
-	Fusion::String fontname = "Eurostile";
+	Fusion::String fontname = getProperty("fontFamily").getString();
+	if (fontname.isEmpty())
+		fontname = "Times Roman";
+		
+	float fontsize = (float) getProperty("fontSize").getNumber();
+	if (fontsize < 1)
+		fontsize = 12;
 
 	if(!myFontEngine.load_font(Platform::getPathFromFontName(fontname), 0, agg::glyph_ren_outline)) {
 		getEngine()->log(Fusion::L_ERROR, "emcore", "could not find font '%s'", fontname.getString());
@@ -135,7 +141,7 @@ Text::render(Window* window)
 	double y = (pos[1]+1) * (height/2);
 
 	myFontEngine.hinting(false);
-	myFontEngine.height(40);
+	myFontEngine.height(fontsize);
 
 	// Render each span
 	Fusion::Value spans = getSpans();

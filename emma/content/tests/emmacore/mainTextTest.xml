@@ -27,8 +27,9 @@
 	</script>
 
 	<emmacore:Window>
-		<emmacore:Text family="Eurostile" translation="-1 -1">
+		<emmacore:Text fontFamily="Zapfino" fontSize="60" translation="-3 0 -1">
 			Hello World
 		</emmacore:Text>
+		<emmacore:Image src="../assets/Sky_Water3.jpg" translation="0,0,1"/>
 	</emmacore:Window>
 </fusion>

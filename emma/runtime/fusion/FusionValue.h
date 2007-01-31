@@ -480,37 +480,8 @@ namespace Fusion {
 		}
 		
 		FUSION_CW_EXPORT virtual void	setValue(Args& args, int32_t i);
-
-		virtual void	setValue(const Value& v)
-		{
-			_clearValue();
-			myType = v.myType;
-			myState = v.myState;
-			switch(myType) {
-				case T_BOOLEAN:			myValue.i = v.myValue.i; break;
-				case T_INT32:
-				case T_ID_I:			myValue.i = v.myValue.i; break;
-				case T_INT64:			myValue.i64 = v.myValue.i64; break;
-				case T_ID_S:		
-				case T_UTF8STRING:		myType = T_INT32; setValue(v.myValue.us); myType = T_UTF8STRING; break;
-				case T_NUMBER:			myValue.d = v.myValue.d; break;
-				case T_OBJECT:			myValue.obj = v.myValue.obj; break;
-				case T_USERDATA:
-				case T_TABLE:
-				case T_FUNCTION:		myValue.i = _copyTable(v.myValue.i); break;
-				case T_LIGHTUSERDATA:	myValue.ptr = v.myValue.ptr; break;
-				case T_NIL:				break;
-				case T_VEC2F:			memcpy(myValue.vec, v.myValue.vec, sizeof(float)*2); break;
-				case T_VEC3F:			memcpy(myValue.vec, v.myValue.vec, sizeof(float)*3); break;
-				case T_VEC4F:			memcpy(myValue.vec, v.myValue.vec, sizeof(float)*4); break;
-				case T_ROTATION:		memcpy(myValue.vec, v.myValue.vec, sizeof(float)*4); break;
-				case T_COLOR3F:			memcpy(myValue.vec, v.myValue.vec, sizeof(float)*3); break;
-				case T_COLOR4F:			memcpy(myValue.vec, v.myValue.vec, sizeof(float)*4); break;
-				case T_MATRIX:			myValue.mat = new Matrix(*(v.myValue.mat)); break;
-				default:				setValue(v.getObject()); break;
-			}
-		}
-
+		FUSION_CW_EXPORT virtual void	setValue(const Value& v);
+		
 		FUSION_CW_EXPORT virtual Id				getId() const;
 		FUSION_CW_EXPORT virtual bool			getBoolean() const;
 		FUSION_CW_EXPORT virtual double			getNumber() const;
