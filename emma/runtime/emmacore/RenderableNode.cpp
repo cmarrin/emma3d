@@ -61,6 +61,8 @@ public:
 		return myMatrix;
 	}
 	
+	bool	isDirty()	{ return myNeedsUpdate; }
+	
 private:
 	Fusion::Vec3f		myTranslation, myScale, myCenter;
 	Fusion::Rotation	myRotation, myScaleOrientation;
@@ -152,5 +154,11 @@ RenderableNode::getMatrix()
 {
 	static Fusion::Matrix identityMatrix;
 	return myTransform ? myTransform->getMatrix() : identityMatrix;
+}
+
+bool
+RenderableNode::isTransformDirty()
+{
+	return myTransform ? myTransform->isDirty() : false;
 }
 

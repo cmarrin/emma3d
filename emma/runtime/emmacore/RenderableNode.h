@@ -71,6 +71,8 @@ public:
 
 	virtual void render(Window* window) { }
 	
+	virtual bool isTransformDirty();
+	
 protected:
 	const Fusion::Matrix&	getMatrix();
 	bool					hasMatrix() const	{ return myTransform != NULL; }

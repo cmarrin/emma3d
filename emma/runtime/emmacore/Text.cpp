@@ -84,6 +84,13 @@ Text::setIndex(lua_State* l)
 {
 	// Stack: self,key,value
 	Fusion::Args args(l);
+	
+	if (args.isString(-2)) {
+		if (args.isEqual("fontFamily", -2))
+			myIsDirty = true;
+		else if (args.isEqual("fontSize", -2))
+			myIsDirty = true;
+	}
 
 	return RenderableNode::setIndex(l);
 }
@@ -103,12 +110,12 @@ Text::addChild(const Fusion::Value& val)
 }
 
 void
-Text::render(Window* window)
+Text::renderText(Window* window)
 {
 	agg::pixfmt_bgra32 pixf(window->getRenderBuffer2D()->getAGGRenderBuffer());
 	renderer_base rb(pixf);
 	renderer_solid r(rb);
-	rb.clear(agg::rgba(1, 1, 1));
+	rb.clear(agg::rgba(0, 0, 0, 0));
 
 	scanline_type sl;
 	agg::rasterizer_scanline_aa<> ras;
@@ -139,6 +146,11 @@ Text::render(Window* window)
 
 	double x = (pos[0]+1) * (width/2);
 	double y = (pos[1]+1) * (height/2);
+	myXPos = x;
+	myYPos = y;
+	
+	double minX = 1e8, minY = 1e8;
+	double maxX = -1e8, maxY = -1e8;
 
 	myFontEngine.hinting(false);
 	myFontEngine.height(fontsize);
@@ -159,6 +171,17 @@ Text::render(Window* window)
 			const agg::glyph_cache* glyph = myFontManager.glyph(*p);
 			if(glyph)
 			{
+				// set the bounds
+				double glyphMinX = glyph->bounds.x1+x;
+				double glyphMinY = glyph->bounds.y1+y;
+				double glyphMaxX = glyph->bounds.x2+x;
+				double glyphMaxY = glyph->bounds.y2+y;
+				
+				if (glyphMinX < minX)	minX = glyphMinX;
+				if (glyphMinY < minY)	minY = glyphMinY;
+				if (glyphMaxX > maxX)	maxX = glyphMaxX;
+				if (glyphMaxY > maxY)	maxY = glyphMaxY;
+				
 				myFontManager.add_kerning(&x, &y);
 				myFontManager.init_embedded_adaptors(glyph, x, y);
 
@@ -166,7 +189,7 @@ Text::render(Window* window)
 				{
 					ras.reset();
 					ras.add_path(myCurves);
-					r.color(agg::rgba8(0, 0, 0));
+					r.color(agg::rgba8(255, 255, 255, 255));
 					agg::render_scanlines(ras, sl, r);
 				}
 
@@ -177,30 +200,63 @@ Text::render(Window* window)
 			++p;
 		}
 	}
+	
+	myXOffset = minX - myXPos;
+	myYOffset = minY - myYPos;
+	
+	if (myImage != NULL)
+		delete myImage;
+	myImage = PlatformImage::create((int32_t) (maxX-minX), (int32_t) (maxY-minY), PlatformImage::PF_BGRA32);
+	myImage->copyTexture(img, (int32_t) minX, (int32_t) minY, (int32_t) (maxX-minX), (int32_t) (maxY-minY));
+}
 
-	img->setTexture();
-	width -=1;
-	height -=1;
+void
+Text::render(Window* window)
+{
+	if (myIsDirty || isTransformDirty()) {
+		myIsDirty = false;
+		renderText(window);
+	}
+	
+	if (myImage == NULL)
+		return;
+		
+	myImage->setTexture();
+	
+	float width = (float) myImage->getWidth() - 1;
+	float height = (float) myImage->getHeight() - 1;
 	
 	// setup for a pixel perfect viewing matrix
 	glMatrixMode(GL_PROJECTION);
 	glPushMatrix();
 	glLoadIdentity();
-	glOrtho(0, width, 0, height, -1, 1);
+	glOrtho(0, window->getRenderBuffer2D()->getWidth()-1, 0, window->getRenderBuffer2D()->getHeight()-1, -1, 1);
 	glMatrixMode(GL_MODELVIEW);
+	
+	float x = (float) (myXPos+myXOffset);
+	float y = (float) (myYPos+myYOffset);
+	
+	glBlendFunc(GL_SRC_ALPHA,GL_ONE);
+	glEnable(GL_BLEND);
+	glDisable(GL_DEPTH_TEST);
 	
 	glBegin(GL_QUADS);
 	glTexCoord2f(0,0);
-	glVertex3f(0, 0, 0);
+	glVertex3f(x, y, 0);
 	glTexCoord2f(width,0);
-	glVertex3f(width, 0, 0); 
+	glVertex3f(x+width, y, 0); 
 	glTexCoord2f(width,height);
-	glVertex3f(width, height, 0); 
+	glVertex3f(x+width, y+height, 0); 
 	glTexCoord2f(0,height);
-	glVertex3f(0, height, 0); 
+	glVertex3f(x, y+height, 0); 
 	glEnd();
 	
+	glDisable(GL_BLEND);
+	glEnable(GL_DEPTH_TEST);
+
+	glMatrixMode(GL_PROJECTION);
 	glPopMatrix();
+	glMatrixMode(GL_MODELVIEW);
 }
 
 void

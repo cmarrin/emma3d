@@ -45,9 +45,10 @@ class PlatformImageMac : public PlatformImage
 		PlatformImageMac(int32_t width, int32_t height, PixelFormat pixfmt);
 		
 	public:
-		virtual ~PlatformImageMac()		{ }
+		virtual ~PlatformImageMac();
 		
-		virtual void					setTexture();
+		virtual void			setTexture();
+		virtual void			copyTexture(PlatformImage* img, int32_t x, int32_t y, int32_t w, int32_t h);
 		
 	private:
 };

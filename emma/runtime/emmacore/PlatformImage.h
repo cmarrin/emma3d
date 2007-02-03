@@ -50,6 +50,7 @@ class PlatformImage
 		static PlatformImage*	create(int32_t width, int32_t height, PixelFormat pixfmt);
 		
 		virtual void			setTexture() = 0;
+		virtual void			copyTexture(PlatformImage* img, int32_t x, int32_t y, int32_t w, int32_t h) = 0;
 		
 		void					setWidth(size_t w)		{ myWidth = w; }
 		size_t					getWidth() const		{ return myWidth; }

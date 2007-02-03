@@ -90,32 +90,37 @@ PlatformImageMac::PlatformImageMac(int32_t width, int32_t height, PixelFormat pi
 	getAGGRenderBuffer().attach((agg::int8u*) getData(), getWidth(), getHeight(), rowlen);
 }
 
+PlatformImageMac::~PlatformImageMac()
+{
+	GLuint tn = getTextureName();
+	if (tn != 0)
+		glDeleteTextures(1, &tn);
+}
+
 void
 PlatformImageMac::setTexture()
 {
 	// This is a temporary hack.
 	GLint tex = isDataTemp() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB;
+	glDisable(!isDataTemp() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB);
 		
 	if (getTextureName() == 0) {
-		if (getData() != NULL) {
-			glPixelStorei(GL_UNPACK_ROW_LENGTH, getWidth());
-			glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-			GLuint tn;
-			glGenTextures(1, &tn);
-			setTextureName(tn);
-			glBindTexture(tex, tn);
-			glTexParameterf(tex, GL_TEXTURE_WRAP_S, GL_CLAMP);
-			glTexParameterf(tex, GL_TEXTURE_WRAP_T, GL_CLAMP);
-			glTexParameterf(tex, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-			glTexParameterf(tex, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+		glPixelStorei(GL_UNPACK_ROW_LENGTH, getWidth());
+		glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+		GLuint tn;
+		glGenTextures(1, &tn);
+		setTextureName(tn);
+		glBindTexture(tex, tn);
+		glTexParameterf(tex, GL_TEXTURE_WRAP_S, GL_CLAMP);
+		glTexParameterf(tex, GL_TEXTURE_WRAP_T, GL_CLAMP);
+		glTexParameterf(tex, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+		glTexParameterf(tex, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 
-			glTexImage2D(tex, 0, GL_RGBA8, getWidth(), getHeight(),
-								0, GL_BGRA_EXT, GL_UNSIGNED_INT_8_8_8_8_REV, getData());
-			glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-			glDisable(GL_TEXTURE_GEN_S);
-			glDisable(GL_TEXTURE_GEN_T);
-			freeDataIfNeeded();
-		}
+		glTexImage2D(tex, 0, GL_RGBA8, getWidth(), getHeight(), 0, GL_BGRA_EXT, GL_UNSIGNED_INT_8_8_8_8_REV, getData());
+		glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+		glDisable(GL_TEXTURE_GEN_S);
+		glDisable(GL_TEXTURE_GEN_T);
+		freeDataIfNeeded();
 	}
 
 	if (getTextureName() == 0)
@@ -125,3 +130,37 @@ PlatformImageMac::setTexture()
 
 	glBindTexture(tex, getTextureName());
 }
+
+void
+PlatformImageMac::copyTexture(PlatformImage* img, int32_t x, int32_t y, int32_t w, int32_t h)
+{
+	if (!img->getData())
+		return;
+		
+	GLuint tn = getTextureName();
+	if (tn != 0)
+		glDeleteTextures(1, &tn);
+		
+	char* data = (char*) img->getData();
+	data += (y*img->getWidth() + x) * 4;
+	
+	// This is a temporary hack.
+	GLint tex = isDataTemp() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB;
+		
+	glPixelStorei(GL_UNPACK_ROW_LENGTH, img->getWidth());
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+	glGenTextures(1, &tn);
+	setTextureName(tn);
+	glBindTexture(tex, tn);
+	glTexParameterf(tex, GL_TEXTURE_WRAP_S, GL_CLAMP);
+	glTexParameterf(tex, GL_TEXTURE_WRAP_T, GL_CLAMP);
+	glTexParameterf(tex, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	glTexParameterf(tex, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+
+	glTexImage2D(tex, 0, GL_RGBA8, w, h, 0, GL_BGRA_EXT, GL_UNSIGNED_INT_8_8_8_8_REV, data);
+	glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+	glDisable(GL_TEXTURE_GEN_S);
+	glDisable(GL_TEXTURE_GEN_T);
+}
+
+

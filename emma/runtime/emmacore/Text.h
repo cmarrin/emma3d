@@ -98,10 +98,12 @@ private:
 /// @author Chris Marrin @date 1/1/2006
 #endif // SDK
 
+class PlatformImage;
+
 class Text : public RenderableNode
 {
 protected:
-	Text() : myFontManager(myFontEngine), myCurves(myFontManager.path_adaptor()), myContour(myCurves)	{ }
+	Text() : myFontManager(myFontEngine), myCurves(myFontManager.path_adaptor()), myContour(myCurves), myImage(NULL), myIsDirty(true)	{ }
 	virtual ~Text();
 
 public:
@@ -117,21 +119,28 @@ public:
 	
 	virtual Fusion::ResultType	initialize(int32_t nargs);
 	
-	virtual void		addChild(const Fusion::Value& val);
-	virtual int setIndex(lua_State* l);
+	virtual void	addChild(const Fusion::Value& val);
+	virtual int		setIndex(lua_State* l);
 	
-	virtual void render(Window* window);
+	virtual void	render(Window* window);
 	
 protected:
 	void			addSpan(TSpan* span);
 	Fusion::Value	getSpans();
+	
+	void			renderText(Window* window);
 	
 private:
     font_engine_type	myFontEngine;
     font_manager_type	myFontManager;
     curves				myCurves;
     contours			myContour;
-
+	
+	PlatformImage*		myImage;
+	
+	double				myXOffset, myYOffset;
+	double				myXPos, myYPos;
+	bool				myIsDirty;
 };
 
 
