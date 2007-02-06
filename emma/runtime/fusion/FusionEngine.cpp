@@ -46,6 +46,7 @@ extern "C" {
 #include "FusionILogger.h"
 #include "FusionVec2f.h"
 #include "FusionXML.h"
+#include "FusionFloatArray.h"
 
 //#define DEBUG_LEAKS
 #define INIT_FROM_FILE
@@ -500,6 +501,8 @@ Engine::Engine() :
 	args.setProperty("Color4f", -2);
 	Matrix::create(args, 0);
 	args.setProperty("Matrix", -2);
+	FloatArray::create(args, 0);
+	args.setProperty("FloatArray", -2);
 	
 	// add the static functions
 	args.push(&Engine::load);

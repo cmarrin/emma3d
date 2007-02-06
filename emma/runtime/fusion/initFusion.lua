@@ -143,6 +143,7 @@ Rotation = __engine.Rotation
 Color3f = __engine.Color3f
 Color4f = __engine.Color4f
 Matrix = __engine.Matrix
+FloatArray = __engine.FloatArray
 
 print = __engine.print
 log = __engine.log

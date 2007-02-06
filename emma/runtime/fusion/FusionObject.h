@@ -282,6 +282,8 @@ public:
 		// property references.
 		FUSION_EXPORT static int		pushautofenv(Args& args);
 		FUSION_EXPORT Value				getautofenv();
+		
+		FUSION_EXPORT Value				createEventFunction(const String& func);
 
 		/// <b>eval(expression)</b><br>
 		/// Returns the value of the string <i>expression</i> evaluated as a lua expression.</p>

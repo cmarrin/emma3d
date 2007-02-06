@@ -269,8 +269,9 @@ XML::_emitNode(xmlNode* node, int indent)
 		if (needComma)
 			myOStream.write(", ");
 			
+		myOStream.write("['");
 		myOStream.write((char*) attr->name);
-		myOStream.write("=\"");
+		myOStream.write("']=\"");
 		if (attr->children != NULL && attr->children->content != NULL)
 			myOStream.write((char*) attr->children->content);
 		myOStream.write("\"");

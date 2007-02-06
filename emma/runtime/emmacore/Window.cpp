@@ -34,10 +34,12 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 
 #include "OpenGL/glu.h"
+#include "luafusion/FusionBasic.h"
 #include "luafusion/FusionEngine.h"
 #include "Window.h"
 #include "RenderableNode.h"
 #include "PlatformImage.h"
+#include "emmacore.h"
 
 using namespace Fusion;
 
@@ -120,6 +122,10 @@ Window::run(Args& args)
 void
 Window::renderTimerFired()
 {
+	
+	double ts = Fusion::Basic::getTime();
+	emmacore::callTimers(ts);
+	
 	myWindow->preRender();
 	
 	// setup the camera

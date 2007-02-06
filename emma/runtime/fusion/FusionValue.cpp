@@ -29,6 +29,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "FusionEngine.h"
 #include "FusionObject.h"
 #include "FusionArgs.h"
+#include "FusionFloatArray.h"
 
 extern "C" {
 	#include "lua.h"
@@ -489,7 +490,7 @@ Value::_parseString(const char* str, Value& val)
 }
 
 Value
-Value::_makeVector() const
+Value::_makeVector(ValueType t) const
 {
 	Args args(myState);
 	if (getType() != T_USERDATA) {
@@ -528,6 +529,49 @@ Value::_makeVector() const
 		case T_MATRIX:
 			val = *(Matrix*) args.getUserData(-3);
 			break;
+		case T_FLOATARRAY:
+		{
+			// Since we don't have a float array type, we will
+			// convert the float array into the passed in preferred type
+			FloatArray* a = (FloatArray*) args.getUserData(-3);
+			switch(t) {
+				case T_VEC2F:
+					if (a->getNum() < 2)
+						return Value();
+					val = Vec2f((*a)[0], (*a)[1]);
+					break;
+				case T_VEC3F:
+					if (a->getNum() < 3)
+						return Value();
+					val = Vec3f((*a)[0], (*a)[1], (*a)[2]);
+					break;
+				case T_VEC4F:
+					if (a->getNum() < 4)
+						return Value();
+					val = Vec4f((*a)[0], (*a)[1], (*a)[2], (*a)[3]);
+					break;
+				case T_ROTATION:
+					if (a->getNum() < 4)
+						return Value();
+					val = Rotation(Vec3f((*a)[0], (*a)[1], (*a)[2]), (*a)[3]);
+					break;
+				case T_COLOR3F:
+					if (a->getNum() < 3)
+						return Value();
+					val = Color3f((*a)[0], (*a)[1], (*a)[2]);
+					break;
+				case T_COLOR4F:
+					if (a->getNum() < 4)
+						return Value();
+					val = Color4f((*a)[0], (*a)[1], (*a)[2], (*a)[3]);
+					break;
+				case T_MATRIX:
+					if (a->getNum() < 16)
+						return Value();
+					val = Matrix(&(*a)[0]);
+					break;
+			}
+		}
 	}
 
 	args.pop(3);
@@ -596,9 +640,56 @@ Value::_setVectorProperty(int32_t i, double v)
 			retval = true;
 		}
 		break;
+	case T_FLOATARRAY:
+		{
+			FloatArray* a = (FloatArray*) args.getUserData(-3);
+			if (i >= a->getNum())
+				a->setNum(i+1);
+				
+			(*a)[i] = (float) v;
+			retval = true;
+			break;
+		}
 	}
 	
 	return retval;
+}
+
+float*
+Value::_getVectorFloatV()
+{
+	Args args(myState);
+	if (getType() != T_USERDATA)
+		return false;
+	
+	args.pushRef(myValue.i);			// v
+	args.pushMetatable(-1);				// v,mt
+	args.pushProperty(-1, -1);			// v,mt,type
+	if (!args.isNumber(-1)) {
+		args.pop(3);
+		return false;
+	}
+	
+	switch((ValueType) (int32_t) args.getNumber(-1)) {
+	case T_VEC2F:
+		return &((*((Vec2f*) args.getUserData(-3)))[0]);
+	case T_VEC3F:
+		return &((*((Vec3f*) args.getUserData(-3)))[0]);
+	case T_VEC4F:
+		return &((*((Vec4f*) args.getUserData(-3)))[0]);
+	case T_ROTATION:
+		return &((*((Rotation*) args.getUserData(-3)))[0]);
+	case T_COLOR3F:
+		return &((*((Color3f*) args.getUserData(-3)))[0]);
+	case T_COLOR4F:
+		return &((*((Color4f*) args.getUserData(-3)))[0]);
+	case T_MATRIX:
+		return &((*((Matrix*) args.getUserData(-3)))[0][0]);
+	case T_FLOATARRAY:
+		return &((*((FloatArray*) args.getUserData(-3)))[0]);
+	}
+	
+	return NULL;
 }
 
 uint32_t
@@ -1050,6 +1141,8 @@ Value::getFloatV()
 		case T_COLOR3F:
 		case T_COLOR4F:
 			return myValue.vec;
+		case T_USERDATA:
+			return _getVectorFloatV();
 	case T_MATRIX:
 		return (*myValue.mat)[0];
 		case T_OBJECT:
@@ -1111,7 +1204,7 @@ Value::getValue(Vec2f& v) const
 	case T_USERDATA:
 		// convert to a vector obj, if possible
 		{
-			Value val = _makeVector();
+			Value val = _makeVector(T_VEC2F);
 			return val.getValue(v);
 		}
 	}
@@ -1161,7 +1254,7 @@ Value::getValue(Vec3f& v) const
 	case T_USERDATA:
 		// convert to a vector obj, if possible
 		{
-			Value val = _makeVector();
+			Value val = _makeVector(T_VEC3F);
 			return val.getValue(v);
 		}
 	}
@@ -1216,7 +1309,7 @@ Value::getValue(Vec4f& v) const
 	case T_USERDATA:
 		// convert to a vector obj, if possible
 		{
-			Value val = _makeVector();
+			Value val = _makeVector(T_VEC4F);
 			return val.getValue(v);
 		}
 	}
@@ -1261,7 +1354,7 @@ Value::getValue(Rotation& v) const
 	case T_USERDATA:
 		// convert to a vector obj, if possible
 		{
-			Value val = _makeVector();
+			Value val = _makeVector(T_ROTATION);
 			return val.getValue(v);
 		}
 	}
@@ -1305,7 +1398,7 @@ Value::getValue(Color3f& v) const
 	case T_USERDATA:
 		// convert to a vector obj, if possible
 		{
-			Value val = _makeVector();
+			Value val = _makeVector(T_COLOR3F);
 			return val.getValue(v);
 		}
 	case T_NUMBER:
@@ -1369,7 +1462,7 @@ Value::getValue(Color4f& v) const
 	case T_USERDATA:
 		// convert to a vector obj, if possible
 		{
-			Value val = _makeVector();
+			Value val = _makeVector(T_COLOR4F);
 			return val.getValue(v);
 		}
 	case T_NUMBER:
@@ -1424,7 +1517,7 @@ Value::getValue(Matrix& v) const
 	case T_USERDATA:
 		// convert to a vector obj, if possible
 		{
-			Value val = _makeVector();
+			Value val = _makeVector(T_MATRIX);
 			return val.getValue(v);
 		}
 	}

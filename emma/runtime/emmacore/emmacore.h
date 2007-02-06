@@ -70,5 +70,8 @@ protected:
 
 public:
 	DECLARE_CLASS(emmacore, Object);
+	
+	static void	registerTimer(Fusion::Object* timer);
+	static void	callTimers(double ts);
 };
 

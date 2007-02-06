@@ -197,10 +197,14 @@ namespace Fusion {
 		friend class Args;
 
 	public:
+		// Note: T_FLOATARRAY never appears in the type field. A FloatArray
+		// always appears as a userdata. But this is used to determine if
+		// the userdata is a FloatArray so it can be converted to and from a 
+		// vector
 		enum ValueType { T_BOOLEAN, T_INT32, T_INT64, T_NUMBER, T_UTF8STRING, 
 						 T_OBJECT, T_TABLE, T_FUNCTION, T_ID_S, T_ID_I, 
 						 T_VEC2F, T_VEC3F, T_VEC4F, T_ROTATION, T_COLOR3F, T_COLOR4F, 
-						 T_MATRIX, T_USERDATA, T_LIGHTUSERDATA, T_NIL };
+						 T_MATRIX, T_USERDATA, T_LIGHTUSERDATA, T_FLOATARRAY, T_NIL };
 
 		Value()						 : myState(NULL), myType(T_INT32)	  { setValue(); }
 		Value(double v)				 : myState(NULL), myType(T_INT32)	  { setValue(v); }
@@ -479,8 +483,8 @@ namespace Fusion {
 			}
 		}
 		
-		FUSION_CW_EXPORT virtual void	setValue(Args& args, int32_t i);
-		FUSION_CW_EXPORT virtual void	setValue(const Value& v);
+		FUSION_CW_EXPORT virtual void			setValue(Args& args, int32_t i);
+		FUSION_CW_EXPORT virtual void			setValue(const Value& v);
 		
 		FUSION_CW_EXPORT virtual Id				getId() const;
 		FUSION_CW_EXPORT virtual bool			getBoolean() const;
@@ -488,7 +492,7 @@ namespace Fusion {
 		FUSION_CW_EXPORT virtual int32_t		getInt32() const;
 		FUSION_CW_EXPORT virtual int64_t		getInt64() const;
 		FUSION_CW_EXPORT virtual bool			getString(String& s) const;
-		FUSION_CW_EXPORT virtual String		getString() const;
+		FUSION_CW_EXPORT virtual String			getString() const;
 		FUSION_CW_EXPORT virtual void			getString(const char*&);
 		FUSION_CW_EXPORT virtual Object*		getObject() const;
 		FUSION_CW_EXPORT virtual void*			getUserData() const;
@@ -522,7 +526,7 @@ namespace Fusion {
 		FUSION_CW_EXPORT	virtual ResultType		_callValue(Args& args, int32_t nargs, Value& retval) const;
 		static ResultType	doCall(const Id& id, Args& args, int32_t nargs, Value& retval);
 
-		
+
 		class Iterator;
 
 	protected:
@@ -533,8 +537,9 @@ namespace Fusion {
 
 		uint32_t	_getTableSize(int32_t t) const; 
 
-		Value		_makeVector() const;
+		Value		_makeVector(ValueType t) const;
 		bool		_setVectorProperty(int32_t i, double v);
+		float*		_getVectorFloatV();
 		static void	_parseString(const char* str, Value& val);
 
 		void _clearValue()

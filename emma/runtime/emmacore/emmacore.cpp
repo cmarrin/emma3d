@@ -37,6 +37,10 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "Window.h"
 #include "Image.h"
 #include "Text.h"
+#include "Timer.h"
+#include "Interpolator.h"
+#include "luafusion/FusionEngine.h"
+#include "luafusion/FusionArray.h"
 
 extern "C" {
 	// Exported function
@@ -54,6 +58,8 @@ emmacore::initializeClass()
 	setProperty("Window", Window::getClassObject());
 	setProperty("Image", Image::getClassObject());
 	setProperty("Text", Text::getClassObject());
+	setProperty("Timer", Timer::getClassObject());
+	setProperty("Interpolator", Interpolator::getClassObject());
 	return Fusion::OK;
 }
 
@@ -62,4 +68,40 @@ emmacore::finalizeClass()
 {
 	return Fusion::OK;
 }
+
+void
+emmacore::registerTimer(Fusion::Object* timer)
+{
+	// for now list of times goes in global
+	Fusion::Value global = Fusion::Engine::getEngine()->getGlobal();
+	Fusion::Value array = global.getProperty("__timers");
+	if (!array.isObject()) {
+		array = Fusion::Array::create(0);
+		global.setProperty("__timers", array);
+	}
+	
+	array.callProperty("append", array, timer);
+}
+
+void
+emmacore::callTimers(double ts)
+{
+	Fusion::Value global = Fusion::Engine::getEngine()->getGlobal();
+	Fusion::Value array = global.getProperty("__timers");
+	if (array.isNil())
+		return;
+		
+	uint32_t n = array.getNum();
+	for (uint32_t i = 0; i < n; ++i) {
+		Fusion::Value val = array.getProperty(i);
+		Timer* timer = dynamic_cast<Timer*>(val.getObject());
+		if (timer != NULL)
+			timer->handleEvent(ts);
+		else {
+			if (val.hasProperty("handleEvent"))
+				val.callProperty("handleEvent", val, ts);
+		}
+	}
+}
+
 

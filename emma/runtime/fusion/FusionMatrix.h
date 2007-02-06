@@ -48,6 +48,8 @@ namespace Fusion {
 		 * Copy constructor 
 		 */
 		Matrix(const Matrix& mat) { setValue(mat); }
+		
+		Matrix(const float* mat)	{ setValue(mat); }
 
 		/**
 		 * Get a pointer to the matrix values

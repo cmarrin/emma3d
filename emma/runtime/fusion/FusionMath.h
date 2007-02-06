@@ -55,24 +55,24 @@ protected:
 public:
 	DECLARE_CLASS(Math, Object);
 	
-	double	abs(double x);
-	double	acos(double x);
-	double	asin(double x);
-	double	atan(double x);
-	double	atan2(double y, double x);
-	double	ceil(double x);
-	double	cos(double x);
-	double	exp(double x);
-	double	floor(double x);
-	double	log(double x);
-	int		max(Args& args);
-	int		min(Args& args);
-	double	pow(double x, double y);
-	double	random();
-	double	round(double x);
-	double	sin(double x);
-	double	sqrt(double x);
-	double	tan(double x);
+	static double	abs(double x);
+	static double	acos(double x);
+	static double	asin(double x);
+	static double	atan(double x);
+	static double	atan2(double y, double x);
+	static double	ceil(double x);
+	static double	cos(double x);
+	static double	exp(double x);
+	static double	floor(double x);
+	static double	log(double x);
+	static int		max(Args& args);
+	static int		min(Args& args);
+	static double	pow(double x, double y);
+	static double	random();
+	static double	round(double x);
+	static double	sin(double x);
+	static double	sqrt(double x);
+	static double	tan(double x);
 
 protected:
 private:

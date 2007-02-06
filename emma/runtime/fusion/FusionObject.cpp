@@ -206,6 +206,9 @@ Object::initialize(int32_t nargs)
 
 Object::~Object()
 {
+	if (myEventList != NULL)
+		delete myEventList;
+		
 	Args args(getEngine());
 	if (myPrototype > 0) {
 		args.unref(myPrototype);
@@ -1127,8 +1130,10 @@ Object::eval(const String& s)
 		}
 		return 0;
 	}
-
-	return args[-1];
+	
+	val = args[-1];
+	args.pop();
+	return val;
 }
 
 int
@@ -1242,6 +1247,41 @@ Object::pushautofenv(Args& args)
 	}
 
 	return 1;
+}
+
+Value
+Object::createEventFunction(const String& func)
+{
+	// wrap the passed string as a function that can be used as
+	// an event function. The function created will have the
+	// arguments (self, value) and the resulting function
+	// will be given the parent's table as its fenv. If there
+	// is no parent, it will be given the object's table.
+	Value f;
+	Fusion::String s = "return function(self, value) ";
+	s += func;
+	s += " end";
+	f.setValue();
+	f = eval(s);
+	
+	// set the fenv to the parent object so we can access node names
+	if (f.isFunction()) {
+		Value parent = getParent();
+		if (!parent.isObject())
+			parent = this;
+		
+		if (parent.isObject()) {
+			Value t = parent.getObject()->_getTable();
+			
+			Args args(getEngine());
+			args.push(f);
+			args.push(t);
+			args.setfenv(-2);
+			args.pop();
+		}
+	}
+	
+	return f;
 }
 
 void
