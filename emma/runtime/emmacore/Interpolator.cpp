@@ -125,12 +125,23 @@ Interpolator::_recomputeValues()
 void
 Interpolator::_setKey(const Fusion::Value& key)
 {
-	uint32_t n = key.getNum();
+	Fusion::Value val;
+	
+	if (key.isString()) {
+		Fusion::Args args(getEngine());
+		args.parseString(key.getString());
+		val = args[-1];
+		args.pop();
+	}
+	else
+		val = key;
+		
+	uint32_t n = val.getNum();
 	myKeys.setNum(n);
 	if (n == 0)
 		return;
 	
-	const float* v = key.getFloatV();
+	const float* v = val.getFloatV();
 	if (v != NULL) {
 		// do it the quick way
 		memcpy(&(myKeys[0]), v, n*sizeof(float));
@@ -138,7 +149,7 @@ Interpolator::_setKey(const Fusion::Value& key)
 	else {
 		// do it the slow way
 		for (uint32_t i = 0; i < n; ++i) {
-			myKeys[i] = (float) key.getProperty(i).getNumber();
+			myKeys[i] = (float) val.getProperty(i).getNumber();
 		}
 	}
 	
@@ -148,12 +159,23 @@ Interpolator::_setKey(const Fusion::Value& key)
 void
 Interpolator::_setKeyValue(const Fusion::Value& keyval)
 {
-	uint32_t n = keyval.getNum();
+	Fusion::Value val;
+	
+	if (keyval.isString()) {
+		Fusion::Args args(getEngine());
+		args.parseString(keyval.getString());
+		val = args[-1];
+		args.pop();
+	}
+	else
+		val = keyval;
+		
+	uint32_t n = val.getNum();
 	myKeyValues.setNum(n);
 	if (n == 0)
 		return;
 	
-	const float* v = keyval.getFloatV();
+	const float* v = val.getFloatV();
 	if (v != NULL) {
 		// do it the quick way
 		memcpy(&(myKeyValues[0]), v, n*sizeof(float));
@@ -161,7 +183,7 @@ Interpolator::_setKeyValue(const Fusion::Value& keyval)
 	else {
 		// do it the slow way
 		for (uint32_t i = 0; i < n; ++i) {
-			myKeyValues[i] = (float) keyval.getProperty(i).getNumber();
+			myKeyValues[i] = (float) val.getProperty(i).getNumber();
 		}
 	}
 	
@@ -315,7 +337,11 @@ Interpolator::evaluate(Fusion::Value& vertex, int32_t offset, int32_t nelts, int
 	if (stride == 0)
 		stride = nelts;
 	
-	float t = (fraction - myKeys[myLastKeyIndex]) / (myKeys[myLastKeyIndex + 1] - myKeys[myLastKeyIndex]);
+	float div = (myKeys[myLastKeyIndex + 1] - myKeys[myLastKeyIndex]);
+	if (div == 0)
+		return;
+		
+	float t = (fraction - myKeys[myLastKeyIndex]) / div;
 	int32_t ikeyval = myLastKeyIndex * myNumValuesPerKey;
 	float* v = new float[nelts];
 	
