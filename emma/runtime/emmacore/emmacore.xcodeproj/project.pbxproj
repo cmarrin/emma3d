@@ -242,6 +242,7 @@
 				GCC_PREFIX_HEADER = emmacore_Prefix.pch;
 				INFOPLIST_FILE = Info.plist;
 				INSTALL_PATH = "$(HOME)/Library/Bundles";
+				LIBRARY_SEARCH_PATHS = "$(inherited)";
 				PRODUCT_NAME = emmacore;
 				WRAPPER_EXTENSION = bundle;
 				ZERO_LINK = YES;
@@ -265,6 +266,7 @@
 				GCC_PREFIX_HEADER = emmacore_Prefix.pch;
 				INFOPLIST_FILE = Info.plist;
 				INSTALL_PATH = "$(HOME)/Library/Bundles";
+				LIBRARY_SEARCH_PATHS = "$(inherited)";
 				PRODUCT_NAME = emmacore;
 				WRAPPER_EXTENSION = bundle;
 			};
@@ -282,6 +284,7 @@
 					"../../../dependencies/src/agg-2.5/font_freetype",
 					/usr/local/include,
 					/usr/local/include/freetype2,
+					../fusion,
 				);
 				LIBRARY_SEARCH_PATHS = (
 					"../../../dependencies/src/agg-2.5/build/${CONFIGURATION}/",
@@ -314,6 +317,7 @@
 					"../../../dependencies/src/agg-2.5/font_freetype",
 					/usr/local/include,
 					/usr/local/include/freetype2,
+					../fusion,
 				);
 				LIBRARY_SEARCH_PATHS = (
 					"../../../dependencies/src/agg-2.5/build/${CONFIGURATION}/",

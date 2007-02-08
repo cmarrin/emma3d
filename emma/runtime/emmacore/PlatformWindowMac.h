@@ -34,7 +34,7 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 #pragma once
 
-#include "luafusion/FusionDataStream.h"
+#include "FusionDataStream.h"
 #include "Window.h"
 #include "PlatformWindow.h"
 

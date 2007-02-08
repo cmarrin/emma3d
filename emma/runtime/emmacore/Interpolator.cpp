@@ -34,8 +34,8 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 
 #include "Interpolator.h"
-#include "luafusion/FusionFloatArray.h"
-#include "luafusion/FusionEngine.h"
+#include "FusionFloatArray.h"
+#include "FusionEngine.h"
 
 Fusion::ResultType
 Interpolator::initializeClass()

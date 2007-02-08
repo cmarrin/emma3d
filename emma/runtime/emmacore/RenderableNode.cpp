@@ -34,7 +34,7 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 
 #include "RenderableNode.h"
-#include "luaFusion/FusionEngine.h"
+#include "FusionEngine.h"
 
 class RenderableNode::Transform {
 public:

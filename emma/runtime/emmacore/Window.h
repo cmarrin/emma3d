@@ -34,7 +34,7 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 #pragma once
 
-#include "luafusion/FusionObject.h"
+#include "FusionObject.h"
 #include "PlatformWindow.h"
 #include "agg_pixfmt_rgba.h"
 #include "agg_renderer_base.h"

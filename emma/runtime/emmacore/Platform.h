@@ -34,8 +34,8 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 #pragma once
 
-#include "luafusion/FusionString.h"
-#include "luafusion/FusionVector.h"
+#include "FusionString.h"
+#include "FusionVector.h"
 
 // generally useful platform specific functions
 class Platform

@@ -35,7 +35,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #include "AGL/agl.h"
 #include "emmacore.h"
-#include "luafusion/FusionEngine.h"
+#include "FusionEngine.h"
 #include "PlatformWindowMac.h"
 
 using namespace Fusion;

@@ -35,8 +35,8 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #include "emmacore.h"
 #include "Timer.h"
-#include "luafusion/FusionEngine.h"
-#include "luafusion/FusionDataStream.h"
+#include "FusionEngine.h"
+#include "FusionDataStream.h"
 
 Fusion::ResultType
 Timer::initializeClass()

@@ -39,8 +39,8 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "Text.h"
 #include "Timer.h"
 #include "Interpolator.h"
-#include "luafusion/FusionEngine.h"
-#include "luafusion/FusionArray.h"
+#include "FusionEngine.h"
+#include "FusionArray.h"
 
 extern "C" {
 	// Exported function

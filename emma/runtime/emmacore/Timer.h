@@ -34,7 +34,7 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 #pragma once
 
-#include "luafusion/FusionObject.h"
+#include "FusionObject.h"
 
 //////////////////////////////////////////////////////////////////////////////
 //

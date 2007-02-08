@@ -564,15 +564,13 @@ skipwhitespace(const char* s)
 void
 Args::parseString(const String& text)
 {
-	// Parse the text and add the appropriate values.
-	// String can start with whitespace, which is ignored.
-	// Whitespace includes commas.
-	// Text can contain strings, numbers or boolean values
-	// separated by whitespace
-	// Text can end with more whitespace. If an element is
-	// not string nor number nor boolean, store it as an
-	// "expression". This is stored as a table containing
-	// a single string value in a property called "expr".
+	// Parse the text and return with a table containing the results on TOS.
+	// String can start with whitespace, which is ignored. Whitespace includes 
+	// commas. Text can contain strings, numbers or boolean values separated 
+	// by whitespace Text can end with more whitespace. If an element is not 
+	// string nor number nor boolean, store it as an "expression". This is stored 
+	// as a table containing a single string value in a property called "expr".
+	
 	createTable();
 	const char* p = skipwhitespace(text.getString());
 	int32_t i = 1;

@@ -513,7 +513,7 @@ namespace Fusion {
 		FUSION_CW_EXPORT virtual bool			getValue(Color3f& v) const;
 		FUSION_CW_EXPORT virtual bool			getValue(Color4f& v) const;
 		FUSION_CW_EXPORT virtual bool			getValue(Matrix& m) const;
-
+		
 		ValueType				getType() const			{ return myType; }
 		void					setType(ValueType t)	{ myType = t; }
 
@@ -525,7 +525,6 @@ namespace Fusion {
 
 		FUSION_CW_EXPORT	virtual ResultType		_callValue(Args& args, int32_t nargs, Value& retval) const;
 		static ResultType	doCall(const Id& id, Args& args, int32_t nargs, Value& retval);
-
 
 		class Iterator;
 

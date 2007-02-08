@@ -38,8 +38,8 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "Window.h"
 #include "PlatformImage.h"
 #include "Platform.h"
-#include "luafusion/FusionEngine.h"
-#include "luafusion/FusionArray.h"
+#include "FusionEngine.h"
+#include "FusionArray.h"
 
 Fusion::ResultType
 TSpan::initializeClass()
@@ -152,7 +152,7 @@ Text::renderText(Window* window)
 	double minX = 1e8, minY = 1e8;
 	double maxX = -1e8, maxY = -1e8;
 
-	myFontEngine.hinting(false);
+	myFontEngine.hinting(true);
 	myFontEngine.height(fontsize);
 
 	// Render each span
@@ -191,6 +191,12 @@ Text::renderText(Window* window)
 					ras.add_path(myCurves);
 					r.color(agg::rgba8(255, 255, 255, 255));
 					agg::render_scanlines(ras, sl, r);
+				}
+				else if(glyph->data_type == agg::glyph_data_gray8)
+				{
+					r.color(agg::rgba8(255, 255, 255, 255));
+					agg::render_scanlines(myFontManager.gray8_adaptor(), 
+                                              myFontManager.gray8_scanline(), r);
 				}
 
 				// increment pen position

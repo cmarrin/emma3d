@@ -33,9 +33,8 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 
-#include "OpenGL/glu.h"
-#include "luafusion/FusionBasic.h"
-#include "luafusion/FusionEngine.h"
+#include "FusionBasic.h"
+#include "FusionEngine.h"
 #include "Window.h"
 #include "RenderableNode.h"
 #include "PlatformImage.h"

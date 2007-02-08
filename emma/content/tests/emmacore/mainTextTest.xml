@@ -34,7 +34,7 @@
 		<!--
 		<emmacore:Timer interval="20" onFraction="TEXT.translation={-4,-1+value,0}"/>
 		-->
-		<emmacore:Timer interval="50" onFraction="I.fraction = value"/>
+		<emmacore:Timer interval="1000" onFraction="I.fraction = value"/>
 		<emmacore:Interpolator id="I"
 			key="0 0.5 1" keyValue="-5 -1 0, -2 -1 0, -5 -1 0" onValue="TEXT.translation = value"/>
 	</emmacore:Window>
