@@ -1,114 +1,178 @@
 <?xml version="1.0" encoding="Windows-1252"?>
 <VisualStudioProject
 	ProjectType="Visual C++"
-	Version="7.10"
+	Version="8.00"
 	Name="nodecore"
 	ProjectGUID="{262DB629-69DD-4027-9091-8BE24A6C2986}"
-	Keyword="Win32Proj">
+	Keyword="Win32Proj"
+	>
 	<Platforms>
 		<Platform
-			Name="Win32"/>
+			Name="Win32"
+		/>
 	</Platforms>
+	<ToolFiles>
+	</ToolFiles>
 	<Configurations>
 		<Configuration
 			Name="Debug|Win32"
 			OutputDirectory="Debug"
 			IntermediateDirectory="Debug"
 			ConfigurationType="2"
-			CharacterSet="2">
+			InheritedPropertySheets="$(VCInstallDir)VCProjectDefaults\UpgradeFromVC71.vsprops"
+			CharacterSet="2"
+			>
+			<Tool
+				Name="VCPreBuildEventTool"
+			/>
+			<Tool
+				Name="VCCustomBuildTool"
+			/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"
+			/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"
+			/>
+			<Tool
+				Name="VCMIDLTool"
+			/>
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				AdditionalIncludeDirectories="&quot;../../../dependencies/src/SDL-1.2.9/include&quot;;&quot;..\..\..\dependencies\src\lua-5.1-alpha\src&quot;;..\fusion;..\emma;..\geometryutils"
 				PreprocessorDefinitions="EMMA_SELF_BUILD,DEBUG,_DEBUG"
-				MinimalRebuild="TRUE"
+				MinimalRebuild="true"
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="3"
-				RuntimeTypeInfo="TRUE"
-				UsePrecompiledHeader="2"
+				RuntimeTypeInfo="true"
+				UsePrecompiledHeader="0"
 				WarningLevel="3"
-				Detect64BitPortabilityProblems="FALSE"
-				DebugInformationFormat="4"/>
+				Detect64BitPortabilityProblems="false"
+				DebugInformationFormat="4"
+			/>
 			<Tool
-				Name="VCCustomBuildTool"/>
+				Name="VCManagedResourceCompilerTool"
+			/>
+			<Tool
+				Name="VCResourceCompilerTool"
+			/>
+			<Tool
+				Name="VCPreLinkEventTool"
+			/>
 			<Tool
 				Name="VCLinkerTool"
 				OutputFile="../../bin/$(ConfigurationName)/EmmaNodeCore.dll"
 				LinkIncremental="2"
-				GenerateDebugInformation="TRUE"
+				GenerateDebugInformation="true"
 				ProgramDatabaseFile="$(OutDir)/nodecore.pdb"
 				SubSystem="2"
 				ImportLibrary="$(ProjectDir)$(OutDir)/$(TargetName).lib"
-				TargetMachine="1"/>
+				TargetMachine="1"
+			/>
 			<Tool
-				Name="VCMIDLTool"/>
+				Name="VCALinkTool"
+			/>
 			<Tool
-				Name="VCPostBuildEventTool"/>
+				Name="VCManifestTool"
+			/>
 			<Tool
-				Name="VCPreBuildEventTool"/>
+				Name="VCXDCMakeTool"
+			/>
 			<Tool
-				Name="VCPreLinkEventTool"/>
+				Name="VCBscMakeTool"
+			/>
 			<Tool
-				Name="VCResourceCompilerTool"/>
+				Name="VCFxCopTool"
+			/>
 			<Tool
-				Name="VCWebServiceProxyGeneratorTool"/>
+				Name="VCAppVerifierTool"
+			/>
 			<Tool
-				Name="VCXMLDataGeneratorTool"/>
+				Name="VCWebDeploymentTool"
+			/>
 			<Tool
-				Name="VCWebDeploymentTool"/>
-			<Tool
-				Name="VCManagedWrapperGeneratorTool"/>
-			<Tool
-				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+				Name="VCPostBuildEventTool"
+			/>
 		</Configuration>
 		<Configuration
 			Name="Release|Win32"
 			OutputDirectory="Release"
 			IntermediateDirectory="Release"
 			ConfigurationType="2"
-			CharacterSet="2">
+			InheritedPropertySheets="$(VCInstallDir)VCProjectDefaults\UpgradeFromVC71.vsprops"
+			CharacterSet="2"
+			>
+			<Tool
+				Name="VCPreBuildEventTool"
+			/>
+			<Tool
+				Name="VCCustomBuildTool"
+			/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"
+			/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"
+			/>
+			<Tool
+				Name="VCMIDLTool"
+			/>
 			<Tool
 				Name="VCCLCompilerTool"
 				AdditionalIncludeDirectories="&quot;../../../dependencies/src/SDL-1.2.9/include&quot;;&quot;..\..\..\dependencies\src\lua-5.1-alpha\src&quot;;..\fusion;..\emma;..\geometryutils"
 				PreprocessorDefinitions="EMMA_SELF_BUILD,NDEBUG"
 				RuntimeLibrary="2"
-				RuntimeTypeInfo="TRUE"
-				UsePrecompiledHeader="2"
+				RuntimeTypeInfo="true"
+				UsePrecompiledHeader="0"
 				WarningLevel="3"
-				Detect64BitPortabilityProblems="FALSE"
-				DebugInformationFormat="3"/>
+				Detect64BitPortabilityProblems="false"
+				DebugInformationFormat="3"
+			/>
 			<Tool
-				Name="VCCustomBuildTool"/>
+				Name="VCManagedResourceCompilerTool"
+			/>
+			<Tool
+				Name="VCResourceCompilerTool"
+			/>
+			<Tool
+				Name="VCPreLinkEventTool"
+			/>
 			<Tool
 				Name="VCLinkerTool"
 				OutputFile="../../bin/$(ConfigurationName)/EmmaNodeCore.dll"
 				LinkIncremental="1"
-				GenerateDebugInformation="TRUE"
+				GenerateDebugInformation="true"
 				SubSystem="2"
 				OptimizeReferences="2"
 				EnableCOMDATFolding="2"
 				ImportLibrary="$(ProjectDir)$(OutDir)/$(TargetName).lib"
-				TargetMachine="1"/>
+				TargetMachine="1"
+			/>
 			<Tool
-				Name="VCMIDLTool"/>
+				Name="VCALinkTool"
+			/>
 			<Tool
-				Name="VCPostBuildEventTool"/>
+				Name="VCManifestTool"
+			/>
 			<Tool
-				Name="VCPreBuildEventTool"/>
+				Name="VCXDCMakeTool"
+			/>
 			<Tool
-				Name="VCPreLinkEventTool"/>
+				Name="VCBscMakeTool"
+			/>
 			<Tool
-				Name="VCResourceCompilerTool"/>
+				Name="VCFxCopTool"
+			/>
 			<Tool
-				Name="VCWebServiceProxyGeneratorTool"/>
+				Name="VCAppVerifierTool"
+			/>
 			<Tool
-				Name="VCXMLDataGeneratorTool"/>
+				Name="VCWebDeploymentTool"
+			/>
 			<Tool
-				Name="VCWebDeploymentTool"/>
-			<Tool
-				Name="VCManagedWrapperGeneratorTool"/>
-			<Tool
-				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+				Name="VCPostBuildEventTool"
+			/>
 		</Configuration>
 	</Configurations>
 	<References>
@@ -117,137 +181,180 @@
 		<Filter
 			Name="Source Files"
 			Filter="cpp;c;cxx;def;odl;idl;hpj;bat;asm;asmx"
-			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}">
+			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}"
+			>
 			<File
-				RelativePath=".\EmmaAmbientSound.cpp">
+				RelativePath=".\EmmaAmbientSound.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaAudioSourceNode.cpp">
+				RelativePath=".\EmmaAudioSourceNode.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaAudioStream.cpp">
+				RelativePath=".\EmmaAudioStream.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaButtonSensor.cpp">
+				RelativePath=".\EmmaButtonSensor.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaCamera.cpp">
+				RelativePath=".\EmmaCamera.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaDeviceSensorNode.cpp">
+				RelativePath=".\EmmaDeviceSensorNode.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaDropSensor.cpp">
+				RelativePath=".\EmmaDropSensor.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaEnvironment.cpp">
+				RelativePath=".\EmmaEnvironment.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaGroup.cpp">
+				RelativePath=".\EmmaGroup.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaNodeCore.cpp">
+				RelativePath=".\EmmaNodeCore.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaShape.cpp">
+				RelativePath=".\EmmaShape.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaSound.cpp">
+				RelativePath=".\EmmaSound.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaSoundNode.cpp">
+				RelativePath=".\EmmaSoundNode.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaTimer.cpp">
+				RelativePath=".\EmmaTimer.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaTransformNode.cpp">
+				RelativePath=".\EmmaTransformNode.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaValueSensor.cpp">
+				RelativePath=".\EmmaValueSensor.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaVectorInterpolator.cpp">
+				RelativePath=".\EmmaVectorInterpolator.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaVectorInterpolatorNode.cpp">
+				RelativePath=".\EmmaVectorInterpolatorNode.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaViewpoint.cpp">
+				RelativePath=".\EmmaViewpoint.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaWindowSensor.cpp">
+				RelativePath=".\EmmaWindowSensor.cpp"
+				>
 			</File>
 		</Filter>
 		<Filter
 			Name="Header Files"
 			Filter="h;hpp;hxx;hm;inl;inc;xsd"
-			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}">
+			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}"
+			>
 			<File
-				RelativePath=".\EmmaAmbientSound.h">
+				RelativePath=".\EmmaAmbientSound.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaAudioSourceNode.h">
+				RelativePath=".\EmmaAudioSourceNode.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaAudioStream.h">
+				RelativePath=".\EmmaAudioStream.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaButtonSensor.h">
+				RelativePath=".\EmmaButtonSensor.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaCamera.h">
+				RelativePath=".\EmmaCamera.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaDeviceSensorNode.h">
+				RelativePath=".\EmmaDeviceSensorNode.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaDropSensor.h">
+				RelativePath=".\EmmaDropSensor.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaEnvironment.h">
+				RelativePath=".\EmmaEnvironment.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaGroup.h">
+				RelativePath=".\EmmaGroup.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaNodeCore.h">
+				RelativePath=".\EmmaNodeCore.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaShape.h">
+				RelativePath=".\EmmaShape.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaSound.h">
+				RelativePath=".\EmmaSound.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaSoundNode.h">
+				RelativePath=".\EmmaSoundNode.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaTimer.h">
+				RelativePath=".\EmmaTimer.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaTransformNode.h">
+				RelativePath=".\EmmaTransformNode.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaValueSensor.h">
+				RelativePath=".\EmmaValueSensor.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaVectorInterpolator.h">
+				RelativePath=".\EmmaVectorInterpolator.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaVectorInterpolatorNode.h">
+				RelativePath=".\EmmaVectorInterpolatorNode.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaViewpoint.h">
+				RelativePath=".\EmmaViewpoint.h"
+				>
 			</File>
 			<File
-				RelativePath=".\EmmaWindowSensor.h">
+				RelativePath=".\EmmaWindowSensor.h"
+				>
 			</File>
 		</Filter>
 		<Filter
 			Name="Resource Files"
 			Filter="rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx"
-			UniqueIdentifier="{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}">
+			UniqueIdentifier="{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}"
+			>
 		</Filter>
 	</Files>
 	<Globals>
