@@ -643,7 +643,7 @@ Value::_setVectorProperty(int32_t i, double v)
 	case T_FLOATARRAY:
 		{
 			FloatArray* a = (FloatArray*) args.getUserData(-3);
-			if (i >= a->getNum())
+			if (i >= (int32_t) a->getNum())
 				a->setNum(i+1);
 				
 			(*a)[i] = (float) v;
@@ -966,7 +966,7 @@ Value::isCallable() const
 		return false;
 		
 	Args args(myState);
-	args.push(this);
+	args.push(const_cast<Value*>(this));
 	bool f = args.isCallable(-1);
 	args.pop();
 	return f;

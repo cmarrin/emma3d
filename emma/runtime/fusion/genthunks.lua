@@ -26,6 +26,7 @@ function emitsig(f, isstatic, isvoid, p, include_typename)
 end
 
 function emit(f, isvoid, t, nparams)
+	print("******* emit")
 	if isvoid and t == "STATIC" and nparams == 0 then
 		return
 	end

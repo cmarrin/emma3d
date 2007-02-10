@@ -459,7 +459,7 @@ String::isspace(uint32_t index) const
 String
 String::tolower() const
 {
-	char* s = strdup(getString());
+	char* s = _strdup(getString());
 	for (char* p = s; *p != 0; ++p)
 		*p = ::tolower(*p);
 
@@ -471,7 +471,7 @@ String::tolower() const
 String
 String::toupper() const
 {
-	char* s = strdup(getString());
+	char* s = _strdup(getString());
 	for (char* p = s; *p != 0; ++p)
 		*p = ::toupper(*p);
 
@@ -483,7 +483,7 @@ String::toupper() const
 int32_t
 String::first(const String& str) const
 {
-	char* found = ::strstr(getString(), str.getString());
+	const char* found = ::strstr(getString(), str.getString());
 	return found ? ((int32_t) (found-getString())) : -1;
 }
 
@@ -501,11 +501,11 @@ String::first(int c) const
 	String us(UString(s).getString());
 
 	if (us.getString()[1] == '\0') {
-		char* found = strchr(getString(), c);
+		const char* found = strchr(getString(), c);
 		return found ? ((int32_t) (found-getString())) : -1;
 	}
 
-	char* found = strstr(getString(), us.getString());
+	const char* found = strstr(getString(), us.getString());
 	return found ? ((int32_t) (found-getString())) : -1;
 }
 
@@ -525,15 +525,15 @@ String::last(int c) const
 
 	if (us.getString()[1] == '\0') {
 		// do it the fast way
-		char* found = strrchr(getString(), c);
+		const char* found = strrchr(getString(), c);
 		return found ? ((int32_t) (found-getString())) : -1;
 	}
 
 	// do it the slow way
-	char* last = NULL;
+	const char* last = NULL;
 
 	while(true) {
-		char* next = strstr(getString(), us.getString());
+		const char* next = strstr(getString(), us.getString());
 		if (next == NULL) {
 			return last ? ((int32_t) (last-getString())) : -1;
 		}

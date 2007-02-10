@@ -104,7 +104,7 @@ public:
 //	| __index                   |
 //	| __newindex                | <-----------------------------------+
 //	| __call                    |                                     |
-//	| __gc                      |                                     |
+//	| __luagc                   |                                     |
 //  | __concat                  | <--+                                |
 //  | __tostring                |    |                                |
 //	| etc.                      |    |                                |
@@ -545,7 +545,7 @@ public:
 			return self->call(l);
 		}
 
-		FUSION_EXPORT static int __gc(lua_State* l);
+		FUSION_EXPORT static int __luagc(lua_State* l);
 		
 		FUSION_EXPORT static int __tostring(lua_State* l)
 		{

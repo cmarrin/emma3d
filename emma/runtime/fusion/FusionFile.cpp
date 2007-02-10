@@ -637,7 +637,7 @@ File::openFileDialog(const Value& filter)
 	const char** f = new const char*[filter.getNum()+1];
 	for (uint32_t i = 0; i < filter.getNum(); ++i) {
 		Value val = filter.getProperty(i);
-		f[i] = strdup(val.getString());
+		f[i] = _strdup(val.getString());
 	}
 	f[filter.getNum()] = "\0";
 

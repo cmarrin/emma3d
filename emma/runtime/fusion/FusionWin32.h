@@ -28,6 +28,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #error "Wrong include directives for this platform !!!"
 #endif
 
+#include <math.h>
 #include <cfloat>
 
 // force Emma to compile using an earlier version of Platform SDK header files

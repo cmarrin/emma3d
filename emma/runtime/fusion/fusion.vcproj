@@ -41,8 +41,8 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="0"
-				AdditionalIncludeDirectories="&quot;..\..\..\dependencies\src\lua-5.1\src&quot;"
-				PreprocessorDefinitions="FUSION_SELF_BUILD; WIN32;_WINDOWS;DEBUG;"
+				AdditionalIncludeDirectories="&quot;..\..\..\dependencies\lib\win32\iconv-1.9.2.win32\include&quot;;&quot;..\..\..\dependencies\src\lua-5.1\src&quot;;&quot;..\..\..\dependencies\lib\win32\libxml2-2.6.27.win32\include&quot;"
+				PreprocessorDefinitions="FUSION_SELF_BUILD; WIN32;_WINDOWS;DEBUG;_CRT_SECURE_NO_DEPRECATE"
 				MinimalRebuild="true"
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="3"
@@ -125,7 +125,7 @@
 			/>
 			<Tool
 				Name="VCCLCompilerTool"
-				AdditionalIncludeDirectories="&quot;..\..\..\dependencies\src\lua-5.1\src&quot;"
+				AdditionalIncludeDirectories="&quot;..\..\..\dependencies\lib\win32\iconv-1.9.2.win32\include&quot;;&quot;..\..\..\dependencies\src\lua-5.1\src&quot;;&quot;..\..\..\dependencies\lib\win32\libxml2-2.6.27.win32\include&quot;"
 				PreprocessorDefinitions="FUSION_SELF_BUILD; WIN32;_WINDOWS;NDEBUG;"
 				RuntimeLibrary="2"
 				RuntimeTypeInfo="true"
@@ -395,30 +395,8 @@
 				>
 			</File>
 			<File
-				RelativePath=".\thunks.inc"
+				RelativePath=".\thunks.h"
 				>
-				<FileConfiguration
-					Name="Debug|Win32"
-					>
-					<Tool
-						Name="VCCustomBuildTool"
-						Description=""
-						CommandLine=""
-						AdditionalDependencies=""
-						Outputs=""
-					/>
-				</FileConfiguration>
-				<FileConfiguration
-					Name="Release|Win32"
-					>
-					<Tool
-						Name="VCCustomBuildTool"
-						Description=""
-						CommandLine=""
-						AdditionalDependencies=""
-						Outputs=""
-					/>
-				</FileConfiguration>
 			</File>
 		</Filter>
 		<Filter
@@ -435,10 +413,10 @@
 				>
 				<Tool
 					Name="VCCustomBuildTool"
-					Description="Generating thunks.inc"
-					CommandLine="$(TargetDir)/lua.exe genthunks.lua&#x0D;&#x0A;"
+					Description="Generating thunks.h"
+					CommandLine="$(TargetDir)/lua.exe genthunks.lua &gt; thunks.h"
 					AdditionalDependencies=" $(TargetDir)/lua.exe"
-					Outputs="thunks.inc"
+					Outputs="thunks.h"
 				/>
 			</FileConfiguration>
 			<FileConfiguration

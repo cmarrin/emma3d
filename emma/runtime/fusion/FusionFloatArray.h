@@ -45,59 +45,59 @@ namespace Fusion {
 	/**
 	 *  FloatArray
 	 */
-	class FUSION_EXPORT FloatArray {
+	class FloatArray {
 	public:
-		static void create(Args& args, int32_t nargs);
+		FUSION_EXPORT static void create(Args& args, int32_t nargs);
 
 		/**
 		 * Default constructor 
 		 */
-		FloatArray() { }
+		FUSION_EXPORT FloatArray() { }
 	    
 		/**
 		 * constructor 
 		 */
-		FloatArray(const Vector<float>& a) { setValue(a); }
+		FUSION_EXPORT FloatArray(const Vector<float>& a) { setValue(a); }
 	    
 		/**
 		 * Copy constructor 
 		 */
-		FloatArray(const FloatArray& a) { myArray = a.myArray; }
+		FUSION_EXPORT FloatArray(const FloatArray& a) { myArray = a.myArray; }
 
 		/**
 		 * Get a pointer to the values
 		 */
-		const float *getValue() const { return &(myArray[0]); }
+		FUSION_EXPORT const float *getValue() const { return &(myArray[0]); }
 		
-		uint32_t		getNum() const		{ return myArray.getNum(); }
-		void			setNum(uint32_t n)	{ myArray.setNum(n); }
+		FUSION_EXPORT uint32_t		getNum() const		{ return myArray.getNum(); }
+		FUSION_EXPORT void			setNum(uint32_t n)	{ myArray.setNum(n); }
 
 		/**
 		 * Set value from another Matrix
 		 */
-		void setValue(const FloatArray& a)		{ return setValue(a.myArray); }
+		FUSION_EXPORT void setValue(const FloatArray& a)		{ return setValue(a.myArray); }
 	    
 		/**
 		 * Set value from a vector
 		 */
-		void setValue(const Vector<float>& a)	{ return setValue(&(a[0]), a.getNum()); }
+		FUSION_EXPORT void setValue(const Vector<float>& a)	{ return setValue(&(a[0]), a.getNum()); }
 	    
 		/**
 		 * Set value from an array of floats
 		 */
-		void setValue(const float *a, uint32_t n);
+		FUSION_EXPORT void setValue(const float *a, uint32_t n);
 	    
 		/**
 		 * [] operator to make it look like a normal matrix
 		 */
-		float& operator [](int i) { return myArray[i]; }
-		const float& operator [](int i) const { return myArray[i]; }
+		FUSION_EXPORT float& operator [](int i) { return myArray[i]; }
+		FUSION_EXPORT const float& operator [](int i) const { return myArray[i]; }
 	    
 		/**
 		 * assignment operators
 		 */
-		FloatArray &	operator =(const FloatArray &a)			{ setValue(a); return *this; }
-		FloatArray &	operator =(const Vector<float> &a)		{ setValue(a); return *this; }
+		FUSION_EXPORT FloatArray &	operator =(const FloatArray &a)			{ setValue(a); return *this; }
+		FUSION_EXPORT FloatArray &	operator =(const Vector<float> &a)		{ setValue(a); return *this; }
 
 	private:
 		Vector<float>	myArray;

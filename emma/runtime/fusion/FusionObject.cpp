@@ -149,7 +149,7 @@ Object::Object():
 		setMTFunction(args, "__index", __index);
 		setMTFunction(args, "__newindex", __newindex);
 		setMTFunction(args, "__call", __call);
-		setMTFunction(args, "__gc", __gc);
+		setMTFunction(args, "__gc", __luagc);
 		setMTFunction(args, "__concat", __concat);
 		setMTFunction(args, "__tostring", __tostring);
 		setMTFunction(args, "__add", __add);
@@ -218,7 +218,7 @@ Object::~Object()
 }
 
 int
-Object::__gc(lua_State* l)
+Object::__luagc(lua_State* l)
 {
 	// userdata is passed on the stack. Get the obj pointer from it
 	// and delete it.
@@ -439,7 +439,7 @@ Object::callProperty(const Id& id, const Value& val) const
 Value
 Object::callProperty(const Id& id, Args& args, int32_t nargs) const
 {
-	return Value(this).callProperty(id, args, nargs);
+	return Value(const_cast<Object*>(this)).callProperty(id, args, nargs);
 }
 
 ResultType

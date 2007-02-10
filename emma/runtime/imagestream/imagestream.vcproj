@@ -3,7 +3,7 @@
 	ProjectType="Visual C++"
 	Version="8.00"
 	Name="imagestream"
-	ProjectGUID="{AE1307DF-FBC2-4B87-8014-3FD6BE5AA5BC}"
+	ProjectGUID="{8FF5BFC8-5730-4876-B8A1-17DAC80DADC5}"
 	Keyword="Win32Proj"
 	>
 	<Platforms>

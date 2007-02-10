@@ -428,7 +428,7 @@ DataStream::write(const void* buf, uint32_t size)
 
 	if (myString != NULL) {
 		// for now we can only append to the string
-		int curlen = myStringPtr - myString;
+		size_t curlen = myStringPtr - myString;
 		uint32_t remain = myStringAlloc - curlen;
 		if (size > remain) {
 			// alloc some more
@@ -439,7 +439,7 @@ DataStream::write(const void* buf, uint32_t size)
 			myStringAlloc += needed;
 			char* newstr = new char[myStringAlloc+1];
 			memcpy(newstr, myString, curlen);
-			myStringSize = curlen;
+			myStringSize = (uint32_t) curlen;
 			delete [ ] myString;
 			myString = newstr;
 			myStringPtr = myString + curlen;
