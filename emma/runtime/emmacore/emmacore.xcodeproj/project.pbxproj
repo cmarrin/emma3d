@@ -24,6 +24,44 @@
 		8D01CCCE0486CAD60068D4B7 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 08EA7FFBFE8413EDC02AAC07 /* Carbon.framework */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		49BB521E0B7F669400117287 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 49BB520F0B7F669400117287 /* agg.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = D2AAC046055464E500DB518D /* libagg.a */;
+			remoteInfo = agg;
+		};
+		49BB52200B7F669400117287 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 49BB520F0B7F669400117287 /* agg.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 492B2E7F0B59EF530046CD30 /* truetype_test.app */;
+			remoteInfo = freetype_test;
+		};
+		49BB52220B7F669400117287 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 49BB520F0B7F669400117287 /* agg.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 495CE9AD0B5D295300CABF4C /* trans_curve1.app */;
+			remoteInfo = trans_curve1_ft;
+		};
+		49BB52240B7F669400117287 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 49BB520F0B7F669400117287 /* agg.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 495CEAFF0B5F32A600CABF4C /* trans_curve2_ft.app */;
+			remoteInfo = trans_curve2_ft;
+		};
+		49BB52280B7F66C000117287 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 49BB520F0B7F669400117287 /* agg.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = D2AAC045055464E500DB518D /* agg */;
+			remoteInfo = agg;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		089C167EFE841241C02AAC07 /* English */ = {isa = PBXFileReference; fileEncoding = 10; lastKnownFileType = text.plist.strings; name = English; path = English.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		08EA7FFBFE8413EDC02AAC07 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = /System/Library/Frameworks/Carbon.framework; sourceTree = "<absolute>"; };
@@ -54,6 +92,7 @@
 		49B061060B67321C00DF39D1 /* PlatformMac.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = PlatformMac.cpp; sourceTree = "<group>"; };
 		49B061970B6CEFAD00DF39D1 /* Text.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Text.cpp; sourceTree = "<group>"; };
 		49B061980B6CEFAD00DF39D1 /* Text.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Text.h; sourceTree = "<group>"; };
+		49BB520F0B7F669400117287 /* agg.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = agg.xcodeproj; path = "../../../dependencies/src/agg-2.5/agg.xcodeproj"; sourceTree = SOURCE_ROOT; };
 		8D01CCD10486CAD60068D4B7 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8D01CCD20486CAD60068D4B7 /* emmacore.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = emmacore.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -76,6 +115,7 @@
 		089C166AFE841209C02AAC07 /* emmacore */ = {
 			isa = PBXGroup;
 			children = (
+				49BB520F0B7F669400117287 /* agg.xcodeproj */,
 				08FB77ADFE841716C02AAC07 /* Source */,
 				089C167CFE841241C02AAC07 /* Resources */,
 				089C1671FE841209C02AAC07 /* External Frameworks and Libraries */,
@@ -143,6 +183,17 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		49BB52100B7F669400117287 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				49BB521F0B7F669400117287 /* libagg.a */,
+				49BB52210B7F669400117287 /* truetype_test.app */,
+				49BB52230B7F669400117287 /* trans_curve1.app */,
+				49BB52250B7F669400117287 /* trans_curve2_ft.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -157,6 +208,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				49BB52290B7F66C000117287 /* PBXTargetDependency */,
 			);
 			name = emmacore;
 			productInstallPath = "$(HOME)/Library/Bundles";
@@ -173,11 +225,48 @@
 			hasScannedForEncodings = 1;
 			mainGroup = 089C166AFE841209C02AAC07 /* emmacore */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = 49BB52100B7F669400117287 /* Products */;
+					ProjectRef = 49BB520F0B7F669400117287 /* agg.xcodeproj */;
+				},
+			);
 			targets = (
 				8D01CCC60486CAD60068D4B7 /* emmacore */,
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXReferenceProxy section */
+		49BB521F0B7F669400117287 /* libagg.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libagg.a;
+			remoteRef = 49BB521E0B7F669400117287 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		49BB52210B7F669400117287 /* truetype_test.app */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.application;
+			path = truetype_test.app;
+			remoteRef = 49BB52200B7F669400117287 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		49BB52230B7F669400117287 /* trans_curve1.app */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.application;
+			path = trans_curve1.app;
+			remoteRef = 49BB52220B7F669400117287 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		49BB52250B7F669400117287 /* trans_curve2_ft.app */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.application;
+			path = trans_curve2_ft.app;
+			remoteRef = 49BB52240B7F669400117287 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
 		8D01CCC90486CAD60068D4B7 /* Resources */ = {
@@ -209,6 +298,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		49BB52290B7F66C000117287 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = agg;
+			targetProxy = 49BB52280B7F66C000117287 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		089C167DFE841241C02AAC07 /* InfoPlist.strings */ = {

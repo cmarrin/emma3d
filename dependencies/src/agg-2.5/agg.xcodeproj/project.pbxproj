@@ -32,8 +32,6 @@
 		492B2D9D0B59E9D90046CD30 /* agg_vpgen_clip_polygon.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 492B2D840B59E9D90046CD30 /* agg_vpgen_clip_polygon.cpp */; };
 		492B2D9E0B59E9D90046CD30 /* agg_vpgen_clip_polyline.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 492B2D850B59E9D90046CD30 /* agg_vpgen_clip_polyline.cpp */; };
 		492B2D9F0B59E9D90046CD30 /* agg_vpgen_segmentator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 492B2D860B59E9D90046CD30 /* agg_vpgen_segmentator.cpp */; };
-		492B2DA40B59EA010046CD30 /* agg_mac_pmap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 492B2DA20B59EA010046CD30 /* agg_mac_pmap.cpp */; };
-		492B2DA50B59EA010046CD30 /* agg_platform_support.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 492B2DA30B59EA010046CD30 /* agg_platform_support.cpp */; };
 		492B2DAF0B59EA1E0046CD30 /* agg_bezier_ctrl.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 492B2DA60B59EA1E0046CD30 /* agg_bezier_ctrl.cpp */; };
 		492B2DB00B59EA1E0046CD30 /* agg_cbox_ctrl.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 492B2DA70B59EA1E0046CD30 /* agg_cbox_ctrl.cpp */; };
 		492B2DB10B59EA1E0046CD30 /* agg_gamma_ctrl.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 492B2DA80B59EA1E0046CD30 /* agg_gamma_ctrl.cpp */; };
@@ -53,6 +51,12 @@
 		495CEB0C0B5F32B800CABF4C /* libagg.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D2AAC046055464E500DB518D /* libagg.a */; };
 		495CEB320B5F338300CABF4C /* interactive_polygon.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 495CE9F10B5D2D9800CABF4C /* interactive_polygon.cpp */; };
 		495CEB570B5F36C800CABF4C /* trans_curve1_ft.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 495CEB560B5F36C800CABF4C /* trans_curve1_ft.cpp */; };
+		49BB52440B7F67DD00117287 /* agg_mac_pmap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 492B2DA20B59EA010046CD30 /* agg_mac_pmap.cpp */; };
+		49BB52450B7F67DD00117287 /* agg_platform_support.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 492B2DA30B59EA010046CD30 /* agg_platform_support.cpp */; };
+		49BB52460B7F67E700117287 /* agg_platform_support.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 492B2DA30B59EA010046CD30 /* agg_platform_support.cpp */; };
+		49BB52480B7F67F500117287 /* agg_mac_pmap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 492B2DA20B59EA010046CD30 /* agg_mac_pmap.cpp */; };
+		49BB52490B7F680000117287 /* agg_mac_pmap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 492B2DA20B59EA010046CD30 /* agg_mac_pmap.cpp */; };
+		49BB524A0B7F680000117287 /* agg_platform_support.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 492B2DA30B59EA010046CD30 /* agg_platform_support.cpp */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -370,8 +374,6 @@
 		492B2DA00B59E9DE0046CD30 /* platform */ = {
 			isa = PBXGroup;
 			children = (
-				492B2DA20B59EA010046CD30 /* agg_mac_pmap.cpp */,
-				492B2DA30B59EA010046CD30 /* agg_platform_support.cpp */,
 			);
 			name = platform;
 			sourceTree = "<group>";
@@ -398,7 +400,6 @@
 				495CE90E0B5AC32E00CABF4C /* agg_font_freetype.h */,
 				492B2E4B0B59EAE20046CD30 /* util */,
 				492B2E340B59EA9A0046CD30 /* ctrl */,
-				492B2E330B59EA940046CD30 /* platform */,
 				492B2DB80B59EA470046CD30 /* agg_alpha_mask_u8.h */,
 				492B2DB90B59EA470046CD30 /* agg_arc.h */,
 				492B2DBA0B59EA470046CD30 /* agg_array.h */,
@@ -525,15 +526,6 @@
 			name = Headers;
 			sourceTree = "<group>";
 		};
-		492B2E330B59EA940046CD30 /* platform */ = {
-			isa = PBXGroup;
-			children = (
-				492B2E360B59EACD0046CD30 /* agg_mac_pmap.h */,
-				492B2E350B59EABA0046CD30 /* agg_platform_support.h */,
-			);
-			name = platform;
-			sourceTree = "<group>";
-		};
 		492B2E340B59EA9A0046CD30 /* ctrl */ = {
 			isa = PBXGroup;
 			children = (
@@ -571,6 +563,10 @@
 				495CE9A60B5D293200CABF4C /* simple_blur.cpp */,
 				495CE9A80B5D293200CABF4C /* trans_curve2_ft.cpp */,
 				495CE9260B5AC6AF00CABF4C /* freetype_test.cpp */,
+				492B2DA20B59EA010046CD30 /* agg_mac_pmap.cpp */,
+				492B2DA30B59EA010046CD30 /* agg_platform_support.cpp */,
+				492B2E360B59EACD0046CD30 /* agg_mac_pmap.h */,
+				492B2E350B59EABA0046CD30 /* agg_platform_support.h */,
 			);
 			name = Tests;
 			sourceTree = "<group>";
@@ -715,6 +711,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				495CE9270B5AC6AF00CABF4C /* freetype_test.cpp in Sources */,
+				49BB52440B7F67DD00117287 /* agg_mac_pmap.cpp in Sources */,
+				49BB52450B7F67DD00117287 /* agg_platform_support.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -724,6 +722,8 @@
 			files = (
 				495CE9F30B5D2D9800CABF4C /* interactive_polygon.cpp in Sources */,
 				495CEB570B5F36C800CABF4C /* trans_curve1_ft.cpp in Sources */,
+				49BB52460B7F67E700117287 /* agg_platform_support.cpp in Sources */,
+				49BB52480B7F67F500117287 /* agg_mac_pmap.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -733,6 +733,8 @@
 			files = (
 				495CEB0B0B5F32B300CABF4C /* trans_curve2_ft.cpp in Sources */,
 				495CEB320B5F338300CABF4C /* interactive_polygon.cpp in Sources */,
+				49BB52490B7F680000117287 /* agg_mac_pmap.cpp in Sources */,
+				49BB524A0B7F680000117287 /* agg_platform_support.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -765,8 +767,6 @@
 				492B2D9D0B59E9D90046CD30 /* agg_vpgen_clip_polygon.cpp in Sources */,
 				492B2D9E0B59E9D90046CD30 /* agg_vpgen_clip_polyline.cpp in Sources */,
 				492B2D9F0B59E9D90046CD30 /* agg_vpgen_segmentator.cpp in Sources */,
-				492B2DA40B59EA010046CD30 /* agg_mac_pmap.cpp in Sources */,
-				492B2DA50B59EA010046CD30 /* agg_platform_support.cpp in Sources */,
 				492B2DAF0B59EA1E0046CD30 /* agg_bezier_ctrl.cpp in Sources */,
 				492B2DB00B59EA1E0046CD30 /* agg_cbox_ctrl.cpp in Sources */,
 				492B2DB10B59EA1E0046CD30 /* agg_gamma_ctrl.cpp in Sources */,

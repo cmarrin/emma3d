@@ -31,6 +31,8 @@ http://www.gnu.org/copyleft/lesser.txt
 #error "Wrong include directives for this platform !!!"
 #endif
 
+#define _strdup strdup
+
 #define INT64(i) i##i64
 #define UINT64(i) i##Ui64
 
