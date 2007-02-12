@@ -63,9 +63,10 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="Winmm.lib Wininet.lib"
+				AdditionalDependencies="Ws2_32.lib Advapi32.lib shell32.lib Comdlg32.lib user32.lib Winmm.lib Wininet.lib libxml2_a.lib iconv_a.lib zlib.lib"
 				OutputFile="../../bin/$(ConfigurationName)/luafusion.dll"
 				LinkIncremental="2"
+				AdditionalLibraryDirectories="&quot;../../../dependencies\lib\win32\libxml2-2.6.27.win32\lib&quot;;&quot;../../../dependencies\lib\win32\iconv-1.9.2.win32\lib&quot;;&quot;../../../dependencies\lib\win32\zlib-1.2.3.win32\lib&quot;"
 				ModuleDefinitionFile=""
 				GenerateDebugInformation="true"
 				ProgramDatabaseFile="$(OutDir)/fusion.pdb"
@@ -145,9 +146,10 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="Winmm.lib Wininet.lib"
+				AdditionalDependencies="Ws2_32.lib Advapi32.lib shell32.lib Comdlg32.lib user32.lib Winmm.lib Wininet.lib libxml2_a.lib iconv_a.lib zlib.lib"
 				OutputFile="../../bin/$(ConfigurationName)/luafusion.dll"
 				LinkIncremental="1"
+				AdditionalLibraryDirectories="&quot;../../../dependencies\lib\win32\libxml2-2.6.27.win32\lib&quot;;&quot;../../../dependencies\lib\win32\iconv-1.9.2.win32\lib&quot;;&quot;../../../dependencies\lib\win32\zlib-1.2.3.win32\lib&quot;"
 				ModuleDefinitionFile=""
 				GenerateDebugInformation="true"
 				GenerateMapFile="true"
@@ -241,7 +243,15 @@
 				>
 			</File>
 			<File
+				RelativePath=".\FusionFloatArray.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\FusionMath.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\FusionMatrix.cpp"
 				>
 			</File>
 			<File
@@ -274,6 +284,10 @@
 			</File>
 			<File
 				RelativePath=".\FusionWin32Loader.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\FusionXML.cpp"
 				>
 			</File>
 		</Filter>
@@ -323,6 +337,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\FusionFloatArray.h"
+				>
+			</File>
+			<File
 				RelativePath=".\FusionIDataStreamHandler.h"
 				>
 			</File>
@@ -348,6 +366,10 @@
 			</File>
 			<File
 				RelativePath=".\FusionMath.h"
+				>
+			</File>
+			<File
+				RelativePath=".\FusionMatrix.h"
 				>
 			</File>
 			<File
@@ -395,6 +417,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\FusionXML.h"
+				>
+			</File>
+			<File
 				RelativePath=".\thunks.h"
 				>
 			</File>
@@ -414,7 +440,7 @@
 				<Tool
 					Name="VCCustomBuildTool"
 					Description="Generating thunks.h"
-					CommandLine="$(TargetDir)/lua.exe genthunks.lua &gt; thunks.h"
+					CommandLine="$(TargetDir)/lua.exe genthunks.lua &gt; thunks.h&#x0D;&#x0A;"
 					AdditionalDependencies=" $(TargetDir)/lua.exe"
 					Outputs="thunks.h"
 				/>

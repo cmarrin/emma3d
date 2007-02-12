@@ -231,7 +231,7 @@ _stripwhite(const char* s)
 		return String();
 	
 	int32_t end;
-	for (end = strlen(s)-1; end > start; --end)
+	for (end = (int32_t) strlen(s)-1; end > start; --end)
 		if (!isspace(s[end]))
 			break;
 			
@@ -538,7 +538,7 @@ XML::_emitProto(xmlNode* node, int indent)
 					Vector<String> array;
 					content.split("\n", array);
 					int xmlline = exposenode->line;
-					for (int i = 0; i < array.getNum(); ++i) {
+					for (uint32_t i = 0; i < array.getNum(); ++i) {
 						_indent(myOStream, indent, ++myLine, xmlline++);
 						myOStream.write(array[i].getString());
 						myOStream.write("\n");
