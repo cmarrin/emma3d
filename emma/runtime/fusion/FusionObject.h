@@ -265,9 +265,9 @@ public:
 		// with the ones in the passed object.
 		FUSION_EXPORT void assimilate(Object* obj);
 		
-		virtual void		addChild(const Value& val);
-		virtual Value		getChild(int32_t i);
-		virtual uint32_t	getNumChildren() const;
+		FUSION_EXPORT virtual void		addChild(const Value& val);
+		FUSION_EXPORT virtual Value		getChild(int32_t i);
+		FUSION_EXPORT virtual uint32_t	getNumChildren() const;
 
 		// These methods are called when the corresponding metamethods are called.
 		// They use the Lua signature and pass values in and out on the Lua stack for
@@ -376,7 +376,7 @@ public:
 		FUSION_EXPORT Engine* getEngine() const	{ return myEngine; }
 
 	protected:
-		void	setEngine(Engine* engine)		{ myEngine = engine; }
+		FUSION_EXPORT void	setEngine(Engine* engine)		{ myEngine = engine; }
 		
 		// For all these functions, the this pointer is a passed object
 		// and (for all but unm) the other param is passed on the Lua stack.

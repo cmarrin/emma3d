@@ -66,7 +66,7 @@ public:
 		
 		static Engine* createEngine(lua_State* L=NULL);
 	
-		Value getGlobal();
+		FUSION_EXPORT Value getGlobal();
 
 		// IEngine methods
 		virtual Object*		createObject(const String& name) const
@@ -150,22 +150,8 @@ public:
 
 		virtual void			log(LogLevelType, const char* module, const char*, ... );
 
-		static lua_State*			getStaticState()
-		{
-			if (mygTLSKey == TLS_NOKEY) {
-				return NULL;
-			}
-			return static_cast<lua_State*>(tlsGetValue(mygTLSKey));
-		}
-
-		static void				setStaticState(lua_State* L)
-		{
-			assert(L);
-			if (mygTLSKey == TLS_NOKEY) {
-				mygTLSKey = tlsAlloc();
-			}
-			tlsSetValue(mygTLSKey, L);
-		}
+		FUSION_EXPORT static lua_State*		getStaticState();
+		FUSION_EXPORT static void				setStaticState(lua_State* L);
 
 		static Engine*			getEngine()
 		{

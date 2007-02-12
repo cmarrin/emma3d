@@ -54,18 +54,18 @@ namespace Fusion {
 		virtual ~Array() { }
 
 	public:
-		DECLARE_CLASS(Array, Object);
+		DECLARE_CLASS_LINKAGE(FUSION_EXPORT, Array, Object);
 		
-		virtual ResultType	initialize(int32_t nargs);
-		virtual ResultType	toString(String& s) const;
+		FUSION_EXPORT virtual ResultType	initialize(int32_t nargs);
+		FUSION_EXPORT virtual ResultType	toString(String& s) const;
 
-		virtual int		getIndex(lua_State* l);
-		virtual int		setIndex(lua_State* l);
+		FUSION_EXPORT virtual int		getIndex(lua_State* l);
+		FUSION_EXPORT virtual int		setIndex(lua_State* l);
 
-		virtual ResultType		setValue(const Value& val);
+		FUSION_EXPORT virtual ResultType		setValue(const Value& val);
 
-		virtual uint32_t	getNum() const			{ return myLength; }
-		virtual void		setNum(uint32_t n);
+		FUSION_EXPORT virtual uint32_t	getNum() const			{ return myLength; }
+		FUSION_EXPORT virtual void		setNum(uint32_t n);
 
 	protected:
 	private:

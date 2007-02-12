@@ -36,7 +36,7 @@
 			/>
 			<Tool
 				Name="VCCLCompilerTool"
-				AdditionalIncludeDirectories="include"
+				AdditionalIncludeDirectories="include;&quot;..\freetype-2.3.0\include&quot;"
 				PreprocessorDefinitions="_CRT_SECURE_NO_DEPRECATE"
 			/>
 			<Tool
@@ -90,7 +90,7 @@
 			/>
 			<Tool
 				Name="VCCLCompilerTool"
-				AdditionalIncludeDirectories="include"
+				AdditionalIncludeDirectories="include;&quot;..\freetype-2.3.0\include&quot;"
 				PreprocessorDefinitions="_CRT_SECURE_NO_DEPRECATE"
 			/>
 			<Tool
@@ -169,6 +169,10 @@
 			</File>
 			<File
 				RelativePath=".\src\agg_embedded_raster_fonts.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\font_freetype\agg_font_freetype.cpp"
 				>
 			</File>
 			<File
@@ -459,6 +463,10 @@
 			</File>
 			<File
 				RelativePath=".\include\agg_font_cache_manager.h"
+				>
+			</File>
+			<File
+				RelativePath=".\font_freetype\agg_font_freetype.h"
 				>
 			</File>
 			<File

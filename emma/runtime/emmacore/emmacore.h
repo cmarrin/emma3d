@@ -36,11 +36,16 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #include "FusionObject.h"
 
-#ifdef MACOS
+#if defined(MACOS)
 #include <OpenGL/OpenGL.h>
 #include <OpenGL/gl.h>
 #include <OpenGL/glu.h>
 #include <OpenGL/glext.h>
+#elif defined(WIN32)
+#define WINGDIAPI __declspec(dllimport)
+#define APIENTRY __stdcall
+#define CALLBACK __stdcall
+#include <gl/glu.h>
 #else
 #error Platform not supported
 #endif

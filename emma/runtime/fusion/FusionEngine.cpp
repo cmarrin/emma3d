@@ -838,3 +838,22 @@ Engine::isACLAllowed(const String filename, uint32_t perm, String& approvedPath)
 
 	return false;
 }
+
+lua_State*
+Engine::getStaticState()
+{
+	if (mygTLSKey == TLS_NOKEY) {
+		return NULL;
+	}
+	return static_cast<lua_State*>(tlsGetValue(mygTLSKey));
+}
+
+void
+Engine::setStaticState(lua_State* L)
+{
+	assert(L);
+	if (mygTLSKey == TLS_NOKEY) {
+		mygTLSKey = tlsAlloc();
+	}
+	tlsSetValue(mygTLSKey, L);
+}

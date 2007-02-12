@@ -34,7 +34,7 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 #pragma once
 
-#include "OpenGL/gl.h"
+#include "emmacore.h"
 #include "FusionString.h"
 #include "agg_rendering_buffer.h"
 

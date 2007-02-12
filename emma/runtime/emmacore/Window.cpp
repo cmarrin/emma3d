@@ -86,7 +86,7 @@ Window::initialize(int32_t nargs)
 	myRenderBuffer2D = PlatformImage::create(width, height, PlatformImage::PF_BGRA32);
 	
 	// install the run loop
-	Object* parent = getParent(),getObject();
+	Object* parent = getParent().getObject();
 	if (parent) {
 		parent->setProperty("__window", this);
 		parent->setProperty("run", getProperty("run"));
