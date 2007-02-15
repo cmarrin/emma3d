@@ -4,6 +4,7 @@
 	Version="8.00"
 	Name="emmacore"
 	ProjectGUID="{C6917095-1642-44EE-B308-679011960A25}"
+	RootNamespace="emmacore"
 	>
 	<Platforms>
 		<Platform
@@ -37,7 +38,7 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				AdditionalIncludeDirectories="..\fusion;&quot;..\..\..\dependencies\src\agg-2.5\include&quot;;&quot;..\..\..\dependencies\src\agg-2.5\font_freetype&quot;;&quot;..\..\..\dependencies\src\freetype-2.3.0\include&quot;"
-				PreprocessorDefinitions="WIN32;_WINDOWS;DEBUG;_CRT_SECURE_NO_DEPRECATE"
+				PreprocessorDefinitions="WIN32;_WINDOWS;DEBUG;_CRT_SECURE_NO_DEPRECATE=1;_CRT_SECURE_NO_WARNINGS=1"
 				RuntimeLibrary="3"
 			/>
 			<Tool
