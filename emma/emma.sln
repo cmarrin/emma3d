@@ -1,56 +1,10 @@
 Microsoft Visual Studio Solution File, Format Version 9.00
 # Visual C++ Express 2005
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "emmaplugin", "apps\mozilla\emmaplugin.vcproj", "{15E64D27-3789-475F-81F2-77BD6C08D867}"
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "emmaactivex", "apps\activex\emmaactivex.vcproj", "{61F13C2A-3004-496F-B220-EB8EF5E97D4A}"
-	ProjectSection(ProjectDependencies) = postProject
-		{4931D7C8-730C-46DF-B02D-8DAE6607B03C} = {4931D7C8-730C-46DF-B02D-8DAE6607B03C}
-	EndProjectSection
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EmmaAutoLoader", "apps\qa\EmmaAutoLoader\EmmaAutoLoader.vcproj", "{25271801-283F-4016-9208-55DC7B083287}"
-	ProjectSection(ProjectDependencies) = postProject
-		{4931D7C8-730C-46DF-B02D-8DAE6607B03C} = {4931D7C8-730C-46DF-B02D-8DAE6607B03C}
-	EndProjectSection
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VRML2mesh", "apps\authoring\translators\VRML2mesh\scripts\VRML2mesh.vcproj", "{DD437580-34C9-4C25-82C1-B5D6522C6399}"
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EmmaMFCApp", "apps\emmaMDI\EmmaMFCApp.vcproj", "{718C5562-0B13-4AAB-8B48-F160BE2F7E57}"
-	ProjectSection(ProjectDependencies) = postProject
-		{4931D7C8-730C-46DF-B02D-8DAE6607B03C} = {4931D7C8-730C-46DF-B02D-8DAE6607B03C}
-	EndProjectSection
-EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "fusion", "runtime\fusion\fusion.vcproj", "{4931D7C8-730C-46DF-B02D-8DAE6607B03C}"
 	ProjectSection(ProjectDependencies) = postProject
 		{11AE428F-DD1E-4D6D-9783-1D73DA1CA8A7} = {11AE428F-DD1E-4D6D-9783-1D73DA1CA8A7}
 		{C9C4FFE7-E533-4543-864D-73F14252F9E5} = {C9C4FFE7-E533-4543-864D-73F14252F9E5}
 	EndProjectSection
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "emmaApp", "apps\emmaApp\emmaApp.vcproj", "{EDE793BB-3A55-4ADB-B97E-E4194C1B657D}"
-	ProjectSection(ProjectDependencies) = postProject
-		{4931D7C8-730C-46DF-B02D-8DAE6607B03C} = {4931D7C8-730C-46DF-B02D-8DAE6607B03C}
-	EndProjectSection
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "geometryutils", "runtime\geometryutils\geometryutils.vcproj", "{53ED21D4-3005-4A86-98C9-C10867CE3EA8}"
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "viewers", "runtime\viewers\viewers.vcproj", "{F817B65F-E0CB-4BDA-B81D-7C3EA9D3DA6E}"
-	ProjectSection(ProjectDependencies) = postProject
-		{4931D7C8-730C-46DF-B02D-8DAE6607B03C} = {4931D7C8-730C-46DF-B02D-8DAE6607B03C}
-		{53ED21D4-3005-4A86-98C9-C10867CE3EA8} = {53ED21D4-3005-4A86-98C9-C10867CE3EA8}
-	EndProjectSection
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "manipulators", "runtime\manipulators\manipulators.vcproj", "{013A088D-4DE0-4BEA-97E3-0E6D86EF7359}"
-	ProjectSection(ProjectDependencies) = postProject
-		{4931D7C8-730C-46DF-B02D-8DAE6607B03C} = {4931D7C8-730C-46DF-B02D-8DAE6607B03C}
-		{53ED21D4-3005-4A86-98C9-C10867CE3EA8} = {53ED21D4-3005-4A86-98C9-C10867CE3EA8}
-	EndProjectSection
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libcurl", "..\dependencies\src\curl-7.15.1\libcurl\libcurl.vcproj", "{E18725D1-FF66-4E49-9233-31AE79B45FFE}"
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "standalone", "apps\standalone\standalone.vcproj", "{5AD1D151-938E-48D1-BB58-40791F7B7711}"
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "dummyForBC", "apps\mozilla\dummyForBC\dummyForBC.vcproj", "{206A7B00-D64F-45DF-BC6E-5594F48CFD94}"
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RaknetLibStatic", "..\dependencies\src\RakNet\Lib\LibStatic\LibStatic.vcproj", "{6533BDAE-0F0C-45E4-8FE7-ADD0F37FE063}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "liblua", "..\dependencies\src\lua-5.1\liblua.vcproj", "{C9C4FFE7-E533-4543-864D-73F14252F9E5}"
 EndProject
@@ -60,21 +14,6 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "lua", "..\dependencies\src\
 	EndProjectSection
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "luac", "..\dependencies\src\lua-5.1\luac.vcproj", "{5A6A1FA6-B766-4075-B5A1-8DBA1DEC98C2}"
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "luasocket-mime", "..\dependencies\src\luasocket-2.0\luasocket-mime.vcproj", "{420793C0-1118-47D3-83CA-2B416608C797}"
-	ProjectSection(ProjectDependencies) = postProject
-		{C9C4FFE7-E533-4543-864D-73F14252F9E5} = {C9C4FFE7-E533-4543-864D-73F14252F9E5}
-	EndProjectSection
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "luasocket-socket", "..\dependencies\src\luasocket-2.0\luasocket-socket.vcproj", "{7998E5F6-2481-40B0-BA89-4D2D8888BC89}"
-	ProjectSection(ProjectDependencies) = postProject
-		{C9C4FFE7-E533-4543-864D-73F14252F9E5} = {C9C4FFE7-E533-4543-864D-73F14252F9E5}
-	EndProjectSection
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "LuaIDE", "apps\LuaIDE\source\LuaIDE\LuaIDE.vcproj", "{233CA50E-64E2-4B6F-A30D-606F1661501F}"
-	ProjectSection(ProjectDependencies) = postProject
-		{C9C4FFE7-E533-4543-864D-73F14252F9E5} = {C9C4FFE7-E533-4543-864D-73F14252F9E5}
-	EndProjectSection
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "agg", "..\dependencies\src\agg-2.5\agg.vcproj", "{3D985DF7-A512-4E5D-A193-B87642959649}"
 EndProject
@@ -97,66 +36,6 @@ Global
 		Release|Win32 = Release|Win32
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{15E64D27-3789-475F-81F2-77BD6C08D867}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
-		{15E64D27-3789-475F-81F2-77BD6C08D867}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
-		{15E64D27-3789-475F-81F2-77BD6C08D867}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
-		{15E64D27-3789-475F-81F2-77BD6C08D867}.Debug Singlethreaded|Win32.Build.0 = Debug|Win32
-		{15E64D27-3789-475F-81F2-77BD6C08D867}.Debug|Win32.ActiveCfg = Debug|Win32
-		{15E64D27-3789-475F-81F2-77BD6C08D867}.Debug|Win32.Build.0 = Debug|Win32
-		{15E64D27-3789-475F-81F2-77BD6C08D867}.Release Multithreaded|Win32.ActiveCfg = Release|Win32
-		{15E64D27-3789-475F-81F2-77BD6C08D867}.Release Multithreaded|Win32.Build.0 = Release|Win32
-		{15E64D27-3789-475F-81F2-77BD6C08D867}.Release Singlethreaded|Win32.ActiveCfg = Release|Win32
-		{15E64D27-3789-475F-81F2-77BD6C08D867}.Release Singlethreaded|Win32.Build.0 = Release|Win32
-		{15E64D27-3789-475F-81F2-77BD6C08D867}.Release|Win32.ActiveCfg = Release|Win32
-		{15E64D27-3789-475F-81F2-77BD6C08D867}.Release|Win32.Build.0 = Release|Win32
-		{61F13C2A-3004-496F-B220-EB8EF5E97D4A}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
-		{61F13C2A-3004-496F-B220-EB8EF5E97D4A}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
-		{61F13C2A-3004-496F-B220-EB8EF5E97D4A}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
-		{61F13C2A-3004-496F-B220-EB8EF5E97D4A}.Debug Singlethreaded|Win32.Build.0 = Debug|Win32
-		{61F13C2A-3004-496F-B220-EB8EF5E97D4A}.Debug|Win32.ActiveCfg = Debug|Win32
-		{61F13C2A-3004-496F-B220-EB8EF5E97D4A}.Debug|Win32.Build.0 = Debug|Win32
-		{61F13C2A-3004-496F-B220-EB8EF5E97D4A}.Release Multithreaded|Win32.ActiveCfg = Release|Win32
-		{61F13C2A-3004-496F-B220-EB8EF5E97D4A}.Release Multithreaded|Win32.Build.0 = Release|Win32
-		{61F13C2A-3004-496F-B220-EB8EF5E97D4A}.Release Singlethreaded|Win32.ActiveCfg = Release|Win32
-		{61F13C2A-3004-496F-B220-EB8EF5E97D4A}.Release Singlethreaded|Win32.Build.0 = Release|Win32
-		{61F13C2A-3004-496F-B220-EB8EF5E97D4A}.Release|Win32.ActiveCfg = Release|Win32
-		{61F13C2A-3004-496F-B220-EB8EF5E97D4A}.Release|Win32.Build.0 = Release|Win32
-		{25271801-283F-4016-9208-55DC7B083287}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
-		{25271801-283F-4016-9208-55DC7B083287}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
-		{25271801-283F-4016-9208-55DC7B083287}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
-		{25271801-283F-4016-9208-55DC7B083287}.Debug Singlethreaded|Win32.Build.0 = Debug|Win32
-		{25271801-283F-4016-9208-55DC7B083287}.Debug|Win32.ActiveCfg = Debug|Win32
-		{25271801-283F-4016-9208-55DC7B083287}.Debug|Win32.Build.0 = Debug|Win32
-		{25271801-283F-4016-9208-55DC7B083287}.Release Multithreaded|Win32.ActiveCfg = Release|Win32
-		{25271801-283F-4016-9208-55DC7B083287}.Release Multithreaded|Win32.Build.0 = Release|Win32
-		{25271801-283F-4016-9208-55DC7B083287}.Release Singlethreaded|Win32.ActiveCfg = Release|Win32
-		{25271801-283F-4016-9208-55DC7B083287}.Release Singlethreaded|Win32.Build.0 = Release|Win32
-		{25271801-283F-4016-9208-55DC7B083287}.Release|Win32.ActiveCfg = Release|Win32
-		{25271801-283F-4016-9208-55DC7B083287}.Release|Win32.Build.0 = Release|Win32
-		{DD437580-34C9-4C25-82C1-B5D6522C6399}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
-		{DD437580-34C9-4C25-82C1-B5D6522C6399}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
-		{DD437580-34C9-4C25-82C1-B5D6522C6399}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
-		{DD437580-34C9-4C25-82C1-B5D6522C6399}.Debug Singlethreaded|Win32.Build.0 = Debug|Win32
-		{DD437580-34C9-4C25-82C1-B5D6522C6399}.Debug|Win32.ActiveCfg = Debug|Win32
-		{DD437580-34C9-4C25-82C1-B5D6522C6399}.Debug|Win32.Build.0 = Debug|Win32
-		{DD437580-34C9-4C25-82C1-B5D6522C6399}.Release Multithreaded|Win32.ActiveCfg = Release|Win32
-		{DD437580-34C9-4C25-82C1-B5D6522C6399}.Release Multithreaded|Win32.Build.0 = Release|Win32
-		{DD437580-34C9-4C25-82C1-B5D6522C6399}.Release Singlethreaded|Win32.ActiveCfg = Release|Win32
-		{DD437580-34C9-4C25-82C1-B5D6522C6399}.Release Singlethreaded|Win32.Build.0 = Release|Win32
-		{DD437580-34C9-4C25-82C1-B5D6522C6399}.Release|Win32.ActiveCfg = Release|Win32
-		{DD437580-34C9-4C25-82C1-B5D6522C6399}.Release|Win32.Build.0 = Release|Win32
-		{718C5562-0B13-4AAB-8B48-F160BE2F7E57}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
-		{718C5562-0B13-4AAB-8B48-F160BE2F7E57}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
-		{718C5562-0B13-4AAB-8B48-F160BE2F7E57}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
-		{718C5562-0B13-4AAB-8B48-F160BE2F7E57}.Debug Singlethreaded|Win32.Build.0 = Debug|Win32
-		{718C5562-0B13-4AAB-8B48-F160BE2F7E57}.Debug|Win32.ActiveCfg = Debug|Win32
-		{718C5562-0B13-4AAB-8B48-F160BE2F7E57}.Debug|Win32.Build.0 = Debug|Win32
-		{718C5562-0B13-4AAB-8B48-F160BE2F7E57}.Release Multithreaded|Win32.ActiveCfg = Release|Win32
-		{718C5562-0B13-4AAB-8B48-F160BE2F7E57}.Release Multithreaded|Win32.Build.0 = Release|Win32
-		{718C5562-0B13-4AAB-8B48-F160BE2F7E57}.Release Singlethreaded|Win32.ActiveCfg = Release|Win32
-		{718C5562-0B13-4AAB-8B48-F160BE2F7E57}.Release Singlethreaded|Win32.Build.0 = Release|Win32
-		{718C5562-0B13-4AAB-8B48-F160BE2F7E57}.Release|Win32.ActiveCfg = Release|Win32
-		{718C5562-0B13-4AAB-8B48-F160BE2F7E57}.Release|Win32.Build.0 = Release|Win32
 		{4931D7C8-730C-46DF-B02D-8DAE6607B03C}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
 		{4931D7C8-730C-46DF-B02D-8DAE6607B03C}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
 		{4931D7C8-730C-46DF-B02D-8DAE6607B03C}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
@@ -169,102 +48,6 @@ Global
 		{4931D7C8-730C-46DF-B02D-8DAE6607B03C}.Release Singlethreaded|Win32.Build.0 = Release|Win32
 		{4931D7C8-730C-46DF-B02D-8DAE6607B03C}.Release|Win32.ActiveCfg = Release|Win32
 		{4931D7C8-730C-46DF-B02D-8DAE6607B03C}.Release|Win32.Build.0 = Release|Win32
-		{EDE793BB-3A55-4ADB-B97E-E4194C1B657D}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
-		{EDE793BB-3A55-4ADB-B97E-E4194C1B657D}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
-		{EDE793BB-3A55-4ADB-B97E-E4194C1B657D}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
-		{EDE793BB-3A55-4ADB-B97E-E4194C1B657D}.Debug Singlethreaded|Win32.Build.0 = Debug|Win32
-		{EDE793BB-3A55-4ADB-B97E-E4194C1B657D}.Debug|Win32.ActiveCfg = Debug|Win32
-		{EDE793BB-3A55-4ADB-B97E-E4194C1B657D}.Debug|Win32.Build.0 = Debug|Win32
-		{EDE793BB-3A55-4ADB-B97E-E4194C1B657D}.Release Multithreaded|Win32.ActiveCfg = Release|Win32
-		{EDE793BB-3A55-4ADB-B97E-E4194C1B657D}.Release Multithreaded|Win32.Build.0 = Release|Win32
-		{EDE793BB-3A55-4ADB-B97E-E4194C1B657D}.Release Singlethreaded|Win32.ActiveCfg = Release|Win32
-		{EDE793BB-3A55-4ADB-B97E-E4194C1B657D}.Release Singlethreaded|Win32.Build.0 = Release|Win32
-		{EDE793BB-3A55-4ADB-B97E-E4194C1B657D}.Release|Win32.ActiveCfg = Release|Win32
-		{EDE793BB-3A55-4ADB-B97E-E4194C1B657D}.Release|Win32.Build.0 = Release|Win32
-		{53ED21D4-3005-4A86-98C9-C10867CE3EA8}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
-		{53ED21D4-3005-4A86-98C9-C10867CE3EA8}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
-		{53ED21D4-3005-4A86-98C9-C10867CE3EA8}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
-		{53ED21D4-3005-4A86-98C9-C10867CE3EA8}.Debug Singlethreaded|Win32.Build.0 = Debug|Win32
-		{53ED21D4-3005-4A86-98C9-C10867CE3EA8}.Debug|Win32.ActiveCfg = Debug|Win32
-		{53ED21D4-3005-4A86-98C9-C10867CE3EA8}.Debug|Win32.Build.0 = Debug|Win32
-		{53ED21D4-3005-4A86-98C9-C10867CE3EA8}.Release Multithreaded|Win32.ActiveCfg = Release|Win32
-		{53ED21D4-3005-4A86-98C9-C10867CE3EA8}.Release Multithreaded|Win32.Build.0 = Release|Win32
-		{53ED21D4-3005-4A86-98C9-C10867CE3EA8}.Release Singlethreaded|Win32.ActiveCfg = Release|Win32
-		{53ED21D4-3005-4A86-98C9-C10867CE3EA8}.Release Singlethreaded|Win32.Build.0 = Release|Win32
-		{53ED21D4-3005-4A86-98C9-C10867CE3EA8}.Release|Win32.ActiveCfg = Release|Win32
-		{53ED21D4-3005-4A86-98C9-C10867CE3EA8}.Release|Win32.Build.0 = Release|Win32
-		{F817B65F-E0CB-4BDA-B81D-7C3EA9D3DA6E}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
-		{F817B65F-E0CB-4BDA-B81D-7C3EA9D3DA6E}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
-		{F817B65F-E0CB-4BDA-B81D-7C3EA9D3DA6E}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
-		{F817B65F-E0CB-4BDA-B81D-7C3EA9D3DA6E}.Debug Singlethreaded|Win32.Build.0 = Debug|Win32
-		{F817B65F-E0CB-4BDA-B81D-7C3EA9D3DA6E}.Debug|Win32.ActiveCfg = Debug|Win32
-		{F817B65F-E0CB-4BDA-B81D-7C3EA9D3DA6E}.Debug|Win32.Build.0 = Debug|Win32
-		{F817B65F-E0CB-4BDA-B81D-7C3EA9D3DA6E}.Release Multithreaded|Win32.ActiveCfg = Release|Win32
-		{F817B65F-E0CB-4BDA-B81D-7C3EA9D3DA6E}.Release Multithreaded|Win32.Build.0 = Release|Win32
-		{F817B65F-E0CB-4BDA-B81D-7C3EA9D3DA6E}.Release Singlethreaded|Win32.ActiveCfg = Release|Win32
-		{F817B65F-E0CB-4BDA-B81D-7C3EA9D3DA6E}.Release Singlethreaded|Win32.Build.0 = Release|Win32
-		{F817B65F-E0CB-4BDA-B81D-7C3EA9D3DA6E}.Release|Win32.ActiveCfg = Release|Win32
-		{F817B65F-E0CB-4BDA-B81D-7C3EA9D3DA6E}.Release|Win32.Build.0 = Release|Win32
-		{013A088D-4DE0-4BEA-97E3-0E6D86EF7359}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
-		{013A088D-4DE0-4BEA-97E3-0E6D86EF7359}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
-		{013A088D-4DE0-4BEA-97E3-0E6D86EF7359}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
-		{013A088D-4DE0-4BEA-97E3-0E6D86EF7359}.Debug Singlethreaded|Win32.Build.0 = Debug|Win32
-		{013A088D-4DE0-4BEA-97E3-0E6D86EF7359}.Debug|Win32.ActiveCfg = Debug|Win32
-		{013A088D-4DE0-4BEA-97E3-0E6D86EF7359}.Debug|Win32.Build.0 = Debug|Win32
-		{013A088D-4DE0-4BEA-97E3-0E6D86EF7359}.Release Multithreaded|Win32.ActiveCfg = Release|Win32
-		{013A088D-4DE0-4BEA-97E3-0E6D86EF7359}.Release Multithreaded|Win32.Build.0 = Release|Win32
-		{013A088D-4DE0-4BEA-97E3-0E6D86EF7359}.Release Singlethreaded|Win32.ActiveCfg = Release|Win32
-		{013A088D-4DE0-4BEA-97E3-0E6D86EF7359}.Release Singlethreaded|Win32.Build.0 = Release|Win32
-		{013A088D-4DE0-4BEA-97E3-0E6D86EF7359}.Release|Win32.ActiveCfg = Release|Win32
-		{013A088D-4DE0-4BEA-97E3-0E6D86EF7359}.Release|Win32.Build.0 = Release|Win32
-		{E18725D1-FF66-4E49-9233-31AE79B45FFE}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
-		{E18725D1-FF66-4E49-9233-31AE79B45FFE}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
-		{E18725D1-FF66-4E49-9233-31AE79B45FFE}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
-		{E18725D1-FF66-4E49-9233-31AE79B45FFE}.Debug Singlethreaded|Win32.Build.0 = Debug|Win32
-		{E18725D1-FF66-4E49-9233-31AE79B45FFE}.Debug|Win32.ActiveCfg = Debug|Win32
-		{E18725D1-FF66-4E49-9233-31AE79B45FFE}.Debug|Win32.Build.0 = Debug|Win32
-		{E18725D1-FF66-4E49-9233-31AE79B45FFE}.Release Multithreaded|Win32.ActiveCfg = Release|Win32
-		{E18725D1-FF66-4E49-9233-31AE79B45FFE}.Release Multithreaded|Win32.Build.0 = Release|Win32
-		{E18725D1-FF66-4E49-9233-31AE79B45FFE}.Release Singlethreaded|Win32.ActiveCfg = Release|Win32
-		{E18725D1-FF66-4E49-9233-31AE79B45FFE}.Release Singlethreaded|Win32.Build.0 = Release|Win32
-		{E18725D1-FF66-4E49-9233-31AE79B45FFE}.Release|Win32.ActiveCfg = Release|Win32
-		{E18725D1-FF66-4E49-9233-31AE79B45FFE}.Release|Win32.Build.0 = Release|Win32
-		{5AD1D151-938E-48D1-BB58-40791F7B7711}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
-		{5AD1D151-938E-48D1-BB58-40791F7B7711}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
-		{5AD1D151-938E-48D1-BB58-40791F7B7711}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
-		{5AD1D151-938E-48D1-BB58-40791F7B7711}.Debug Singlethreaded|Win32.Build.0 = Debug|Win32
-		{5AD1D151-938E-48D1-BB58-40791F7B7711}.Debug|Win32.ActiveCfg = Debug|Win32
-		{5AD1D151-938E-48D1-BB58-40791F7B7711}.Debug|Win32.Build.0 = Debug|Win32
-		{5AD1D151-938E-48D1-BB58-40791F7B7711}.Release Multithreaded|Win32.ActiveCfg = Release|Win32
-		{5AD1D151-938E-48D1-BB58-40791F7B7711}.Release Multithreaded|Win32.Build.0 = Release|Win32
-		{5AD1D151-938E-48D1-BB58-40791F7B7711}.Release Singlethreaded|Win32.ActiveCfg = Release|Win32
-		{5AD1D151-938E-48D1-BB58-40791F7B7711}.Release Singlethreaded|Win32.Build.0 = Release|Win32
-		{5AD1D151-938E-48D1-BB58-40791F7B7711}.Release|Win32.ActiveCfg = Release|Win32
-		{5AD1D151-938E-48D1-BB58-40791F7B7711}.Release|Win32.Build.0 = Release|Win32
-		{206A7B00-D64F-45DF-BC6E-5594F48CFD94}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
-		{206A7B00-D64F-45DF-BC6E-5594F48CFD94}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
-		{206A7B00-D64F-45DF-BC6E-5594F48CFD94}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
-		{206A7B00-D64F-45DF-BC6E-5594F48CFD94}.Debug Singlethreaded|Win32.Build.0 = Debug|Win32
-		{206A7B00-D64F-45DF-BC6E-5594F48CFD94}.Debug|Win32.ActiveCfg = Debug|Win32
-		{206A7B00-D64F-45DF-BC6E-5594F48CFD94}.Debug|Win32.Build.0 = Debug|Win32
-		{206A7B00-D64F-45DF-BC6E-5594F48CFD94}.Release Multithreaded|Win32.ActiveCfg = Release|Win32
-		{206A7B00-D64F-45DF-BC6E-5594F48CFD94}.Release Multithreaded|Win32.Build.0 = Release|Win32
-		{206A7B00-D64F-45DF-BC6E-5594F48CFD94}.Release Singlethreaded|Win32.ActiveCfg = Release|Win32
-		{206A7B00-D64F-45DF-BC6E-5594F48CFD94}.Release Singlethreaded|Win32.Build.0 = Release|Win32
-		{206A7B00-D64F-45DF-BC6E-5594F48CFD94}.Release|Win32.ActiveCfg = Release|Win32
-		{206A7B00-D64F-45DF-BC6E-5594F48CFD94}.Release|Win32.Build.0 = Release|Win32
-		{6533BDAE-0F0C-45E4-8FE7-ADD0F37FE063}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
-		{6533BDAE-0F0C-45E4-8FE7-ADD0F37FE063}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
-		{6533BDAE-0F0C-45E4-8FE7-ADD0F37FE063}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
-		{6533BDAE-0F0C-45E4-8FE7-ADD0F37FE063}.Debug Singlethreaded|Win32.Build.0 = Debug|Win32
-		{6533BDAE-0F0C-45E4-8FE7-ADD0F37FE063}.Debug|Win32.ActiveCfg = Debug|Win32
-		{6533BDAE-0F0C-45E4-8FE7-ADD0F37FE063}.Debug|Win32.Build.0 = Debug|Win32
-		{6533BDAE-0F0C-45E4-8FE7-ADD0F37FE063}.Release Multithreaded|Win32.ActiveCfg = Release|Win32
-		{6533BDAE-0F0C-45E4-8FE7-ADD0F37FE063}.Release Multithreaded|Win32.Build.0 = Release|Win32
-		{6533BDAE-0F0C-45E4-8FE7-ADD0F37FE063}.Release Singlethreaded|Win32.ActiveCfg = Release|Win32
-		{6533BDAE-0F0C-45E4-8FE7-ADD0F37FE063}.Release Singlethreaded|Win32.Build.0 = Release|Win32
-		{6533BDAE-0F0C-45E4-8FE7-ADD0F37FE063}.Release|Win32.ActiveCfg = Release|Win32
-		{6533BDAE-0F0C-45E4-8FE7-ADD0F37FE063}.Release|Win32.Build.0 = Release|Win32
 		{C9C4FFE7-E533-4543-864D-73F14252F9E5}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
 		{C9C4FFE7-E533-4543-864D-73F14252F9E5}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
 		{C9C4FFE7-E533-4543-864D-73F14252F9E5}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
@@ -301,40 +84,6 @@ Global
 		{5A6A1FA6-B766-4075-B5A1-8DBA1DEC98C2}.Release Singlethreaded|Win32.Build.0 = Release|Win32
 		{5A6A1FA6-B766-4075-B5A1-8DBA1DEC98C2}.Release|Win32.ActiveCfg = Release|Win32
 		{5A6A1FA6-B766-4075-B5A1-8DBA1DEC98C2}.Release|Win32.Build.0 = Release|Win32
-		{420793C0-1118-47D3-83CA-2B416608C797}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
-		{420793C0-1118-47D3-83CA-2B416608C797}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
-		{420793C0-1118-47D3-83CA-2B416608C797}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
-		{420793C0-1118-47D3-83CA-2B416608C797}.Debug Singlethreaded|Win32.Build.0 = Debug|Win32
-		{420793C0-1118-47D3-83CA-2B416608C797}.Debug|Win32.ActiveCfg = Debug|Win32
-		{420793C0-1118-47D3-83CA-2B416608C797}.Debug|Win32.Build.0 = Debug|Win32
-		{420793C0-1118-47D3-83CA-2B416608C797}.Release Multithreaded|Win32.ActiveCfg = Release|Win32
-		{420793C0-1118-47D3-83CA-2B416608C797}.Release Multithreaded|Win32.Build.0 = Release|Win32
-		{420793C0-1118-47D3-83CA-2B416608C797}.Release Singlethreaded|Win32.ActiveCfg = Release|Win32
-		{420793C0-1118-47D3-83CA-2B416608C797}.Release Singlethreaded|Win32.Build.0 = Release|Win32
-		{420793C0-1118-47D3-83CA-2B416608C797}.Release|Win32.ActiveCfg = Release|Win32
-		{420793C0-1118-47D3-83CA-2B416608C797}.Release|Win32.Build.0 = Release|Win32
-		{7998E5F6-2481-40B0-BA89-4D2D8888BC89}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
-		{7998E5F6-2481-40B0-BA89-4D2D8888BC89}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
-		{7998E5F6-2481-40B0-BA89-4D2D8888BC89}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
-		{7998E5F6-2481-40B0-BA89-4D2D8888BC89}.Debug Singlethreaded|Win32.Build.0 = Debug|Win32
-		{7998E5F6-2481-40B0-BA89-4D2D8888BC89}.Debug|Win32.ActiveCfg = Debug|Win32
-		{7998E5F6-2481-40B0-BA89-4D2D8888BC89}.Release Multithreaded|Win32.ActiveCfg = Release|Win32
-		{7998E5F6-2481-40B0-BA89-4D2D8888BC89}.Release Multithreaded|Win32.Build.0 = Release|Win32
-		{7998E5F6-2481-40B0-BA89-4D2D8888BC89}.Release Singlethreaded|Win32.ActiveCfg = Release|Win32
-		{7998E5F6-2481-40B0-BA89-4D2D8888BC89}.Release Singlethreaded|Win32.Build.0 = Release|Win32
-		{7998E5F6-2481-40B0-BA89-4D2D8888BC89}.Release|Win32.ActiveCfg = Release|Win32
-		{233CA50E-64E2-4B6F-A30D-606F1661501F}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
-		{233CA50E-64E2-4B6F-A30D-606F1661501F}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
-		{233CA50E-64E2-4B6F-A30D-606F1661501F}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
-		{233CA50E-64E2-4B6F-A30D-606F1661501F}.Debug Singlethreaded|Win32.Build.0 = Debug|Win32
-		{233CA50E-64E2-4B6F-A30D-606F1661501F}.Debug|Win32.ActiveCfg = Debug|Win32
-		{233CA50E-64E2-4B6F-A30D-606F1661501F}.Debug|Win32.Build.0 = Debug|Win32
-		{233CA50E-64E2-4B6F-A30D-606F1661501F}.Release Multithreaded|Win32.ActiveCfg = Release|Win32
-		{233CA50E-64E2-4B6F-A30D-606F1661501F}.Release Multithreaded|Win32.Build.0 = Release|Win32
-		{233CA50E-64E2-4B6F-A30D-606F1661501F}.Release Singlethreaded|Win32.ActiveCfg = Release|Win32
-		{233CA50E-64E2-4B6F-A30D-606F1661501F}.Release Singlethreaded|Win32.Build.0 = Release|Win32
-		{233CA50E-64E2-4B6F-A30D-606F1661501F}.Release|Win32.ActiveCfg = Release|Win32
-		{233CA50E-64E2-4B6F-A30D-606F1661501F}.Release|Win32.Build.0 = Release|Win32
 		{3D985DF7-A512-4E5D-A193-B87642959649}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
 		{3D985DF7-A512-4E5D-A193-B87642959649}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
 		{3D985DF7-A512-4E5D-A193-B87642959649}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32

@@ -42,10 +42,17 @@ POSSIBILITY OF SUCH DAMAGE.
 #include <OpenGL/glu.h>
 #include <OpenGL/glext.h>
 #elif defined(WIN32)
-#define WINGDIAPI __declspec(dllimport)
+#ifndef WINGDIAPI
+	#define WINGDIAPI __declspec(dllimport)
+#endif
+#ifndef APIENTRY
 #define APIENTRY __stdcall
+#endif
+#ifndef CALLBACK
 #define CALLBACK __stdcall
+#endif
 #include <gl/glu.h>
+#include "glext.h"
 #else
 #error Platform not supported
 #endif

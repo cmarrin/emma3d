@@ -52,7 +52,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="opengl32.lib glu32.lib"
+				AdditionalDependencies="opengl32.lib glu32.lib gdiplus.lib Advapi32.lib"
 				OutputFile="../../bin/$(ConfigurationName)/luafusion.dll"
 			/>
 			<Tool
@@ -117,7 +117,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="opengl32.lib glu32.lib"
+				AdditionalDependencies="opengl32.lib glu32.lib gdiplus.lib Advapi32.lib"
 				OutputFile="../../bin/$(ConfigurationName)/luafusion.dll"
 			/>
 			<Tool
@@ -167,6 +167,18 @@
 				>
 			</File>
 			<File
+				RelativePath=".\PlatformImageWin32.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\PlatformWin32.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\PlatformWindowWin32.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\RenderableNode.cpp"
 				>
 			</File>
@@ -209,7 +221,15 @@
 				>
 			</File>
 			<File
+				RelativePath=".\PlatformImageWin32.h"
+				>
+			</File>
+			<File
 				RelativePath=".\PlatformWindow.h"
+				>
+			</File>
+			<File
+				RelativePath=".\PlatformWindowWin32.h"
 				>
 			</File>
 			<File
