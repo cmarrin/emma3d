@@ -40,21 +40,21 @@ namespace Fusion {
 
 		// some system interface functions
 		static void					setenv(const String& var, const String& str);
-		static String			getenv(const String& var);
+		static String				getenv(const String& var);
 		static bool					isenv(const String& var);
-		static String			getcwd();
+		static String				getcwd();
 		static bool					setcwd(const String& path);
 		static void					sleep(int ms); // allow 0 (short) to 4000 (4 sec)
 		static double				getTime();
 
 		static threadid_t			getCurrentThreadId();
 
-		static String			getUserPath();
-		static String			getSystemFontPath();
-		static String			getAppPath();
-		static String			getSharedLibrarySuffix();
+		static String				getUserPath();
+		static String				getSystemFontPath();
+		static String				getAppPath();
+		static String				getSharedLibrarySuffix();
 
-		static String			getHTTPProxy(const String& url);
+		static String				getHTTPProxy(const String& url);
 
 		static int32_t				searchDirectory(Vector<String> &files,
 											const String        &rootDirectory,
@@ -62,7 +62,7 @@ namespace Fusion {
 											bool                    searchSubdirectories = true);
 
 		// read a registry value
-		static String			getRegistryValue(const String& key, const String& name);
+		static String				getRegistryValue(const String& key, const String& name);
 	};
 
 } // end namespace Emma

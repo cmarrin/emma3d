@@ -52,7 +52,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="opengl32.lib glu32.lib gdiplus.lib Advapi32.lib"
+				AdditionalDependencies="opengl32.lib glu32.lib gdiplus.lib Advapi32.lib User32.lib"
 				OutputFile="../../bin/$(ConfigurationName)/luafusion.dll"
 			/>
 			<Tool
@@ -117,7 +117,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="opengl32.lib glu32.lib gdiplus.lib Advapi32.lib"
+				AdditionalDependencies="opengl32.lib glu32.lib gdiplus.lib Advapi32.lib User32.lib"
 				OutputFile="../../bin/$(ConfigurationName)/luafusion.dll"
 			/>
 			<Tool
@@ -156,6 +156,10 @@
 			>
 			<File
 				RelativePath=".\emmacore.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\EventManager.cpp"
 				>
 			</File>
 			<File
@@ -202,6 +206,10 @@
 			>
 			<File
 				RelativePath=".\emmacore.h"
+				>
+			</File>
+			<File
+				RelativePath=".\EventManager.h"
 				>
 			</File>
 			<File

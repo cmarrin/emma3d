@@ -34,9 +34,13 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 #pragma once
 
+#include <wtypes.h>
+
 #include "FusionDataStream.h"
 #include "Window.h"
 #include "PlatformWindow.h"
+
+class Event;
 
 class PlatformWindowWin32 : public PlatformWindow
 {
@@ -78,9 +82,15 @@ class PlatformWindowWin32 : public PlatformWindow
 		
 		bool					reportGLError();
 		
+		// some random new functions
+		void					setBorderless(bool b);
+		void					setFullScreen(bool fs);
+		void					setFullScreenSize(int32_t width, int32_t height);
+		uint32_t				getDisplayWidth(bool f) const;
+		uint32_t				getDisplayHeight(bool f) const;
+		void					setIconVisible(bool b);
+
 	protected:
-		//void			init(WindowRef window);
-		
 		void			draw();
 		void			activated();
 		void			deactivated();
@@ -95,11 +105,48 @@ class PlatformWindowWin32 : public PlatformWindow
 		//	if (win->myParentWindow)
 		//		win->myParentWindow->renderTimerFired();
 		//}
+
+		static LRESULT CALLBACK MyRenderWindowProc(HWND _wnd, UINT _msg, WPARAM _wParam, LPARAM _lParam);
 		
+		void	getButtonState(Event& event);
+		void	getMouseState(WPARAM wParam, Event& e);
+		void	classifyButton(unsigned int keyCode, bool ext, Event& e);
+
 	private:
-		uint32_t			myWidth, myHeight;
-		Window*				myParentWindow;
-		//WindowRef			myWindow;
+		uint32_t	myWidth, myHeight;
+		Window*		myParentWindow;
+
+		// display settings
+		typedef struct {
+			uint32_t width, height, freq;
+		} MyResolutionEntry;
+
+		Fusion::OrderedArray<uint32_t, MyResolutionEntry> myResolutions;
+
+		uint32_t	myFullScreenWidth, myFullScreenHeight;
+		uint32_t	myCurrentFreq;
+		int32_t		myWindowWidth, myWindowHeight;
+		int32_t		myWindowFrameWidth, myWindowFrameHeight;
+		int32_t		myWindowFrameX, myWindowFrameY;
+		uint32_t	myOriginalFreq;
+		uint32_t	myDisplayWidth, myDisplayHeight;
+
+		unsigned int	myDownChar[10];		
+		unsigned int	myDownScanCode[10];
+		
+		HWND		myWindow;
+		bool		myWndIsSet;
+		bool		myIsWindowSized;
+		bool		myShowWindowPending;
+		bool		myIsWindowShown;
+		bool		myIsWindowFullScreen;
+		bool		myIsWindowBorderless;
+		bool		myIsFirstRedraw;
+		bool		myIsIconified;
+
+		bool		myIsMouseOver;
+
+
 		//CGrafPtr			myPort;
 		//EventHandlerRef		myHandler;
 		//AGLContext			myAGLContext;

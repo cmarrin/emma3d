@@ -46,7 +46,7 @@
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				AdditionalIncludeDirectories="..\..\src,..\..\src\audio,..\..\src\video,..\..\src\video\wincommon,..\..\src\video\windx5,..\..\src\events,..\..\src\joystick,..\..\src\cdrom,..\..\src\thread,..\..\src\thread\win32,..\..\src\timer,..\..\include,..\..\include\SDL"
-				PreprocessorDefinitions="_DEBUG;WIN32;_WINDOWS;ENABLE_WINDIB;ENABLE_DIRECTX;_WIN32_WINNT=0x0400"
+				PreprocessorDefinitions="_DEBUG;WIN32;_WINDOWS;ENABLE_WINDIB;ENABLE_DIRECTX;_WIN32_WINNT=0x0400;_CRT_SECURE_NO_WARNINGS"
 				RuntimeLibrary="3"
 				UsePrecompiledHeader="0"
 				PrecompiledHeaderFile=".\Debug/SDL.pch"
@@ -72,7 +72,7 @@
 			<Tool
 				Name="VCLinkerTool"
 				AdditionalOptions="/MACHINE:I386"
-				AdditionalDependencies="winmm.lib dxguid.lib"
+				AdditionalDependencies="winmm.lib"
 				OutputFile="..\..\..\..\..\emma\bin\$(ConfigurationName)/SDL.dll"
 				LinkIncremental="2"
 				SuppressStartupBanner="true"
@@ -139,7 +139,7 @@
 				Name="VCCLCompilerTool"
 				InlineFunctionExpansion="1"
 				AdditionalIncludeDirectories="..\..\src,..\..\src\audio,..\..\src\video,..\..\src\video\wincommon,..\..\src\video\windx5,..\..\src\events,..\..\src\joystick,..\..\src\cdrom,..\..\src\thread,..\..\src\thread\win32,..\..\src\timer,..\..\include,..\..\include\SDL"
-				PreprocessorDefinitions="NDEBUG;WIN32;_WINDOWS;ENABLE_WINDIB;ENABLE_DIRECTX;_WIN32_WINNT=0x0400"
+				PreprocessorDefinitions="NDEBUG;WIN32;_WINDOWS;ENABLE_WINDIB;ENABLE_DIRECTX;_WIN32_WINNT=0x0400;_CRT_SECURE_NO_WARNINGS"
 				StringPooling="true"
 				RuntimeLibrary="2"
 				EnableFunctionLevelLinking="true"
@@ -166,7 +166,7 @@
 			<Tool
 				Name="VCLinkerTool"
 				AdditionalOptions="/MACHINE:I386"
-				AdditionalDependencies="winmm.lib dxguid.lib"
+				AdditionalDependencies="winmm.lib"
 				OutputFile="..\..\..\..\..\emma\bin\$(ConfigurationName)/SDL.dll"
 				LinkIncremental="1"
 				SuppressStartupBanner="true"
@@ -313,38 +313,6 @@
 		</File>
 		<File
 			RelativePath="..\..\Src\Video\Windib\SDL_dibvideo.h"
-			>
-		</File>
-		<File
-			RelativePath="..\..\src\audio\windx5\SDL_dx5audio.c"
-			>
-		</File>
-		<File
-			RelativePath="..\..\src\audio\windx5\SDL_dx5audio.h"
-			>
-		</File>
-		<File
-			RelativePath="..\..\Src\Video\Windx5\SDL_dx5events.c"
-			>
-		</File>
-		<File
-			RelativePath="..\..\Src\Video\Windx5\SDL_dx5events_c.h"
-			>
-		</File>
-		<File
-			RelativePath="..\..\Src\Video\Windx5\SDL_dx5video.c"
-			>
-		</File>
-		<File
-			RelativePath="..\..\Src\Video\Windx5\SDL_dx5video.h"
-			>
-		</File>
-		<File
-			RelativePath="..\..\src\video\windx5\SDL_dx5yuv.c"
-			>
-		</File>
-		<File
-			RelativePath="..\..\src\video\windx5\SDL_dx5yuv_c.h"
 			>
 		</File>
 		<File
@@ -585,10 +553,6 @@
 		</File>
 		<File
 			RelativePath="..\..\src\video\SDL_yuvfuncs.h"
-			>
-		</File>
-		<File
-			RelativePath=".\Version.rc"
 			>
 		</File>
 		<File

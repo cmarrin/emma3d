@@ -80,6 +80,8 @@ public:
 	PlatformImage* getRenderBuffer2D()	{ return myRenderBuffer2D; }
 	
 	const Fusion::Matrix&	getCameraMatrix() const	{ return myCameraMatrix; }
+
+	void					setRenderingPause(bool pause) { }
 	
 private:
 	PlatformWindow* myWindow;
