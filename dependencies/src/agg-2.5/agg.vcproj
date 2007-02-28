@@ -38,6 +38,7 @@
 				Name="VCCLCompilerTool"
 				AdditionalIncludeDirectories="include;&quot;..\freetype-2.3.0\include&quot;"
 				PreprocessorDefinitions="_CRT_SECURE_NO_DEPRECATE"
+				RuntimeLibrary="3"
 			/>
 			<Tool
 				Name="VCManagedResourceCompilerTool"
@@ -92,6 +93,7 @@
 				Name="VCCLCompilerTool"
 				AdditionalIncludeDirectories="include;&quot;..\freetype-2.3.0\include&quot;"
 				PreprocessorDefinitions="_CRT_SECURE_NO_DEPRECATE"
+				RuntimeLibrary="2"
 			/>
 			<Tool
 				Name="VCManagedResourceCompilerTool"

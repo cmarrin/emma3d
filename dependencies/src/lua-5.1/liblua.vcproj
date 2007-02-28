@@ -65,7 +65,7 @@
 				Name="VCLinkerTool"
 				OutputFile="../../../emma/bin/$(ConfigurationName)/liblua.dll"
 				LinkIncremental="2"
-				GenerateManifest="false"
+				GenerateManifest="true"
 				GenerateDebugInformation="true"
 				ProgramDatabaseFile="$(OutDir)/liblua.pdb"
 				SubSystem="2"

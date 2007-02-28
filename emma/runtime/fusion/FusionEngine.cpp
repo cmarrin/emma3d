@@ -49,7 +49,7 @@ extern "C" {
 #include "FusionFloatArray.h"
 
 //#define DEBUG_LEAKS
-#define INIT_FROM_FILE
+//#define INIT_FROM_FILE
 
 #ifndef INIT_FROM_FILE
 #include "initFusion.h"
@@ -553,6 +553,7 @@ Engine::Engine() :
 
 #ifndef INIT_FROM_FILE
 	if (ds.openString(initFusion)) {
+		ds.setMimeType("application/x-lua");
 #else
 	if (ds.open("initFusion.lua")) {
 #endif

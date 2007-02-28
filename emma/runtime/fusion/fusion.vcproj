@@ -41,8 +41,8 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="0"
-				AdditionalIncludeDirectories="&quot;..\..\..\dependencies\lib\win32\iconv-1.9.2.win32\include&quot;;&quot;..\..\..\dependencies\src\lua-5.1\src&quot;;&quot;..\..\..\dependencies\lib\win32\libxml2-2.6.27.win32\include&quot;"
-				PreprocessorDefinitions="FUSION_SELF_BUILD; WIN32;_WINDOWS;DEBUG;_CRT_SECURE_NO_DEPRECATE"
+				AdditionalIncludeDirectories="&quot;..\..\..\dependencies\lib\win32\iconv-1.9.2.win32\include&quot;;&quot;..\..\..\dependencies\src\lua-5.1\src&quot;;&quot;..\..\..\dependencies\lib\win32\libxml2-2.6.27.win32\include&quot;;&quot;..\..\..\dependencies\src\Expat-2.0.0\Source\lib&quot;"
+				PreprocessorDefinitions="FUSION_SELF_BUILD;WIN32;_WINDOWS;DEBUG;_CRT_SECURE_NO_DEPRECATE;LIBXML_STATIC"
 				MinimalRebuild="true"
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="3"
@@ -64,7 +64,7 @@
 			<Tool
 				Name="VCLinkerTool"
 				AdditionalDependencies="Ws2_32.lib Advapi32.lib shell32.lib Comdlg32.lib user32.lib Winmm.lib Wininet.lib libxml2_a.lib iconv_a.lib zlib.lib"
-				OutputFile="../../bin/$(ConfigurationName)/luafusion.dll"
+				OutputFile="../../bin/$(ConfigurationName)/fusion.dll"
 				LinkIncremental="2"
 				AdditionalLibraryDirectories="&quot;../../../dependencies\lib\win32\libxml2-2.6.27.win32\lib&quot;;&quot;../../../dependencies\lib\win32\iconv-1.9.2.win32\lib&quot;;&quot;../../../dependencies\lib\win32\zlib-1.2.3.win32\lib&quot;"
 				ModuleDefinitionFile=""
@@ -81,6 +81,7 @@
 			/>
 			<Tool
 				Name="VCManifestTool"
+				UseFAT32Workaround="false"
 			/>
 			<Tool
 				Name="VCXDCMakeTool"
@@ -126,7 +127,7 @@
 			/>
 			<Tool
 				Name="VCCLCompilerTool"
-				AdditionalIncludeDirectories="&quot;..\..\..\dependencies\lib\win32\iconv-1.9.2.win32\include&quot;;&quot;..\..\..\dependencies\src\lua-5.1\src&quot;;&quot;..\..\..\dependencies\lib\win32\libxml2-2.6.27.win32\include&quot;"
+				AdditionalIncludeDirectories="&quot;..\..\..\dependencies\lib\win32\iconv-1.9.2.win32\include&quot;;&quot;..\..\..\dependencies\src\lua-5.1\src&quot;;&quot;..\..\..\dependencies\lib\win32\libxml2-2.6.27.win32\include&quot;;&quot;..\..\..\dependencies\src\Expat-2.0.0\Source\lib&quot;"
 				PreprocessorDefinitions="FUSION_SELF_BUILD; WIN32;_WINDOWS;NDEBUG;"
 				RuntimeLibrary="2"
 				RuntimeTypeInfo="true"
@@ -147,7 +148,7 @@
 			<Tool
 				Name="VCLinkerTool"
 				AdditionalDependencies="Ws2_32.lib Advapi32.lib shell32.lib Comdlg32.lib user32.lib Winmm.lib Wininet.lib libxml2_a.lib iconv_a.lib zlib.lib"
-				OutputFile="../../bin/$(ConfigurationName)/luafusion.dll"
+				OutputFile="../../bin/$(ConfigurationName)/fusion.dll"
 				LinkIncremental="1"
 				AdditionalLibraryDirectories="&quot;../../../dependencies\lib\win32\libxml2-2.6.27.win32\lib&quot;;&quot;../../../dependencies\lib\win32\iconv-1.9.2.win32\lib&quot;;&quot;../../../dependencies\lib\win32\zlib-1.2.3.win32\lib&quot;"
 				ModuleDefinitionFile=""
@@ -165,6 +166,7 @@
 			/>
 			<Tool
 				Name="VCManifestTool"
+				UseFAT32Workaround="false"
 			/>
 			<Tool
 				Name="VCXDCMakeTool"
@@ -194,6 +196,10 @@
 			Filter="cpp;c;cxx;def;odl;idl;hpj;bat;asm;asmx"
 			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}"
 			>
+			<File
+				RelativePath=".\bundle.cpp"
+				>
+			</File>
 			<File
 				RelativePath=".\format.cpp"
 				>
@@ -465,9 +471,9 @@
 				>
 				<Tool
 					Name="VCCustomBuildTool"
-					Description="building initFusionLua.inc"
-					CommandLine="bash ../makec initFusionLua initFusion.lua &gt; initFusionLua.inc&#x0D;&#x0A;"
-					Outputs="initFusionLua.inc"
+					Description="building initFusion.h"
+					CommandLine="bash ../makec initFusion initFusion.lua &gt; initFusion.h&#x0D;&#x0A;"
+					Outputs="initFusion.h"
 				/>
 			</FileConfiguration>
 			<FileConfiguration
@@ -475,9 +481,9 @@
 				>
 				<Tool
 					Name="VCCustomBuildTool"
-					Description="building initFusionLua.inc"
-					CommandLine="bash ../makec initFusionLua initFusion.lua &gt; initFusionLua.inc&#x0D;&#x0A;"
-					Outputs="initFusionLua.inc"
+					Description="building initFusion.h"
+					CommandLine="bash ../makec initFusion initFusion.lua &gt; initFusion.h&#x0D;&#x0A;"
+					Outputs="initFusion.h"
 				/>
 			</FileConfiguration>
 		</File>
