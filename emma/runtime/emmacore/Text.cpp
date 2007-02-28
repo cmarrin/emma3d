@@ -212,8 +212,8 @@ Text::renderText(Window* window)
 	
 	if (myImage != NULL)
 		delete myImage;
-	myImage = PlatformImage::create((int32_t) (maxX-minX), (int32_t) (maxY-minY), PlatformImage::PF_BGRA32);
-	myImage->copyTexture(img, (int32_t) minX, (int32_t) minY, (int32_t) (maxX-minX), (int32_t) (maxY-minY));
+	myImage = PlatformImage::create((int32_t) (maxX-minX+0.5), (int32_t) (maxY-minY+0.5), PlatformImage::PF_BGRA32);
+	myImage->copyTexture(img, (int32_t) (minX+0.5), (int32_t) (minY+0.5), (int32_t) (maxX-minX+0.5), (int32_t) (maxY-minY+0.5));
 }
 
 void
@@ -239,8 +239,8 @@ Text::render(Window* window)
 	glOrtho(0, window->getRenderBuffer2D()->getWidth()-1, 0, window->getRenderBuffer2D()->getHeight()-1, -1, 1);
 	glMatrixMode(GL_MODELVIEW);
 	
-	float x = (float) (myXPos+myXOffset);
-	float y = (float) (myYPos+myYOffset);
+	float x = (float) (int32_t) (myXPos+myXOffset+0.5);
+	float y = (float) (int32_t) (myYPos+myYOffset+0.5);
 	
 	glBlendFunc(GL_SRC_ALPHA,GL_ONE);
 	glEnable(GL_BLEND);

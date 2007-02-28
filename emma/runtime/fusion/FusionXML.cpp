@@ -60,8 +60,6 @@ XML::finalizeClass()
 Value
 XML::parse(DataStream* stream)
 {
-	myFileBase = stream->getResolvedFileName().getFileBase();
-	
 	// parse the incoming data and return a tree of tables containing the results
 	// parse the passed stream into a hierarchy of Lua tables
 	// Format is taken from the lom, part of luaexpat
@@ -94,6 +92,8 @@ XML::parse(DataStream* stream)
 	Value root = myStack.remove();
 	root = root.getProperty(1);
 	myStack = Value();
+	
+	root.setProperty("__fileBase", stream->getResolvedFileName().getFileBase());
 	return root;
 }
 
@@ -215,6 +215,9 @@ Value
 XML::toLua(const Value& root)
 {
 	// root contains the root table of a parsed XML document
+	myFileBase = root.getProperty("__fileBase").getString();
+	if (myFileBase.isEmpty())
+		myFileBase = getFileBase();
 	
 	// generate lua
 	myLine = 6;
