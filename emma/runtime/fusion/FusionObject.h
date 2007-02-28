@@ -246,7 +246,7 @@ public:
 		FUSION_EXPORT bool					isProto() const						{ return myIsProto; }
 		FUSION_EXPORT void					setProto(bool b)					{ myIsProto = b; }
 
-		FUSION_EXPORT virtual String		getFileBase() const					{ return String(); }
+		FUSION_EXPORT String				getFileBase() const;
 
 		FUSION_EXPORT virtual void		ref();
 		FUSION_EXPORT virtual void		unref();
@@ -254,6 +254,7 @@ public:
 		
 		FUSION_EXPORT void				setParent(Value parent);
 		FUSION_EXPORT Value				getParent();
+		FUSION_EXPORT const Value		getParent() const	{ return (const_cast<Object*>(this))->getParent(); }
 		FUSION_EXPORT void				setPrototype(Object* obj);
 		FUSION_EXPORT Object*			getPrototype() const;
 
@@ -308,11 +309,18 @@ public:
 
 		/// remove num items at the passed index.
 		///
-		/// Note: num is passed as a double so we can determine if it was set or not
-		/// If it is not set, it will be a NaN. If so, we will just delete one item.
-		FUSION_EXPORT virtual void		remove(int32_t at, double num)
+		/// Note: both numbers are passed as doubles so we can determine if they were set or not
+		/// If at is not set, we remove from the end of the array. If num is not set, we remove
+		/// one element
+		FUSION_EXPORT virtual void		remove(double at, double num)
 		{
-			shuffle(Value(), 0, 0, 0, at, IS_NAN(num) ? 1 : (int32_t) num, 0, 1);
+			int32_t inum = 1;
+			if (!IS_NAN(num))
+				inum = (int32_t) num;
+			
+			int32_t iat = IS_NAN(at) ? -inum : ((int32_t) at);
+			
+			shuffle(Value(), 0, 0, 0, iat, inum, 0, 1);
 		}
 
 		/// Insert the passed items before the item at start after deleting

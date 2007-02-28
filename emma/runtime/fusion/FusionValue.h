@@ -525,6 +525,14 @@ namespace Fusion {
 
 		FUSION_CW_EXPORT	virtual ResultType		_callValue(Args& args, int32_t nargs, Value& retval) const;
 		static ResultType	doCall(const Id& id, Args& args, int32_t nargs, Value& retval);
+		
+		static Value		createTable();
+		
+		void				insert(int32_t i, const Value& val);
+		void				insert(const Value& val)				{ insert(-1, val); }
+		
+		Value				remove(int32_t i);
+		Value				remove()						{ return remove(-1); }
 
 		class Iterator;
 

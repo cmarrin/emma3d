@@ -36,6 +36,7 @@ Array::initializeClass()
 	registerFunction("splice", &Object::splice);
 	registerFunction("shuffle", &Object::shuffle);
 	registerFunction("insert", &Object::insert);
+	registerFunction("pop", &Object::remove);
 	registerFunction("remove", &Object::remove);
 	return OK;
 }

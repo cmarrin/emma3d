@@ -189,6 +189,9 @@ public:
 
 		/// Global isFinite function
 		static int isFinite(lua_State *L);
+
+		/// Global resolveFileName function
+		static int resolveFileName(lua_State *L);
 #endif
 
 		// override the pairs and ipairs Lua functions so we can handle

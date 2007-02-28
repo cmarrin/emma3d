@@ -29,35 +29,35 @@
 			isa = PBXContainerItemProxy;
 			containerPortal = 49BB520F0B7F669400117287 /* agg.xcodeproj */;
 			proxyType = 2;
-			remoteGlobalIDString = D2AAC046055464E500DB518D /* libagg.a */;
+			remoteGlobalIDString = D2AAC046055464E500DB518D;
 			remoteInfo = agg;
 		};
 		49BB52200B7F669400117287 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 49BB520F0B7F669400117287 /* agg.xcodeproj */;
 			proxyType = 2;
-			remoteGlobalIDString = 492B2E7F0B59EF530046CD30 /* truetype_test.app */;
+			remoteGlobalIDString = 492B2E7F0B59EF530046CD30;
 			remoteInfo = freetype_test;
 		};
 		49BB52220B7F669400117287 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 49BB520F0B7F669400117287 /* agg.xcodeproj */;
 			proxyType = 2;
-			remoteGlobalIDString = 495CE9AD0B5D295300CABF4C /* trans_curve1.app */;
+			remoteGlobalIDString = 495CE9AD0B5D295300CABF4C;
 			remoteInfo = trans_curve1_ft;
 		};
 		49BB52240B7F669400117287 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 49BB520F0B7F669400117287 /* agg.xcodeproj */;
 			proxyType = 2;
-			remoteGlobalIDString = 495CEAFF0B5F32A600CABF4C /* trans_curve2_ft.app */;
+			remoteGlobalIDString = 495CEAFF0B5F32A600CABF4C;
 			remoteInfo = trans_curve2_ft;
 		};
 		49BB52280B7F66C000117287 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 49BB520F0B7F669400117287 /* agg.xcodeproj */;
 			proxyType = 1;
-			remoteGlobalIDString = D2AAC045055464E500DB518D /* agg */;
+			remoteGlobalIDString = D2AAC045055464E500DB518D;
 			remoteInfo = agg;
 		};
 /* End PBXContainerItemProxy section */

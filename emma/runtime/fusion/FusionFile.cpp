@@ -194,6 +194,11 @@ File::_open(Args& args)
 		args.push((double) FAILED);
 		return 3;
 	}
+	
+	// add in the filebase
+	String filebase = f->getFileBase();
+	if (filebase.isEmpty())
+		
 
 	if (!f->open(filename, mode)) {
 		args.push(Value());

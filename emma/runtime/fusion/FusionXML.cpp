@@ -36,6 +36,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "FusionXML.h"
 #include "FusionEngine.h"
 #include "FusionFile.h"
+#include "FusionArray.h"
 
 using namespace Fusion;
 
@@ -57,14 +58,47 @@ XML::finalizeClass()
 }
 
 Value
-XML::parse(DataStream* ds)
+XML::parse(DataStream* stream)
 {
+	myFileBase = stream->getResolvedFileName().getFileBase();
+	
 	// parse the incoming data and return a tree of tables containing the results
-	return Value();
+	// parse the passed stream into a hierarchy of Lua tables
+	// Format is taken from the lom, part of luaexpat
+	myStack = Value::createTable();
+	myStack.insert(Value::createTable());
+
+	myParser = XML_ParserCreate(NULL);
+	XML_SetElementHandler(myParser, _startElement, _endElement);
+    XML_SetCharacterDataHandler(myParser, _characterData);
+    XML_SetUserData(myParser, this);
+
+	int done;
+	char buf[1024];
+	
+	do {
+		int32_t len = stream->read(buf, 1024);
+		if (len == 0)
+			break;
+		done = len < sizeof(buf);
+		if (!XML_Parse(myParser, buf, len, done)) {
+			getEngine()->log(L_ERROR, "fusion", "%hs at line %d\n", 
+							XML_ErrorString(XML_GetErrorCode(myParser)), XML_GetCurrentLineNumber(myParser));
+			myNumErrors++;
+			done = 1;
+		}
+	} while (!done);
+	
+	XML_ParserFree(myParser);
+	
+	Value root = myStack.remove();
+	root = root.getProperty(1);
+	myStack = Value();
+	return root;
 }
 
 Value
-XML::_parse(const Value& file)
+XML::_parse(Value& file)
 {
 	if (file.isString()) {
 		DataStream stream;
@@ -81,17 +115,23 @@ XML::_parse(const Value& file)
 }
 
 Value
-XML::_toLua(const Value& file)
+XML::_toLua(Value& val)
 {
-	if (file.isString()) {
+	// val can be a string (filename), a File object (file stream), or
+	// a table (the root of a parsed XML file)
+	if (val.isString()) {
 		DataStream stream;
-		stream.openString(file.getString());
+		stream.openString(val.getString());
 		return toLua(&stream);
 	}
 	else {
-		File* f = dynamic_cast<File*>(file.getObject());
+		File* f = dynamic_cast<File*>(val.getObject());
 		if (f)
 			return toLua(f->getDataStream());
+		else {
+			// this must be the root of a parsed XML file
+			return toLua(val);
+		}
 	}
 	
 	return Value();
@@ -131,56 +171,52 @@ _indent(DataStream& stream, int i, int line, int xmlline)
 Value
 XML::toLua(DataStream* stream)
 {
-	myFileBase = stream->getResolvedFileName().getFileBase();
+	Value root = parse(stream);
+	return toLua(root);
+}
+
+void
+XML::startElement(const Fusion::String& name, const Value& attrs)
+{
+	Value node = Value::createTable();
+	node.setProperty("tag", name);
+	node.setProperty("attr", attrs);
+	node.setProperty("line", Value((int32_t) XML_GetCurrentLineNumber(myParser)));
+	myStack.insert(node);
+}
+
+void
+XML::endElement(const Fusion::String& name)
+{
+	Value node = myStack.remove();
 	
-    char* chars = new char[1024];
-    int32_t size = stream->read(chars, 4);
-	
-	/*
-     * Create a progressive parsing context, the 2 first arguments
-     * are not used since we want to build a tree and not use a SAX
-     * parsing interface. We also pass the first bytes of the document
-     * to allow encoding detection when creating the parser but this
-     * is optional.
-     */
-	xmlLineNumbersDefault(1);
-    xmlParserCtxtPtr ctxt = xmlCreatePushParserCtxt(NULL, NULL, chars, size, stream->getFileName());
-	
-    // parse the doc
-	int error = XML_ERR_OK;
-	
-    while ((size = stream->read(chars, 1024)) > 0) {
-        error = xmlParseChunk(ctxt, chars, size, 0);
-		if (error != XML_ERR_OK)
-			break;
-    }
-	
-    // there is no more input, indicate the parsing is finished.
-	if (error == XML_ERR_OK)
-		error = xmlParseChunk(ctxt, chars, 0, 1);
-	
-    /*
-     * collect the document back and if it was wellformed
-     * and destroy the parser context.
-     */
-	if (myDoc != NULL)
-		xmlFreeDoc(myDoc);
-	
-	if (error == XML_ERR_OK)
-		myDoc = ctxt->myDoc;
-	else {
-		//xmlErrorPtr	err = xmlCtxtGetLastError(ctxt);
-		getEngine()->log(L_ERROR, "engine", "*** XML error");
+	if (node.getProperty("tag").getString() != name)
+		getEngine()->log(L_ERROR, "fusion", "invalid end tag, is '%s', should be '%s'", name.getString(), node.getProperty("tag").getString().getString());
+	myStack.getProperty(myStack.getNum()).insert(node);
+}
+
+void
+XML::characterData(const Fusion::String& s)
+{
+	Value node = myStack.getProperty(myStack.getNum());
+	uint32_t n = node.getNum();
+	Value elt = node.getProperty(n);
+	if (elt.isString()) {
+		String elts = elt.getString();
+		elts += s;
+		node.setProperty(n, elts);
 	}
+	else {
+		node.insert(Value(s));
+	}
+}
+
+Value
+XML::toLua(const Value& root)
+{
+	// root contains the root table of a parsed XML document
 	
-    xmlFreeParserCtxt(ctxt);
-	delete chars;
-	if (myDoc == NULL)
-		return Value();
-	
-	// generate javascript
-	xmlNode* rootNode = xmlDocGetRootElement(myDoc);
-	
+	// generate lua
 	myLine = 6;
 	
 	// first generate the header
@@ -195,7 +231,7 @@ XML::toLua(DataStream* stream)
 	);
 	
 	// emit as a proto
-	_emitProto(rootNode, 0);
+	_emitProto(root, 0);
 		
 	// finish up
 	_indent(myOStream, 0, ++myLine, -1);
@@ -212,7 +248,7 @@ XML::toLua(DataStream* stream)
 	// now run the code
 	Value retval;
 	String name = "@";
-	name += stream->getFileName().getFileTail();
+	name += root.getProperty("__fileName").getString().getFileTail();
 	myOStream.seek(0, ST_SET);
 	myOStream.setMimeType("application/x-lua");
 	getEngine()->load(&myOStream, retval, Value(), name.getString());
@@ -239,63 +275,80 @@ _stripwhite(const char* s)
 }
 
 void
-XML::_emitNode(xmlNode* node, int indent)
+XML::_emitNode(const Value& node, int indent)
 {
-	if (node->type != XML_ELEMENT_NODE || 
-			String((char*) node->name) == "script" || String((char*) node->name) == "proto" || String((char*) node->name) == "expose")
+	String tag = node.getProperty("tag").getString();
+	int32_t line = node.getProperty("line").getInt32();
+	String ns;
+	
+	Vector<String> tagarray;
+	tag.split(":", tagarray);
+	if (tagarray.getNum() < 1 || tagarray.getNum() > 2)
+		getEngine()->log(L_ERROR, "fusion", "invalid tag syntax for '%s'", tag.getString());
+		
+	if (tagarray.getNum() > 1) {
+		ns = tagarray[0];
+		tag = tagarray[1];
+	}
+	
+	if (tag == "script" || tag == "proto" || tag == "expose")
 		return;
 		
 	// write the node
 	// If the namespace is default, look up the name using the find() function.
 	// Otherwise use the form: <namespace>.<nodename>
-	_indent(myOStream, indent, ++myLine, node->line);
+	_indent(myOStream, indent, ++myLine, line);
 	
-	if (node->ns == NULL || node->ns->prefix == NULL || node->ns->prefix[0] == 0) {
+	if (ns.isEmpty()) {
 		myOStream.write("obj:find(\"");
-		myOStream.write((char*) node->name);
+		myOStream.write(tag.getString());
 		myOStream.write("\")(obj, {");
 	}
 	else {
-		myOStream.write((char*) node->ns->prefix);
+		myOStream.write(ns.getString());
 		myOStream.write(".");
-		myOStream.write((char*) node->name);
+		myOStream.write(tag.getString());
 		myOStream.write("(obj, {");
 	}
 	
 	// write the attrs
 	bool needComma = false;
 	
-	for (xmlAttr* attr = node->properties; attr; attr = attr->next) {
+	for (Value::Iterator it(node.getProperty("attr")); !it.isDone(); it.next()) {
+		if (it.key().isNumber())
+			continue;
+			
 		if (needComma)
 			myOStream.write(", ");
 			
 		myOStream.write("['");
-		myOStream.write((char*) attr->name);
+		myOStream.write(it.key().getString().getString());
 		myOStream.write("']=\"");
-		if (attr->children != NULL && attr->children->content != NULL)
-			myOStream.write((char*) attr->children->content);
+		myOStream.write(it.value().getString().getString());
 		myOStream.write("\"");
 		needComma = true;
 	}
 	myOStream.write("}");
 	
 	// now add the contents
-	if (node->children) {
-		bool needComma = true;
+	needComma = true;
 
-		for (node = node->children; node; node = node->next) {
-			if (node->type == XML_ELEMENT_NODE) {
+	for (Value::Iterator it(node); !it.isDone(); it.next()) {
+		if (it.key().isNumber()) {
+			Value val = it.value();
+			
+			if (!val.isString()) {
 				if (needComma)
 					myOStream.write(",\n");
 					
-				_emitNode(node, indent+1);
+				_emitNode(val, indent+1);
 				needComma = true;
 			}
-			else if (node->type == XML_TEXT_NODE && node->content != NULL) {
-				String text = _stripwhite((char*) node->content);
+			else {
+				String text = _stripwhite(val.getString().getString());
 				if (!text.isEmpty()) {
 					myOStream.write(",\n");
-					_indent(myOStream, indent+1, ++myLine, node->line);
+					_indent(myOStream, indent+1, ++myLine, line);
 					myOStream.write("\"");
 					myOStream.write(text.getString());
 					myOStream.write("\"");
@@ -308,68 +361,69 @@ XML::_emitNode(xmlNode* node, int indent)
 }
 
 void
-XML::_emitProto(xmlNode* node, int indent)
+XML::_emitProto(const Value& node, int indent)
 {
-	if (node->type != XML_ELEMENT_NODE || (String((char*) node->name) != "proto" && String((char*) node->name) != "fusion"))
+	String tag = node.getProperty("tag").getString();
+	int32_t line = node.getProperty("line").getInt32();
+	String ns;
+	
+	Vector<String> tagarray;
+	tag.split(":", tagarray);
+	if (tagarray.getNum() < 1 || tagarray.getNum() > 2)
+		getEngine()->log(L_ERROR, "fusion", "invalid tag syntax for '%s'", tag.getString());
+		
+	if (tagarray.getNum() > 1) {
+		ns = tagarray[0];
+		tag = tagarray[1];
+	}
+	
+	if (tag != "proto" && tag != "fusion")
 		return;
 	
-	xmlAttr* attr;
-	bool isRoot = String((char*) node->name) == "fusion";
+	bool isRoot = tag == "fusion";
 	
 	// get the name
-	String protoName = "__unnamed";
-	for (attr = node->properties; attr; attr = attr->next) {
-		if (String((char*) attr->name) == "id") {
-			if (attr->children != NULL && attr->children->content != NULL)
-				protoName = (char*) attr->children->content;
-			if (protoName.isEmpty())
-				protoName = "__unnamed";
-			break;
-		}
-	}
+	Value attr = node.getProperty("attr");
+	String protoName = attr.getProperty("id").getString();
+	if (protoName.isEmpty())
+		protoName = "__unnamed";
 	
 	// find the expose entry
 	String exposeName = "Object";
 	
-	xmlNode* exposenode;
+	Value exposenode;
 	
-	for (exposenode = node->children; exposenode; exposenode = exposenode->next) {
-        if (exposenode->type != XML_ELEMENT_NODE || String((char*) exposenode->name) != "expose")
-			continue;
-		for (attr = exposenode->properties; attr; attr = attr->next) {
-			if (String((char*) attr->name) == "id") {
-				if (attr->children != NULL && attr->children->content != NULL)
-					exposeName = (char*) attr->children->content;
-				if (exposeName.isEmpty())
-					exposeName = "Object";
-				break;
-			}
+	for (Value::Iterator it(node); !it.isDone(); it.next()) {
+		if (it.key().isNumber() && it.value().isTable() && it.value().getProperty("tag").getString() == "expose") {
+			exposenode = it.value();
+			break;
 		}
-		break;
+	}
+	
+	if (exposenode.isTable()) {
+		exposeName = exposenode.getProperty("attr").getProperty("id").getString();
+		if (exposeName.isEmpty())
+			exposeName = "Object";
 	}
 	
 	// if this is the root, check the 'profile' property and handle it
 	// TODO: CFM - we need to handle multiple profiles and aliases
 	String prefix;
+	if (isRoot)
+		prefix = attr.getProperty("profile").getString();
 	
-	for (attr = node->properties; attr; attr = attr->next) {
-		if (String((char*) attr->name) != "profile")
-			continue;
-				
-		if (attr->children != NULL && attr->children->content != NULL) {
-			prefix = (char*) attr->children->content;
-			_indent(myOStream, indent, ++myLine, node->line);
-			myOStream.write(prefix.getString());
-			myOStream.write(" = require \"");
-			myOStream.write(prefix.getString());
-			myOStream.write("\"\n");
-			_indent(myOStream, indent, ++myLine, node->line);
-			myOStream.write("\n");
-		}
+	if (!prefix.isEmpty()) {
+		_indent(myOStream, indent, ++myLine, line);
+		myOStream.write(prefix.getString());
+		myOStream.write(" = require \"");
+		myOStream.write(prefix.getString());
+		myOStream.write("\"\n");
+		_indent(myOStream, indent, ++myLine, line);
+		myOStream.write("\n");
 	}
 	
 	// write the proto
-	_indent(myOStream, indent, ++myLine, node->line);
+	_indent(myOStream, indent, ++myLine, line);
 	if (isRoot)
 		myOStream.write("local proto");
 	else {
@@ -378,80 +432,70 @@ XML::_emitProto(xmlNode* node, int indent)
 	}
 	
 	myOStream.write(" = function(container, attr, ...)\n");
-	_indent(myOStream, indent+1, ++myLine, node->line);
+	_indent(myOStream, indent+1, ++myLine, line);
 	myOStream.write("if not container then container = fusion end\n");
-	_indent(myOStream, indent+1, ++myLine, node->line);
+	_indent(myOStream, indent+1, ++myLine, line);
 	
 	// If the exposeName has a namespace (separated by ':'), use the form
 	// <namespace>.<nodename>. Otherwise, use find()
 	int32_t colon = exposeName.first(":");
-	String ns;
+	String exposens;
 	if (colon > 0) {
-		ns = exposeName.getSubString(0, colon-1);
+		exposens = exposeName.getSubString(0, colon-1);
 		exposeName = exposeName.getSubString(colon+1);
 	}
 	
-	if (ns.isEmpty()) {
+	if (exposens.isEmpty()) {
 		myOStream.write("local obj = container:find(\"");
 		myOStream.write(exposeName.getString());
 		myOStream.write("\")()\n");
 	}
 	else {
-		myOStream.write(ns.getString());
+		myOStream.write(exposens.getString());
 		myOStream.write(".");
 		myOStream.write(exposeName.getString());
 		myOStream.write("()\n");
 	}
 	
 	// set the fenv to this object
-	_indent(myOStream, indent+1, ++myLine, node->line);
+	_indent(myOStream, indent+1, ++myLine, line);
 	myOStream.write("setfenv(1, obj:getTable())\n");
 	
 	// set the fileBase
-	_indent(myOStream, indent+1, ++myLine, node->line);
+	_indent(myOStream, indent+1, ++myLine, line);
 	myOStream.write("obj.__fileBase = \"");
 	myOStream.write(myFileBase.getString());
 	myOStream.write("\"\n");
 	
 	// find all the nested protos and emit them
-    for (xmlNode* protonode = node->children; protonode; protonode = protonode->next) {
-        if (protonode->type == XML_ELEMENT_NODE && String((char*) protonode->name) == "proto")
-			_emitProto(protonode, indent+1);
+    for (Value::Iterator it(node); !it.isDone(); it.next()) {
+		if (it.key().isNumber()) {
+			Value val = it.value();
+			if (val.isTable() && val.getProperty("tag").getString() == "proto")
+			_emitProto(val, indent+1);
+		}
     }
 
 	// write the properties
-	for (xmlNode* propnode = node->children; propnode; propnode = propnode->next) {
-        if (propnode->type != XML_ELEMENT_NODE || String((char*) propnode->name) != "property")
+    for (Value::Iterator it(node); !it.isDone(); it.next()) {
+		if (!it.key().isNumber())
+			continue;
+			
+		Value val = it.value();
+		if (!val.isTable() || val.getProperty("tag").getString() != "property")
 			continue;
 			
 		// collect the interesting attrs
-		Fusion::String propid;
-		Fusion::String tostr;
-		Fusion::String dostr;
-		Fusion::String valuestr;
-		
-		for (attr = propnode->properties; attr; attr = attr->next) {
-			if (String((char*) attr->name) == "id") {
-				if (attr->children != NULL && attr->children->content != NULL)
-					propid = (char*) attr->children->content;
-			}
-			else if (String((char*) attr->name) == "to") {
-				if (attr->children != NULL && attr->children->content != NULL)
-					tostr = (char*) attr->children->content;
-			}
-			else if (String((char*) attr->name) == "do") {
-				if (attr->children != NULL && attr->children->content != NULL)
-					dostr = (char*) attr->children->content;
-			}
-			else if (String((char*) attr->name) == "value") {
-				if (attr->children != NULL && attr->children->content != NULL)
-					valuestr = (char*) attr->children->content;
-			}
-		}
-		
+		int32_t propline = val.getProperty("line").getInt32();
+		Value propattr = val.getProperty("attr");
+		String propid = propattr.getProperty("id").getString();
+		String tostr = propattr.getProperty("to").getString();
+		String dostr = propattr.getProperty("do").getString();
+		String valuestr = propattr.getProperty("value").getString();
+				
 		// write the prop line(s). If there is both a do and a to, ignore the to
 		if (!valuestr.isEmpty()) {
-			_indent(myOStream, indent+1, ++myLine, propnode->line);
+			_indent(myOStream, indent+1, ++myLine, propline);
 			myOStream.write("obj.");
 			myOStream.write(propid.getString());
 			myOStream.write(" = ");
@@ -460,7 +504,7 @@ XML::_emitProto(xmlNode* node, int indent)
 		}
 		
 		if (!dostr.isEmpty()) {
-			_indent(myOStream, indent+1, ++myLine, propnode->line);
+			_indent(myOStream, indent+1, ++myLine, propline);
 			myOStream.write("obj:addEventProperty(obj, \"");
 			myOStream.write(propid.getString());
 			myOStream.write("\", function(self, value) ");
@@ -468,7 +512,7 @@ XML::_emitProto(xmlNode* node, int indent)
 			myOStream.write(" end)\n");
 		}
 		else if (!tostr.isEmpty()) {
-			_indent(myOStream, indent+1, ++myLine, propnode->line);
+			_indent(myOStream, indent+1, ++myLine, propline);
 			myOStream.write("obj:addEventProperty(obj, \"");
 			myOStream.write(propid.getString());
 			myOStream.write("\", function(self, value) ");
@@ -478,80 +522,108 @@ XML::_emitProto(xmlNode* node, int indent)
 	}
 
 	// write the local attrs from the expose
-	if (exposenode) {
-		for (attr = exposenode->properties; attr; attr = attr->next) {
-			if (String((char*) attr->name) == "id")
+	if (exposenode.isTable()) {
+		int32_t exposeline = exposenode.getProperty("line").getInt32();
+		
+		for (Value::Iterator it(exposenode.getProperty("attr")); !it.isDone(); it.next()) {
+			if (it.key().isNumber() || it.key().getString() == "id")
 				continue;
 				
-			if (attr->children != NULL && attr->children->content != NULL) {
-				_indent(myOStream, indent+1, ++myLine, exposenode->line);
-				myOStream.write("obj.");
-				myOStream.write((char*) attr->name);
-				myOStream.write(" = \"");
-				myOStream.write((char*) attr->children->content);
-				myOStream.write("\"\n");
-			}
+			_indent(myOStream, indent+1, ++myLine, exposeline);
+			myOStream.write("obj.");
+			myOStream.write(it.key().getString().getString());
+			myOStream.write(" = \"");
+			myOStream.write(it.value().getString().getString());
+			myOStream.write("\"\n");
 		}
 	
 		// write the contents of the expose
-		for (exposenode = exposenode->children; exposenode; exposenode = exposenode->next) {
-			if (exposenode->type != XML_ELEMENT_NODE)
+		for (Value::Iterator it(exposenode); !it.isDone(); it.next()) {
+			if (!it.key().isNumber() || !it.value().isTable())
 				continue;
-			_indent(myOStream, indent+1, ++myLine, exposenode->line);
+				
+			_indent(myOStream, indent+1, ++myLine, exposeline);
 			myOStream.write("obj:addChild(\n");
-			_emitNode(node, indent+2);
+			_emitNode(it.value(), indent+2);
 			myOStream.write("\n");
-			_indent(myOStream, indent+1, ++myLine, exposenode->line);
+			_indent(myOStream, indent+1, ++myLine, exposeline);
 			myOStream.write(")\n");
 		}
 	}
 	
 	// write the contents
-	for (exposenode = node->children; exposenode; exposenode = exposenode->next) {
-        if (exposenode->type == XML_ELEMENT_NODE && String((char*) exposenode->name) != "expose" && String((char*) exposenode->name) != "property" &&
-				String((char*) exposenode->name) != "script" && String((char*) exposenode->name) != "proto") {
-			_indent(myOStream, indent+1, ++myLine, exposenode->line);
+	for (Value::Iterator it(node); !it.isDone(); it.next()) {
+		if (!it.key().isNumber() || !it.value().isTable())
+			continue;
+			
+		Value val = it.value();
+		String tag = val.getProperty("tag").getString();
+        if (tag != "expose" && tag != "property" && tag != "script" && tag != "proto") {
+			int32_t l = val.getProperty("line").getInt32();
+			_indent(myOStream, indent+1, ++myLine, l);
 			myOStream.write("obj:addChild(\n");
-			_emitNode(exposenode, indent+2);
+			_emitNode(val, indent+2);
 			myOStream.write("\n");
-			_indent(myOStream, indent+1, ++myLine, exposenode->line);
+			_indent(myOStream, indent+1, ++myLine, l);
 			myOStream.write(")\n");
 		}
 	}
 	
 	// write the incoming param setting stuff
-	_indent(myOStream, indent+1, ++myLine, node->line);
+	_indent(myOStream, indent+1, ++myLine, line);
 	myOStream.write("obj:addAttrs(attr)\n");
-	_indent(myOStream, indent+1, ++myLine, node->line);
+	_indent(myOStream, indent+1, ++myLine, line);
 	myOStream.write("for i = 2, #{...}, 1 do\n");
-	_indent(myOStream, indent+2, ++myLine, node->line);
+	_indent(myOStream, indent+2, ++myLine, line);
 	myOStream.write("obj:addChild(({...})[i])\n");
-	_indent(myOStream, indent+1, ++myLine, node->line);
+	_indent(myOStream, indent+1, ++myLine, line);
 	myOStream.write("end\n");
 	
 	// now go find all the top-level scripts and emit them
-    for (exposenode = node->children; exposenode; exposenode = exposenode->next) {
-        if (exposenode->type == XML_ELEMENT_NODE && String((char*) exposenode->name) == "script") {
-			for (xmlNode* text = exposenode->children; text; text = text->next) {
-				if ((text->type == XML_TEXT_NODE || text->type == XML_CDATA_SECTION_NODE) && text->content != NULL) {
-					String content = String((char*) text->content);
-					Vector<String> array;
-					content.split("\n", array);
-					int xmlline = exposenode->line;
-					for (uint32_t i = 0; i < array.getNum(); ++i) {
-						_indent(myOStream, indent, ++myLine, xmlline++);
-						myOStream.write(array[i].getString());
-						myOStream.write("\n");
-					}
-				}
+	for (Value::Iterator it(node); !it.isDone(); it.next()) {
+		if (!it.key().isNumber() || !it.value().isTable() || it.value().getProperty("tag").getString() != "script")
+			continue;
+			
+		Value val = it.value();
+		for (Value::Iterator scriptit(val); !scriptit.isDone(); scriptit.next()) {
+			if (!scriptit.key().isNumber() || !scriptit.value().isString())
+				continue;
+
+			String content = scriptit.value().getString();
+			Vector<String> array;
+			content.split("\n", array);
+			int32_t xmlline = val.getProperty("line").getInt32();
+			for (uint32_t i = 0; i < array.getNum(); ++i) {
+				_indent(myOStream, indent, ++myLine, xmlline++);
+				myOStream.write(array[i].getString());
+				myOStream.write("\n");
 			}
 		}
     }
 	
 	myOStream.write("\n");
-	_indent(myOStream, indent+1, ++myLine, node->line);
+	_indent(myOStream, indent+1, ++myLine, line);
 	myOStream.write("return obj\n");
-	_indent(myOStream, indent, ++myLine, node->line);
+	_indent(myOStream, indent, ++myLine, line);
 	myOStream.write("end\n");
 }
 
+Value
+XML::createAttrs(const XML_Char** atts)
+{
+	int32_t i = 0;
+    String name;
+    String value;
+	Value attr = Value::createTable();
+	int32_t j = 1;
+
+    while (atts[i] != NULL) {
+		name = atts[i++];
+		value = atts[i++];
+		
+		attr.setProperty(j++, name);
+		attr.setProperty(name, value);
+    }
+	
+	return attr;
+}

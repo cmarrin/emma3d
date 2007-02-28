@@ -34,8 +34,7 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 #pragma once
 
-#include <libxml/parser.h>
-#include <libxml/tree.h>
+#include "expat.h"
 
 #include "Fusion.h"
 #include "FusionObject.h"
@@ -65,7 +64,7 @@ namespace Fusion {
 
 class XML : public Fusion::Object {
 protected:
-	FUSION_EXPORT XML() : myDoc(NULL) { }
+	FUSION_EXPORT XML() : myLine(1), myNumErrors(0) { }
 	FUSION_EXPORT virtual ~XML() { }
 
 public:
@@ -73,19 +72,38 @@ public:
 	
 	Value	parse(DataStream* ds);
 	Value	toLua(DataStream* ds);
+	Value	toLua(const Value& root);
 
 protected:
-	Value	_parse(const Value& file);
-	Value	_toLua(const Value& file);
+	Value	_parse(Value& file);
+	Value	_toLua(Value& val);
+	
+	static Value	createAttrs(const XML_Char** atts);
 
 private:
-		void	_emitNode(xmlNode* node, int indent);
-		void	_emitProto(xmlNode* node, int indent);
+		void	_emitNode(const Value& node, int indent);
+		void	_emitProto(const Value& node, int indent);
+		
+		void startElement(const Fusion::String& name, const Value& attrs);
+		void endElement(const Fusion::String& name);
+		void characterData(const Fusion::String& s);
+		
+		static void _startElement(void *userData, const XML_Char *name, const XML_Char **atts)
+		{ ((XML*) userData)->startElement(name, createAttrs(atts)); }
+		
+		static void _endElement(void *userData, const XML_Char *name)
+		{ ((XML*) userData)->endElement(name); }
+		
+		static void _characterData(void *userData, const XML_Char *s, int len)
+		{ ((XML*) userData)->characterData(Fusion::String(s, len)); }
 
-		xmlDocPtr			myDoc;
 		Fusion::DataStream	myOStream;
 		int					myLine;
 		Fusion::String		myFileBase;
+		uint32_t			myNumErrors;
+		Fusion::Value		myStack;
+		XML_Parser			myParser;
+
 };
 
 }

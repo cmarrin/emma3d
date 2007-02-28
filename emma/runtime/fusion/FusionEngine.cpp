@@ -74,13 +74,12 @@ Engine::finalizeClass()
 int
 Engine::load(lua_State *L)
 {
-	// stack:engine,filename or File,filebase
+	// stack:engine,filename or engine,File
 	Args args(L);
 	Engine* engine = dynamic_cast<Engine*>(args[1].getObject());
 	if (engine == NULL)
 		return 0;
 	
-	String filebase = args[3].getString();
 	Value val = args[2];
 	if (val.isString()) {
 		// filename
@@ -283,6 +282,20 @@ Engine::isFinite(lua_State *L)
 	double num = args.getNumber(1);
 	args.pop(1);
 	args.push(num != M_INF && num != M_MINUS_INF);
+	return 1;
+}
+
+int
+Engine::resolveFileName(lua_State *L)
+{
+	// stack: filename,filebase
+	// return: string
+	Args args(L);
+	String filename = args.getString(1);
+	String filebase = args.getString(2);
+	filename = filename.resolveFileName(filebase);
+	args.pop(2);
+	args.push(filename);
 	return 1;
 }
 
@@ -521,6 +534,8 @@ Engine::Engine() :
 	args.setProperty("isNaN", -2);
 	args.push(&Engine::isFinite);
 	args.setProperty("isFinite", -2);
+	args.push(&Engine::resolveFileName);
+	args.setProperty("resolveFileName", -2);
 	
 	args.pop();
 
@@ -714,7 +729,7 @@ Engine::load(DataStream* ds, Value& val, const Value& env, const char* name)
 	else {
 		_eval(myState, luaChunkreaderDataStream, lds, val, env, Value(), name, true);
 	}
-
+	
 	delete lds;
 	return true;
 }

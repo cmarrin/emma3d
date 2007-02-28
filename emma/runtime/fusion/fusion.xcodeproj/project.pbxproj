@@ -627,17 +627,18 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LIBRARY_SEARCH_PATHS = (
 					"$(LIBRARY_SEARCH_PATHS)",
+					"../../../dependencies/lib/osx/expat-2.0.0",
 					"../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/",
 				);
 				OTHER_LDFLAGS = (
 					"-L../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/",
 					"-llua",
-					"-lxml2",
+					"-lexpat",
 				);
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
 				STANDARD_C_PLUS_PLUS_LIBRARY_TYPE = dynamic;
-				USER_HEADER_SEARCH_PATHS = "$(USER_HEADER_SEARCH_PATHS) . ../../../dependencies/src/lua-5.1/src  /usr/include/libxml2";
+				USER_HEADER_SEARCH_PATHS = "$(USER_HEADER_SEARCH_PATHS) . ../../../dependencies/src/lua-5.1/src ../../../dependencies/lib/osx/expat-2.0.0";
 			};
 			name = Debug;
 		};
@@ -653,16 +654,17 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LIBRARY_SEARCH_PATHS = (
 					"$(LIBRARY_SEARCH_PATHS)",
+					"../../../dependencies/lib/osx/expat-2.0.0",
 					"../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/",
 				);
 				OTHER_LDFLAGS = (
 					"-L../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/",
 					"-llua",
-					"-lxml2",
+					"-lexpat",
 				);
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
-				USER_HEADER_SEARCH_PATHS = "$(USER_HEADER_SEARCH_PATHS) . ../../../dependencies/src/lua-5.1/src  /usr/include/libxml2";
+				USER_HEADER_SEARCH_PATHS = "$(USER_HEADER_SEARCH_PATHS) . ../../../dependencies/src/lua-5.1/src ../../../dependencies/lib/osx/expat-2.0.0";
 			};
 			name = Release;
 		};

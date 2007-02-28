@@ -36,6 +36,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "AGL/agl.h"
 #include "PlatformImageMac.h"
 #include "DataStreamMac.h"
+#include "FusionEngine.h"
 
 using namespace Fusion;
 
@@ -59,6 +60,13 @@ PlatformImageMac::PlatformImageMac(const String& src)
 	CGDataProviderRef dataProvider = ds.createDataProvider();
 	
 	CGImageSourceRef imageSourceRef = CGImageSourceCreateWithDataProvider(dataProvider, nil);
+	
+	if (ds.getErrorCode() != OK) {
+		Engine::getEngine()->log(L_ERROR, "emcore", "error opening '%s': %s", 
+								src.getString(), DataStream::getErrorString(ds.getErrorCode()).getString());
+		return;
+	}
+	
 	CGImageRef imageRef = CGImageSourceCreateImageAtIndex (imageSourceRef, 0, nil);
 	setWidth(CGImageGetWidth(imageRef));
 	setHeight(CGImageGetHeight(imageRef));

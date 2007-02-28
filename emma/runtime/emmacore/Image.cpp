@@ -83,7 +83,7 @@ Image::setIndex(lua_State* l)
 			Fusion::String path = args.getString(-1);
 			
 			if (parent.isObject()) {
-				Fusion::String fb = parent.getProperty("__fileBase").getString();
+				Fusion::String fb = getFileBase();
 				path = path.resolveFileName(fb);
 			}
 			myImage = PlatformImage::create(path);

@@ -113,8 +113,8 @@ void
 Interpolator::_recomputeValues()
 {
 	myNumValuesPerKey = (myKeys.getNum() > 0) ? (myKeyValues.getNum() / myKeys.getNum()) : 0;
-	if (myNumValuesPerKey * myKeys.getNum() != myKeyValues.getNum()) {
-		getEngine()->log(Fusion::L_ERROR,"emcore ", "VectorInterpolator: invalid number of myKeys (%d) or keyValues (%d)",
+	if (myKeys.getNum() != 0 && myKeyValues.getNum() != 0 && myNumValuesPerKey * myKeys.getNum() != myKeyValues.getNum()) {
+		getEngine()->log(Fusion::L_ERROR,"emcore ", "VectorInterpolator: invalid number of keys (%d) or keyValues (%d)",
 								myKeys.getNum(), myKeyValues.getNum());
 		myNumValuesPerKey = 0;
 	}
@@ -148,8 +148,8 @@ Interpolator::_setKey(const Fusion::Value& key)
 	}
 	else {
 		// do it the slow way
-		for (uint32_t i = 0; i < n; ++i) {
-			myKeys[i] = (float) val.getProperty(i).getNumber();
+		for (uint32_t i = 1; i <= n; ++i) {
+			myKeys[i-1] = (float) val.getProperty(i).getNumber();
 		}
 	}
 	
@@ -182,8 +182,8 @@ Interpolator::_setKeyValue(const Fusion::Value& keyval)
 	}
 	else {
 		// do it the slow way
-		for (uint32_t i = 0; i < n; ++i) {
-			myKeyValues[i] = (float) val.getProperty(i).getNumber();
+		for (uint32_t i = 1; i <= n; ++i) {
+			myKeyValues[i-1] = (float) val.getProperty(i).getNumber();
 		}
 	}
 	

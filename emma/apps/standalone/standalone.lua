@@ -44,7 +44,6 @@ while true do
 	os.setenv("$CONTAINER_NAME", "standalone")
 	local f = fusion:load(file)
 	if not f or type(f) ~= "function" then
-		log("ERROR", "sa    ", "Error loading '", filename, "' (see above)")
 		break
 	else
 		local root = f()

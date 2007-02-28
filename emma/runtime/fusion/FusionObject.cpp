@@ -268,6 +268,7 @@ Object::initializeClass()
 	registerFunction("getTable", &Object::_getTable);
 	registerFunction("addEventProperty", &Object::addEventProperty);
 	registerFunction("removeEventProperty", &Object::removeEventProperty);
+	registerFunction("getFileBase", &Object::getFileBase);
 	registerStaticFunction("getautofenv", &Object::pushautofenv);
 	return OK;
 }
@@ -1347,4 +1348,18 @@ Object::getValue(HintType type) const
 {
 	return (type == HINT_STRING) ? Value(toString()) : Value();
 }
+
+String
+Object::getFileBase() const
+{
+	String s = getProperty("__fileBase").getString();
+	if (s.isEmpty()) {
+		if (getParent().isObject())
+			s = getParent().getObject()->getProperty("__fileBase").getString();
+		if (s.isEmpty())
+			s = getEngine()->getGlobal().getProperty("__fileBase").getString();
+	}
+	return s;
+}
+
 

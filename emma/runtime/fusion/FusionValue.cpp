@@ -454,7 +454,7 @@ Value::_getTableProperty(int32_t t, const Id& id, Value& val) const
 		args.pushProperty(id.getBuffer(), -1);
 	}
 	else {
-		args.pushProperty(id.getInt()+1, -1);
+		args.pushProperty(id.getInt(), -1);
 	}
 	args.get(-1, val);
 	args.pop(2);
@@ -471,7 +471,7 @@ Value::_setTableProperty(int32_t t, const Id& id, const Value& val)
 		args.setProperty(id.getBuffer(), -2);
 	}
 	else {
-		args.setProperty(id.getInt()+1, -2);
+		args.setProperty(id.getInt(), -2);
 	}
 	args.pop();
 }
@@ -760,6 +760,12 @@ Value::setNum(uint32_t n)
 {
 	if (myType == T_OBJECT) {
 		myValue.obj->setProperty("length", Value(n));
+	}
+	else if (myType == T_TABLE) {
+		// toss any elements past n
+		uint32_t cur = getNum();
+		for ( ; n < cur; ++n)
+			setProperty(n+1, Value());
 	}
 }
 
@@ -1195,9 +1201,9 @@ Value::getValue(Vec2f& v) const
 		{
 			// get 2 numeric elements
 			Value val;
-			_getTableProperty(getRef(), 0, val);
-			v[0] = (float) val.getNumber();
 			_getTableProperty(getRef(), 1, val);
+			v[0] = (float) val.getNumber();
+			_getTableProperty(getRef(), 2, val);
 			v[1] = (float) val.getNumber();
 			return !IS_NAN(v[0]) && !IS_NAN(v[1]);
 		}
@@ -1241,11 +1247,11 @@ Value::getValue(Vec3f& v) const
 		{
 			// get 3 numeric elements
 			Value val;
-			_getTableProperty(getRef(), 0, val);
-			v[0] = (float) val.getNumber();
 			_getTableProperty(getRef(), 1, val);
-			v[1] = (float) val.getNumber();
+			v[0] = (float) val.getNumber();
 			_getTableProperty(getRef(), 2, val);
+			v[1] = (float) val.getNumber();
+			_getTableProperty(getRef(), 3, val);
 			v[2] = (float) val.getNumber();
 			if (IS_NAN(v[2]))
 				v[2] = 0;
@@ -1292,13 +1298,13 @@ Value::getValue(Vec4f& v) const
 		{
 			// get 4 numeric elements
 			Value val;
-			_getTableProperty(getRef(), 0, val);
-			v[0] = (float) val.getNumber();
 			_getTableProperty(getRef(), 1, val);
-			v[1] = (float) val.getNumber();
+			v[0] = (float) val.getNumber();
 			_getTableProperty(getRef(), 2, val);
-			v[2] = (float) val.getNumber();
+			v[1] = (float) val.getNumber();
 			_getTableProperty(getRef(), 3, val);
+			v[2] = (float) val.getNumber();
+			_getTableProperty(getRef(), 4, val);
 			v[3] = (float) val.getNumber();
 			if (IS_NAN(v[2]))
 				v[2] = 0;
@@ -1341,13 +1347,13 @@ Value::getValue(Rotation& v) const
 		{
 			// get 4 numeric elements
 			Value val;
-			_getTableProperty(getRef(), 0, val);
-			v[0] = (float) val.getNumber();
 			_getTableProperty(getRef(), 1, val);
-			v[1] = (float) val.getNumber();
+			v[0] = (float) val.getNumber();
 			_getTableProperty(getRef(), 2, val);
-			v[2] = (float) val.getNumber();
+			v[1] = (float) val.getNumber();
 			_getTableProperty(getRef(), 3, val);
+			v[2] = (float) val.getNumber();
+			_getTableProperty(getRef(), 4, val);
 			v[3] = (float) val.getNumber();
 			return !IS_NAN(v[0]) && !IS_NAN(v[1]) && !IS_NAN(v[2]) && !IS_NAN(v[3]);
 		}
@@ -1387,11 +1393,11 @@ Value::getValue(Color3f& v) const
 		{
 			// get 3 numeric elements
 			Value val;
-			_getTableProperty(getRef(), 0, val);
-			v[0] = (float) val.getNumber();
 			_getTableProperty(getRef(), 1, val);
-			v[1] = (float) val.getNumber();
+			v[0] = (float) val.getNumber();
 			_getTableProperty(getRef(), 2, val);
+			v[1] = (float) val.getNumber();
+			_getTableProperty(getRef(), 3, val);
 			v[2] = (float) val.getNumber();
 			return !IS_NAN(v[0]) && !IS_NAN(v[1]) && !IS_NAN(v[2]);
 		}
@@ -1446,13 +1452,13 @@ Value::getValue(Color4f& v) const
 		{
 			// get 4 numeric elements
 			Value val;
-			_getTableProperty(getRef(), 0, val);
-			v[0] = (float) val.getNumber();
 			_getTableProperty(getRef(), 1, val);
-			v[1] = (float) val.getNumber();
+			v[0] = (float) val.getNumber();
 			_getTableProperty(getRef(), 2, val);
-			v[2] = (float) val.getNumber();
+			v[1] = (float) val.getNumber();
 			_getTableProperty(getRef(), 3, val);
+			v[2] = (float) val.getNumber();
+			_getTableProperty(getRef(), 4, val);
 			v[3] = (float) val.getNumber();
 			if (IS_NAN(v[3])) {
 				v[3] = 1;
@@ -1506,7 +1512,7 @@ Value::getValue(Matrix& v) const
 			// get 16 numeric elements
 			Value val;
 			float f;
-			for (uint32_t i = 0; i < 16; ++i) {
+			for (uint32_t i = 1; i <= 16; ++i) {
 				_getTableProperty(getRef(), i, val);
 				f = (float) val.getNumber();
 				if (IS_NAN(f))
@@ -1523,6 +1529,45 @@ Value::getValue(Matrix& v) const
 	}
 	v.makeIdentity();
 	return false;
+}
+
+Value
+Value::createTable()
+{
+	Args args(Engine::getEngine());
+	args.createTable();
+	Value val = args[-1];
+	args.pop();
+	return val;
+}
+
+void
+Value::insert(int32_t i, const Value& val)
+{
+	uint32_t n = getNum();
+	if (i < 0)
+		i = n+i+2;
+
+	for (int32_t j = n; j >= i; --j)
+		setProperty(j+1, getProperty(j));
+		
+	setProperty(i, val);
+	setNum(n+1);
+}
+		
+Value
+Value::remove(int32_t i)
+{
+	uint32_t n = getNum();
+	if (i < 0)
+		i = n+i+1;
+
+	Value val = getProperty(i);
+	for ( ; i < n; ++i)
+		setProperty(i, getProperty(i+1));
+		
+	setNum(n-1);
+	return val;
 }
 
 Value::Iterator::Iterator(const Value& val) : myTable(val)

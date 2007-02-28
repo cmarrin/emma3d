@@ -46,7 +46,12 @@ class DataStreamMac : public Fusion::DataStream
 		}
 		
 		static size_t _getBytes(void *info, void *buffer, size_t count)
-		{ return (size_t) ((DataStreamMac*) info)->read(buffer, (uint32_t) count); }
+		{
+			int32_t size = ((DataStreamMac*) info)->read(buffer, (uint32_t) count);
+			if (size < 0)
+				return 0;
+			return (size_t) size;
+		}
 		
 		static void _skipBytes(void *info, size_t count)
 		{ ((DataStreamMac*) info)->seek((double) count); }
