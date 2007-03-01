@@ -68,8 +68,8 @@ class PlatformWindowWin32 : public PlatformWindow
 		virtual void			move(int32_t x, int32_t y);
 		virtual void			size(int32_t x, int32_t y);
 		
-		virtual uint32_t		getWidth() const		{ return  myWidth; }
-		virtual uint32_t		getHeight() const		{ return myHeight; }
+		virtual uint32_t		getWidth() const		{ return  myWindowWidth; }
+		virtual uint32_t		getHeight() const		{ return myWindowHeight; }
 		
 		virtual void			invalidateArea(int32_t x, int32_t y, int32_t width, int32_t height);
 		
@@ -113,7 +113,6 @@ class PlatformWindowWin32 : public PlatformWindow
 		void	classifyButton(unsigned int keyCode, bool ext, Event& e);
 
 	private:
-		uint32_t	myWidth, myHeight;
 		Window*		myParentWindow;
 
 		// display settings
@@ -135,7 +134,6 @@ class PlatformWindowWin32 : public PlatformWindow
 		unsigned int	myDownScanCode[10];
 		
 		HWND		myWindow;
-		bool		myWndIsSet;
 		bool		myIsWindowSized;
 		bool		myShowWindowPending;
 		bool		myIsWindowShown;

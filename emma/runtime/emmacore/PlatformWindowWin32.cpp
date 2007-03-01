@@ -53,7 +53,21 @@ PlatformWindow::create(Window* window, VWAttrs attrs, int32_t x, int32_t y, int3
 	return new PlatformWindowWin32(window, attrs, x, y, width, height);
 }
 
-PlatformWindowWin32::PlatformWindowWin32(Window* win, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height) : myParentWindow(win)
+PlatformWindowWin32::PlatformWindowWin32(Window* win, VWAttrs attrs, int32_t x, int32_t y, 
+										 int32_t width, int32_t height) : 
+	myParentWindow(win),
+	myWindowWidth(0), myWindowHeight(0),
+	myWindowFrameWidth(0), myWindowFrameHeight(0),
+	myWindowFrameX(0), myWindowFrameY(0),
+	myDisplayWidth(0), myDisplayHeight(0),
+	myIsWindowSized(false),
+	myShowWindowPending(false),
+	myIsWindowShown(false),
+	myIsWindowFullScreen(false),
+	myIsWindowBorderless(false),
+	myIsFirstRedraw(false),
+	myIsIconified(false),
+	myIsMouseOver(false)
 {
 	DEVMODE dmSettings;									// Device Mode variable - Needed to change modes
 
@@ -112,7 +126,7 @@ PlatformWindowWin32::PlatformWindowWin32(Window* win, VWAttrs attrs, int32_t x, 
     wndClass.hCursor       = LoadCursor (NULL, IDC_ARROW);
     wndClass.hbrBackground = NULL; //(HBRUSH) GetStockObject(BLACK_BRUSH);
     wndClass.lpszMenuName  = NULL ;
-    wndClass.lpszClassName = "RenderWin32EventMgr";
+    wndClass.lpszClassName = "PlatformWindowWin32";
     wndClass.hIcon         = NULL;
     wndClass.hIconSm       = NULL;
 	
@@ -146,7 +160,9 @@ PlatformWindowWin32::PlatformWindowWin32(Window* win, VWAttrs attrs, int32_t x, 
 		(HMENU) NULL,     // window menu handle
 		GetModuleHandle(NULL),        // program instance handle
 		NULL);
-	
+	if (myWindow == NULL) {
+		DWORD err = GetLastError();
+	}
 	
     // point at this class instance
     // NOTE: This is dangerous. It assumes that a pointer fits in a long.
@@ -158,6 +174,7 @@ PlatformWindowWin32::PlatformWindowWin32(Window* win, VWAttrs attrs, int32_t x, 
 	// send a dummy event to get the DISPLAY_RESIZE event to fire
 	MyRenderWindowProc(myWindow, WM_SETTINGCHANGE, 0, 0);
 
+	size(myWindowWidth, myWindowHeight);
 	show();
 }
 
@@ -658,9 +675,6 @@ PlatformWindowWin32::getMouseState(WPARAM wParam, Event& e)
 void
 PlatformWindowWin32::size(int32_t x, int32_t y)
 {
-    if (myWndIsSet)
-		return;
-
     int visibleAdjustWidth;
     int visibleAdjustHeight;
     RECT clientRect;
@@ -691,9 +705,6 @@ PlatformWindowWin32::size(int32_t x, int32_t y)
 void
 PlatformWindowWin32::show()
 {
-    if (myWndIsSet)
-		return;
-	
     if (!myIsWindowSized) {
 		myShowWindowPending = true;
 		return;
@@ -710,9 +721,6 @@ PlatformWindowWin32::show()
 void
 PlatformWindowWin32::hide()
 {
-    if (myWndIsSet)
-		return;
-	
     if (!myIsWindowSized) {
 		myShowWindowPending = true;
 		return;
