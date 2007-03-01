@@ -65,7 +65,7 @@
 				Name="VCLinkerTool"
 				AdditionalDependencies="Ws2_32.lib Advapi32.lib shell32.lib Comdlg32.lib user32.lib Winmm.lib Wininet.lib libxml2_a.lib iconv_a.lib zlib.lib"
 				OutputFile="../../bin/$(ConfigurationName)/fusion.dll"
-				LinkIncremental="2"
+				LinkIncremental="1"
 				AdditionalLibraryDirectories="&quot;../../../dependencies\lib\win32\libxml2-2.6.27.win32\lib&quot;;&quot;../../../dependencies\lib\win32\iconv-1.9.2.win32\lib&quot;;&quot;../../../dependencies\lib\win32\zlib-1.2.3.win32\lib&quot;"
 				ModuleDefinitionFile=""
 				GenerateDebugInformation="true"

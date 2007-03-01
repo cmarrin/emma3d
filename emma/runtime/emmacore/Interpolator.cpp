@@ -256,7 +256,7 @@ Interpolator::evaluate(Fusion::Value& vertex, int32_t offset, int32_t nelts, int
 		}
 		else if (myKeys[myLastKeyIndex+1] < fraction) {
 			// see if it is up one
-			if (myLastKeyIndex >= myKeys.getNum()-1 || myKeys[++myLastKeyIndex+1] < fraction) {
+			if (myLastKeyIndex >= (int32_t) (myKeys.getNum()-1) || myKeys[++myLastKeyIndex+1] < fraction) {
 				myLastKeyIndex = -1;
 			}
 		}

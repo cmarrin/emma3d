@@ -61,8 +61,8 @@ Window::initialize(int32_t nargs)
 	Object::initialize(nargs);
 	
 	String title = getProperty("title").getString();
-	double width = getProperty("width").getNumber();
-	double height = getProperty("height").getNumber();
+	int32_t width = getProperty("width").getInt32();
+	int32_t height = getProperty("height").getInt32();
 	String icon = getProperty("icon");
 
 	if (width <= 0 || IS_NAN(width)) {

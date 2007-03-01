@@ -37,9 +37,15 @@
 			/>
 			<Tool
 				Name="VCCLCompilerTool"
+				Optimization="0"
 				AdditionalIncludeDirectories="..\fusion;&quot;..\..\..\dependencies\src\agg-2.5\include&quot;;&quot;..\..\..\dependencies\src\agg-2.5\font_freetype&quot;;&quot;..\..\..\dependencies\src\freetype-2.3.0\include&quot;"
 				PreprocessorDefinitions="WIN32;_WINDOWS;DEBUG;_CRT_SECURE_NO_DEPRECATE=1;_CRT_SECURE_NO_WARNINGS=1"
+				MinimalRebuild="true"
+				BasicRuntimeChecks="3"
 				RuntimeLibrary="3"
+				WarningLevel="3"
+				Detect64BitPortabilityProblems="false"
+				DebugInformationFormat="3"
 			/>
 			<Tool
 				Name="VCManagedResourceCompilerTool"
@@ -54,7 +60,11 @@
 				Name="VCLinkerTool"
 				AdditionalDependencies="opengl32.lib glu32.lib gdiplus.lib Advapi32.lib User32.lib"
 				OutputFile="../../bin/$(ConfigurationName)/emmacore.dll"
+				LinkIncremental="1"
 				GenerateDebugInformation="true"
+				ProgramDatabaseFile="$(OutDir)/emmacore.pdb"
+				SubSystem="2"
+				TargetMachine="1"
 			/>
 			<Tool
 				Name="VCALinkTool"

@@ -127,8 +127,6 @@ class DataStreamWin32 : public Fusion::DataStream
 		virtual HRESULT STDMETHODCALLTYPE Seek(LARGE_INTEGER liDistanceToMove, DWORD dwOrigin,
 			ULARGE_INTEGER* lpNewFilePointer)
 		{ 
-			DWORD dwMoveMethod;
-
 			switch(dwOrigin)
 			{
 			case STREAM_SEEK_SET:
