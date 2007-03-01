@@ -171,10 +171,10 @@ PlatformWindowWin32::PlatformWindowWin32(Window* win, VWAttrs attrs, int32_t x, 
     assert(sizeof(long) >= sizeof(this));
     SetClassLong(myWindow, 0, (long) this);
 
-	// send a dummy event to get the DISPLAY_RESIZE event to fire
-	MyRenderWindowProc(myWindow, WM_SETTINGCHANGE, 0, 0);
+	// do GL init
+	_initGL();
 
-	size(myWindowWidth, myWindowHeight);
+	size(width, height);
 	show();
 }
 
@@ -186,6 +186,12 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 
 	switch(_msg)
 	{
+	case WM_TIMER:
+		if (_wParam == 1) {
+			if (self->myParentWindow)
+				self->myParentWindow->renderTimerFired();
+		}
+		break;
 	case WM_CLOSE:
 		{
 			Event event(Event::QUIT, Fusion::Basic::getTime());
@@ -920,18 +926,20 @@ PlatformWindowWin32::~PlatformWindowWin32()
 void
 PlatformWindowWin32::close()
 {
-	/*
+	_shutdownGL();
 	hide();
 	if (myWindow) {
-		DisposeWindow(myWindow);
+		DestroyWindow(myWindow);
 		myWindow = NULL;
 	}
-	*/
 }
 
 String
 PlatformWindowWin32::run()
 {
+	// install the timer
+	SetTimer(myWindow,1, (UINT) (RENDER_INTERVAL*1000), NULL);
+
     MSG	msg;
     // loop on the message queue
     while (1) {
@@ -943,11 +951,6 @@ PlatformWindowWin32::run()
 			DispatchMessage (&msg);
 		}
     }
-
-	/*
-	InstallEventLoopTimer (GetMainEventLoop(), 0, RENDER_INTERVAL, NewEventLoopTimerUPP(_timerAction), this, &myTimer);
-	RunApplicationEventLoop();
-	*/
 	return "QUIT";
 }
 
@@ -1034,9 +1037,7 @@ PlatformWindowWin32::draw()
 void
 PlatformWindowWin32::preRender()
 {
-	/*
-	aglSetCurrentContext(myAGLContext);
-	*/
+    wglMakeCurrent(myDC, myGLContext);
 
 	GLfloat mat_ambient[] = {0.2f, 0.2f, 0.2f, 1.0f};
 	GLfloat mat_diffuse[] = {0.8f, 0.8f, 0.8f, 1.0f};
@@ -1072,9 +1073,7 @@ void
 PlatformWindowWin32::postRender()
 {
 	glFlush();
-	/*
-	aglSwapBuffers(myAGLContext);
-	*/
+	SwapBuffers(myDC);
 }
 
 void
@@ -1246,3 +1245,40 @@ PlatformWindowMac::reportGLError()
     return err != AGL_NO_ERROR;
 }
 */
+
+void
+PlatformWindowWin32::_initGL()
+{
+    // get the device context (DC)
+    myDC = GetDC(myWindow);
+
+    // set the pixel format for the DC
+    PIXELFORMATDESCRIPTOR pfd;
+    ZeroMemory( &pfd, sizeof( pfd ) );
+    pfd.nSize = sizeof( pfd );
+    pfd.nVersion = 1;
+    pfd.dwFlags = PFD_DRAW_TO_WINDOW | PFD_SUPPORT_OPENGL | PFD_DOUBLEBUFFER;
+    pfd.iPixelType = PFD_TYPE_RGBA;
+    pfd.cColorBits = 24;
+    pfd.cDepthBits = 16;
+    pfd.iLayerType = PFD_MAIN_PLANE;
+    int format = ChoosePixelFormat( myDC, &pfd );
+    SetPixelFormat(myDC, format, &pfd );
+
+    // create the render context
+    myGLContext = wglCreateContext(myDC);
+}
+
+void
+PlatformWindowWin32::_shutdownGL()
+{
+    if (myGLContext) {
+        wglMakeCurrent(NULL, NULL);
+        wglDeleteContext(myGLContext);
+    }
+    if (myWindow && myDC) {
+        ReleaseDC(myWindow, myDC);
+    }
+    myDC = NULL;
+	myGLContext = NULL;
+}

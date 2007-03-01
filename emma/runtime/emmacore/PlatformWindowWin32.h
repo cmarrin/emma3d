@@ -113,6 +113,9 @@ class PlatformWindowWin32 : public PlatformWindow
 		void	classifyButton(unsigned int keyCode, bool ext, Event& e);
 
 	private:
+		void		_initGL();
+		void		_shutdownGL();
+
 		Window*		myParentWindow;
 
 		// display settings
@@ -134,6 +137,9 @@ class PlatformWindowWin32 : public PlatformWindow
 		unsigned int	myDownScanCode[10];
 		
 		HWND		myWindow;
+		HDC			myDC;
+		HGLRC		myGLContext;
+
 		bool		myIsWindowSized;
 		bool		myShowWindowPending;
 		bool		myIsWindowShown;
@@ -143,11 +149,5 @@ class PlatformWindowWin32 : public PlatformWindow
 		bool		myIsIconified;
 
 		bool		myIsMouseOver;
-
-
-		//CGrafPtr			myPort;
-		//EventHandlerRef		myHandler;
-		//AGLContext			myAGLContext;
-		//EventLoopTimerRef	myTimer;
 };
 

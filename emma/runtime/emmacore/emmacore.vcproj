@@ -58,7 +58,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="opengl32.lib glu32.lib gdiplus.lib Advapi32.lib User32.lib"
+				AdditionalDependencies="opengl32.lib glu32.lib gdiplus.lib Advapi32.lib User32.lib gdi32.lib"
 				OutputFile="../../bin/$(ConfigurationName)/emmacore.dll"
 				LinkIncremental="1"
 				GenerateDebugInformation="true"
@@ -128,7 +128,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="opengl32.lib glu32.lib gdiplus.lib Advapi32.lib User32.lib"
+				AdditionalDependencies="opengl32.lib glu32.lib gdiplus.lib Advapi32.lib User32.lib gdi32.lib"
 				OutputFile="../../bin/$(ConfigurationName)/emmacore.dll"
 			/>
 			<Tool
