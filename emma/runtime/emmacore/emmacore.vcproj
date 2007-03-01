@@ -53,7 +53,8 @@
 			<Tool
 				Name="VCLinkerTool"
 				AdditionalDependencies="opengl32.lib glu32.lib gdiplus.lib Advapi32.lib User32.lib"
-				OutputFile="../../bin/$(ConfigurationName)/luafusion.dll"
+				OutputFile="../../bin/$(ConfigurationName)/emmacore.dll"
+				GenerateDebugInformation="true"
 			/>
 			<Tool
 				Name="VCALinkTool"
@@ -118,7 +119,7 @@
 			<Tool
 				Name="VCLinkerTool"
 				AdditionalDependencies="opengl32.lib glu32.lib gdiplus.lib Advapi32.lib User32.lib"
-				OutputFile="../../bin/$(ConfigurationName)/luafusion.dll"
+				OutputFile="../../bin/$(ConfigurationName)/emmacore.dll"
 			/>
 			<Tool
 				Name="VCALinkTool"
@@ -204,6 +205,10 @@
 			Filter="h;hpp;hxx;hm;inl;inc;xsd"
 			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}"
 			>
+			<File
+				RelativePath=".\DataStreamWin32.h"
+				>
+			</File>
 			<File
 				RelativePath=".\emmacore.h"
 				>

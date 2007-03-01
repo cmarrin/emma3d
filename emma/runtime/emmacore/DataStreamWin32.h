@@ -76,7 +76,8 @@ class DataStreamWin32 : public Fusion::DataStream
 		virtual HRESULT STDMETHODCALLTYPE Read(void* pv, ULONG cb, ULONG* pcbRead)
 		{
 			int32_t size = myDataStream->read(pv, (int32_t) cb);
-			*pcbRead = (ULONG) size;
+			if (pcbRead != NULL)
+				*pcbRead = (ULONG) size;
 			return S_OK;
 		}
 

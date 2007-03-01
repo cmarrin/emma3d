@@ -1563,7 +1563,7 @@ Value::remove(int32_t i)
 		i = n+i+1;
 
 	Value val = getProperty(i);
-	for ( ; i < n; ++i)
+	for ( ; i < (int32_t) n; ++i)
 		setProperty(i, getProperty(i+1));
 		
 	setNum(n-1);
