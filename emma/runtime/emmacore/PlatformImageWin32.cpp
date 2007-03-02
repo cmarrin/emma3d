@@ -71,8 +71,11 @@ PlatformImageWin32::PlatformImageWin32(const String& src)
 
 	// create bitmap object
 	DataStreamWin32 ds;
+	ds.open(src, "rb");
     IStream* stream = ds.createIStream();
     myBitmap = Gdiplus::Bitmap::FromStream(stream);
+	setWidth((size_t) myBitmap->GetWidth());
+	setHeight((size_t) myBitmap->GetHeight());
     stream->Release();
 }
 
@@ -109,8 +112,6 @@ PlatformImageWin32::setTexture()
 	glDisable(!isDataTemp() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB);
 		
 	if (getTextureName() == 0) {
-		glPixelStorei(GL_UNPACK_ROW_LENGTH, getWidth());
-		glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 		GLuint tn;
 		glGenTextures(1, &tn);
 		setTextureName(tn);
@@ -120,11 +121,25 @@ PlatformImageWin32::setTexture()
 		glTexParameterf(tex, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 		glTexParameterf(tex, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 
-		glTexImage2D(tex, 0, GL_RGBA8, getWidth(), getHeight(), 0, GL_BGRA_EXT, GL_UNSIGNED_INT_8_8_8_8_REV, getData());
+		Gdiplus::BitmapData bitmapData;
+		memset(&bitmapData, 0, sizeof(bitmapData));
+		Gdiplus::Rect rect(0, 0, getWidth(), getWidth());
+		Gdiplus::Status status = myBitmap->LockBits(&rect, Gdiplus::ImageLockModeRead, 
+													PixelFormat32bppARGB, &bitmapData);
+
+		glPixelStorei(GL_UNPACK_ROW_LENGTH, bitmapData.Stride);
+		glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+
+		glTexImage2D(tex, 0, GL_RGBA8, getWidth(), getHeight(), 0, GL_BGRA_EXT, 
+						GL_UNSIGNED_INT_8_8_8_8_REV, bitmapData.Scan0);
+
+		myBitmap->UnlockBits(&bitmapData);
+		delete myBitmap;
+		myBitmap = NULL;
+
 		glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
 		glDisable(GL_TEXTURE_GEN_S);
 		glDisable(GL_TEXTURE_GEN_T);
-		freeDataIfNeeded();
 	}
 
 	if (getTextureName() == 0)

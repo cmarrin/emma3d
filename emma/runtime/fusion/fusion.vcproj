@@ -128,7 +128,7 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				AdditionalIncludeDirectories="&quot;..\..\..\dependencies\lib\win32\iconv-1.9.2.win32\include&quot;;&quot;..\..\..\dependencies\src\lua-5.1\src&quot;;&quot;..\..\..\dependencies\lib\win32\libxml2-2.6.27.win32\include&quot;;&quot;..\..\..\dependencies\src\Expat-2.0.0\Source\lib&quot;"
-				PreprocessorDefinitions="FUSION_SELF_BUILD; WIN32;_WINDOWS;NDEBUG;"
+				PreprocessorDefinitions="FUSION_SELF_BUILD; WIN32;_WINDOWS;NDEBUG;_CRT_SECURE_NO_WARNINGS"
 				RuntimeLibrary="2"
 				RuntimeTypeInfo="true"
 				UsePrecompiledHeader="0"
@@ -457,7 +457,7 @@
 				<Tool
 					Name="VCCustomBuildTool"
 					Description="Generating thunks.inc"
-					CommandLine="$(TargetDir)/lua.exe genthunks.lua&#x0D;&#x0A;"
+					CommandLine="$(TargetDir)/lua.exe genthunks.lua &gt; thunks.h"
 					AdditionalDependencies=" $(TargetDir)/lua.exe"
 					Outputs="thunks.inc"
 				/>

@@ -115,6 +115,7 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				AdditionalIncludeDirectories="..\fusion;&quot;..\..\..\dependencies\src\agg-2.5\include&quot;;&quot;..\..\..\dependencies\src\agg-2.5\font_freetype&quot;;&quot;..\..\..\dependencies\src\freetype-2.3.0\include&quot;"
+				PreprocessorDefinitions="WIN32;_WINDOWS;NDEBUG;_CRT_SECURE_NO_WARNINGS"
 				RuntimeLibrary="2"
 			/>
 			<Tool

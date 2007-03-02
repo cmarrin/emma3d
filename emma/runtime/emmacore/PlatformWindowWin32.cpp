@@ -1007,26 +1007,6 @@ PlatformWindowWin32::invalidateArea(int32_t x, int32_t y, int32_t width, int32_t
 void
 PlatformWindowWin32::update()
 {
-	/*
-	if (IsWindowUpdatePending(myWindow))
-	{
-		OSStatus	err;
-		EventRef	event;
-		
-		err = CreateEvent( NULL, kEventClassWindow, kEventWindowUpdate,
-				GetCurrentEventTime(), 0, &event );
-		if ( err == noErr )
-		{
-			WindowRef	window = myWindow;
-			
-			SetEventParameter( event, kEventParamDirectObject, typeWindowRef,
-				sizeof( WindowRef ), &window );
-		
-			SendEventToEventTarget( event, GetWindowEventTarget( window ) );
-			ReleaseEvent( event );
-		}
-	}
-	*/
 }
 
 void
@@ -1107,145 +1087,6 @@ PlatformWindowWin32::moved()
 	*/
 }
 
-/*
-OSStatus
-PlatformWindowMac::_handleEvent(EventHandlerCallRef inRef, EventRef event)
-{
-	OSStatus	result = eventNotHandledErr;
-	UInt32		attributes;
-	HICommand	command;
-	
-	switch (GetEventClass(event))
-	{
-		case kEventClassCommand:
-			{
-				GetEventParameter(event, kEventParamDirectObject, typeHICommand, NULL, sizeof(HICommand), NULL, &command);
-
-				switch (GetEventKind(event))
-				{
-					case kEventCommandProcess:
-						if (handleCommand(command))
-							result = noErr;
-						break;
-					
-					case kEventCommandUpdateStatus:
-						if ( this->updateCommandStatus(command))
-							result = noErr;
-						break;
-				}
-			}
-			break;
-			
-		case kEventClassWindow:
-			switch (GetEventKind(event))
-			{
-				case kEventWindowClose:
-					close();
-					result = noErr;
-					break;
-				
-				case kEventWindowUpdate:
-					::CallNextEventHandler(inRef, event);
-					draw();
-					result = noErr;
-					break;
-				
-				case kEventWindowActivated:
-					::CallNextEventHandler(inRef, event);
-					activated();
-					result = noErr;
-					break;
-				
-				case kEventWindowDeactivated:
-					::CallNextEventHandler(inRef, event);
-					deactivated();
-					result = noErr;
-					break;
-				
-				case kEventWindowBoundsChanged:
-					aglUpdateContext(myAGLContext);
-					if (GetEventParameter(event, kEventParamAttributes, typeUInt32, NULL, sizeof(UInt32), NULL, &attributes) == noErr) {
-						if (attributes & kWindowBoundsChangeSizeChanged) {
-							resized();
-							result = noErr;
-						}
-						else if (attributes & kWindowBoundsChangeOriginChanged) {
-							moved();
-							result = noErr;
-						}
-						draw();
-					}
-					break;
-				
-				case kEventWindowGetIdealSize:
-					{
-						// TODO: CFM - if we are ever to support the notion of "ideal size" here is where it goes
-						HIPoint	size = { 0, 0 };
-						
-						if ( (size.x != 0) && (size.y != 0) )
-						{
-							SetEventParameter(event, kEventParamDimensions, typeHIPoint, sizeof(HIPoint), &size);
-							result = noErr;
-						}
-					}
-					break;
-			}
-	};
-	
-	return result;
-}
-
-bool
-PlatformWindowMac::_setWindowAsDrawableObject(WindowRef window)
-{
-    OSStatus err = noErr;
-    GLint attributes[] =  { AGL_RGBA,
-                        AGL_DOUBLEBUFFER, 
-                        AGL_DEPTH_SIZE, 24, 
-                        AGL_NONE };
-    myAGLContext = NULL;
-    AGLPixelFormat pixelFormat;
- 
-    pixelFormat = aglChoosePixelFormat (NULL, 0, attributes);
-    if (reportGLError())
-		return false;
-		
-    if (pixelFormat) {
-        myAGLContext = aglCreateContext (pixelFormat, NULL);
-		if (reportGLError()) {
-			aglDestroyPixelFormat(pixelFormat);
-			return false;
-		}
-    }
-    if (! aglSetDrawable (myAGLContext, GetWindowPort (window))) {
-		if (reportGLError()) {
-			aglDestroyPixelFormat(pixelFormat);		
-			return false;
-		}
-	}
-    if (!aglSetCurrentContext (myAGLContext)) {
-		if (reportGLError()) {
-			aglDestroyPixelFormat(pixelFormat);
-			return false;
-		}
-	}
-	aglDestroyPixelFormat(pixelFormat);
-    return err == noErr;
-}
- 
-bool
-PlatformWindowMac::reportGLError()
-{
-    GLenum err = aglGetError();
-    if (AGL_NO_ERROR != err) { 
-        char errStr[256];
-        sprintf (errStr, "AGL: %s",(char *) aglErrorString(err));
-        Fusion::Engine::getEngine()->log(L_ERROR,"emcore","AGL: %s", (char *) aglErrorString(err));
-    }
-    return err != AGL_NO_ERROR;
-}
-*/
-
 void
 PlatformWindowWin32::_initGL()
 {
@@ -1282,3 +1123,18 @@ PlatformWindowWin32::_shutdownGL()
     myDC = NULL;
 	myGLContext = NULL;
 }
+
+/*
+bool
+PlatformWindowMac::reportGLError()
+{
+    GLenum err = aglGetError();
+    if (AGL_NO_ERROR != err) { 
+        char errStr[256];
+        sprintf (errStr, "AGL: %s",(char *) aglErrorString(err));
+        Fusion::Engine::getEngine()->log(L_ERROR,"emcore","AGL: %s", (char *) aglErrorString(err));
+    }
+    return err != AGL_NO_ERROR;
+}
+*/
+

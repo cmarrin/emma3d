@@ -126,17 +126,19 @@ class DataStreamWin32 : public Fusion::DataStream
 
 		virtual HRESULT STDMETHODCALLTYPE Seek(LARGE_INTEGER liDistanceToMove, DWORD dwOrigin,
 			ULARGE_INTEGER* lpNewFilePointer)
-		{ 
+		{
+			double pos;
+
 			switch(dwOrigin)
 			{
 			case STREAM_SEEK_SET:
-				myDataStream->seek((double) liDistanceToMove.QuadPart, Fusion::ST_SET);
+				pos = myDataStream->seek((double) liDistanceToMove.QuadPart, Fusion::ST_SET);
 				break;
 			case STREAM_SEEK_CUR:
-				myDataStream->seek((double) liDistanceToMove.QuadPart, Fusion::ST_CUR);
+				pos = myDataStream->seek((double) liDistanceToMove.QuadPart, Fusion::ST_CUR);
 				break;
 			case STREAM_SEEK_END:
-				myDataStream->seek((double) liDistanceToMove.QuadPart, Fusion::ST_END);
+				pos = myDataStream->seek((double) liDistanceToMove.QuadPart, Fusion::ST_END);
 				break;
 			default:   
 				return STG_E_INVALIDFUNCTION;

@@ -27,6 +27,6 @@
 	</script>
 
 	<emmacore:Window>
-		<emmacore:Image src="../assets/Sky_Water3.jpg"/>
+		<emmacore:Image src="../assets/terrain_detail.jpg"/>
 	</emmacore:Window>
 </fusion>
