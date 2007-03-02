@@ -54,5 +54,5 @@ class PlatformImageWin32 : public PlatformImage
 		virtual void			copyTexture(PlatformImage* img, int32_t x, int32_t y, int32_t w, int32_t h);
 		
 	private:
-		Gdiplus::Bitmap*	myBitmap;
+		uint32_t myStride;
 };

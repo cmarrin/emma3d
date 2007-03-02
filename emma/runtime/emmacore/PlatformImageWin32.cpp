@@ -51,7 +51,7 @@ PlatformImage::create(int32_t width, int32_t height, PixelFormat pixfmt)
 	return new PlatformImageWin32(width, height, pixfmt);
 }
 
-PlatformImageWin32::PlatformImageWin32(const String& src)
+PlatformImageWin32::PlatformImageWin32(const String& src) : myStride(0)
 {
 	// For Win32:
 	//	- init GDI+
@@ -73,10 +73,21 @@ PlatformImageWin32::PlatformImageWin32(const String& src)
 	DataStreamWin32 ds;
 	ds.open(src, "rb");
     IStream* stream = ds.createIStream();
-    myBitmap = Gdiplus::Bitmap::FromStream(stream);
-	setWidth((size_t) myBitmap->GetWidth());
-	setHeight((size_t) myBitmap->GetHeight());
+	Gdiplus::Bitmap* bitmap = Gdiplus::Bitmap::FromStream(stream);
+	setWidth((size_t) bitmap->GetWidth());
+	setHeight((size_t) bitmap->GetHeight());
     stream->Release();
+
+	Gdiplus::BitmapData bitmapData;
+	Gdiplus::Rect rect(0, 0, getWidth(), getWidth());
+	Gdiplus::Status status = bitmap->LockBits(&rect, Gdiplus::ImageLockModeRead, 
+												PixelFormat32bppARGB, &bitmapData);
+
+	myStride = bitmapData.Stride / 4;
+	setData(calloc(myStride*4, getHeight()), true);
+	memcpy(getData(), bitmapData.Scan0, myStride * 4 * getHeight());
+	bitmap->UnlockBits(&bitmapData);
+	delete bitmap;
 }
 
 PlatformImageWin32::PlatformImageWin32(int32_t width, int32_t height, PixelFormat pixfmt)
@@ -120,26 +131,16 @@ PlatformImageWin32::setTexture()
 		glTexParameterf(tex, GL_TEXTURE_WRAP_T, GL_CLAMP);
 		glTexParameterf(tex, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 		glTexParameterf(tex, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-
-		Gdiplus::BitmapData bitmapData;
-		memset(&bitmapData, 0, sizeof(bitmapData));
-		Gdiplus::Rect rect(0, 0, getWidth(), getWidth());
-		Gdiplus::Status status = myBitmap->LockBits(&rect, Gdiplus::ImageLockModeRead, 
-													PixelFormat32bppARGB, &bitmapData);
-
-		glPixelStorei(GL_UNPACK_ROW_LENGTH, bitmapData.Stride);
+		glPixelStorei(GL_UNPACK_ROW_LENGTH, myStride);
 		glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
 		glTexImage2D(tex, 0, GL_RGBA8, getWidth(), getHeight(), 0, GL_BGRA_EXT, 
-						GL_UNSIGNED_INT_8_8_8_8_REV, bitmapData.Scan0);
-
-		myBitmap->UnlockBits(&bitmapData);
-		delete myBitmap;
-		myBitmap = NULL;
+						GL_UNSIGNED_INT_8_8_8_8_REV, getData());
 
 		glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
 		glDisable(GL_TEXTURE_GEN_S);
 		glDisable(GL_TEXTURE_GEN_T);
+		freeDataIfNeeded();
 	}
 
 	if (getTextureName() == 0)
