@@ -42,7 +42,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #  	define FUSION_EXPORT
 #endif
 
-#define FUSIONDIRECT_EXPORT
+#define FUSION_DIRECT_EXPORT
 
 #define FUSION_CW_EXPORT
 

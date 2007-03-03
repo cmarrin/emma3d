@@ -116,7 +116,7 @@ typedef char				int8_t;
 
 
 
-#define FUSIONDIRECT_EXPORT _FUSION_EXPORT
+#define FUSION_DIRECT_EXPORT _FUSION_EXPORT
 
 namespace Fusion {
 	// define a value that no thread can have on this platform

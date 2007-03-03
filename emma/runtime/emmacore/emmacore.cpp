@@ -44,7 +44,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 extern "C" {
 	// Exported function
-	_FUSION_EXPORT int luaopen_emmacore (lua_State *L) {
+	FUSION_DIRECT_EXPORT int luaopen_emmacore (lua_State *L) {
 		Fusion::Args args(L);
 		Fusion::Object* obj = emmacore::getClassObject();
 		args.push(obj);
