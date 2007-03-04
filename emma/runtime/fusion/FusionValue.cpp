@@ -685,8 +685,11 @@ Value::_getVectorFloatV()
 		return &((*((Color4f*) args.getUserData(-3)))[0]);
 	case T_MATRIX:
 		return &((*((Matrix*) args.getUserData(-3)))[0][0]);
-	case T_FLOATARRAY:
-		return &((*((FloatArray*) args.getUserData(-3)))[0]);
+	case T_FLOATARRAY: 
+		{
+			FloatArray* f = (FloatArray*) args.getUserData(-3);
+			return f->getNum() ? &((*f)[0]) : NULL;
+		}
 	}
 	
 	return NULL;

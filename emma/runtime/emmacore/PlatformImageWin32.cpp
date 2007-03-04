@@ -92,6 +92,9 @@ PlatformImageWin32::PlatformImageWin32(const String& src) : myStride(0)
 
 PlatformImageWin32::PlatformImageWin32(int32_t width, int32_t height, PixelFormat pixfmt)
 {
+	if (width < 0 || height < 0)
+		return;
+
 	// create an agg render buffer
 	if (width == 0)  width = 1;
 	if (height == 0) height = 1;

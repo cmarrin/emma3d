@@ -73,8 +73,8 @@ protected:
 public:
 	DECLARE_CLASS(TSpan, Object);
 
-	void			setString(const Fusion::String& s)	{ myString = s; }
-	Fusion::String	getString() const					{ return myString; }
+	void					setString(const Fusion::String& s)	{ myString = s; }
+	const Fusion::String&	getString() const					{ return myString; }
 	
 private:
 	Fusion::String	myString;

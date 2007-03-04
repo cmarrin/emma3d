@@ -50,7 +50,7 @@
 				UsePrecompiledHeader="0"
 				WarningLevel="3"
 				Detect64BitPortabilityProblems="true"
-				DebugInformationFormat="4"
+				DebugInformationFormat="3"
 			/>
 			<Tool
 				Name="VCManagedResourceCompilerTool"
@@ -457,7 +457,7 @@
 				<Tool
 					Name="VCCustomBuildTool"
 					Description="Generating thunks.inc"
-					CommandLine="$(TargetDir)/lua.exe genthunks.lua &gt; thunks.h"
+					CommandLine="$(TargetDir)/lua.exe genthunks.lua &gt; thunks.h&#x0D;&#x0A;"
 					AdditionalDependencies=" $(TargetDir)/lua.exe"
 					Outputs="thunks.inc"
 				/>

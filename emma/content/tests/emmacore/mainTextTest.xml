@@ -28,12 +28,9 @@
 
 	<emmacore:Window>
 		<emmacore:Image id="IMAGE" src="../assets/Sky_Water3.jpg" translation="0,2,1"/>
-		<emmacore:Text id="TEXT" fontFamily="Zapfino" fontSize="80" translation="-4 -1 0">
+		<emmacore:Text id="TEXT" fontFamily="Verdana" fontSize="80" translation="-4 -1 0">
 			Hello World
 		</emmacore:Text>
-		<!--
-		<emmacore:Timer interval="20" onFraction="TEXT.translation={-4,-1+value,0}"/>
-		-->
 		<emmacore:Timer interval="10" onFraction="I.fraction = value"/>
 		<emmacore:Interpolator id="I"
 			key="0 0.5 1" keyValue="-5 -1 0, -2 -1 0, -5 -1 0" onValue="TEXT.translation = value"/>
