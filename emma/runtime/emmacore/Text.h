@@ -128,6 +128,7 @@ protected:
 	void			addSpan(TSpan* span);
 	Fusion::Value	getSpans();
 	
+	bool			loadFont(const Fusion::String& name, const Fusion::String& style);
 	void			renderText(Window* window);
 	
 private:

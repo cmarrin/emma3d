@@ -28,7 +28,7 @@
 
 	<emmacore:Window>
 		<emmacore:Image id="IMAGE" src="../assets/Sky_Water3.jpg" translation="0,2,1"/>
-		<emmacore:Text id="TEXT" fontFamily="Verdana" fontSize="80" translation="-4 -1 0">
+		<emmacore:Text id="TEXT" fontFamily="Times New Roman" fontStyle="Italic" fontSize="80" translation="-4 -1 0">
 			Hello World
 		</emmacore:Text>
 		<emmacore:Timer interval="10" onFraction="I.fraction = value"/>

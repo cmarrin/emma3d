@@ -53,6 +53,8 @@ namespace agg
         typedef scanline_storage_aa8                      scanlines_aa_type;
         typedef scanline_storage_bin                      scanlines_bin_type;
 
+		enum face_style_type { None, Regular, Bold, Italic, BoldItalic };
+		
         //--------------------------------------------------------------------
         ~font_engine_freetype_base();
         font_engine_freetype_base(bool flag32, unsigned max_faces = 32);
@@ -79,17 +81,19 @@ namespace agg
 
         // Accessors
         //--------------------------------------------------------------------
-        int         last_error()   const { return m_last_error; }
-        unsigned    resolution()   const { return m_resolution; }
-        const char* name()         const { return m_name;       }
-        unsigned    num_faces()    const;
-        FT_Encoding char_map()     const { return m_char_map;   }
-        double      height()       const { return double(m_height) / 64.0;    }
-        double      width()        const { return double(m_width) / 64.0;     }
-        double      ascender()     const;
-        double      descender()    const;
-        bool        hinting()      const { return m_hinting;    }
-        bool        flip_y()       const { return m_flip_y;     }
+        int				last_error()   const { return m_last_error; }
+        unsigned		resolution()   const { return m_resolution; }
+        const char*		name()         const { return m_name;       }
+        unsigned		num_faces()    const;
+		face_style_type	face_style()   const;
+		const char*		face_style_name() const;
+        FT_Encoding		char_map()     const { return m_char_map;   }
+        double			height()       const { return double(m_height) / 64.0;    }
+        double			width()        const { return double(m_width) / 64.0;     }
+        double			ascender()     const;
+        double			descender()    const;
+        bool			hinting()      const { return m_hinting;    }
+        bool			flip_y()       const { return m_flip_y;     }
 
 
         // Interface mandatory to implement for font_cache_manager
@@ -114,7 +118,7 @@ namespace agg
 
         void update_char_size();
         void update_signature();
-        int  find_face(const char* face_name) const;
+        int  find_face(const char* face_name, unsigned face_index) const;
 
         bool            m_flag32;
         int             m_change_stamp;

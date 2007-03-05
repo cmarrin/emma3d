@@ -189,7 +189,7 @@ while (ATSFontIteratorNext(it, &fontRef) == noErr) {
                                        kATSOptionFlagsUnRestrictedScope );
 									   
 	FSSpec fsspec;
-	OSStatus stat = ATSFontGetFileSpecification(ats_font_id, &fsspec );
+	ATSFontGetFileSpecification(ats_font_id, &fsspec );
 	FSRef fsref;
 	FSpMakeFSRef(&fsspec, &fsref);
 	UInt8 path[256];

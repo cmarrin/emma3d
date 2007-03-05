@@ -575,12 +575,12 @@ namespace agg
 
 
     //------------------------------------------------------------------------
-    int font_engine_freetype_base::find_face(const char* face_name) const
+    int font_engine_freetype_base::find_face(const char* face_name, unsigned face_index) const
     {
         unsigned i;
         for(i = 0; i < m_num_faces; ++i)
         {
-            if(strcmp(face_name, m_face_names[i]) == 0) return i;
+            if(strcmp(face_name, m_face_names[i]) == 0 && face_index == m_faces[i]->face_index) return i;
         }
         return -1;
     }
@@ -620,7 +620,7 @@ namespace agg
         {
             m_last_error = 0;
 
-            int idx = find_face(font_name);
+            int idx = find_face(font_name, face_index);
             if(idx >= 0)
             {
                 m_cur_face = m_faces[idx];
@@ -748,7 +748,31 @@ namespace agg
         }
         return 0;
     }
-
+	
+    //------------------------------------------------------------------------
+    font_engine_freetype_base::face_style_type font_engine_freetype_base::face_style() const
+    {
+		face_style_type s = None;
+		
+        if(m_cur_face)
+        {
+			switch(m_cur_face->style_flags)
+			{
+				case 0:											s = Regular;	break;
+				case FT_STYLE_FLAG_BOLD:						s = Bold;		break;
+				case FT_STYLE_FLAG_ITALIC:						s = Italic;		break;
+				case FT_STYLE_FLAG_BOLD | FT_STYLE_FLAG_ITALIC:	s = BoldItalic;	break;
+			}
+        }
+        return s;
+    }
+	
+    //------------------------------------------------------------------------
+    const char* font_engine_freetype_base::face_style_name() const
+    {
+		return m_cur_face ? m_cur_face->style_name : 0;
+    }
+	
     //------------------------------------------------------------------------
     bool font_engine_freetype_base::char_map(FT_Encoding char_map)
     {

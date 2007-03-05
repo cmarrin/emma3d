@@ -109,6 +109,38 @@ Text::addChild(const Fusion::Value& val)
 		RenderableNode::addChild(val);
 }
 
+bool
+Text::loadFont(const Fusion::String& name, const Fusion::String& style)
+{
+	Fusion::String filename = Platform::getPathFromFontName(name);
+	
+	// determine the face
+	for (uint32_t i = 0; ; ) {
+		if(!myFontEngine.load_font(filename.getString(), i, agg::glyph_ren_outline))
+			return false;
+		
+		// check the current font, first check the built-ins
+		if (style == "Regular" && myFontEngine.face_style() == agg::font_engine_freetype_base::Regular)
+			return true;
+		if (style == "Bold" && myFontEngine.face_style() == agg::font_engine_freetype_base::Bold)
+			return true;
+		if (style == "Italic" && myFontEngine.face_style() == agg::font_engine_freetype_base::Italic)
+			return true;
+		if (style == "BoldItalic" && myFontEngine.face_style() == agg::font_engine_freetype_base::BoldItalic)
+			return true;
+			
+		// now see if the name matches
+		// TODO: CFM - later we should be more flexible about name matching
+		if (style == myFontEngine.face_style_name())
+			return true;
+			
+		if (++i >= myFontEngine.num_faces())
+			return false;
+	}
+	
+	return false;
+}
+
 void
 Text::renderText(Window* window)
 {
@@ -124,11 +156,15 @@ Text::renderText(Window* window)
 	if (fontname.isEmpty())
 		fontname = "Times Roman";
 		
+	Fusion::String fontstyle = getProperty("fontStyle").getString();
+	if (fontstyle.isEmpty())
+		fontstyle = "Regular";
+		
 	float fontsize = (float) getProperty("fontSize").getNumber();
 	if (fontsize < 1)
 		fontsize = 12;
 
-	if(!myFontEngine.load_font(Platform::getPathFromFontName(fontname), 0, agg::glyph_ren_outline)) {
+	if (!loadFont(fontname, fontstyle)) {
 		getEngine()->log(Fusion::L_ERROR, "emcore", "could not find font '%s'", fontname.getString());
 		return;
 	}
