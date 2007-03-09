@@ -134,11 +134,14 @@ Text::loadFont(const Fusion::String& name, const Fusion::String& style)
 		if (style == myFontEngine.face_style_name())
 			return true;
 			
-		if (++i >= myFontEngine.num_faces())
-			return false;
+		if (++i >= myFontEngine.num_faces()) {
+			// can't find the font, just use whatever is loaded
+			//getEngine()->log(Fusion::L_WARNING, "emcore", 
+			//							"could not find font style '%s', using '%s'", 
+			//							style.getString(), myFontEngine.face_style_name());
+			return true;
+		}
 	}
-	
-	return false;
 }
 
 void
