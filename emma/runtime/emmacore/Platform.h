@@ -41,7 +41,8 @@ POSSIBILITY OF SUCH DAMAGE.
 class Platform
 {
 	public:
-		static void				getFontNames(Fusion::Vector<Fusion::String> names);
-		static Fusion::String	getPathFromFontName(const Fusion::String& name);
+		static void		getFontNames(Fusion::Vector<Fusion::String> names);
+		static void		getPathsFromFontName(const Fusion::String& name, 
+											Fusion::Vector<Fusion::String>& paths);
 };
 

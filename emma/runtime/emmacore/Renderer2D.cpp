@@ -70,30 +70,35 @@ Renderer2D::~Renderer2D()
 bool
 Renderer2D::findFont(const Fusion::String& name, const Fusion::String& style, Fusion::String& filename, int32_t& index)
 {
-	filename = Platform::getPathFromFontName(name);
+	Fusion::Vector<Fusion::String> paths;
+	Platform::getPathsFromFontName(name, paths);
 	
-	// determine the face
-	for (index = 0; ; ) {
-		if(!myFontEngine.load_font(filename.getString(), index, agg::glyph_ren_outline))
-			return false;
-		
-		// check the current font, first check the built-ins
-		if (style == "Regular" && myFontEngine.face_style() == agg::font_engine_freetype_base::Regular)
-			return true;
-		if (style == "Bold" && myFontEngine.face_style() == agg::font_engine_freetype_base::Bold)
-			return true;
-		if (style == "Italic" && myFontEngine.face_style() == agg::font_engine_freetype_base::Italic)
-			return true;
-		if (style == "BoldItalic" && myFontEngine.face_style() == agg::font_engine_freetype_base::BoldItalic)
-			return true;
+	for (uint32_t i = 0; i < paths.getNum(); ++i) {
+		// determine the face
+		filename = paths[i];
+
+		for (index = 0; ; ) {
+			if(!myFontEngine.load_font(paths[i].getString(), index, agg::glyph_ren_outline))
+				break;
 			
-		// now see if the name matches
-		// TODO: CFM - later we should be more flexible about name matching
-		if (style == myFontEngine.face_style_name())
-			return true;
-			
-		if (++index >= (int32_t) myFontEngine.num_faces())
-			return false;
+			// check the current font, first check the built-ins
+			if (style == "Regular" && myFontEngine.face_style() == agg::font_engine_freetype_base::Regular)
+				return true;
+			if (style == "Bold" && myFontEngine.face_style() == agg::font_engine_freetype_base::Bold)
+				return true;
+			if (style == "Italic" && myFontEngine.face_style() == agg::font_engine_freetype_base::Italic)
+				return true;
+			if (style == "BoldItalic" && myFontEngine.face_style() == agg::font_engine_freetype_base::BoldItalic)
+				return true;
+				
+			// now see if the name matches
+			// TODO: CFM - later we should be more flexible about name matching
+			if (style == myFontEngine.face_style_name())
+				return true;
+				
+			if (++index >= (int32_t) myFontEngine.num_faces())
+				break;
+		}
 	}
 	
 	return false;

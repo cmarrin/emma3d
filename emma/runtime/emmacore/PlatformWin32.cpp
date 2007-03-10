@@ -102,18 +102,19 @@ static LONG GetNextNameValue(HKEY key, LPCTSTR pszSubkey, LPTSTR pszName, LPTSTR
 }
 
 static bool
-_searchFont(const String& fontPath, const String& name, String& filename)
+_searchFont(const String& fontPath, const String& name, const String& prefix, Vector<String>& paths)
 {
 	char szName[2 * MAX_PATH];
 	char szData[2 * MAX_PATH];
 	bool bResult = FALSE;
 	String path = fontPath;
+	int32_t len = name.getLength();
 	
 	while (GetNextNameValue(HKEY_LOCAL_MACHINE, path.getString(), szName, szData) == ERROR_SUCCESS) {
-		if (name == szName) {
-			filename = szData;
-			bResult = TRUE;
-			break;
+		if (name == String(szName).getSubString(0, len-1)) {
+			String s = prefix;
+			s += szData;
+			paths.append(s);
 		}
 
 		path = "";	// this will get next value, same key
@@ -123,25 +124,16 @@ _searchFont(const String& fontPath, const String& name, String& filename)
 	return bResult;
 }
 
-String
-Platform::getPathFromFontName(const String& name)
+void
+Platform::getPathsFromFontName(const Fusion::String& name, 
+							   Fusion::Vector<Fusion::String>& paths)
 {
-	String fontName = name;
-	fontName += " (TrueType)";
-	String filename;
 	char szWinDir[_MAX_PATH*2];
 	::GetWindowsDirectory(szWinDir, _MAX_PATH);
 	String path = szWinDir;
 	path += "\\Fonts\\";
 
-	if (_searchFont("Software\\Microsoft\\Windows\\CurrentVersion\\Fonts", fontName, filename)) {
-		path += filename;
-		return path;
-	}
-	if (_searchFont("Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts", fontName, filename)) {
-		path += filename;
-		return path;
-	}
-	return String();
+	_searchFont("Software\\Microsoft\\Windows\\CurrentVersion\\Fonts", name, path, paths);
+	_searchFont("Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts", name, path, paths);
 }
 
