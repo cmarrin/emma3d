@@ -199,11 +199,19 @@
 				>
 			</File>
 			<File
+				RelativePath=".\Renderer2D.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\Text.cpp"
 				>
 			</File>
 			<File
 				RelativePath=".\Timer.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\TSpan.cpp"
 				>
 			</File>
 			<File
@@ -261,11 +269,19 @@
 				>
 			</File>
 			<File
+				RelativePath=".\Renderer2D.h"
+				>
+			</File>
+			<File
 				RelativePath=".\Text.h"
 				>
 			</File>
 			<File
 				RelativePath=".\Timer.h"
+				>
+			</File>
+			<File
+				RelativePath=".\TSpan.h"
 				>
 			</File>
 			<File

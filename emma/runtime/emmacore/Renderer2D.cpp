@@ -92,7 +92,7 @@ Renderer2D::findFont(const Fusion::String& name, const Fusion::String& style, Fu
 		if (style == myFontEngine.face_style_name())
 			return true;
 			
-		if (++index >= myFontEngine.num_faces())
+		if (++index >= (int32_t) myFontEngine.num_faces())
 			return false;
 	}
 	

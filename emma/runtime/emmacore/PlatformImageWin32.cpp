@@ -92,16 +92,13 @@ PlatformImageWin32::PlatformImageWin32(const String& src) : myStride(0)
 
 PlatformImageWin32::PlatformImageWin32(int32_t width, int32_t height, PixelFormat pixfmt)
 {
-	if (width < 0 || height < 0)
-		return;
-
-	// create an agg render buffer
-	if (width == 0)  width = 1;
-	if (height == 0) height = 1;
-	
+	myPixelFormat = pixfmt;
 	setWidth(width);
 	setHeight(height);
 	
+	if (width == 0 || height == 0)
+		return;
+
 	int32_t rowlen = 1;
 	switch(pixfmt) {
 		case PF_BGRA32:		rowlen = width << 2; break;
@@ -159,7 +156,11 @@ PlatformImageWin32::copyTexture(PlatformImage* img, int32_t x, int32_t y, int32_
 {
 	if (!img->getData())
 		return;
-		
+	
+	freeDataIfNeeded();
+	setWidth(w);
+	setHeight(h);
+
 	GLuint tn = getTextureName();
 	if (tn != 0)
 		glDeleteTextures(1, &tn);

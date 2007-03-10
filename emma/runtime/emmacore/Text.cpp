@@ -124,9 +124,7 @@ Text::render(Window* window)
 			if (myFontSize < 1)
 				myFontSize = 12;
 
-			if (!getRenderer2D()->findFont(fontname, fontstyle, myFontFileName, myFontIndex))
-				myFontIndex = -1;
-				
+			getRenderer2D()->findFont(fontname, fontstyle, myFontFileName, myFontIndex);			
 			myIsFontDirty = false;
 		}
 		
