@@ -90,7 +90,7 @@ Image::setIndex(lua_State* l)
 		}
 	}
 
-	return Object::setIndex(l);
+	return RenderableNode::setIndex(l);
 }
 
 void
@@ -99,6 +99,14 @@ Image::render(Window* window)
 	if (myImage == NULL)
 		return;
 		
+	Fusion::Matrix matrix;
+	if (hasMatrix()) {
+		matrix = getMatrix();
+		glMatrixMode(GL_MODELVIEW);
+		glPushMatrix();
+		glMultMatrixf(matrix.getValue());
+	}
+	
 	myImage->setTexture();
 	glBegin(GL_QUADS);
 	glTexCoord2f(0,1);
@@ -110,5 +118,9 @@ Image::render(Window* window)
 	glTexCoord2f(0,0);
 	glVertex3f(-1.0, 1.0, 0); 
 	glEnd();
+
+	if (hasMatrix()) {
+		glPopMatrix();
+	}
 }
 
