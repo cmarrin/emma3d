@@ -56,8 +56,8 @@ Platform::getFontNames(Vector<String> names)
 	ATSFontIteratorRelease(&it);
 }
 
-String
-Platform::getPathFromFontName(const String& name)
+void
+Platform::getPathsFromFontName(const Fusion::String& name, Fusion::Vector<Fusion::String>& paths)
 {
     CFStringRef cf_fontName = CFStringCreateWithCString( NULL, name.getString(), kCFStringEncodingMacRoman );
     ATSFontRef ats_font_id = ATSFontFindFromName(cf_fontName, kATSOptionFlagsUnRestrictedScope );
@@ -68,6 +68,6 @@ Platform::getPathFromFontName(const String& name)
 	FSpMakeFSRef(&fsspec, &fsref);
 	UInt8 path[256];
 	FSRefMakePath(&fsref, path, 255);
-	return String((char*) path);
+	paths.append((char*) path);
 }
 
