@@ -80,6 +80,11 @@ class PlatformImage
 		
 		agg::rendering_buffer&	getAGGRenderBuffer()	{ return myBuffer; }
 		
+		PixelFormat				getPixelFormat() const	{ return myPixelFormat; }
+	
+	protected:
+		PixelFormat				myPixelFormat;
+		
 	private:
 		agg::rendering_buffer	myBuffer;
 		GLuint					myTextureName;

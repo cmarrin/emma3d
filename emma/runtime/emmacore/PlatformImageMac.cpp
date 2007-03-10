@@ -82,12 +82,13 @@ PlatformImageMac::PlatformImageMac(const String& src)
 
 PlatformImageMac::PlatformImageMac(int32_t width, int32_t height, PixelFormat pixfmt)
 {
-	// create an agg render buffer
-	if (width == 0)  width = 1;
-	if (height == 0) height = 1;
-	
+	myPixelFormat = pixfmt;
 	setWidth(width);
 	setHeight(height);
+	if (width == 0 || height == 0) {
+		// no image size yet, it will get set later
+		return;
+	}
 	
 	int32_t rowlen = 1;
 	switch(pixfmt) {
@@ -144,6 +145,10 @@ PlatformImageMac::copyTexture(PlatformImage* img, int32_t x, int32_t y, int32_t 
 {
 	if (!img->getData())
 		return;
+		
+	freeDataIfNeeded();
+	setWidth(w);
+	setHeight(h);
 		
 	GLuint tn = getTextureName();
 	if (tn != 0)

@@ -35,6 +35,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #include "RenderableNode.h"
 #include "FusionEngine.h"
+#include "Renderer2D.h"
 
 class RenderableNode::Transform {
 public:
@@ -161,4 +162,18 @@ RenderableNode::isTransformDirty()
 {
 	return myTransform ? myTransform->isDirty() : false;
 }
+
+Renderer2D*
+RenderableNode::getRenderer2D()
+{
+	Renderer2D* renderer = dynamic_cast<Renderer2D*>(getEngine()->getGlobal().getProperty("__renderer2D").getObject());
+	if (renderer == NULL) {
+		renderer = Renderer2D::create(0);
+		getEngine()->getGlobal().setProperty("__renderer2D", renderer);
+	}
+	
+	return renderer;
+}
+
+
 

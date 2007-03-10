@@ -55,6 +55,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #endif // SDK
 
 class Window;
+class Renderer2D;
 
 class RenderableNode : public Fusion::Object
 {
@@ -76,6 +77,8 @@ public:
 protected:
 	const Fusion::Matrix&	getMatrix();
 	bool					hasMatrix() const	{ return myTransform != NULL; }
+	
+	Renderer2D*				getRenderer2D();
 	
 private:
 	class Transform;

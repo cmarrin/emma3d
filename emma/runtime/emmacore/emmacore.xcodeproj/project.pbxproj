@@ -20,6 +20,8 @@
 		499D05190B4FFCFA00D50379 /* OpenGL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 499D05180B4FFCFA00D50379 /* OpenGL.framework */; };
 		49B061070B67321C00DF39D1 /* PlatformMac.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49B061060B67321C00DF39D1 /* PlatformMac.cpp */; };
 		49B061990B6CEFAD00DF39D1 /* Text.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49B061970B6CEFAD00DF39D1 /* Text.cpp */; };
+		49FC56DF0BA11E8B00851F01 /* TSpan.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49FC56DD0BA11E8B00851F01 /* TSpan.cpp */; };
+		49FC56EF0BA1AFCE00851F01 /* Renderer2D.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49FC56ED0BA1AFCE00851F01 /* Renderer2D.cpp */; };
 		8D01CCCA0486CAD60068D4B7 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 089C167DFE841241C02AAC07 /* InfoPlist.strings */; };
 		8D01CCCE0486CAD60068D4B7 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 08EA7FFBFE8413EDC02AAC07 /* Carbon.framework */; };
 /* End PBXBuildFile section */
@@ -93,6 +95,10 @@
 		49B061970B6CEFAD00DF39D1 /* Text.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Text.cpp; sourceTree = "<group>"; };
 		49B061980B6CEFAD00DF39D1 /* Text.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Text.h; sourceTree = "<group>"; };
 		49BB520F0B7F669400117287 /* agg.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = agg.xcodeproj; path = "../../../dependencies/src/agg-2.5/agg.xcodeproj"; sourceTree = SOURCE_ROOT; };
+		49FC56DD0BA11E8B00851F01 /* TSpan.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = TSpan.cpp; sourceTree = "<group>"; };
+		49FC56DE0BA11E8B00851F01 /* TSpan.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = TSpan.h; sourceTree = "<group>"; };
+		49FC56ED0BA1AFCE00851F01 /* Renderer2D.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Renderer2D.cpp; sourceTree = "<group>"; };
+		49FC56EE0BA1AFCE00851F01 /* Renderer2D.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Renderer2D.h; sourceTree = "<group>"; };
 		8D01CCD10486CAD60068D4B7 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8D01CCD20486CAD60068D4B7 /* emmacore.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = emmacore.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -147,6 +153,10 @@
 		08FB77ADFE841716C02AAC07 /* Source */ = {
 			isa = PBXGroup;
 			children = (
+				49FC56ED0BA1AFCE00851F01 /* Renderer2D.cpp */,
+				49FC56EE0BA1AFCE00851F01 /* Renderer2D.h */,
+				49FC56DD0BA11E8B00851F01 /* TSpan.cpp */,
+				49FC56DE0BA11E8B00851F01 /* TSpan.h */,
 				4996C7E80B74E200000C317F /* Interpolator.cpp */,
 				4996C7E90B74E200000C317F /* Interpolator.h */,
 				4996C7EA0B74E200000C317F /* Timer.cpp */,
@@ -294,6 +304,8 @@
 				49B061990B6CEFAD00DF39D1 /* Text.cpp in Sources */,
 				4996C7EC0B74E200000C317F /* Interpolator.cpp in Sources */,
 				4996C7ED0B74E200000C317F /* Timer.cpp in Sources */,
+				49FC56DF0BA11E8B00851F01 /* TSpan.cpp in Sources */,
+				49FC56EF0BA1AFCE00851F01 /* Renderer2D.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

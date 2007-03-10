@@ -44,41 +44,9 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "agg_conv_curve.h"
 #include "agg_conv_contour.h"
 
+#include "TSpan.h"
+#include "Renderer2D.h"
 #include "RenderableNode.h"
-
-//////////////////////////////////////////////////////////////////////////////
-//
-//  Class: TSpan
-//
-//  string of characters with formatting
-//
-//////////////////////////////////////////////////////////////////////////////
-	
-#ifdef CDK
-/// TSpan is a string of characters with formatting.
-#endif //CDK
-
-#ifdef SDK
-/// TSpan is a string of characters with formatting.
-/// @remarks Base class <i>Object</i>
-/// @author Chris Marrin @date 1/1/2006
-#endif // SDK
-
-class TSpan : public Fusion::Object
-{
-protected:
-	TSpan()	{ }
-	virtual ~TSpan()	{ }
-	
-public:
-	DECLARE_CLASS(TSpan, Object);
-
-	void					setString(const Fusion::String& s)	{ myString = s; }
-	const Fusion::String&	getString() const					{ return myString; }
-	
-private:
-	Fusion::String	myString;
-};
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -103,18 +71,10 @@ class PlatformImage;
 class Text : public RenderableNode
 {
 protected:
-	Text() : myFontManager(myFontEngine), myCurves(myFontManager.path_adaptor()), myContour(myCurves), myImage(NULL), myIsDirty(true)	{ }
+	Text();
 	virtual ~Text();
 
 public:
-	typedef agg::renderer_base<agg::pixfmt_bgra32> renderer_base;
-	typedef agg::renderer_scanline_aa_solid<renderer_base> renderer_solid;
-	typedef agg::scanline_p8 scanline_type;
-	typedef agg::font_engine_freetype_int32 font_engine_type;
-	typedef agg::font_cache_manager<font_engine_type> font_manager_type;
-	typedef agg::conv_curve<font_manager_type::path_adaptor_type> curves;
-	typedef agg::conv_contour<agg::conv_curve<font_manager_type::path_adaptor_type> > contours;
-
 	DECLARE_CLASS(Text, RenderableNode);
 	
 	virtual Fusion::ResultType	initialize(int32_t nargs);
@@ -128,20 +88,15 @@ protected:
 	void			addSpan(TSpan* span);
 	Fusion::Value	getSpans();
 	
-	bool			loadFont(const Fusion::String& name, const Fusion::String& style);
-	void			renderText(Window* window);
-	
 private:
-    font_engine_type	myFontEngine;
-    font_manager_type	myFontManager;
-    curves				myCurves;
-    contours			myContour;
-	
-	PlatformImage*		myImage;
-	
-	double				myXOffset, myYOffset;
-	double				myXPos, myYPos;
-	bool				myIsDirty;
+    Renderer2D::curves		myCurves;
+    Renderer2D::contours	myContour;
+	PlatformImage*			myImage;
+	Fusion::Vec2f			myOrigin;
+	bool					myIsStringDirty, myIsFontDirty;
+	Fusion::String			myFontFileName;
+	int32_t					myFontIndex;
+	float					myFontSize;
 };
 
 
