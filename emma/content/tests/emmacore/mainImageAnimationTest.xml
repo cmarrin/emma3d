@@ -27,11 +27,11 @@
 	</script>
 
 	<emmacore:Window>
-		<emmacore:Image id="myImage" src="../assets/Sky_Water3.jpg" translation="0 2 0"/>
+		<emmacore:Image id="myImage" src="../assets/Sky_Water3.jpg" translation="0 0 0"/>
 		<emmacore:Timer interval="5" onFraction="myImageInterpolator.fraction = value; myImage.rotation = { 0,1,0,6.28*value}"/>
 		<emmacore:Interpolator id="myImageInterpolator"
-			key="0 0.5 1" keyValue="0 2 0, 0 3 0, 0 2 0" onValue="myImage.translation = value"/>
-		<emmacore:Text id="myText" fontFamily="Times New Roman" fontSize="80" translation="-5 -1 0">
+			key="0 0.5 1" keyValue="0 0 0, 0 1 0, 0 0 0" onValue="myImage.translation = value"/>
+		<emmacore:Text id="myText" fontFamily="Times New Roman" fontStyle="BoldItalic" fontSize="80" translation="-5 -1 0">
 			Hello World
 		</emmacore:Text>
 		<emmacore:Timer interval="7" onFraction="myTextInterpolator.fraction = value"/>
