@@ -360,7 +360,7 @@ public:
 		/// the object's parent (as set in setParent()). This continues up the parent chain
 		/// until the object is found or the parent in NULL. If no object is found, it is
 		/// searched for in the global object. The result is returned.
-		FUSION_EXPORT Value _find(const String& name);
+		FUSION_EXPORT Value _find(const String& name, Object* lib);
 
 		/// add the passed object as a child of this object
 		FUSION_EXPORT void _addChild(const Value& obj);

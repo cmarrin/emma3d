@@ -926,7 +926,7 @@ Object::shuffle(const Value& src, int32_t srcStart, int32_t srcCount, int32_t sr
 }
 
 Value
-Object::_find(const String& name)
+Object::_find(const String& name, Object* lib)
 {
 	// look in this and then up the parent chain
 	Value val = getProperty(name);
@@ -938,6 +938,11 @@ Object::_find(const String& name)
 		if (val.isObject() || val.isFunction())
 			return val;
 	}
+	
+	// not found, look in lib
+	val = lib->getProperty(name);
+	if (val.isObject() || val.isFunction())
+		return val;
 	
 	// not found in the chain, look in global
 	val = getEngine()->getGlobal().getProperty(name);

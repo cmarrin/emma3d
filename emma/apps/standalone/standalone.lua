@@ -48,7 +48,7 @@ while true do
 	else
 		local root = f()
 		if _G.run then
-			local rc = _G.run()
+			local rc = _G.run(root)
 			if (rc == "QUIT" or rc == nil) then
 				break
 			elseif (rc == "OPEN") then

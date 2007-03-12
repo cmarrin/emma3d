@@ -86,7 +86,24 @@ emmacore::run(Fusion::Args& args)
 	Fusion::String retval = "NONE";
 	
 	Fusion::Value windows = Fusion::Engine::getEngine()->getGlobal().getProperty("__windows");
+	
+	// if there are no windows, add one to the root
+	if (windows.getNum() == 0) {
+		Window* win = Window::create(0);
+		
+		// now add all the children of the root node to the window
+		Fusion::Value root = args[1];
+		if (root.isObject()) {
+			for (uint32_t j = 0; j < root.getNum(); ++j) {
+				win->addChild(root.getObject()->getChild(j));
+			}
+		}
+	}
+	
+	assert(windows.getNum() > 0);
+	
 	while (retval == "NONE") {
+		retval = "QUIT";
 		for (uint32_t i = 1; i <= windows.getNum(); ++i) {
 			Fusion::Value window = windows.getProperty(i);
 			if (window.isObject() && window.hasProperty("run"))
