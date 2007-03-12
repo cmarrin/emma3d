@@ -87,6 +87,8 @@ private:
 		void startElement(const Fusion::String& name, const Value& attrs);
 		void endElement(const Fusion::String& name);
 		void characterData(const Fusion::String& s);
+		void startDoctypeDecl(const Fusion::String& doctypeName, const Fusion::String& sysid, 
+								const Fusion::String& pubid, bool intSubset);
 		
 		static void _startElement(void *userData, const XML_Char *name, const XML_Char **atts)
 		{ ((XML*) userData)->startElement(name, createAttrs(atts)); }
@@ -97,9 +99,14 @@ private:
 		static void _characterData(void *userData, const XML_Char *s, int len)
 		{ ((XML*) userData)->characterData(Fusion::String(s, len)); }
 
+		static void _startDoctypeDecl(void *userData, const XML_Char *doctypeName,
+										const XML_Char *sysid, const XML_Char *pubid, int intSubset)
+		{ ((XML*) userData)->startDoctypeDecl(doctypeName, sysid, pubid, intSubset != 0); }
+		
 		Fusion::DataStream	myOStream;
 		int					myLine;
 		Fusion::String		myFileBase;
+		Fusion::String		myDoctypeName;
 		uint32_t			myNumErrors;
 		Fusion::Value		myStack;
 		XML_Parser			myParser;

@@ -47,8 +47,8 @@ while true do
 		break
 	else
 		local root = f()
-		if root and root.run then
-			local rc = root:run()
+		if _G.run then
+			local rc = _G.run()
 			if (rc == "QUIT" or rc == nil) then
 				break
 			elseif (rc == "OPEN") then

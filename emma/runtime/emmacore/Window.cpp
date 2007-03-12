@@ -86,10 +86,10 @@ Window::initialize(int32_t nargs)
 	myRenderBuffer2D = PlatformImage::create(width, height, PlatformImage::PF_BGRA32);
 	
 	// install the run loop
-	Object* parent = getParent().getObject();
-	if (parent) {
-		parent->setProperty("__window", this);
-		parent->setProperty("run", getProperty("run"));
+	Value windows = getEngine()->getGlobal().getProperty("__windows");
+	if (windows.isTable()) {
+		uint32_t n = windows.getNum();
+		windows.setProperty(n+1, this);
 	}
 		
 	return OK;
@@ -104,15 +104,12 @@ Window::~Window()
 int
 Window::run(Args& args)
 {
-	// stack:root
+	// stack:window
 	String retval = "QUIT";
 	
-	Object* root = args[1].getObject();
-	if (root != NULL) {
-		Window* win = dynamic_cast<Window*>(root->getProperty("__window").getObject());
-		if (win != NULL && win->myWindow != NULL)
-			retval = win->myWindow->run();
-	}
+	Window* win = dynamic_cast<Window*>(args[-1].getObject());
+	if (win != NULL && win->myWindow != NULL)
+		retval = win->myWindow->run();
 	
 	args.push(retval);
 	return 1;

@@ -75,6 +75,8 @@ POSSIBILITY OF SUCH DAMAGE.
 /// @author Chris Marrin @date 1/1/2006
 #endif // SDK
 
+class Fusion::Args;
+
 class emmacore : public Fusion::Object
 {
 protected:
@@ -82,6 +84,8 @@ protected:
 
 public:
 	DECLARE_CLASS(emmacore, Object);
+	
+	static int run(Fusion::Args& args);
 	
 	static void	registerTimer(Fusion::Object* timer);
 	static void	callTimers(double ts);

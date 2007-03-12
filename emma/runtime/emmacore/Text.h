@@ -34,16 +34,6 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 #pragma once
 
-#include "agg_rendering_buffer.h"
-#include "agg_renderer_base.h"
-#include "agg_renderer_scanline.h"
-#include "agg_pixfmt_rgba.h"
-#include "agg_scanline_p.h"
-#include "agg_rasterizer_scanline_aa.h"
-#include "agg_font_freetype.h"
-#include "agg_conv_curve.h"
-#include "agg_conv_contour.h"
-
 #include "TSpan.h"
 #include "Renderer2D.h"
 #include "RenderableNode.h"

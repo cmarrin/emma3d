@@ -48,6 +48,7 @@ XML::initializeClass()
 	registerFunction("loadStream", &XML::_toLua);
 	
 	getEngine()->getGlobal().callProperty("registerStreamHandler", "xml", "text/xml", this);
+	getEngine()->getGlobal().callProperty("registerStreamHandler", "svg", "text/svg", this);
 	return OK;
 }
 
@@ -69,6 +70,7 @@ XML::parse(DataStream* stream)
 	myParser = XML_ParserCreate(NULL);
 	XML_SetElementHandler(myParser, _startElement, _endElement);
     XML_SetCharacterDataHandler(myParser, _characterData);
+    XML_SetStartDoctypeDeclHandler(myParser, _startDoctypeDecl);
     XML_SetUserData(myParser, this);
 
 	int done;
@@ -211,6 +213,13 @@ XML::characterData(const Fusion::String& s)
 	}
 }
 
+void
+XML::startDoctypeDecl(const Fusion::String& doctypeName, const Fusion::String& sysid, const Fusion::String& pubid, bool intSubset)
+{
+	// for now just remember the doctypeName so we can validate
+	myDoctypeName = doctypeName;
+}
+
 Value
 XML::toLua(const Value& root)
 {
@@ -220,7 +229,14 @@ XML::toLua(const Value& root)
 		myFileBase = getFileBase();
 	
 	// generate lua
-	myLine = 6;
+	myLine = 5;
+	
+	// make sure the root element matches the doctype
+	if (root.getProperty("tag").getString() != myDoctypeName) {
+		getEngine()->log(L_ERROR, "fusion", "root element does not match doctype, root element is '%s', doctype name is '%s'", 
+						root.getProperty("tag").getString().getString(), myDoctypeName.getString());
+		return Value();
+	}
 	
 	// first generate the header
 	myOStream.openString();
@@ -230,9 +246,19 @@ XML::toLua(const Value& root)
 		"]]\n"
 		"\n"
 		"--[[    5:-----]] fusion = require(\"fusion\")\n"
-		"--[[    6:-----]]\n"
 	);
 	
+	if (myDoctypeName != "fusion") {
+		_indent(myOStream, 0, ++myLine, -1);
+		myOStream.write(myDoctypeName.getString());
+		myOStream.write(" = require(\"");
+		myOStream.write(myDoctypeName.getString());
+		myOStream.write("\")\n");
+	}
+	
+	_indent(myOStream, 0, ++myLine, -1);
+	myOStream.write("\n");
+
 	// emit as a proto
 	_emitProto(root, 0);
 		
@@ -305,7 +331,9 @@ XML::_emitNode(const Value& node, int indent)
 	if (ns.isEmpty()) {
 		myOStream.write("obj:find(\"");
 		myOStream.write(tag.getString());
-		myOStream.write("\")(obj, {");
+		myOStream.write("\", ");
+		myOStream.write(myDoctypeName.getString());
+		myOStream.write(")(obj, {");
 	}
 	else {
 		myOStream.write(ns.getString());
@@ -380,10 +408,10 @@ XML::_emitProto(const Value& node, int indent)
 		tag = tagarray[1];
 	}
 	
-	if (tag != "proto" && tag != "fusion")
+	if (tag != "proto" && tag != myDoctypeName)
 		return;
 	
-	bool isRoot = tag == "fusion";
+	bool isRoot = tag == myDoctypeName;
 	
 	// get the name
 	Value attr = node.getProperty("attr");

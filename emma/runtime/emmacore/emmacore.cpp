@@ -36,11 +36,13 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "emmacore.h"
 #include "Window.h"
 #include "Image.h"
+#include "Path.h"
 #include "Text.h"
 #include "Timer.h"
 #include "Interpolator.h"
 #include "FusionEngine.h"
 #include "FusionArray.h"
+#include "FusionArgs.h"
 
 extern "C" {
 	// Exported function
@@ -55,11 +57,19 @@ extern "C" {
 Fusion::ResultType
 emmacore::initializeClass()
 {
+	registerStaticFunction("run", &emmacore::run);
+
 	setProperty("Window", Window::getClassObject());
 	setProperty("Image", Image::getClassObject());
+	setProperty("path", Path::getClassObject());		// alias for SVG
+	setProperty("Path", Path::getClassObject());
 	setProperty("Text", Text::getClassObject());
 	setProperty("Timer", Timer::getClassObject());
 	setProperty("Interpolator", Interpolator::getClassObject());
+	
+	Fusion::Engine::getEngine()->getGlobal().setProperty("__windows", Fusion::Value::createTable());
+	Fusion::Engine::getEngine()->getGlobal().setProperty("run", getProperty("run"));
+	
 	return Fusion::OK;
 }
 
@@ -67,6 +77,25 @@ Fusion::ResultType
 emmacore::finalizeClass()
 {
 	return Fusion::OK;
+}
+
+int
+emmacore::run(Fusion::Args& args)
+{
+	// stack:root
+	Fusion::String retval = "NONE";
+	
+	Fusion::Value windows = Fusion::Engine::getEngine()->getGlobal().getProperty("__windows");
+	while (retval == "NONE") {
+		for (uint32_t i = 1; i <= windows.getNum(); ++i) {
+			Fusion::Value window = windows.getProperty(i);
+			if (window.isObject() && window.hasProperty("run"))
+				retval = window.callProperty("run", window).getString();
+		}
+	}
+	
+	args.push(retval);
+	return 1;
 }
 
 void

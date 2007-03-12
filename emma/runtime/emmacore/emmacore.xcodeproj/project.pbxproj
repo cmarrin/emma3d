@@ -22,6 +22,7 @@
 		49B061990B6CEFAD00DF39D1 /* Text.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49B061970B6CEFAD00DF39D1 /* Text.cpp */; };
 		49FC56DF0BA11E8B00851F01 /* TSpan.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49FC56DD0BA11E8B00851F01 /* TSpan.cpp */; };
 		49FC56EF0BA1AFCE00851F01 /* Renderer2D.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49FC56ED0BA1AFCE00851F01 /* Renderer2D.cpp */; };
+		49FC597F0BA4CEBF00851F01 /* Path.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49FC597D0BA4CEBF00851F01 /* Path.cpp */; };
 		8D01CCCA0486CAD60068D4B7 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 089C167DFE841241C02AAC07 /* InfoPlist.strings */; };
 		8D01CCCE0486CAD60068D4B7 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 08EA7FFBFE8413EDC02AAC07 /* Carbon.framework */; };
 /* End PBXBuildFile section */
@@ -99,6 +100,8 @@
 		49FC56DE0BA11E8B00851F01 /* TSpan.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = TSpan.h; sourceTree = "<group>"; };
 		49FC56ED0BA1AFCE00851F01 /* Renderer2D.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Renderer2D.cpp; sourceTree = "<group>"; };
 		49FC56EE0BA1AFCE00851F01 /* Renderer2D.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Renderer2D.h; sourceTree = "<group>"; };
+		49FC597D0BA4CEBF00851F01 /* Path.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Path.cpp; sourceTree = "<group>"; };
+		49FC597E0BA4CEBF00851F01 /* Path.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Path.h; sourceTree = "<group>"; };
 		8D01CCD10486CAD60068D4B7 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8D01CCD20486CAD60068D4B7 /* emmacore.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = emmacore.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -153,6 +156,8 @@
 		08FB77ADFE841716C02AAC07 /* Source */ = {
 			isa = PBXGroup;
 			children = (
+				49FC597D0BA4CEBF00851F01 /* Path.cpp */,
+				49FC597E0BA4CEBF00851F01 /* Path.h */,
 				49FC56ED0BA1AFCE00851F01 /* Renderer2D.cpp */,
 				49FC56EE0BA1AFCE00851F01 /* Renderer2D.h */,
 				49FC56DD0BA11E8B00851F01 /* TSpan.cpp */,
@@ -306,6 +311,7 @@
 				4996C7ED0B74E200000C317F /* Timer.cpp in Sources */,
 				49FC56DF0BA11E8B00851F01 /* TSpan.cpp in Sources */,
 				49FC56EF0BA1AFCE00851F01 /* Renderer2D.cpp in Sources */,
+				49FC597F0BA4CEBF00851F01 /* Path.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -384,6 +390,7 @@
 		4FADC23808B4156C00ABE55E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CONFIGURATION_BUILD_DIR = "../../bin/$(CONFIGURATION)";
 				FRAMEWORK_SEARCH_PATHS = "../fusion/build/${CONFIGURATION}";
 				GCC_PREPROCESSOR_DEFINITIONS = MACOS;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
@@ -417,6 +424,7 @@
 					i386,
 					ppc,
 				);
+				CONFIGURATION_BUILD_DIR = "../../bin/$(CONFIGURATION)";
 				FRAMEWORK_SEARCH_PATHS = "../fusion/build/${CONFIGURATION}";
 				GCC_PREPROCESSOR_DEFINITIONS = MACOS;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
@@ -434,7 +442,6 @@
 					/usr/local/lib,
 				);
 				OTHER_LDFLAGS = (
-					"-L../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/",
 					"-llua",
 					"-lagg",
 					"-lfreetype",
