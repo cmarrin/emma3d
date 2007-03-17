@@ -561,6 +561,15 @@ skipwhitespace(const char* s)
 	return s;
 }
 
+static int getHexDigit(char c)
+{
+	if (!isxdigit(c))
+		return -1;
+	if (c > 0x39)
+		return (int) (c-0x41+10);
+	return (int) (c-0x30);
+}
+
 void
 Args::parseString(const String& text)
 {
@@ -642,6 +651,52 @@ Args::parseString(const String& text)
 			createTable();
 			push(String(s, (int32_t) (p-s)));
 			setProperty("expr", -2);
+			setProperty(i++, -2);
+		}
+		else if (*p == '#') {
+			// check for number formats
+			//
+			// Allowable formats are:
+			//		#rgb			- 1 hex digit for r,g,b (0-F)
+			//		#rrggbb			- 2 hex digits for r,g,b (00-FF)
+			//		rgb(r,g,b)		- 4 numeric values for rgba (0-1)
+			//		rgba(r,g,b,a)	- 4 numeric values for rgba (0-1)
+			//		<color string>	- a w3c color  name
+			
+			// get text up to the next whitespace
+			const char* s = p;
+			while (!iswhitespace(*p) && *p != '\0') ++p;
+			String str(s, (int32_t) (p-s));
+			
+			int r1,r2,g1,g2,b1,b2;
+			
+			if (str.length() == 4) {
+				r1 = getHexDigit(str[1]); r2 = r1;
+				g1 = getHexDigit(str[2]); g2 = g1;
+				b1 = getHexDigit(str[3]); b2 = b1;
+			}
+			else if (str.length() == 7) {
+				r1 = getHexDigit(str[1]); r2 = getHexDigit(str[2]);
+				g1 = getHexDigit(str[3]); g2 = getHexDigit(str[4]);
+				b1 = getHexDigit(str[5]); b2 = getHexDigit(str[6]);
+			}
+			else {
+				push("invalid hex color length");
+				error();
+				return;
+			}
+
+			if (r1<0 || r2<0 || g1<0 || g2<0 || b1<0 || b2<0) {
+				push("invalid hex color digit");
+				error();
+				return;
+			}
+			
+			push(Value((float) ((r1*16)+r2)/255));
+			setProperty(i++, -2);
+			push(Value((float) ((g1*16)+g2)/255));
+			setProperty(i++, -2);
+			push(Value((float) ((b1*16)+b2)/255));
 			setProperty(i++, -2);
 		}
 		else {

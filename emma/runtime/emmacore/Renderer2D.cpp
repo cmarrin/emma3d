@@ -202,4 +202,3 @@ Renderer2D::renderText(Window* window, const Fusion::Value& spans, const Fusion:
 	
 	image->copyTexture(img, (int32_t) (minX+0.5), (int32_t) (minY+0.5), (int32_t) (maxX-minX+0.5), (int32_t) (maxY-minY+0.5));
 }
-

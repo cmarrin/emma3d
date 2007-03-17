@@ -45,6 +45,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "agg_conv_contour.h"
 
 #include "FusionObject.h"
+#include "agg_svg_path_renderer.h"
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -66,6 +67,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 class PlatformImage;
 class Window;
+class path_renderer;
 
 class Renderer2D : public Fusion::Object
 {
@@ -90,7 +92,7 @@ public:
 	bool			loadFont(const Fusion::String& filename, int32_t index, float size);
 	void			renderText(Window* window, const Fusion::Value& spans, const Fusion::Matrix& matrix, curves& curve,
 								PlatformImage* image, Fusion::Vec2f& pos);
-								
+
 	font_manager_type&			getFontManager()		{ return myFontManager; }
 	
 protected:

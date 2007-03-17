@@ -36,6 +36,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #include "Renderer2D.h"
 #include "RenderableNode.h"
+#include "agg_path_storage.h"
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -62,6 +63,9 @@ protected:
 	virtual ~Path();
 
 public:
+	enum CapStyle	{ CS_BUTT, CS_ROUND, CS_SQUARE };
+	enum JoinStyle	{ JS_MITER, JS_ROUND, JS_BEVEL };
+	
 	DECLARE_CLASS(Path, RenderableNode);
 	
 	virtual Fusion::ResultType	initialize(int32_t nargs);
@@ -71,11 +75,42 @@ public:
 	virtual void	render(Window* window);
 	
 protected:
-	
+	void			parsePath(const Fusion::String& s);
+	void			renderPath(Window* window, const Fusion::Matrix& matrix);
+
 private:
+	// The following functions are essentially a "reflection" of
+	// the respective SVG path commands.
+	void move_to(double x, double y, bool rel=false);   // M, m
+	void line_to(double x,  double y, bool rel=false);  // L, l
+	void hline_to(double x, bool rel=false);            // H, h
+	void vline_to(double y, bool rel=false);            // V, v
+	void curve3(double x1, double y1,                   // Q, q
+				double x,  double y, bool rel=false);
+	void curve3(double x, double y, bool rel=false);    // T, t
+	void curve4(double x1, double y1,                   // C, c
+				double x2, double y2, 
+				double x,  double y, bool rel=false);
+	void curve4(double x2, double y2,                   // S, s
+				double x,  double y, bool rel=false);
+	void close_subpath();                               // Z, z
+
 	PlatformImage*			myImage;
 	Fusion::Vec2f			myOrigin;
 	bool					myIsDirty;
+
+	agg::path_storage		myPath;
+
+	rgba8					myFillColor;
+	rgba8					myStrokeColor;
+	bool					myFillFlag;
+	bool					myStrokeFlag;
+	bool					myEvenOddFlag;
+	line_join_e				myLineJoin;
+	line_cap_e				myLineCap;
+	double					myMiterLimit;
+	double					myStrokeWidth;
+	trans_affine			myAffineTransform;
 };
 
 
