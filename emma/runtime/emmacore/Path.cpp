@@ -274,7 +274,8 @@ Path::setIndex(lua_State* l)
 		else if (args.isEqual("stroke", -2)) {
 			Fusion::Color4f color;
 			if (args[-1].getValue(color)) {
-				myStrokeColor = agg::rgba8(color[0]*255, color[1]*255, color[2]*255, color[3]*255);
+				myStrokeColor = agg::rgba8((uint32_t) (color[0]*255), (uint32_t) (color[1]*255), 
+											(uint32_t) (color[2]*255), (uint32_t) (color[3]*255));
 				myStrokeFlag = true;
 			}
 			else
@@ -289,7 +290,8 @@ Path::setIndex(lua_State* l)
 		else if (args.isEqual("fill", -2)) {
 			Fusion::Color4f color;
 			if (args[-1].getValue(color)) {
-				myFillColor = agg::rgba8(color[0]*255, color[1]*255, color[2]*255, color[3]*255);
+				myFillColor = agg::rgba8((uint32_t) (color[0]*255), (uint32_t) (color[1]*255), 
+											(uint32_t) (color[2]*255), (uint32_t) (color[3]*255));
 				myFillFlag = true;
 			}
 			else

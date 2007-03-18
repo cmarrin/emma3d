@@ -147,7 +147,8 @@ Renderer2D::renderText(Window* window, const Fusion::Value& spans, const Fusion:
 	double maxX = -1e8, maxY = -1e8;
 
 	// Render each span
-	r.color(agg::rgba8(color[0]*255, color[1]*255, color[2]*255, color[3]*255));
+	r.color(agg::rgba8((uint32_t) (color[0]*255), (uint32_t) (color[1]*255), 
+						(uint32_t) (color[2]*255), (uint32_t) (color[3]*255)));
 	uint32_t n = spans.getNum();
 	
 	for (uint32_t i = 0; i < n; ++i) {

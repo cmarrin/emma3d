@@ -183,6 +183,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\Path.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\PlatformImageWin32.cpp"
 				>
 			</File>
@@ -242,6 +246,10 @@
 			</File>
 			<File
 				RelativePath=".\Interpolator.h"
+				>
+			</File>
+			<File
+				RelativePath=".\Path.h"
 				>
 			</File>
 			<File

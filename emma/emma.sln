@@ -2,9 +2,9 @@ Microsoft Visual Studio Solution File, Format Version 9.00
 # Visual C++ Express 2005
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "fusion", "runtime\fusion\fusion.vcproj", "{4931D7C8-730C-46DF-B02D-8DAE6607B03C}"
 	ProjectSection(ProjectDependencies) = postProject
-		{EC06E8A6-8F48-4DEF-A9F5-51E06B9B0A80} = {EC06E8A6-8F48-4DEF-A9F5-51E06B9B0A80}
-		{11AE428F-DD1E-4D6D-9783-1D73DA1CA8A7} = {11AE428F-DD1E-4D6D-9783-1D73DA1CA8A7}
 		{C9C4FFE7-E533-4543-864D-73F14252F9E5} = {C9C4FFE7-E533-4543-864D-73F14252F9E5}
+		{11AE428F-DD1E-4D6D-9783-1D73DA1CA8A7} = {11AE428F-DD1E-4D6D-9783-1D73DA1CA8A7}
+		{EC06E8A6-8F48-4DEF-A9F5-51E06B9B0A80} = {EC06E8A6-8F48-4DEF-A9F5-51E06B9B0A80}
 	EndProjectSection
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "liblua", "..\dependencies\src\lua-5.1\liblua.vcproj", "{C9C4FFE7-E533-4543-864D-73F14252F9E5}"
@@ -20,20 +20,25 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "agg", "..\dependencies\src\
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "emmacore", "runtime\emmacore\emmacore.vcproj", "{C6917095-1642-44EE-B308-679011960A25}"
 	ProjectSection(ProjectDependencies) = postProject
-		{78B079BD-9FC7-4B9E-B4A6-96DA0F00248B} = {78B079BD-9FC7-4B9E-B4A6-96DA0F00248B}
-		{4931D7C8-730C-46DF-B02D-8DAE6607B03C} = {4931D7C8-730C-46DF-B02D-8DAE6607B03C}
 		{3D985DF7-A512-4E5D-A193-B87642959649} = {3D985DF7-A512-4E5D-A193-B87642959649}
+		{4931D7C8-730C-46DF-B02D-8DAE6607B03C} = {4931D7C8-730C-46DF-B02D-8DAE6607B03C}
+		{78B079BD-9FC7-4B9E-B4A6-96DA0F00248B} = {78B079BD-9FC7-4B9E-B4A6-96DA0F00248B}
 	EndProjectSection
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "freetype", "..\dependencies\src\freetype-2.3.0\builds\win32\visualc\freetype.vcproj", "{78B079BD-9FC7-4B9E-B4A6-96DA0F00248B}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "standalone", "apps\standalone\standalone.vcproj", "{5AD1D151-938E-48D1-BB58-40791F7B7711}"
 	ProjectSection(ProjectDependencies) = postProject
-		{4931D7C8-730C-46DF-B02D-8DAE6607B03C} = {4931D7C8-730C-46DF-B02D-8DAE6607B03C}
 		{C6917095-1642-44EE-B308-679011960A25} = {C6917095-1642-44EE-B308-679011960A25}
+		{4931D7C8-730C-46DF-B02D-8DAE6607B03C} = {4931D7C8-730C-46DF-B02D-8DAE6607B03C}
 	EndProjectSection
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "expat_static", "..\dependencies\src\Expat-2.0.0\Source\lib\expat_static.vcproj", "{EC06E8A6-8F48-4DEF-A9F5-51E06B9B0A80}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "svg", "runtime\svg\svg.vcproj", "{83F992CC-8FDA-48B4-BB22-6EBB12B77C84}"
+	ProjectSection(ProjectDependencies) = postProject
+		{4931D7C8-730C-46DF-B02D-8DAE6607B03C} = {4931D7C8-730C-46DF-B02D-8DAE6607B03C}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -153,6 +158,18 @@ Global
 		{EC06E8A6-8F48-4DEF-A9F5-51E06B9B0A80}.Release Singlethreaded|Win32.Build.0 = Release|Win32
 		{EC06E8A6-8F48-4DEF-A9F5-51E06B9B0A80}.Release|Win32.ActiveCfg = Release|Win32
 		{EC06E8A6-8F48-4DEF-A9F5-51E06B9B0A80}.Release|Win32.Build.0 = Release|Win32
+		{83F992CC-8FDA-48B4-BB22-6EBB12B77C84}.Debug Multithreaded|Win32.ActiveCfg = Debug|Win32
+		{83F992CC-8FDA-48B4-BB22-6EBB12B77C84}.Debug Multithreaded|Win32.Build.0 = Debug|Win32
+		{83F992CC-8FDA-48B4-BB22-6EBB12B77C84}.Debug Singlethreaded|Win32.ActiveCfg = Debug|Win32
+		{83F992CC-8FDA-48B4-BB22-6EBB12B77C84}.Debug Singlethreaded|Win32.Build.0 = Debug|Win32
+		{83F992CC-8FDA-48B4-BB22-6EBB12B77C84}.Debug|Win32.ActiveCfg = Debug|Win32
+		{83F992CC-8FDA-48B4-BB22-6EBB12B77C84}.Debug|Win32.Build.0 = Debug|Win32
+		{83F992CC-8FDA-48B4-BB22-6EBB12B77C84}.Release Multithreaded|Win32.ActiveCfg = Release|Win32
+		{83F992CC-8FDA-48B4-BB22-6EBB12B77C84}.Release Multithreaded|Win32.Build.0 = Release|Win32
+		{83F992CC-8FDA-48B4-BB22-6EBB12B77C84}.Release Singlethreaded|Win32.ActiveCfg = Release|Win32
+		{83F992CC-8FDA-48B4-BB22-6EBB12B77C84}.Release Singlethreaded|Win32.Build.0 = Release|Win32
+		{83F992CC-8FDA-48B4-BB22-6EBB12B77C84}.Release|Win32.ActiveCfg = Release|Win32
+		{83F992CC-8FDA-48B4-BB22-6EBB12B77C84}.Release|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
