@@ -87,6 +87,7 @@ private:
 	Fusion::String			myFontFileName;
 	int32_t					myFontIndex;
 	float					myFontSize;
+	Fusion::Color4f			myColor;
 };
 
 

@@ -251,8 +251,7 @@ Path::setIndex(lua_State* l)
 		else if (args.isEqual("stroke", -2)) {
 			Fusion::Color4f color;
 			if (args[-1].getValue(color)) {
-				//myStrokeColor = agg::rgba8(color[0]*255, color[1]*255, color[2]*255, color[3]*255);
-				myStrokeColor = agg::rgba8(255, 0, 0, 255);
+				myStrokeColor = agg::rgba8(color[0]*255, color[1]*255, color[2]*255, color[3]*255);
 				myStrokeFlag = true;
 			}
 			else
@@ -445,7 +444,7 @@ Path::render(Window* window)
 	glOrtho(0, window->getRenderBuffer2D()->getWidth()-1, 0, window->getRenderBuffer2D()->getHeight()-1, -1, 1);
 	glMatrixMode(GL_MODELVIEW);
 	
-	glBlendFunc(GL_SRC_ALPHA,GL_ONE);
+	glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
 	glEnable(GL_BLEND);
 	glDisable(GL_DEPTH_TEST);
 	

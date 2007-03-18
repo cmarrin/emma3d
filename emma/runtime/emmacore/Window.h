@@ -65,7 +65,7 @@ class PlatformImage;
 class Window : public Fusion::Object
 {
 protected:
-	Window() : myWindow(NULL)  { }
+	Window() : myWindow(NULL), myBackgroundColor(1,1,1,1)  { }
 	virtual ~Window();
 
 public:
@@ -73,6 +73,8 @@ public:
 	
 	virtual Fusion::ResultType	initialize(int32_t nargs);
 		
+	virtual int		setIndex(lua_State* l);
+
 	static int run(Fusion::Args& args);
 	
 	virtual void renderTimerFired();
@@ -88,5 +90,6 @@ private:
 	
 	PlatformImage*		myRenderBuffer2D;
 	Fusion::Matrix		myCameraMatrix;
+	Fusion::Color4f		myBackgroundColor;
 };
 

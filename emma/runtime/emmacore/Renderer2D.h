@@ -90,7 +90,7 @@ public:
 	
 	bool			findFont(const Fusion::String& name, const Fusion::String& style, Fusion::String& filename, int32_t& index);
 	bool			loadFont(const Fusion::String& filename, int32_t index, float size);
-	void			renderText(Window* window, const Fusion::Value& spans, const Fusion::Matrix& matrix, curves& curve,
+	void			renderText(Window* window, const Fusion::Value& spans, const Fusion::Color4f& color, const Fusion::Matrix& matrix, curves& curve,
 								PlatformImage* image, Fusion::Vec2f& pos);
 
 	font_manager_type&			getFontManager()		{ return myFontManager; }

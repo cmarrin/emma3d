@@ -492,6 +492,18 @@ XML::_emitProto(const Value& node, int indent)
 	_indent(myOStream, indent+1, ++myLine, line);
 	myOStream.write("setfenv(1, obj:getTable())\n");
 	
+	// add all the properties from the proto
+	for (Value::Iterator it(attr); !it.isDone(); it.next()) {
+		if (it.key().isString()) {
+			_indent(myOStream, indent+1, ++myLine, line);
+			myOStream.write("obj[\"");
+			myOStream.write(it.key().getString().getString());
+			myOStream.write("\"] = \"");
+			myOStream.write(it.value().getString().getString());
+			myOStream.write("\"\n");
+		}
+	}
+	
 	// set the fileBase
 	_indent(myOStream, indent+1, ++myLine, line);
 	myOStream.write("obj.__fileBase = \"");

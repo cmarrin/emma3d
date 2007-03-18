@@ -85,6 +85,10 @@ Text::setIndex(lua_State* l)
 			myIsFontDirty = true;
 		else if (args.isEqual("fontSize", -2))
 			myIsFontDirty = true;
+		else if (args.isEqual("color", -2)) {
+			args[-1].getValue(myColor);
+			myIsStringDirty = true;
+		}
 	}
 
 	return RenderableNode::setIndex(l);
@@ -134,7 +138,7 @@ Text::render(Window* window)
 		if (hasMatrix())
 			matrix = getMatrix();
 		
-		getRenderer2D()->renderText(window, getSpans(), matrix, myCurves, myImage, myOrigin);
+		getRenderer2D()->renderText(window, getSpans(), myColor, matrix, myCurves, myImage, myOrigin);
 		myIsStringDirty = false;
 	}
 	
@@ -153,7 +157,7 @@ Text::render(Window* window)
 	glOrtho(0, window->getRenderBuffer2D()->getWidth()-1, 0, window->getRenderBuffer2D()->getHeight()-1, -1, 1);
 	glMatrixMode(GL_MODELVIEW);
 	
-	glBlendFunc(GL_SRC_ALPHA,GL_ONE);
+	glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
 	glEnable(GL_BLEND);
 	glDisable(GL_DEPTH_TEST);
 	

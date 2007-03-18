@@ -102,6 +102,22 @@ Window::~Window()
 }
 
 int
+Window::setIndex(lua_State* l)
+{
+	// Stack: self,key,value
+	Fusion::Args args(l);
+	
+	if (args.isString(-2)) {
+		if (args.isEqual("backgroundColor", -2)) {
+			if (!args[-1].getValue(myBackgroundColor))
+				myBackgroundColor = Fusion::Color4f(0,0,0,1);
+		}
+	}
+
+	return Object::setIndex(l);
+}
+
+int
 Window::run(Args& args)
 {
 	// stack:window
@@ -124,6 +140,39 @@ Window::renderTimerFired()
 	
 	myWindow->preRender();
 	
+	// set default colors 
+	GLfloat mat_ambient[] = {0.2, 0.2, 0.2, 1.0};
+	GLfloat mat_diffuse[] = {0.8, 0.8, 0.8, 1.0};
+	GLfloat mat_specular[] = {0, 0, 0, 1.0};
+	GLfloat mat_shininess[] = {0.2};
+
+	glMaterialfv (GL_FRONT, GL_AMBIENT, mat_ambient);
+	glMaterialfv (GL_FRONT, GL_DIFFUSE, mat_diffuse);
+	glMaterialfv (GL_FRONT, GL_SPECULAR, mat_specular);
+	glMaterialfv (GL_FRONT, GL_SHININESS, mat_shininess);
+	glColor3f(1, 1, 1);         /* Drawing color */
+	
+	// set up a dummy light for now
+	GLfloat position[4] = {0.0,0.0,10,0.0};
+	GLfloat ambient[4]  = {0.2,0.2,0.2,1.0};
+	GLfloat diffuse[4]  = {0.9,0.9,0.9,1.0};
+	GLfloat specular[4] = {1.0,1.0,1.0,1.0};
+	
+	glLightfv(GL_LIGHT0,GL_POSITION,position);
+	glLightfv(GL_LIGHT0,GL_AMBIENT,ambient);
+	glLightfv(GL_LIGHT0,GL_DIFFUSE,diffuse);
+	glLightfv(GL_LIGHT0,GL_SPECULAR,specular);
+	glEnable(GL_LIGHT0);
+	glEnable(GL_LIGHTING);
+	
+	// clear to the background color
+	glClearColor(myBackgroundColor[0], myBackgroundColor[1], myBackgroundColor[2], myBackgroundColor[3]);
+	glClear (GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+	
+	// setup the model-view matrix
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+
 	// setup the camera
 	uint32_t w = myWindow->getWidth();
 	uint32_t h = myWindow->getHeight();

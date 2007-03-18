@@ -119,8 +119,8 @@ Renderer2D::loadFont(const Fusion::String& filename, int32_t index, float size)
 }
 
 void
-Renderer2D::renderText(Window* window, const Fusion::Value& spans, const Fusion::Matrix& matrix, curves& curve, 
-						PlatformImage* image, Fusion::Vec2f& orig)
+Renderer2D::renderText(Window* window, const Fusion::Value& spans, const Fusion::Color4f& color, const Fusion::Matrix& matrix, 
+						curves& curve, PlatformImage* image, Fusion::Vec2f& orig)
 {
 	agg::pixfmt_bgra32 pixf(window->getRenderBuffer2D()->getAGGRenderBuffer());
 	renderer_base rb(pixf);
@@ -147,6 +147,7 @@ Renderer2D::renderText(Window* window, const Fusion::Value& spans, const Fusion:
 	double maxX = -1e8, maxY = -1e8;
 
 	// Render each span
+	r.color(agg::rgba8(color[0]*255, color[1]*255, color[2]*255, color[3]*255));
 	uint32_t n = spans.getNum();
 	
 	for (uint32_t i = 0; i < n; ++i) {
@@ -179,12 +180,10 @@ Renderer2D::renderText(Window* window, const Fusion::Value& spans, const Fusion:
 				{
 					ras.reset();
 					ras.add_path(curve);
-					r.color(agg::rgba8(255, 255, 255, 255));
 					agg::render_scanlines(ras, sl, r);
 				}
 				else if(glyph->data_type == agg::glyph_data_gray8)
 				{
-					r.color(agg::rgba8(255, 255, 255, 255));
 					agg::render_scanlines(myFontManager.gray8_adaptor(), 
                                               myFontManager.gray8_scanline(), r);
 				}
