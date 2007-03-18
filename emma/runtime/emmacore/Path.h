@@ -101,16 +101,16 @@ private:
 
 	agg::path_storage		myPath;
 
-	rgba8					myFillColor;
-	rgba8					myStrokeColor;
+	agg::rgba8				myFillColor;
+	agg::rgba8				myStrokeColor;
 	bool					myFillFlag;
 	bool					myStrokeFlag;
 	bool					myEvenOddFlag;
-	line_join_e				myLineJoin;
-	line_cap_e				myLineCap;
+	agg::line_join_e		myLineJoin;
+	agg::line_cap_e			myLineCap;
 	double					myMiterLimit;
 	double					myStrokeWidth;
-	trans_affine			myAffineTransform;
+	agg::trans_affine		myAffineTransform;
 };
 
 

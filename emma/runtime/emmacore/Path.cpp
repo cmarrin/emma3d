@@ -39,6 +39,9 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "PlatformImage.h"
 #include "Platform.h"
 #include "FusionEngine.h"
+#include "agg_conv_curve.h"
+#include "agg_conv_stroke.h"
+#include "agg_bounding_rect.h"
 
 // path tokenizer, from AGG
 class path_tokenizer
@@ -177,6 +180,26 @@ const char path_tokenizer::s_commands[]   = "+-MmZzLlHhVvCcSsQqTtAaFfPp";
 const char path_tokenizer::s_numeric[]    = ".Ee0123456789";
 const char path_tokenizer::s_separators[] = " ,\t\n\r";
 
+template<class VertexSource> class conv_count
+{
+public:
+	conv_count(VertexSource& vs) : m_source(&vs), m_count(0) {}
+
+	void count(unsigned n) { m_count = n; }
+	unsigned count() const { return m_count; }
+
+	void rewind(unsigned path_id) { m_source->rewind(path_id); }
+	unsigned vertex(double* x, double* y) 
+	{ 
+		++m_count; 
+		return m_source->vertex(x, y); 
+	}
+
+private:
+	VertexSource* m_source;
+	unsigned m_count;
+};
+
 Fusion::ResultType
 Path::initializeClass()
 {
@@ -287,14 +310,14 @@ Path::setIndex(lua_State* l)
 	return RenderableNode::setIndex(l);
 }
 
-typedef conv_curve<path_storage>       curved;
-typedef conv_count<curved>             curved_count;
+typedef agg::conv_curve<agg::path_storage>	curved;
+typedef conv_count<curved>					curved_count;
 
-typedef conv_stroke<curved_count>      curved_stroked;
-typedef conv_transform<curved_stroked> curved_stroked_trans;
+typedef agg::conv_stroke<curved_count>      curved_stroked;
+typedef agg::conv_transform<curved_stroked> curved_stroked_trans;
 
-typedef conv_transform<curved_count>   curved_trans;
-typedef conv_contour<curved_trans>     curved_trans_contour;
+typedef agg::conv_transform<curved_count>   curved_trans;
+typedef agg::conv_contour<curved_trans>     curved_trans_contour;
 
 void
 Path::renderPath(Window* window, const Fusion::Matrix& matrix)
@@ -340,7 +363,7 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
     //mtx *= agg::trans_affine_translation((m_min_x + m_max_x) * 0.5 + m_x, (m_min_y + m_max_y) * 0.5 + m_y + 30);
 
 	
-	const rect_i& cb = rb.clip_box();
+	const agg::rect_i& cb = rb.clip_box();
 	double opacity = 1.0;
 
 	curved					m_curved(myPath);
@@ -362,12 +385,12 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 	m_curved.approximation_scale(scl);
 	m_curved.angle_tolerance(0.0);
 
-	rgba8 color;
+	agg::rgba8 color;
 
 	if(myFillFlag)
 	{
 		ras.reset();
-		ras.filling_rule(myEvenOddFlag ? fill_even_odd : fill_non_zero);
+		ras.filling_rule(myEvenOddFlag ? agg::fill_even_odd : agg::fill_non_zero);
 		if(fabs(m_curved_trans_contour.width()) < 0.0001)
 		{
 			ras.add_path(m_curved_trans, 0);
@@ -391,7 +414,7 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 		m_curved_stroked.line_join(myLineJoin);
 		m_curved_stroked.line_cap(myLineCap);
 		m_curved_stroked.miter_limit(myMiterLimit);
-		m_curved_stroked.inner_join(inner_round);
+		m_curved_stroked.inner_join(agg::inner_round);
 		m_curved_stroked.approximation_scale(scl);
 
 		// If the *visual* line width is considerable we 
@@ -402,7 +425,7 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 			m_curved.angle_tolerance(0.2);
 		}
 		ras.reset();
-		ras.filling_rule(fill_non_zero);
+		ras.filling_rule(agg::fill_non_zero);
 		ras.add_path(m_curved_stroked_trans, 0);
 		color = myStrokeColor;
 		color.opacity(color.opacity() * opacity);
@@ -646,6 +669,6 @@ Path::curve4(double x2, double y2,                   // S, s
 void
 Path::close_subpath()
 {
-	myPath.end_poly(path_flags_close);
+	myPath.end_poly(agg::path_flags_close);
 }
 

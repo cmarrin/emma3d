@@ -45,7 +45,6 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "agg_conv_contour.h"
 
 #include "FusionObject.h"
-#include "agg_svg_path_renderer.h"
 
 //////////////////////////////////////////////////////////////////////////////
 //
