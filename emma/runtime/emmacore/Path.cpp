@@ -43,6 +43,12 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "agg_conv_stroke.h"
 #include "agg_bounding_rect.h"
 
+// This value defines the length of the cubic spline line segment needed
+// to approximate a circle. Assuming a radius of 1, the cubic spline
+// value of (1,0), (1,0.55228475), (0.55228475,1), (0,1) will produce
+// a circular arc in the first quadrant.
+#define CIRCLE_MAGIC	0.55228475
+
 // path tokenizer, from AGG
 class path_tokenizer
 {
@@ -221,7 +227,11 @@ Path::initialize(int32_t nargs)
 	return Fusion::OK;
 }
 
-Path::Path() :	myImage(NULL), myIsDirty(true)
+Path::Path() :	myFillColor(agg::rgba(0,0,0)), myStrokeColor(agg::rgba(0,0,0)), 
+				myFillFlag(true), myStrokeFlag(false), myEvenOddFlag(false), 
+				myLineJoin(agg::miter_join), myLineCap(agg::butt_cap), 
+				myMiterLimit(4.0), myStrokeWidth(1.0),
+				myImage(NULL), myIsDirty(true)
 {
 	myImage = PlatformImage::create(0,0,PlatformImage::PF_BGRA32);
 }
@@ -351,13 +361,14 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 	unsigned dummy[1] = { 0 };
 	agg::bounding_rect(trans, dummy, 0, 1, &minX, &minY, &maxX, &maxY);
 	
+	// add the stroke width plus some fudge to make sure we get the whole thing
 	minX -= myStrokeWidth;
 	minY -= myStrokeWidth;
 	maxX += myStrokeWidth;
-	maxX += myStrokeWidth;
+	maxY += myStrokeWidth;
 
 	agg::trans_affine mtx;
-	mtx.translate(myStrokeWidth,-myStrokeWidth);
+	//mtx.translate(myStrokeWidth,-myStrokeWidth);
 
     //mtx *= agg::trans_affine_translation((minX + maxX) * -0.5, (minY + maxY) * -0.5);
     //mtx *= agg::trans_affine_scaling(m_scale.value());
@@ -495,6 +506,7 @@ Path::render(Window* window)
 void
 Path::parsePath(const Fusion::String& s)
 {
+	clearPath();
 	path_tokenizer tok;
 	tok.set_path_str(s.getString());
 	
@@ -674,3 +686,264 @@ Path::close_subpath()
 	myPath.end_poly(agg::path_flags_close);
 }
 
+void
+Path::clearPath()
+{
+	myPath.remove_all();
+}
+
+Fusion::ResultType SVGRect::initializeClass()	{ return Fusion::OK; }
+Fusion::ResultType SVGRect::finalizeClass()		{ return Fusion::OK; }
+
+int
+SVGRect::setIndex(lua_State* l)
+{
+	// Stack: self,key,value
+	Fusion::Args args(l);
+	
+	if (args.isString(-2)) {
+		if (args.isEqual("d", -2)) {
+			getEngine()->log(Fusion::L_ERROR,"emcore ", "'d' attribute not allowed in Rect");
+			return 0;
+		}
+		else if (args.isEqual("x", -2))			{ myX = args[-1].getNumber();			myPathChanged = true; }
+		else if (args.isEqual("y", -2))			{ myY = args[-1].getNumber();			myPathChanged = true; }
+		else if (args.isEqual("width", -2))		{ myWidth = args[-1].getNumber();		myPathChanged = true; }
+		else if (args.isEqual("height", -2))	{ myHeight = args[-1].getNumber();		myPathChanged = true; }
+	}
+
+	return Path::setIndex(l);
+}	
+
+void
+SVGRect::render(Window* window)
+{
+	if (myPathChanged) {
+		myPathChanged = false;
+		clearPath();
+		
+        if(myWidth > 0.0 && myHeight > 0.0) {
+            move_to(myX, myY);
+            line_to(myX + myWidth, myY);
+            line_to(myX + myWidth, myY + myHeight);
+            line_to(myX, myY + myHeight);
+            close_subpath();
+        }
+	}
+	
+	Path::render(window);
+}
+
+Fusion::ResultType SVGCircle::initializeClass()	{ return Fusion::OK; }
+Fusion::ResultType SVGCircle::finalizeClass()		{ return Fusion::OK; }
+
+int
+SVGCircle::setIndex(lua_State* l)
+{
+	// Stack: self,key,value
+	Fusion::Args args(l);
+	
+	if (args.isString(-2)) {
+		if (args.isEqual("d", -2)) {
+			getEngine()->log(Fusion::L_ERROR,"emcore ", "'d' attribute not allowed in Circle");
+			return 0;
+		}
+		else if (args.isEqual("cx", -2))	{ myCx = args[-1].getNumber();		myPathChanged = true; }
+		else if (args.isEqual("cy", -2))	{ myCy = args[-1].getNumber();		myPathChanged = true; }
+		else if (args.isEqual("r", -2))		{ myR = args[-1].getNumber();		myPathChanged = true; }
+	}
+
+	return Path::setIndex(l);
+}	
+
+void
+SVGCircle::render(Window* window)
+{
+	if (myPathChanged) {
+		myPathChanged = false;
+		clearPath();
+		
+        if(myR > 0.0) {
+			double rmagic = myR*CIRCLE_MAGIC;
+			
+			// first quadrant is (x+r,y), (x+r,y+r*magic), (x+r*magic,y+r), (x,y+r)
+            move_to(myCx+myR, myCy);
+			curve4(myCx+myR, myCy+rmagic, myCx+rmagic, myCy+myR, myCx, myCy+myR, false);
+			
+			// second quadrant is (x, y+r), (x-r*magic, y+r), (x-r, y+r*magic), (x-r,y)
+			curve4(myCx-rmagic, myCy+myR, myCx-myR, myCy+rmagic, myCx-myR, myCy, false);
+
+			// third quadrant is (x-r,y), (x-r, y-r*magic), (x-r*magic,y-r), (x, y-r)
+			curve4(myCx-myR, myCy-rmagic, myCx-rmagic, myCy-myR, myCx, myCy-myR, false);
+			
+			// fourth quadrant is (x, y-r), (x+r*magic, y-r), (x+r, y-r*magic), (x+r,y)
+			curve4(myCx+rmagic, myCy-myR, myCx+myR, myCy-rmagic, myCx+myR, myCy, false);
+        }
+	}
+	
+	Path::render(window);
+}
+
+Fusion::ResultType SVGEllipse::initializeClass()	{ return Fusion::OK; }
+Fusion::ResultType SVGEllipse::finalizeClass()		{ return Fusion::OK; }
+
+int
+SVGEllipse::setIndex(lua_State* l)
+{
+	// Stack: self,key,value
+	Fusion::Args args(l);
+	
+	if (args.isString(-2)) {
+		if (args.isEqual("d", -2)) {
+			getEngine()->log(Fusion::L_ERROR,"emcore ", "'d' attribute not allowed in Ellipse");
+			return 0;
+		}
+		else if (args.isEqual("cx", -2))	{ myCx = args[-1].getNumber();		myPathChanged = true; }
+		else if (args.isEqual("cy", -2))	{ myCy = args[-1].getNumber();		myPathChanged = true; }
+		else if (args.isEqual("rx", -2))	{ myRx = args[-1].getNumber();		myPathChanged = true; }
+		else if (args.isEqual("ry", -2))	{ myRy = args[-1].getNumber();		myPathChanged = true; }
+	}
+
+	return Path::setIndex(l);
+}	
+
+void
+SVGEllipse::render(Window* window)
+{
+	if (myPathChanged) {
+		myPathChanged = false;
+		clearPath();
+		
+        if(myRx > 0.0 && myRy > 0) {
+			double rxmagic = myRx*CIRCLE_MAGIC;
+			double rymagic = myRy*CIRCLE_MAGIC;
+			
+			// first quadrant is (x+rx,y), (x+rx,y+ry*magic), (x+rx*magic,y+ry), (x,y+ry)
+            move_to(myCx+myRx, myCy);
+			curve4(myCx+myRx, myCy+rymagic, myCx+rxmagic, myCy+myRy, myCx, myCy+myRy, false);
+			
+			// second quadrant is (x, y+ry), (x-rx*magic, y+ry), (x-rx, y+ry*magic), (x-rx,y)
+			curve4(myCx-rxmagic, myCy+myRy, myCx-myRx, myCy+rymagic, myCx-myRx, myCy, false);
+
+			// third quadrant is (x-rx,y), (x-rx, y-ry*magic), (x-rx*magic,y-ry), (x, y-ry)
+			curve4(myCx-myRx, myCy-rymagic, myCx-rxmagic, myCy-myRy, myCx, myCy-myRy, false);
+			
+			// fourth quadrant is (x, y-ry), (x+rx*magic, y-ry), (x+rx, y-ry*magic), (x+rx,y)
+			curve4(myCx+rxmagic, myCy-myRy, myCx+myRx, myCy-rymagic, myCx+myRx, myCy, false);
+        }
+	}
+	
+	Path::render(window);
+}
+
+Fusion::ResultType SVGLine::initializeClass()	{ return Fusion::OK; }
+Fusion::ResultType SVGLine::finalizeClass()		{ return Fusion::OK; }
+
+int
+SVGLine::setIndex(lua_State* l)
+{
+	// Stack: self,key,value
+	Fusion::Args args(l);
+	
+	if (args.isString(-2)) {
+		if (args.isEqual("d", -2)) {
+			getEngine()->log(Fusion::L_ERROR,"emcore ", "'d' attribute not allowed in Line");
+			return 0;
+		}
+		else if (args.isEqual("x1", -2))	{ myX1 = args[-1].getNumber();		myPathChanged = true; }
+		else if (args.isEqual("y1", -2))	{ myY1 = args[-1].getNumber();		myPathChanged = true; }
+		else if (args.isEqual("x2", -2))	{ myX2 = args[-1].getNumber();		myPathChanged = true; }
+		else if (args.isEqual("y2", -2))	{ myY2 = args[-1].getNumber();		myPathChanged = true; }
+	}
+
+	return Path::setIndex(l);
+}	
+
+void
+SVGLine::render(Window* window)
+{
+	if (myPathChanged) {
+		myPathChanged = false;
+		clearPath();
+		
+        if(myX1 != myX2 || myY1 != myY2) {
+            move_to(myX1, myY1);
+            line_to(myX2, myY2);
+            close_subpath();
+        }
+	}
+	
+	Path::render(window);
+}
+
+Fusion::ResultType SVGPolyline::initializeClass()	{ return Fusion::OK; }
+Fusion::ResultType SVGPolyline::finalizeClass()		{ return Fusion::OK; }
+
+int
+SVGPolyline::setIndex(lua_State* l)
+{
+	// Stack: self,key,value
+	Fusion::Args args(l);
+	
+	if (args.isString(-2)) {
+		if (args.isEqual("d", -2)) {
+			getEngine()->log(Fusion::L_ERROR,"emcore ", "'d' attribute not allowed in Polyline");
+			return 0;
+		}
+		else if (args.isEqual("points", -2)) {
+			clearPath();
+			Fusion::Value points = args[-1].parse();
+			uint32_t n = points.getNum();
+			if ((n & 1) != 0)
+				n--;
+				
+			for (uint32_t i = 1; i <= n; i+=2) {
+				double x = points.getProperty(i).getNumber();
+				double y = points.getProperty(i+1).getNumber();
+				if (i == 1)
+					move_to(x, y);
+				else
+					line_to(x, y);
+			}
+		}
+	}
+
+	return Path::setIndex(l);
+}	
+
+Fusion::ResultType SVGPolygon::initializeClass()	{ return Fusion::OK; }
+Fusion::ResultType SVGPolygon::finalizeClass()		{ return Fusion::OK; }
+
+int
+SVGPolygon::setIndex(lua_State* l)
+{
+	// Stack: self,key,value
+	Fusion::Args args(l);
+	
+	if (args.isString(-2)) {
+		if (args.isEqual("d", -2)) {
+			getEngine()->log(Fusion::L_ERROR,"emcore ", "'d' attribute not allowed in Polygon");
+			return 0;
+		}
+		else if (args.isEqual("points", -2)) {
+			clearPath();
+			Fusion::Value points = args[-1].parse();
+			uint32_t n = points.getNum();
+			if ((n & 1) != 0)
+				n--;
+				
+			for (uint32_t i = 1; i < n; i+=2) {
+				double x = points.getProperty(i).getNumber();
+				double y = points.getProperty(i+1).getNumber();
+				if (i == 1)
+					move_to(x, y);
+				else
+					line_to(x, y);
+			}
+			
+			close_subpath();
+		}
+	}
+
+	return Path::setIndex(l);
+}	

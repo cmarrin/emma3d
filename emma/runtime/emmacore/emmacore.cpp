@@ -61,11 +61,25 @@ emmacore::initializeClass()
 
 	setProperty("Window", Window::getClassObject());
 	setProperty("Image", Image::getClassObject());
-	setProperty("path", Path::getClassObject());		// alias for SVG
-	setProperty("Path", Path::getClassObject());
 	setProperty("Text", Text::getClassObject());
 	setProperty("Timer", Timer::getClassObject());
 	setProperty("Interpolator", Interpolator::getClassObject());
+	
+	setProperty("path", Path::getClassObject());		// alias for SVG
+	setProperty("Path", Path::getClassObject());
+	
+	setProperty("rect", SVGRect::getClassObject());		// alias for SVG
+	setProperty("Rect", SVGRect::getClassObject());
+	setProperty("circle", SVGCircle::getClassObject());		// alias for SVG
+	setProperty("Circle", SVGCircle::getClassObject());
+	setProperty("ellipse", SVGEllipse::getClassObject());		// alias for SVG
+	setProperty("Ellipse", SVGEllipse::getClassObject());
+	setProperty("line", SVGLine::getClassObject());		// alias for SVG
+	setProperty("Line", SVGLine::getClassObject());
+	setProperty("polyline", SVGPolyline::getClassObject());		// alias for SVG
+	setProperty("Polyline", SVGPolyline::getClassObject());
+	setProperty("polygon", SVGPolygon::getClassObject());		// alias for SVG
+	setProperty("Polygon", SVGPolygon::getClassObject());
 	
 	Fusion::Engine::getEngine()->getGlobal().setProperty("__windows", Fusion::Value::createTable());
 	Fusion::Engine::getEngine()->getGlobal().setProperty("run", getProperty("run"));
@@ -94,7 +108,8 @@ emmacore::run(Fusion::Args& args)
 		// now add all the children of the root node to the window
 		Fusion::Value root = args[1];
 		if (root.isObject()) {
-			for (uint32_t j = 0; j < root.getNum(); ++j) {
+			uint32_t n = root.getObject()->getNumChildren();
+			for (uint32_t j = 0; j < n; ++j) {
 				win->addChild(root.getObject()->getChild(j));
 			}
 		}

@@ -533,6 +533,13 @@ namespace Fusion {
 		
 		Value				remove(int32_t i);
 		Value				remove()						{ return remove(-1); }
+		
+		Value				parse()
+		{
+			Value val;
+			_parseString(getString(), val);
+			return val;
+		}
 
 		class Iterator;
 

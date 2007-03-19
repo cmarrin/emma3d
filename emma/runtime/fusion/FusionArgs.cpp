@@ -565,8 +565,10 @@ static int getHexDigit(char c)
 {
 	if (!isxdigit(c))
 		return -1;
-	if (c > 0x39)
-		return (int) (c-0x41+10);
+	if (c >= 'a')
+		return (int) (c-'a'+10);
+	if (c >= 'A')
+		return (int) (c-'A'+10);
 	return (int) (c-0x30);
 }
 
