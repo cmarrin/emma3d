@@ -98,6 +98,11 @@ protected:
 	void close_subpath();                               // Z, z
 	
 	void clearPath();
+	
+	void arcq1(double cx, double cy , double rx, double ry);
+	void arcq2(double cx, double cy , double rx, double ry);
+	void arcq3(double cx, double cy , double rx, double ry);
+	void arcq4(double cx, double cy , double rx, double ry);
 
 private:
 	PlatformImage*			myImage;
@@ -141,7 +146,7 @@ private:
 class SVGRect : public Path
 {
 protected:
-	SVGRect() : myX(0), myY(0), myWidth(0), myHeight(0), myPathChanged(false)	{ }
+	SVGRect() : myX(0), myY(0), myRx(0), myRy(0), myWidth(0), myHeight(0), myPathChanged(false)	{ }
 	virtual ~SVGRect()	{ }
 
 public:
@@ -150,7 +155,7 @@ public:
 	virtual void	render(Window* window);
 
 private:
-	double	myX,myY,myWidth,myHeight;
+	double	myX,myY,myRx,myRy,myWidth,myHeight;
 	bool	myPathChanged;
 };
 

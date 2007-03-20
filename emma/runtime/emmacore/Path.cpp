@@ -708,12 +708,46 @@ SVGRect::setIndex(lua_State* l)
 		}
 		else if (args.isEqual("x", -2))			{ myX = args[-1].getNumber();			myPathChanged = true; }
 		else if (args.isEqual("y", -2))			{ myY = args[-1].getNumber();			myPathChanged = true; }
+		else if (args.isEqual("rx", -2))		{ myRx = args[-1].getNumber();			myPathChanged = true; }
+		else if (args.isEqual("ry", -2))		{ myRy = args[-1].getNumber();			myPathChanged = true; }
 		else if (args.isEqual("width", -2))		{ myWidth = args[-1].getNumber();		myPathChanged = true; }
 		else if (args.isEqual("height", -2))	{ myHeight = args[-1].getNumber();		myPathChanged = true; }
 	}
 
 	return Path::setIndex(l);
-}	
+}
+
+void
+Path::arcq1(double cx, double cy , double rx, double ry)
+{
+	double rxmagic = rx*CIRCLE_MAGIC;
+	double rymagic = ry*CIRCLE_MAGIC;
+	curve4(cx+rx, cy+rymagic, cx+rxmagic, cy+ry, cx, cy+ry, false);
+}
+
+void
+Path::arcq2(double cx, double cy , double rx, double ry)
+{
+	double rxmagic = rx*CIRCLE_MAGIC;
+	double rymagic = ry*CIRCLE_MAGIC;
+	curve4(cx-rxmagic, cy+ry, cx-rx, cy+rymagic, cx-rx, cy, false);
+}
+
+void
+Path::arcq3(double cx, double cy , double rx, double ry)
+{
+	double rxmagic = rx*CIRCLE_MAGIC;
+	double rymagic = ry*CIRCLE_MAGIC;
+	curve4(cx-rx, cy-rymagic, cx-rxmagic, cy-ry, cx, cy-ry, false);
+}
+
+void
+Path::arcq4(double cx, double cy , double rx, double ry)
+{
+	double rxmagic = rx*CIRCLE_MAGIC;
+	double rymagic = ry*CIRCLE_MAGIC;
+	curve4(cx+rxmagic, cy-ry, cx+rx, cy-rymagic, cx+rx, cy, false);
+}
 
 void
 SVGRect::render(Window* window)
@@ -723,11 +757,31 @@ SVGRect::render(Window* window)
 		clearPath();
 		
         if(myWidth > 0.0 && myHeight > 0.0) {
-            move_to(myX, myY);
-            line_to(myX + myWidth, myY);
-            line_to(myX + myWidth, myY + myHeight);
-            line_to(myX, myY + myHeight);
-            close_subpath();
+			double x1 = myX, y1 = myY;
+			double x2 = myX + myWidth, y2 = myY + myHeight;
+			if (myRx > 0 || myRy > 0) {
+				if (myRx <= 0)
+					myRx = myRy;
+				else if (myRy <= 0)
+					myRy = myRx;
+					
+				move_to(x1, y1+myRy);
+				arcq3(x1+myRx, y1+myRy, myRx, myRy);
+				line_to(x2-myRx, y1);
+				arcq4(x2-myRx, y1+myRy, myRx, myRy);
+				line_to(x2, y2-myRy);
+				arcq1(x2-myRx, y2-myRy, myRx, myRy);
+				line_to(x1+myRx, y2);
+				arcq2(x1+myRx, y2-myRy, myRx, myRy);
+				close_subpath();
+			}
+			else {
+				move_to(x1, y1);
+				line_to(x2, y1);
+				line_to(x2, y2);
+				line_to(x1, y2);
+				close_subpath();
+			}
         }
 	}
 	
@@ -764,20 +818,11 @@ SVGCircle::render(Window* window)
 		clearPath();
 		
         if(myR > 0.0) {
-			double rmagic = myR*CIRCLE_MAGIC;
-			
-			// first quadrant is (x+r,y), (x+r,y+r*magic), (x+r*magic,y+r), (x,y+r)
             move_to(myCx+myR, myCy);
-			curve4(myCx+myR, myCy+rmagic, myCx+rmagic, myCy+myR, myCx, myCy+myR, false);
-			
-			// second quadrant is (x, y+r), (x-r*magic, y+r), (x-r, y+r*magic), (x-r,y)
-			curve4(myCx-rmagic, myCy+myR, myCx-myR, myCy+rmagic, myCx-myR, myCy, false);
-
-			// third quadrant is (x-r,y), (x-r, y-r*magic), (x-r*magic,y-r), (x, y-r)
-			curve4(myCx-myR, myCy-rmagic, myCx-rmagic, myCy-myR, myCx, myCy-myR, false);
-			
-			// fourth quadrant is (x, y-r), (x+r*magic, y-r), (x+r, y-r*magic), (x+r,y)
-			curve4(myCx+rmagic, myCy-myR, myCx+myR, myCy-rmagic, myCx+myR, myCy, false);
+			arcq1(myCx, myCy, myR, myR);
+			arcq2(myCx, myCy, myR, myR);
+			arcq3(myCx, myCy, myR, myR);
+			arcq4(myCx, myCy, myR, myR);
         }
 	}
 	
@@ -815,21 +860,11 @@ SVGEllipse::render(Window* window)
 		clearPath();
 		
         if(myRx > 0.0 && myRy > 0) {
-			double rxmagic = myRx*CIRCLE_MAGIC;
-			double rymagic = myRy*CIRCLE_MAGIC;
-			
-			// first quadrant is (x+rx,y), (x+rx,y+ry*magic), (x+rx*magic,y+ry), (x,y+ry)
             move_to(myCx+myRx, myCy);
-			curve4(myCx+myRx, myCy+rymagic, myCx+rxmagic, myCy+myRy, myCx, myCy+myRy, false);
-			
-			// second quadrant is (x, y+ry), (x-rx*magic, y+ry), (x-rx, y+ry*magic), (x-rx,y)
-			curve4(myCx-rxmagic, myCy+myRy, myCx-myRx, myCy+rymagic, myCx-myRx, myCy, false);
-
-			// third quadrant is (x-rx,y), (x-rx, y-ry*magic), (x-rx*magic,y-ry), (x, y-ry)
-			curve4(myCx-myRx, myCy-rymagic, myCx-rxmagic, myCy-myRy, myCx, myCy-myRy, false);
-			
-			// fourth quadrant is (x, y-ry), (x+rx*magic, y-ry), (x+rx, y-ry*magic), (x+rx,y)
-			curve4(myCx+rxmagic, myCy-myRy, myCx+myRx, myCy-rymagic, myCx+myRx, myCy, false);
+			arcq1(myCx, myCy, myRx, myRy);
+			arcq2(myCx, myCy, myRx, myRy);
+			arcq3(myCx, myCy, myRx, myRy);
+			arcq4(myCx, myCy, myRx, myRy);
         }
 	}
 	

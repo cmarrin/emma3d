@@ -13,4 +13,5 @@
 <line fill="none" stroke="#000000" stroke-width="10" stroke-linecap="round" x1="350" y1="350" x2="450" y2="450"/>
 <polyline fill="none" stroke="#000000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" points="450 100 600 150 700 100 600 70"/>
 <polygon fill="#0000ff" stroke="#000000" stroke-width="5" stroke-linejoin="miter" points="450 300 600 350 700 300 600 270"/>
+<rect fill="none" stroke="#000000" stroke-width="5" x="150" y="180" width="500" height="400" rx="20" ry="20"/>
 </svg>
