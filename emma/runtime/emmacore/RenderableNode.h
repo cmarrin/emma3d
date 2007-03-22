@@ -72,11 +72,15 @@ public:
 
 	virtual void render(Window* window) { }
 	
-	virtual bool isTransformDirty();
+	virtual bool	isTransformDirty();
+	void			setInheritance(RenderableNode* parent)		{ myParent = parent; }
+	
+	bool			inheritProperty(const Fusion::String& prop, Fusion::Value& val);
 	
 protected:
 	const Fusion::Matrix&	getMatrix();
 	bool					hasMatrix() const	{ return myTransform != NULL; }
+	
 	
 	Renderer2D*				getRenderer2D();
 	
@@ -85,5 +89,6 @@ private:
 
 	Transform*	getTransform();
 	
-	Transform*	myTransform;
+	Transform*		myTransform;
+	RenderableNode*	myParent;
 };

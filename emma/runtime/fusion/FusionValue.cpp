@@ -401,6 +401,7 @@ Value::setValue(const Value& v)
 		case T_TABLE:
 		case T_FUNCTION:		myValue.i = _copyTable(v.myValue.i); break;
 		case T_LIGHTUSERDATA:	myValue.ptr = v.myValue.ptr; break;
+		case T_UNDEFINED:
 		case T_NIL:				break;
 		case T_VEC2F:			memcpy(myValue.vec, v.myValue.vec, sizeof(float)*2); break;
 		case T_VEC3F:			memcpy(myValue.vec, v.myValue.vec, sizeof(float)*3); break;
@@ -822,7 +823,7 @@ Value::getProperty(const Id& id) const
 	case T_OBJECT:
 		{
 			Value val = myValue.obj->getProperty(id);
-			if (val.isNil() && id.isInt() && id.getInt() == 0) {
+			if (val.isUndefined() && id.isInt() && id.getInt() == 0) {
 				// special case, we just want to return the object
 				return *this;
 			}

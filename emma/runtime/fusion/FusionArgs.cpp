@@ -213,7 +213,7 @@ Args::getNumber(int32_t i) const
 	// object on stack is not a number, convert it to one.
 	Value val;
 	get(i, val);
-	if (val.isNil()) {
+	if (val.isUndefined()) {
 		return M_NAN;
 	}
 

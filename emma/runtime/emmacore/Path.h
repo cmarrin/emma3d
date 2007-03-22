@@ -105,6 +105,8 @@ protected:
 	void arcq4(double cx, double cy , double rx, double ry);
 
 private:
+	bool					setAttr(const char* name, const Fusion::Value& val);
+	
 	PlatformImage*			myImage;
 	Fusion::Vec2f			myOrigin;
 	bool					myIsDirty;
@@ -121,6 +123,19 @@ private:
 	double					myMiterLimit;
 	double					myStrokeWidth;
 	agg::trans_affine		myAffineTransform;
+	
+	bool					myFillSet : 1;
+	bool					myStrokeSet : 1;
+	bool					myFillOpacitySet : 1;
+	bool					myStrokeOpacitySet : 1;
+	bool					myEvenOddSet : 1;
+	bool					myLineJoinSet : 1;
+	bool					myLineCapSet : 1;
+	bool					myMiterLimitSet : 1;
+	bool					myStrokeWidthSet : 1;
+	bool					myAffineTransformSet : 1;
+	
+	bool					myNeedsFlip;
 	
 	PathType				myPathType;
 };

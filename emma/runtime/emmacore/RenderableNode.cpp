@@ -97,6 +97,19 @@ RenderableNode::~RenderableNode()
 {
 }
 
+bool
+RenderableNode::inheritProperty(const Fusion::String& prop, Fusion::Value& val)
+{
+	val = getProperty(prop);
+	if (!val.isUndefined())
+		return true;
+	
+	if (myParent)
+		return myParent->inheritProperty(prop, val);
+		
+	return false;
+}
+
 int
 RenderableNode::setIndex(lua_State* l)
 {

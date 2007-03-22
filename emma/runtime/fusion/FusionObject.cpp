@@ -360,7 +360,7 @@ Object::queryInterface(const String& name)
 	Object* retParentInterfaceObject = NULL;
 
 	Value interfaces = getProperty("__interfaces");
-	if (interfaces.isNil()) {
+	if (interfaces.isUndefined()) {
 		return NULL;
 	}
 
@@ -644,7 +644,7 @@ Object::getIndex(lua_State* l)
 	// property, use that
 	if (args[-1].getString() == "children") {
 		Value c = getProperty("__children");
-		if (!c.isNil()) {
+		if (!c.isUndefined()) {
 			args.push(c);
 			return 1;
 		}
@@ -739,7 +739,7 @@ String
 Object::getName() const
 {
 	Value val = getProperty("__name");
-	return val.isNil() ? "***UNKNOWN***" : val.getString();
+	return val.isUndefined() ? "***UNKNOWN***" : val.getString();
 }
 
 void*
@@ -825,7 +825,7 @@ Object::shuffle(const Value& src, int32_t srcStart, int32_t srcCount, int32_t sr
 	bool isArray = true;
 	if (srcSize == 1) {
 		val = src.getProperty(0);
-		if (val.isNil()) {
+		if (val.isUndefined()) {
 			isArray = false;
 		}
 	}
@@ -965,7 +965,7 @@ Object::addChild(const Value& val)
 		return;
 		
 	Value c = getProperty("__children");
-	if (c.isNil()) {
+	if (c.isUndefined()) {
 		c = getEngine()->createObject("Array");
 		setProperty("__children", c);
 	}
@@ -985,7 +985,7 @@ Object::getChild(int32_t i)
 	// default behavior is to get a child out of the __children list.
 	// This can be overridden
 	Value c = getProperty("__children");
-	if (c.isNil())
+	if (c.isUndefined())
 		return Value();
 		
 	return c.getProperty(i);
@@ -996,7 +996,7 @@ Object::_addChild(const Value& obj)
 {
 	// see if this is a property
 	Value prop = obj.getProperty("__FusionPropertyName");
-	if (prop.isNil())
+	if (prop.isUndefined())
 		addChild(obj);
 	else {
 		// it is a property object, add it as an attr

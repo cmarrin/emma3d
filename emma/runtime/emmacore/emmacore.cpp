@@ -36,6 +36,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "emmacore.h"
 #include "Window.h"
 #include "Image.h"
+#include "Group.h"
 #include "Path.h"
 #include "Text.h"
 #include "Timer.h"
@@ -64,6 +65,9 @@ emmacore::initializeClass()
 	setProperty("Text", Text::getClassObject());
 	setProperty("Timer", Timer::getClassObject());
 	setProperty("Interpolator", Interpolator::getClassObject());
+	
+	setProperty("g", Group::getClassObject());		// alias for SVG
+	setProperty("Group", Group::getClassObject());
 	
 	setProperty("path", Path::getClassObject());		// alias for SVG
 	setProperty("Path", Path::getClassObject());

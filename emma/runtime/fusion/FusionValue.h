@@ -204,7 +204,7 @@ namespace Fusion {
 		enum ValueType { T_BOOLEAN, T_INT32, T_INT64, T_NUMBER, T_UTF8STRING, 
 						 T_OBJECT, T_TABLE, T_FUNCTION, T_ID_S, T_ID_I, 
 						 T_VEC2F, T_VEC3F, T_VEC4F, T_ROTATION, T_COLOR3F, T_COLOR4F, 
-						 T_MATRIX, T_USERDATA, T_LIGHTUSERDATA, T_FLOATARRAY, T_NIL };
+						 T_MATRIX, T_USERDATA, T_LIGHTUSERDATA, T_FLOATARRAY, T_NIL, T_UNDEFINED };
 
 		Value()						 : myState(NULL), myType(T_INT32)	  { setValue(); }
 		Value(double v)				 : myState(NULL), myType(T_INT32)	  { setValue(v); }
@@ -267,6 +267,7 @@ namespace Fusion {
 		}
 
 		bool	isNil() const			{ return myType == T_NIL; }
+		bool	isUndefined() const		{ return myType == T_UNDEFINED; }
 		bool	isBoolean() const		{ return myType == T_BOOLEAN; }
 		bool	isInt32() const			{ return myType == T_INT32; }
 		bool	isInt64() const			{ return myType == T_INT64; }
@@ -339,7 +340,7 @@ namespace Fusion {
 														const Value& val5, const Value& val6, const Value& val7) const;
 		FUSION_CW_EXPORT virtual Object*		create(Args& args, int32_t nargs) const;
 		
-		virtual void			setValue()						{ _clearValue(); myType = T_NIL; }
+		virtual void			setValue()						{ _clearValue(); myType = T_UNDEFINED; }
 
 		virtual void	setValue(double v)
 		{
@@ -609,7 +610,7 @@ namespace Fusion {
 	public:
 		Iterator(const Value& val);		~Iterator() { }
 		
-		bool isDone() { return myCurProp.isNil(); }
+		bool isDone() { return myCurProp.isUndefined(); }
 		void next();
 		Value key() { return myCurProp; }
 		Value value() { return myCurVal; }

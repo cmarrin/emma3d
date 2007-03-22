@@ -231,7 +231,12 @@ Path::Path() :	myFillColor(agg::rgba(0,0,0)), myStrokeColor(agg::rgba(0,0,0)),
 				myFillFlag(true), myStrokeFlag(false), myEvenOddFlag(false), 
 				myLineJoin(agg::miter_join), myLineCap(agg::butt_cap), 
 				myMiterLimit(4.0), myStrokeWidth(1.0),
-				myImage(NULL), myIsDirty(true)
+				myImage(NULL), myIsDirty(true),
+				myFillSet(false), myFillOpacitySet(false), myStrokeSet(false), myStrokeOpacitySet(false), 
+				myEvenOddSet(false), myLineJoinSet(false), myLineCapSet(false), 
+				myMiterLimitSet(false), myStrokeWidthSet(false), myAffineTransformSet(false),
+				myNeedsFlip(true)
+
 {
 	myImage = PlatformImage::create(0,0,PlatformImage::PF_BGRA32);
 }
@@ -242,6 +247,93 @@ Path::~Path()
 		delete myImage;
 }
 
+bool
+Path::setAttr(const char* name, const Fusion::Value& val)
+{
+	if (strcmp(name, "stroke-miterlimit") == 0) {
+		myMiterLimit = val.getNumber();
+		myMiterLimitSet = true;
+		myIsDirty = true;
+	}
+	else if (strcmp(name, "stroke-linejoin") == 0) {
+		Fusion::String s = val.getString();
+		if (s == "round")
+			myLineJoin = agg::round_join;
+		else if (s == "bevel")
+			myLineJoin = agg::bevel_join;
+		else
+			myLineJoin = agg::miter_join;
+		myLineJoinSet = true;
+		myIsDirty = true;
+	}
+	else if (strcmp(name, "stroke-width") == 0) {
+		myStrokeWidth = val.getNumber();
+		myStrokeWidthSet = true;
+		myIsDirty = true;
+	}
+	else if (strcmp(name, "fill-rule") == 0) {
+		Fusion::String s = val.getString();
+		myEvenOddFlag = (s == "evenodd") ? true : false;
+		myIsDirty = true;
+	}
+	else if (strcmp(name, "stroke-linecap") == 0) {
+		Fusion::String s = val.getString();
+		if (s == "round")
+			myLineCap = agg::round_cap;
+		else if (s == "square")
+			myLineCap = agg::square_cap;
+		else
+			myLineCap = agg::butt_cap;
+		myLineCapSet = true;
+		myIsDirty = true;
+	}
+	else if (strcmp(name, "stroke-opacity") == 0) {
+		myStrokeColor.opacity(val.getNumber());
+		myStrokeOpacitySet = true;
+		myIsDirty = true;
+	}
+	else if (strcmp(name, "stroke") == 0) {
+		Fusion::Color4f color;
+		if (val.getValue(color)) {
+			myStrokeColor = agg::rgba8((uint32_t) (color[0]*255), (uint32_t) (color[1]*255), 
+										(uint32_t) (color[2]*255), (uint32_t) (color[3]*255));
+			myStrokeFlag = true;
+		}
+		else
+			myStrokeFlag = false;
+		
+		myStrokeSet = true;
+		myIsDirty = true;
+	}
+	else if (strcmp(name, "fill-opacity") == 0) {
+		myFillColor.opacity(val.getNumber());
+		myFillOpacitySet = true;
+		myIsDirty = true;
+	}
+	else if (strcmp(name, "fill") == 0) {
+		Fusion::Color4f color;
+		if (val.getValue(color)) {
+			myFillColor = agg::rgba8((uint32_t) (color[0]*255), (uint32_t) (color[1]*255), 
+										(uint32_t) (color[2]*255), (uint32_t) (color[3]*255));
+			myFillFlag = true;
+		}
+		else
+			myFillFlag = false;
+		
+		myFillSet = true;
+		myIsDirty = true;
+	}
+	else if (strcmp(name, "transform") == 0) {
+		// ?????
+		myAffineTransformSet = true;
+		myIsDirty = true;
+	}
+	else
+		return false;
+	
+	return true;
+}
+
 int
 Path::setIndex(lua_State* l)
 {
@@ -249,74 +341,13 @@ Path::setIndex(lua_State* l)
 	Fusion::Args args(l);
 	
 	if (args.isString(-2)) {
-		if (args.isEqual("stroke-miterlimit", -2)) {
-			myMiterLimit = args[-1].getNumber();
-			myIsDirty = true;
-		}
-		else if (args.isEqual("stroke-linejoin", -2)) {
-			Fusion::String s = args[-1].getString();
-			if (s == "round")
-				myLineJoin = agg::round_join;
-			else if (s == "bevel")
-				myLineJoin = agg::bevel_join;
-			else
-				myLineJoin = agg::miter_join;
-			myIsDirty = true;
-		}
-		else if (args.isEqual("stroke-width", -2)) {
-			myStrokeWidth = args[-1].getNumber();
-			myIsDirty = true;
-		}
-		else if (args.isEqual("stroke-linecap", -2)) {
-			Fusion::String s = args[-1].getString();
-			if (s == "round")
-				myLineCap = agg::round_cap;
-			else if (s == "square")
-				myLineCap = agg::square_cap;
-			else
-				myLineCap = agg::butt_cap;
-			myIsDirty = true;
-		}
-		else if (args.isEqual("stroke-opacity", -2)) {
-			myStrokeColor.opacity(args[-1].getNumber());
-			myIsDirty = true;
-		}
-		else if (args.isEqual("stroke", -2)) {
-			Fusion::Color4f color;
-			if (args[-1].getValue(color)) {
-				myStrokeColor = agg::rgba8((uint32_t) (color[0]*255), (uint32_t) (color[1]*255), 
-											(uint32_t) (color[2]*255), (uint32_t) (color[3]*255));
-				myStrokeFlag = true;
-			}
-			else
-				myStrokeFlag = false;
-				
-			myIsDirty = true;
-		}
-		else if (args.isEqual("fill-opacity", -2)) {
-			myFillColor.opacity(args[-1].getNumber());
-			myIsDirty = true;
-		}
-		else if (args.isEqual("fill", -2)) {
-			Fusion::Color4f color;
-			if (args[-1].getValue(color)) {
-				myFillColor = agg::rgba8((uint32_t) (color[0]*255), (uint32_t) (color[1]*255), 
-											(uint32_t) (color[2]*255), (uint32_t) (color[3]*255));
-				myFillFlag = true;
-			}
-			else
-				myFillFlag = false;
-				
-			myIsDirty = true;
-		}
-		else if (args.isEqual("transform", -2)) {
-			// ?????
-			myIsDirty = true;
-		}
-		else if (args.isEqual("d", -2)) {
+		if (args.isEqual("d", -2)) {
 			parsePath(args[-1].getString());
 			myIsDirty = true;
+			myNeedsFlip = true;
 		}
+		else
+			setAttr(args[-2].getString(), args[-1]);
 	}
 
 	return RenderableNode::setIndex(l);
@@ -334,6 +365,30 @@ typedef agg::conv_contour<curved_trans>     curved_trans_contour;
 void
 Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 {
+	// do the inheritance
+	Fusion::Value val;
+	
+	if (!myFillSet && inheritProperty("fill", val))
+		setAttr("fill", val);
+	else if (!myFillOpacitySet && inheritProperty("fill-opacity", val))
+		setAttr("fill-opacity", val);
+	else if (myStrokeSet && inheritProperty("stroke", val))
+		setAttr("stroke", val);
+	else if (myStrokeOpacitySet && inheritProperty("stroke-opacity", val))
+		setAttr("stroke-opacity", val);
+	else if (myEvenOddSet && inheritProperty("fill-rule", val))
+		setAttr("fill-rule", val);
+	else if (myLineJoinSet && inheritProperty("line-join", val))
+		setAttr("line-join", val);
+	else if (myLineCapSet && inheritProperty("line-cap", val))
+		setAttr("line-cap", val);
+	else if (myMiterLimitSet && inheritProperty("miter-limit", val))
+		setAttr("miter-limit", val);
+	else if (myStrokeWidthSet && inheritProperty("stroke-width", val))
+		setAttr("stroke-width", val);
+	else if (myAffineTransformSet && inheritProperty("transform", val))
+		setAttr("transform", val);
+
 	agg::pixfmt_bgra32 pixf(window->getRenderBuffer2D()->getAGGRenderBuffer());
 	Renderer2D::renderer_base rb(pixf);
 	Renderer2D::renderer_solid ren(rb);
@@ -460,8 +515,16 @@ Path::render(Window* window)
 		Fusion::Matrix matrix;
 		if (hasMatrix())
 			matrix = getMatrix();
+
+		// flip y if needed
+		if (myNeedsFlip) {
+			double height = (double) window->getRenderBuffer2D()->getHeight();
+			myPath.flip_y(0, height-1);
+			myNeedsFlip = false;
+		}
 		
 		renderPath(window, matrix);
+		
 		myIsDirty = false;
 	}
 	
@@ -485,13 +548,13 @@ Path::render(Window* window)
 	glDisable(GL_DEPTH_TEST);
 	
 	glBegin(GL_QUADS);
-	glTexCoord2f(0,height);
-	glVertex3f(myOrigin[0], myOrigin[1], 0);
-	glTexCoord2f(width,height);
-	glVertex3f(myOrigin[0]+width, myOrigin[1], 0); 
-	glTexCoord2f(width,0);
-	glVertex3f(myOrigin[0]+width, myOrigin[1]+height, 0); 
 	glTexCoord2f(0,0);
+	glVertex3f(myOrigin[0], myOrigin[1], 0);
+	glTexCoord2f(width,0);
+	glVertex3f(myOrigin[0]+width, myOrigin[1], 0); 
+	glTexCoord2f(width,height);
+	glVertex3f(myOrigin[0]+width, myOrigin[1]+height, 0); 
+	glTexCoord2f(0,height);
 	glVertex3f(myOrigin[0], myOrigin[1]+height, 0); 
 	glEnd();
 	
