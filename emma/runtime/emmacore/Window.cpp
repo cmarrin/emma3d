@@ -141,10 +141,10 @@ Window::renderTimerFired()
 	myWindow->preRender();
 	
 	// set default colors 
-	GLfloat mat_ambient[] = {0.2, 0.2, 0.2, 1.0};
-	GLfloat mat_diffuse[] = {0.8, 0.8, 0.8, 1.0};
-	GLfloat mat_specular[] = {0, 0, 0, 1.0};
-	GLfloat mat_shininess[] = {0.2};
+	GLfloat mat_ambient[] = {0.2f, 0.2f, 0.2f, 1.0f};
+	GLfloat mat_diffuse[] = {0.8f, 0.8f, 0.8f, 1.0f};
+	GLfloat mat_specular[] = {0.0f, 0.0f, 0.0f, 1.0f};
+	GLfloat mat_shininess[] = {0.2f};
 
 	glMaterialfv (GL_FRONT, GL_AMBIENT, mat_ambient);
 	glMaterialfv (GL_FRONT, GL_DIFFUSE, mat_diffuse);
@@ -153,10 +153,10 @@ Window::renderTimerFired()
 	glColor3f(1, 1, 1);         /* Drawing color */
 	
 	// set up a dummy light for now
-	GLfloat position[4] = {0.0,0.0,10,0.0};
-	GLfloat ambient[4]  = {0.2,0.2,0.2,1.0};
-	GLfloat diffuse[4]  = {0.9,0.9,0.9,1.0};
-	GLfloat specular[4] = {1.0,1.0,1.0,1.0};
+	GLfloat position[4] = {0.0f,0.0f,10.0f,0.0f};
+	GLfloat ambient[4]  = {0.2f,0.2f,0.2f,1.0f};
+	GLfloat diffuse[4]  = {0.9f,0.9f,0.9f,1.0f};
+	GLfloat specular[4] = {1.0f,1.0f,1.0f,1.0f};
 	
 	glLightfv(GL_LIGHT0,GL_POSITION,position);
 	glLightfv(GL_LIGHT0,GL_AMBIENT,ambient);
