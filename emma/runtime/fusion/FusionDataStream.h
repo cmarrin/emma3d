@@ -51,14 +51,14 @@ namespace Fusion {
 		FUSION_EXPORT DataStream() :
 			myFile( NULL),
 			myErrorCode(OK),
-			myString(NULL),
+			myBuffer(NULL),
 			myHandler(NULL),
 			myHandlerFactory(NULL),
 			myIsHandlerAllocated(false),
 			myIsDevice(false),
-			myStringSize(0),
-			myStringAlloc(0),
-			myStringPtr(NULL),
+			myBufferSize(0),
+			myBufferAlloc(0),
+			myBufferPtr(NULL),
 			myLookahead(-1)
 		{
 		}
@@ -71,7 +71,8 @@ namespace Fusion {
 		{ return open(fileName, mode.getString()); }
 
 		FUSION_EXPORT bool		open(const String& fileName, const char* mode = "rb");
-		FUSION_EXPORT bool		openString(const String& s);
+		FUSION_EXPORT bool		openString(const String& s)			{ return openBuffer((const uint8_t*) s.getString(), s.length()); }
+		FUSION_EXPORT bool		openBuffer(const uint8_t* buf, size_t size);
 		FUSION_EXPORT bool		openString();
 		FUSION_EXPORT void		close();
 
@@ -114,24 +115,24 @@ namespace Fusion {
 			return false;
 		}
 
-		FUSION_EXPORT ResultType			getErrorCode()	{ return myErrorCode; }
-		FUSION_EXPORT static String	getErrorString(ResultType code);
+		FUSION_EXPORT ResultType		getErrorCode()						{ return myErrorCode; }
+		FUSION_EXPORT static String		getErrorString(ResultType code);
 
-		FUSION_EXPORT const String&	getExtension() const					{ return myExt; }
-		FUSION_EXPORT const String&	getMimeType() const						{ return myMimeType; }
+		FUSION_EXPORT const String&		getExtension() const				{ return myExt; }
+		FUSION_EXPORT const String&		getMimeType() const					{ return myMimeType; }
 		FUSION_EXPORT void				setMimeType(const String& mimetype)	{ myMimeType = mimetype; }
-		FUSION_EXPORT const String&	getDeviceString() const					{ return myDeviceString; }
-		FUSION_EXPORT bool				isDevice() const						{ return myIsDevice; }
-		FUSION_EXPORT const String&	getProtocol() const						{ return myProtocol; }
+		FUSION_EXPORT const String&		getDeviceString() const				{ return myDeviceString; }
+		FUSION_EXPORT bool				isDevice() const					{ return myIsDevice; }
+		FUSION_EXPORT const String&		getProtocol() const					{ return myProtocol; }
 		FUSION_EXPORT bool				isOpen() const
 		{
-			return myFile || myString || myHandler;
+			return myFile || myBuffer || myHandler;
 		}
 
 		FUSION_EXPORT void				setFileBase(const String& f)		{ myFileBase = f; }
-		FUSION_EXPORT const String&	getFileName() const						{ return myFileName; }
-		FUSION_EXPORT const String&	getFileBase() const						{ return myFileBase; }
-		FUSION_EXPORT const String&	getOpenMode() const						{ return myOpenMode; }
+		FUSION_EXPORT const String&		getFileName() const					{ return myFileName; }
+		FUSION_EXPORT const String&		getFileBase() const					{ return myFileBase; }
+		FUSION_EXPORT const String&		getOpenMode() const					{ return myOpenMode; }
 		FUSION_EXPORT String			getResolvedFileName() const
 		{ return myFileName.resolveFileName(myFileBase); }
 
@@ -140,7 +141,7 @@ namespace Fusion {
 		FUSION_EXPORT static void addDeviceHandler(const String& protocol, IDataStreamHandlerFactory* h);
 		FUSION_EXPORT static void removeDeviceHandler(const String& protocol);
 		
-		FUSION_EXPORT const char*	getString()			{ return myString; }
+		FUSION_EXPORT const uint8_t*	getBuffer()			{ return myBuffer; }
 
 	protected:
 
@@ -157,9 +158,9 @@ namespace Fusion {
 		String		myFileName;
 		String		myOpenMode;
 
-		char*		myString;
-		char*		myStringPtr;
-		uint32_t	myStringSize, myStringAlloc;
+		uint8_t*	myBuffer;
+		uint8_t*	myBufferPtr;
+		uint32_t	myBufferSize, myBufferAlloc;
 		int32_t		myLookahead;
 
 		IDataStreamHandler*			myHandler;

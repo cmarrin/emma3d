@@ -270,7 +270,7 @@ XML::toLua(const Value& root)
 	
 #if 1
 	printf("=================== XML => JS =========================\n\n");
-	printf(myOStream.getString());
+	printf((const char*) myOStream.getBuffer());
 	printf("=======================================================\n\n");
 #endif
 

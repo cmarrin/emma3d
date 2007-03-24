@@ -47,6 +47,12 @@ PlatformImage::create(const String& src)
 }
 
 PlatformImage*
+PlatformImage::create(const uint8_t* buf, size_t size)
+{
+	return new PlatformImageMac(buf, size);
+}
+
+PlatformImage*
 PlatformImage::create(int32_t width, int32_t height, PixelFormat pixfmt)
 {
 	return new PlatformImageMac(width, height, pixfmt);
@@ -75,7 +81,34 @@ PlatformImageMac::PlatformImageMac(const String& src)
 	setData(calloc(getWidth() * 4, getHeight()), true);
 	
 	CGColorSpaceRef space = CGColorSpaceCreateDeviceRGB();
-	CGContextRef bitmapContext = CGBitmapContextCreate (getData(), getWidth(), getHeight(), 8, getWidth()*4, space, kCGImageAlphaPremultipliedFirst);
+	CGContextRef bitmapContext = CGBitmapContextCreate (getData(), getWidth(), getHeight(), 8, getWidth()*4, space, kCGImageAlphaPremultipliedLast);
+	CGContextDrawImage(bitmapContext, rect, imageRef);
+	CGContextRelease(bitmapContext);
+}
+
+PlatformImageMac::PlatformImageMac(const uint8_t* buf, size_t size)
+{
+	// create an image from a datastream
+	DataStreamMac ds;
+	ds.openBuffer(buf, size);
+	CGDataProviderRef dataProvider = ds.createDataProvider();
+	
+	CGImageSourceRef imageSourceRef = CGImageSourceCreateWithDataProvider(dataProvider, nil);
+	
+	if (ds.getErrorCode() != OK) {
+		Engine::getEngine()->log(L_ERROR, "emcore", "error opening image buffer");
+		return;
+	}
+	
+	CGImageRef imageRef = CGImageSourceCreateImageAtIndex (imageSourceRef, 0, nil);
+	setWidth(CGImageGetWidth(imageRef));
+	setHeight(CGImageGetHeight(imageRef));
+	CGRect rect = {{0, 0}, {getWidth(), getHeight()}};
+	
+	setData(calloc(getWidth() * 4, getHeight()), true);
+	
+	CGColorSpaceRef space = CGColorSpaceCreateDeviceRGB();
+	CGContextRef bitmapContext = CGBitmapContextCreate (getData(), getWidth(), getHeight(), 8, getWidth()*4, space, kCGImageAlphaPremultipliedLast);
 	CGContextDrawImage(bitmapContext, rect, imageRef);
 	CGContextRelease(bitmapContext);
 }
@@ -125,7 +158,7 @@ PlatformImageMac::setTexture()
 		glTexParameterf(tex, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 		glTexParameterf(tex, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 
-		glTexImage2D(tex, 0, GL_RGBA8, getWidth(), getHeight(), 0, GL_BGRA_EXT, GL_UNSIGNED_INT_8_8_8_8_REV, getData());
+		glTexImage2D(tex, 0, GL_RGBA8, getWidth(), getHeight(), 0, GL_RGBA, GL_UNSIGNED_INT_8_8_8_8_REV, getData());
 		glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
 		glDisable(GL_TEXTURE_GEN_S);
 		glDisable(GL_TEXTURE_GEN_T);

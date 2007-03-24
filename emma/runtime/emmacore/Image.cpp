@@ -74,7 +74,9 @@ Image::setIndex(lua_State* l)
 	Fusion::Args args(l);
 
 	if (args.isString(-2)) {
-		if (args.isEqual("src", -2)) {
+		Fusion::String prop = args[-2].getString();
+		
+		if (args.isEqual("src", -2) || args.isEqual("xlink:href", -2)) {
 			// create the image
 			if (myImage)
 				delete myImage;

@@ -42,6 +42,7 @@ class PlatformImageMac : public PlatformImage
 	
 	protected:
 		PlatformImageMac(const Fusion::String& src);
+		PlatformImageMac(const uint8_t* buf, size_t size);
 		PlatformImageMac(int32_t width, int32_t height, PixelFormat pixfmt);
 		
 	public:

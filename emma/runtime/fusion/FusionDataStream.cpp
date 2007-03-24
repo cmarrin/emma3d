@@ -23,6 +23,7 @@ Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA or go to
 http://www.gnu.org/copyleft/lesser.txt
 -------------------------------------------------------------------------*/
 
+#include "FusionBasic.h"
 #include "FusionDataStream.h"
 #include "FusionIDataStreamHandler.h"
 
@@ -119,6 +120,43 @@ DataStream::open(const String& fileName, const char* mode)
 		return mimetype != NULL;
 	}
 
+	// check data: protocol
+	if (path.getSubString(0, 4) == "data:") {
+		// get the mimetype
+		int32_t i = path.first(';');
+		if (i >= 0) {
+			setMimeType(path.getSubString(5,i-1));
+			i++;
+		}
+		else
+			i = 5;
+			
+		int32_t j = path.first(',');
+		int32_t k;
+		if (j < 0)
+			j = k = i;
+		else {
+			k = j+1;
+			j--;
+		}
+			
+		// between i and j is the data type, right now we only accept base64
+		if (path.getSubString(i, j) != "base64") {
+			myErrorCode = PROTNOTSUP;
+			return false;
+		}
+		
+		// now decode
+		uint8_t* buf = new uint8_t[path.length()];
+		int32_t size = Basic::decodeBase64(path.getString()+k, buf, path.length());
+		if (size < 0) {
+			myErrorCode = FAILED;
+			return false;
+		}
+		
+		return openBuffer(buf, size);
+	}
+	
 	// check for protocols
 	int32_t prot = path.first(':');
 	if (prot >= 0) {
@@ -167,14 +205,14 @@ DataStream::open(const String& fileName, const char* mode)
 }
 
 bool
-DataStream::openString(const String& s)
+DataStream::openBuffer(const uint8_t* buf, size_t size)
 {
 	close();
-	myStringSize = s.getLength();
-	myString = new char[myStringSize+1];
-	myStringAlloc = myStringSize;
-	strcpy(myString, String(s).getString());
-	myStringPtr = myString;
+	myBufferSize = size;
+	myBuffer = new uint8_t[myBufferSize+1];
+	myBufferAlloc = myBufferSize;
+	memcpy(myBuffer, buf, size);
+	myBufferPtr = myBuffer;
 	return true;
 }
 
@@ -184,10 +222,10 @@ DataStream::openString()
 	close();
 	
 	// start with a reasonable buffer
-	myStringAlloc = STRING_WRITE_SIZE;
-	myString = new char[myStringAlloc+1];
-	myStringSize = 0;
-	myStringPtr = myString;
+	myBufferAlloc = STRING_WRITE_SIZE;
+	myBuffer = new uint8_t[myBufferAlloc+1];
+	myBufferSize = 0;
+	myBufferPtr = myBuffer;
 	return true;
 }
 
@@ -198,7 +236,7 @@ DataStream::close()
 
 	if (myHandler != NULL) {
 		assert(myFile == NULL);
-		assert(myString == NULL);
+		assert(myBuffer == NULL);
 
 		myHandler->close();
 		if ( myIsHandlerAllocated && 
@@ -212,7 +250,7 @@ DataStream::close()
 	}
 
 	if (myFile != NULL) {
-		assert(myString == NULL);
+		assert(myBuffer == NULL);
 		assert(!myIsDevice);
 
 		if (myFile != stdin && myFile != stdout && myFile != stderr) {
@@ -221,11 +259,11 @@ DataStream::close()
 		myFile = NULL;
 	}
 
-	if (myString != NULL) {
+	if (myBuffer != NULL) {
 		assert(!myIsDevice);
 
-		delete [] myString;
-		myString = NULL;
+		delete [] myBuffer;
+		myBuffer = NULL;
 	}
 
 	myExt = "";
@@ -342,7 +380,7 @@ DataStream::readline(String& s, int32_t n)
 		return ( totalRead > 0 );
 	}
 
-	if (myString != NULL) {
+	if (myBuffer != NULL) {
 		myErrorCode = NOTIMPLEMENTEDYET;
 		return false;
 	}
@@ -388,13 +426,13 @@ DataStream::read(void* buf, uint32_t size)
 	if (myHandler != NULL) {
 		size = myHandler->read(buf, size);
 	}
-	else if (myString != NULL) {
-		uint32_t remain = myStringSize-(myStringPtr-myString);
+	else if (myBuffer != NULL) {
+		uint32_t remain = myBufferSize-(myBufferPtr-myBuffer);
 		if (size > remain)
 			size = remain;
 		if (size > 0) {
-			memcpy(buf, myStringPtr, size);
-			myStringPtr += size;
+			memcpy(buf, myBufferPtr, size);
+			myBufferPtr += size;
 		}
 	}
 	else if (myFile != NULL) {
@@ -426,29 +464,29 @@ DataStream::write(const void* buf, uint32_t size)
 	if (myHandler != NULL)
 		return myHandler->write(buf, size);
 
-	if (myString != NULL) {
+	if (myBuffer != NULL) {
 		// for now we can only append to the string
-		size_t curlen = myStringPtr - myString;
-		uint32_t remain = myStringAlloc - curlen;
+		size_t curlen = myBufferPtr - myBuffer;
+		uint32_t remain = myBufferAlloc - curlen;
 		if (size > remain) {
 			// alloc some more
 			uint32_t needed = STRING_WRITE_SIZE;
 			if (size > remain+needed)
 				needed = size-remain;
 			
-			myStringAlloc += needed;
-			char* newstr = new char[myStringAlloc+1];
-			memcpy(newstr, myString, curlen);
-			myStringSize = (uint32_t) curlen;
-			delete [ ] myString;
-			myString = newstr;
-			myStringPtr = myString + curlen;
+			myBufferAlloc += needed;
+			uint8_t* newstr = new uint8_t[myBufferAlloc+1];
+			memcpy(newstr, myBuffer, curlen);
+			myBufferSize = (uint32_t) curlen;
+			delete [ ] myBuffer;
+			myBuffer = newstr;
+			myBufferPtr = myBuffer + curlen;
 		}
 		
-		memcpy(myStringPtr, (char*) buf, size);
-		myStringPtr += size;
-		*myStringPtr = '\0';
-		myStringSize += size;
+		memcpy(myBufferPtr, (char*) buf, size);
+		myBufferPtr += size;
+		*myBufferPtr = '\0';
+		myBufferSize += size;
 		myErrorCode = (ResultType) OK;
 		return size;
 	}
@@ -492,28 +530,28 @@ DataStream::seek(double n, SeekType t)
 	if (myHandler != NULL)
 		return myHandler->seek(n, t);
 
-	if (myString != NULL) {
+	if (myBuffer != NULL) {
 		switch(t) {
 			case ST_SET:
-				if (n > (int32_t) myStringSize)
-					n = myStringSize;
-				myStringPtr = myString + (int32_t) n;
+				if (n > (int32_t) myBufferSize)
+					n = myBufferSize;
+				myBufferPtr = myBuffer + (int32_t) n;
 				break;
 			case ST_END:
-				if ((int32_t) n > (int32_t) myStringSize)
-					n = (double) myStringSize;
-				myStringPtr = myString + (myStringSize - (int32_t) n);
+				if ((int32_t) n > (int32_t) myBufferSize)
+					n = (double) myBufferSize;
+				myBufferPtr = myBuffer + (myBufferSize - (int32_t) n);
 				break;
 			case ST_CUR:
 				{
-					uint32_t remain = myStringSize-(myStringPtr-myString);
+					uint32_t remain = myBufferSize-(myBufferPtr-myBuffer);
 					if ((int32_t) n > (int32_t) remain)
 						n = (double) remain;
-					myStringPtr += (int32_t) n;
+					myBufferPtr += (int32_t) n;
 				}
 				break;
 		}
-		return (double) (myStringPtr-myString);
+		return (double) (myBufferPtr-myBuffer);
 	}
 
 	if (myFile == NULL) {

@@ -61,6 +61,7 @@ emmacore::initializeClass()
 	registerStaticFunction("run", &emmacore::run);
 
 	setProperty("Window", Window::getClassObject());
+	setProperty("image", Image::getClassObject());	// alias for SVG
 	setProperty("Image", Image::getClassObject());
 	setProperty("Text", Text::getClassObject());
 	setProperty("Timer", Timer::getClassObject());

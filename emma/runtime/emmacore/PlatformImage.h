@@ -47,6 +47,7 @@ class PlatformImage
 		virtual ~PlatformImage()			{ }
 		
 		static PlatformImage*	create(const Fusion::String& src);
+		static PlatformImage*	create(const uint8_t* buf, size_t size);
 		static PlatformImage*	create(int32_t width, int32_t height, PixelFormat pixfmt);
 		
 		virtual void			setTexture() = 0;

@@ -30,8 +30,9 @@ http://www.gnu.org/copyleft/lesser.txt
 // This file should be included only by files that will use 
 // Fusion::Basic module's services
 
+extern "C" {
 extern int b64_pton(const char* src, u_char* target, size_t targsize);
-
+}
 
 namespace Fusion {
 	class FUSION_EXPORT Basic {
@@ -67,9 +68,9 @@ namespace Fusion {
 		// read a registry value
 		static String				getRegistryValue(const String& key, const String& name);
 		
-		static int32_t				decodeBase64(const String& s, uint8_t* buf, size_t bufsize)
+		static int32_t				decodeBase64(const char* s, uint8_t* buf, size_t bufsize)
 		{
-			return (int32_t) b64_pton(s.getString(), buf, bufsize);
+			return (int32_t) b64_pton(s, buf, bufsize);
 		}
 	};
 
