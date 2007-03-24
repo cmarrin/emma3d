@@ -31,7 +31,7 @@ http://www.gnu.org/copyleft/lesser.txt
 // Fusion::Basic module's services
 
 extern "C" {
-extern int b64_pton(const char* src, u_char* target, size_t targsize);
+extern size_t b64_pton(const char* src, unsigned char* target, size_t targsize);
 }
 
 namespace Fusion {

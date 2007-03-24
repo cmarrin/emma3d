@@ -208,7 +208,7 @@ bool
 DataStream::openBuffer(const uint8_t* buf, size_t size)
 {
 	close();
-	myBufferSize = size;
+	myBufferSize = (uint32_t) size;
 	myBuffer = new uint8_t[myBufferSize+1];
 	myBufferAlloc = myBufferSize;
 	memcpy(myBuffer, buf, size);

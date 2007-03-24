@@ -175,6 +175,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\Group.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\Image.cpp"
 				>
 			</File>
@@ -238,6 +242,10 @@
 			</File>
 			<File
 				RelativePath=".\EventManager.h"
+				>
+			</File>
+			<File
+				RelativePath=".\Group.h"
 				>
 			</File>
 			<File

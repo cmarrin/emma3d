@@ -119,7 +119,7 @@ convenience.
 				characters followed by one "=" padding character.
 */
 
-int
+size_t
 b64_ntop(u_char const *src, size_t srclength, char *target, size_t targsize) {
 	size_t datalength = 0;
 	u_char input[3];
@@ -210,7 +210,7 @@ b64_pton(const char* src, u_char* target, size_t targsize)
 			if (target) {
 				if ((size_t)tarindex >= targsize)
 					return (-1);
-				target[tarindex] = (pos - Base64) << 2;
+				target[tarindex] = (u_char) ((pos - Base64) << 2);
 			}
 			state = 1;
 			break;
@@ -219,8 +219,7 @@ b64_pton(const char* src, u_char* target, size_t targsize)
 				if ((size_t)tarindex + 1 >= targsize)
 					return (-1);
 				target[tarindex]   |=  (pos - Base64) >> 4;
-				target[tarindex+1]  = ((pos - Base64) & 0x0f)
-					<< 4 ;
+				target[tarindex+1]  = (u_char) (((pos - Base64) & 0x0f) << 4);
 			}
 			tarindex++;
 			state = 2;
@@ -230,8 +229,7 @@ b64_pton(const char* src, u_char* target, size_t targsize)
 				if ((size_t)tarindex + 1 >= targsize)
 					return (-1);
 				target[tarindex]   |=  (pos - Base64) >> 2;
-				target[tarindex+1]  = ((pos - Base64) & 0x03)
-					<< 6;
+				target[tarindex+1]  = (u_char) (((pos - Base64) & 0x03) << 6);
 			}
 			tarindex++;
 			state = 3;
