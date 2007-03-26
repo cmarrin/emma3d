@@ -60,7 +60,7 @@ class Renderer2D;
 class RenderableNode : public Fusion::Object
 {
 protected:
-	RenderableNode() : myTransform(NULL)		{ }
+	RenderableNode() : myTransform(NULL), myParent(NULL)		{ }
 	virtual ~RenderableNode();
 
 public:
