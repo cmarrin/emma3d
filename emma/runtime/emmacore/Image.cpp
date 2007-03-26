@@ -111,11 +111,11 @@ Image::render(Window* window)
 	
 	myImage->setTexture();
 	glBegin(GL_QUADS);
-	glTexCoord2f(0,1);
+	glTexCoord2f(0,myImage->getMaxTexCoordT());
 	glVertex3f(-1.0, -1.0, 0);
-	glTexCoord2f(1,1);
+	glTexCoord2f(myImage->getMaxTexCoordS(),myImage->getMaxTexCoordT());
 	glVertex3f(1.0, -1.0, 0); 
-	glTexCoord2f(1,0);
+	glTexCoord2f(myImage->getMaxTexCoordS(),0);
 	glVertex3f(1.0, 1.0, 0); 
 	glTexCoord2f(0,0);
 	glVertex3f(-1.0, 1.0, 0); 

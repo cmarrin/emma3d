@@ -164,11 +164,11 @@ Text::render(Window* window)
 	glBegin(GL_QUADS);
 	glTexCoord2f(0,0);
 	glVertex3f(myOrigin[0], myOrigin[1], 0);
-	glTexCoord2f(width,0);
+	glTexCoord2f(myImage->getMaxTexCoordS(),0);
 	glVertex3f(myOrigin[0]+width, myOrigin[1], 0); 
-	glTexCoord2f(width,height);
+	glTexCoord2f(myImage->getMaxTexCoordS(),myImage->getMaxTexCoordT());
 	glVertex3f(myOrigin[0]+width, myOrigin[1]+height, 0); 
-	glTexCoord2f(0,height);
+	glTexCoord2f(0,myImage->getMaxTexCoordT());
 	glVertex3f(myOrigin[0], myOrigin[1]+height, 0); 
 	glEnd();
 	

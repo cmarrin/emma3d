@@ -45,6 +45,9 @@ class PlatformImageMac : public PlatformImage
 		PlatformImageMac(const uint8_t* buf, size_t size);
 		PlatformImageMac(int32_t width, int32_t height, PixelFormat pixfmt);
 		
+		// On Mac, we assume texture rectangle extension support, so npot textures are always non-normalized
+		virtual bool			isNormalizedTexCoords() const	{ return isPowerOf2(); }
+
 	public:
 		virtual ~PlatformImageMac();
 		

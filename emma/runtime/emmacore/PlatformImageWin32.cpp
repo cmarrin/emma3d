@@ -118,9 +118,8 @@ PlatformImageWin32::~PlatformImageWin32()
 void
 PlatformImageWin32::setTexture()
 {
-	// This is a temporary hack.
-	GLint tex = isDataTemp() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB;
-	glDisable(!isDataTemp() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB);
+	GLint tex = isPowerOf2() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB;
+	glDisable(!isPowerOf2() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB);
 		
 	if (getTextureName() == 0) {
 		GLuint tn;
@@ -168,8 +167,7 @@ PlatformImageWin32::copyTexture(PlatformImage* img, int32_t x, int32_t y, int32_
 	char* data = (char*) img->getData();
 	data += (y*img->getWidth() + x) * 4;
 	
-	// This is a temporary hack.
-	GLint tex = isDataTemp() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB;
+	GLint tex = isPowerOf2() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB;
 		
 	glPixelStorei(GL_UNPACK_ROW_LENGTH, img->getWidth());
 	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);

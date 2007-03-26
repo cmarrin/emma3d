@@ -43,7 +43,8 @@ class PlatformImage
 	public:
 		enum PixelFormat { PF_BGRA32 };
 		
-		PlatformImage() : myTextureName(0), myWidth(0), myHeight(0), myData(NULL), myIsDataTemp(false) { }
+		PlatformImage() :	myTextureName(0), myWidth(0), myHeight(0), myData(NULL), 
+							myIsDataTemp(false), myIsPowerOf2(false) { }
 		virtual ~PlatformImage()			{ }
 		
 		static PlatformImage*	create(const Fusion::String& src);
@@ -53,9 +54,9 @@ class PlatformImage
 		virtual void			setTexture() = 0;
 		virtual void			copyTexture(PlatformImage* img, int32_t x, int32_t y, int32_t w, int32_t h) = 0;
 		
-		void					setWidth(size_t w)		{ myWidth = w; }
+		void					setWidth(size_t w)		{ myWidth = w; myIsPowerOf2 = _ispot(myWidth) && _ispot(myHeight); }
 		size_t					getWidth() const		{ return myWidth; }
-		void					setHeight(size_t h)		{ myHeight = h; }
+		void					setHeight(size_t h)		{ myHeight = h; myIsPowerOf2 = _ispot(myWidth) && _ispot(myHeight); }
 		size_t					getHeight() const		{ return myHeight; }
 		
 		void					setTextureName(GLuint t){ myTextureName = t; }
@@ -83,8 +84,24 @@ class PlatformImage
 		
 		PixelFormat				getPixelFormat() const	{ return myPixelFormat; }
 	
+		bool					isPowerOf2() const				{ return myIsPowerOf2; }
+		float					getMaxTexCoordS() const			{ return isNormalizedTexCoords() ? 1.0f : (float) myWidth; }
+		float					getMaxTexCoordT() const			{ return isNormalizedTexCoords() ? 1.0f : (float) myHeight; }
+		virtual bool			isNormalizedTexCoords() const	{ return false; }
+		
 	protected:
 		PixelFormat				myPixelFormat;
+		
+		bool					_ispot(size_t s)
+		{
+			int n = 0;
+			while (s != 0) {
+				if (s & 1)
+					n++;
+				s >>= 1;
+			}
+			return n == 1;
+		}
 		
 	private:
 		agg::rendering_buffer	myBuffer;
@@ -92,5 +109,6 @@ class PlatformImage
 		size_t					myWidth, myHeight;
 		void*					myData;
 		bool					myIsDataTemp;
+		bool					myIsPowerOf2;
 };
 

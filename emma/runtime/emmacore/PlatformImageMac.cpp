@@ -103,6 +103,7 @@ PlatformImageMac::PlatformImageMac(const uint8_t* buf, size_t size)
 	CGImageRef imageRef = CGImageSourceCreateImageAtIndex (imageSourceRef, 0, nil);
 	setWidth(CGImageGetWidth(imageRef));
 	setHeight(CGImageGetHeight(imageRef));
+	
 	CGRect rect = {{0, 0}, {getWidth(), getHeight()}};
 	
 	setData(calloc(getWidth() * 4, getHeight()), true);
@@ -142,9 +143,8 @@ PlatformImageMac::~PlatformImageMac()
 void
 PlatformImageMac::setTexture()
 {
-	// This is a temporary hack.
-	GLint tex = isDataTemp() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB;
-	glDisable(!isDataTemp() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB);
+	GLint tex = isPowerOf2() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB;
+	glDisable(!isPowerOf2() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB);
 		
 	if (getTextureName() == 0) {
 		glPixelStorei(GL_UNPACK_ROW_LENGTH, getWidth());
@@ -190,8 +190,7 @@ PlatformImageMac::copyTexture(PlatformImage* img, int32_t x, int32_t y, int32_t 
 	char* data = (char*) img->getData();
 	data += (y*img->getWidth() + x) * 4;
 	
-	// This is a temporary hack.
-	GLint tex = isDataTemp() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB;
+	GLint tex = isPowerOf2() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB;
 		
 	glPixelStorei(GL_UNPACK_ROW_LENGTH, img->getWidth());
 	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
