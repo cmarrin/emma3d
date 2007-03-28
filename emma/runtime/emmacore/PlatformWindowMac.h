@@ -38,6 +38,8 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "Window.h"
 #include "PlatformWindow.h"
 
+class Event;
+
 class PlatformWindowMac : public PlatformWindow
 {
 	friend class PlatformWindow;
@@ -97,6 +99,9 @@ class PlatformWindowMac : public PlatformWindow
 				win->myParentWindow->renderTimerFired();
 		}
 		
+		void	_getButtonState(Event& event);
+		void	_classifyButton(uint32_t keyCode, Event& e);
+		
 	private:
 		uint32_t			myWidth, myHeight;
 		Window*				myParentWindow;
@@ -105,5 +110,7 @@ class PlatformWindowMac : public PlatformWindow
 		EventHandlerRef		myHandler;
 		AGLContext			myAGLContext;
 		EventLoopTimerRef	myTimer;
+		
+		uint32_t			myLastModifierState;
 };
 

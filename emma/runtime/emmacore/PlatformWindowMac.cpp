@@ -35,13 +35,25 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #include "AGL/agl.h"
 #include "emmacore.h"
+#include "FusionBasic.h"
 #include "FusionEngine.h"
 #include "PlatformWindowMac.h"
+#include "EventManager.h"
 
 using namespace Fusion;
 
 static const EventTypeSpec kEvents[] =
-{ 
+{
+	{ kEventClassMouse, kEventMouseDown },
+	{ kEventClassMouse, kEventMouseUp },
+	{ kEventClassMouse, kEventMouseMoved },
+	{ kEventClassMouse, kEventMouseDragged },
+	
+	{ kEventClassKeyboard, kEventRawKeyDown },
+	{ kEventClassKeyboard, kEventRawKeyRepeat },
+	{ kEventClassKeyboard, kEventRawKeyUp },
+	{ kEventClassKeyboard, kEventRawKeyModifiersChanged },
+	
 	{ kEventClassWindow, kEventWindowClose },
 	{ kEventClassWindow, kEventWindowActivated },
 	{ kEventClassWindow, kEventWindowDeactivated },
@@ -58,7 +70,8 @@ PlatformWindow::create(Window* window, VWAttrs attrs, int32_t x, int32_t y, int3
 	return new PlatformWindowMac(window, attrs, x, y, width, height);
 }
 
-PlatformWindowMac::PlatformWindowMac(Window* win, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height) : myParentWindow(win), myAGLContext(NULL)
+PlatformWindowMac::PlatformWindowMac(Window* win, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height) : 
+																myParentWindow(win), myAGLContext(NULL), myLastModifierState(0)
 {
 	OSStatus			err;
 	WindowRef			window;
@@ -288,6 +301,58 @@ PlatformWindowMac::moved()
 	invalidateArea(0, 0, rectPort.right - rectPort.left, rectPort.bottom - rectPort.top);
 }
 
+void
+PlatformWindowMac::_getButtonState(Event& event)
+{
+	UInt32 mod = GetCurrentEventKeyModifiers();
+	
+	event.setButtonState((shiftKey & mod) != 0,
+					(controlKey & mod) != 0,
+					(optionKey & mod) != 0);
+}
+
+void
+PlatformWindowMac::_classifyButton(uint32_t keyCode, Event& e)
+{
+	Event::ButtonType specialButton = Event::NO_BUTTON;
+
+    switch (keyCode) {
+		case 36:	specialButton = Event::ENTER;		break;
+		case 123:	specialButton = Event::LEFTARROW;	break;
+		case 124:	specialButton = Event::RIGHTARROW;	break;
+		case 126:	specialButton = Event::UPARROW;		break;
+		case 125:	specialButton = Event::DOWNARROW;	break;
+		case 116:	specialButton = Event::PAGEUP;		break;
+		case 121:	specialButton = Event::PAGEDOWN;	break;
+		case 115:	specialButton = Event::HOME;		break;
+		case 119:	specialButton = Event::END;			break;
+		case 114:	specialButton = Event::INSERT;		break;
+		case 117:	specialButton = Event::DEL;			break;
+		case 51:	specialButton = Event::BACKSPACE;	break;
+		case 48:	specialButton = Event::TAB;			break;
+		case 53:	specialButton = Event::ESC;			break;
+		case 122:	specialButton = Event::F1;			break;
+		case 120:	specialButton = Event::F2;			break;
+		case 99:	specialButton = Event::F3;			break;
+		case 118:	specialButton = Event::F4;			break;
+		case 96:	specialButton = Event::F5;			break;
+		case 97:	specialButton = Event::F6;			break;
+		case 98:	specialButton = Event::F7;			break;
+		case 100:	specialButton = Event::F8;			break;
+		case 101:	specialButton = Event::F9;			break;
+		case 109:	specialButton = Event::F10;			break;
+		case 103:	specialButton = Event::F11;			break;
+		case 111:	specialButton = Event::F12;			break;
+		case 67:	specialButton = Event::KP_MULTIPLY;	break;
+		case 69:	specialButton = Event::KP_ADD;		break;
+		case 78:	specialButton = Event::KP_SUBTRACT;	break;
+		case 75:	specialButton = Event::KP_DIVIDE;	break;
+		case 76:	specialButton = Event::KP_ENTER;	break;
+    }
+	
+	e.setButton(specialButton);
+}
+
 OSStatus
 PlatformWindowMac::_handleEvent(EventHandlerCallRef inRef, EventRef event)
 {
@@ -370,7 +435,87 @@ PlatformWindowMac::_handleEvent(EventHandlerCallRef inRef, EventRef event)
 					}
 					break;
 			}
-	};
+		case kEventClassMouse:
+			switch (GetEventKind(event))
+			{
+				case kEventMouseDown:
+					break;
+				case kEventMouseUp:
+					break;
+				case kEventMouseMoved:
+					break;
+				case kEventMouseDragged:
+					break;
+			}
+			break;
+		case kEventClassKeyboard:
+			switch (GetEventKind(event))
+			{
+				case kEventRawKeyDown:
+				case kEventRawKeyUp:
+				{
+					Event e(Event::BUTTON, Fusion::Basic::getTime());
+					_getButtonState(e);
+					e.setButtonPressed(GetEventKind(event) == kEventRawKeyDown);
+
+					uint32_t keyCode;
+					GetEventParameter(event, kEventParamKeyCode, typeUInt32, NULL, sizeof(uint32_t), NULL, &keyCode);
+					_classifyButton(keyCode, e);
+					
+					if (e.getButton() == Event::NO_BUTTON) {
+						UniChar text[16];
+						UInt32 actualSize;
+						GetEventParameter(event, kEventParamKeyUnicodes, typeUnicodeText, NULL, sizeof(text), &actualSize, &text);
+						actualSize /= sizeof(UniChar);
+						if (actualSize > 1)
+							Fusion::Engine::getEngine()->log(L_ERROR,"emcore","Unicode characters longer than 16 bits not yet supported");
+						else
+							e.setButtonChar((uint16_t) text[0]);
+
+					}
+			
+					if (e.getButton() != Event::NO_BUTTON || e.getButtonChar() != 0)
+						EventManager::sendEvent(e);
+
+					break;
+				}
+				case kEventRawKeyRepeat:
+					break;
+					break;
+				case kEventRawKeyModifiersChanged:
+				{
+					Event e(Event::BUTTON, Fusion::Basic::getTime());
+					_getButtonState(e);
+
+					uint32_t modifiers;
+					GetEventParameter(event, kEventParamKeyModifiers, typeUInt32, NULL, sizeof(uint32_t), NULL, &modifiers);
+					
+					uint32_t moddiff = modifiers ^ myLastModifierState;
+					myLastModifierState = modifiers;
+					
+					if ((shiftKey & moddiff) != 0) {
+						e.setButton(Event::SHIFT);
+						e.setButtonPressed(e.isShift());
+					}
+					else if ((controlKey & moddiff) != 0) {
+						e.setButton(Event::CONTROL);
+						e.setButtonPressed(e.isControl());
+					}
+					else if ((optionKey & moddiff) != 0) {
+						e.setButton(Event::ALT);
+						e.setButtonPressed(e.isAlt());
+					}
+					else
+						e.setButton(Event::NO_BUTTON);
+
+					if (e.getButton() != Event::NO_BUTTON)
+						EventManager::sendEvent(e);
+
+					break;
+				}
+			}
+			break;
+	}
 	
 	return result;
 }

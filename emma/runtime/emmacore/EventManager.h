@@ -58,9 +58,18 @@ class Event
 public:
 	enum EventType { QUIT, RESIZE, DISPLAY_RESIZE, REDRAW, BUTTON,
 						LMOUSE, MMOUSE, RMOUSE, MOVEMOUSE};
-	enum ButtonType { NO_BUTTON };
+	enum ButtonType { 
+		ENTER, 
+		LEFTARROW, RIGHTARROW, UPARROW, DOWNARROW,
+		SHIFT, CONTROL, ALT, 
+		PAGEUP, PAGEDOWN, HOME, END, INSERT, DEL, BACKSPACE,
+		TAB, ESC,
+		F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, 
+		KP_MULTIPLY,KP_ADD, KP_SUBTRACT, KP_DIVIDE, KP_ENTER,
+		NO_BUTTON	
+	};
 
-	Event(EventType event, double time) { }
+	Event(EventType event, double time) : myType(event), myTime(time) { }
 
 	void setSize(float w, float h)	{ u.mySize[0] = w; u.mySize[1] = h; }
 	void setButtonState(bool shift, bool ctl, bool alt)
@@ -70,13 +79,20 @@ public:
 		u.myButton.shift = shift;
 		u.myButton.ctl = ctl;
 		u.myButton.alt = alt;
-		u.myButton.pressed = true;
+		u.myButton.pressed = false;
 	}
 
 	void		setButton(ButtonType b)			{ u.myButton.b = b; }
 	ButtonType	getButton() const				{ return u.myButton.b; }
 
-	void		setButtonChar(int16_t c)		{ u.myButton.c = c; }
+	void		setButtonChar(uint16_t c)		{ u.myButton.c = c; }
+	uint16_t	getButtonChar() const			{ return u.myButton.c; }
+	void		setButtonPressed(bool b)		{ u.myButton.pressed = b; }
+	
+	bool		isShift() const					{ return u.myButton.shift; }
+	bool		isControl() const				{ return u.myButton.ctl; }
+	bool		isAlt() const					{ return u.myButton.alt; }
+	bool		isButtonPressed() const			{ return u.myButton.pressed; }
 
 	void		setMouseState(bool left, bool middle, bool right)
 	{
@@ -92,8 +108,17 @@ public:
 	}
 
 	void		setMousePressed(bool b)			{ u.myMouse.pressed = b; }
-
+	bool		isMousePressed() const			{ return u.myMouse.pressed; }
+	
+	EventType				getType() const					{ return myType; }
+	double					getTime() const					{ return myTime; }
+	const char*				getTypeString() const;
+	const char*				getButtonString() const;
+	Fusion::String			getEventInfoString() const;
+	
 private:
+	EventType	myType;
+	double		myTime;
 	union {
 		float mySize[2];
 		struct {
@@ -118,11 +143,8 @@ private:
 class EventManager
 {
 public:
-	EventManager()	{ }
-	~EventManager();
-
-	static void sendEvent(Event& event) { }
-
+	static void sendEvent(Event& event);
+	
 protected:
 	
 private:
