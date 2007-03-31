@@ -48,7 +48,7 @@ class PlatformWindow
 		virtual void			setTitle(const Fusion::String& title) = 0;
 		virtual Fusion::String	getTitle() const = 0;
 		
-		virtual Fusion::String	run() = 0;
+		virtual int32_t			run() = 0;
 		
 		virtual void			close() = 0;
 		virtual void			show() = 0;

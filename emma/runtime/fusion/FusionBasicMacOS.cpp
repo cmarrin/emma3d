@@ -232,12 +232,6 @@ Basic::getAppPath()
 	return getenv("PWD");
 }
 
-threadid_t
-Basic::getCurrentThreadId()
-{
-	return pthread_self();
-}
-
 String
 Basic::getHTTPProxy(const String& url)
 {

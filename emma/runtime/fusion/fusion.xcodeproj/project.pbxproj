@@ -17,6 +17,8 @@
 		49CA2FA10B3B9DC4007D1CD0 /* FusionIObject.h in Headers */ = {isa = PBXBuildFile; fileRef = 49CA2FA00B3B9DC4007D1CD0 /* FusionIObject.h */; };
 		49CA33380B3DAAD1007D1CD0 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 49CA33370B3DAAD1007D1CD0 /* Carbon.framework */; };
 		49F0755C0BB421E500069A3A /* base64.c in Sources */ = {isa = PBXBuildFile; fileRef = 49F0755B0BB421E500069A3A /* base64.c */; };
+		49F079560BBBFD9B00069A3A /* FusionThread.h in Headers */ = {isa = PBXBuildFile; fileRef = 49F079550BBBFD9B00069A3A /* FusionThread.h */; };
+		49F079580BBBFE0E00069A3A /* FusionPosixThread.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49F079570BBBFE0E00069A3A /* FusionPosixThread.cpp */; };
 		8328DF1F0A9B678C002396BF /* thunks.h in Headers */ = {isa = PBXBuildFile; fileRef = 8328DF1E0A9B678C002396BF /* thunks.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		835B33780A96197B005CA169 /* FusionMatrix.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 835B33760A96197B005CA169 /* FusionMatrix.cpp */; };
 		835B33790A96197B005CA169 /* FusionMatrix.h in Headers */ = {isa = PBXBuildFile; fileRef = 835B33770A96197B005CA169 /* FusionMatrix.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -154,6 +156,8 @@
 		49CA2FA00B3B9DC4007D1CD0 /* FusionIObject.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = FusionIObject.h; sourceTree = "<group>"; };
 		49CA33370B3DAAD1007D1CD0 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = /System/Library/Frameworks/Carbon.framework; sourceTree = "<absolute>"; };
 		49F0755B0BB421E500069A3A /* base64.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = base64.c; sourceTree = "<group>"; };
+		49F079550BBBFD9B00069A3A /* FusionThread.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = FusionThread.h; sourceTree = "<group>"; };
+		49F079570BBBFE0E00069A3A /* FusionPosixThread.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = FusionPosixThread.cpp; sourceTree = "<group>"; };
 		8328DF1E0A9B678C002396BF /* thunks.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = thunks.h; sourceTree = "<group>"; };
 		835B33760A96197B005CA169 /* FusionMatrix.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = FusionMatrix.cpp; sourceTree = "<group>"; };
 		835B33770A96197B005CA169 /* FusionMatrix.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = FusionMatrix.h; sourceTree = "<group>"; };
@@ -273,6 +277,8 @@
 		08FB77AEFE84172EC02AAC07 /* fusion source */ = {
 			isa = PBXGroup;
 			children = (
+				49F079570BBBFE0E00069A3A /* FusionPosixThread.cpp */,
+				49F079550BBBFD9B00069A3A /* FusionThread.h */,
 				49F0755B0BB421E500069A3A /* base64.c */,
 				4996C84F0B755792000C317F /* FusionFloatArray.cpp */,
 				4996C8500B755792000C317F /* FusionFloatArray.h */,
@@ -406,6 +412,7 @@
 				4949AE2C0B364DF400DDE726 /* FusionXML.h in Headers */,
 				49CA2FA10B3B9DC4007D1CD0 /* FusionIObject.h in Headers */,
 				4996C8520B755792000C317F /* FusionFloatArray.h in Headers */,
+				49F079560BBBFD9B00069A3A /* FusionThread.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -545,6 +552,7 @@
 				4949AE2B0B364DF400DDE726 /* FusionXML.cpp in Sources */,
 				4996C8510B755792000C317F /* FusionFloatArray.cpp in Sources */,
 				49F0755C0BB421E500069A3A /* base64.c in Sources */,
+				49F079580BBBFE0E00069A3A /* FusionPosixThread.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

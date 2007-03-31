@@ -51,8 +51,6 @@ namespace Fusion {
 		static void					sleep(int ms); // allow 0 (short) to 4000 (4 sec)
 		static double				getTime();
 
-		static threadid_t			getCurrentThreadId();
-
 		static String				getUserPath();
 		static String				getSystemFontPath();
 		static String				getAppPath();

@@ -35,6 +35,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
 #include "FusionObject.h"
+#include "FusionThread.h"
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -56,8 +57,8 @@ POSSIBILITY OF SUCH DAMAGE.
 class Event
 {
 public:
-	enum EventType { QUIT, RESIZE, DISPLAY_RESIZE, REDRAW, BUTTON,
-						LMOUSE, MMOUSE, RMOUSE, MOVEMOUSE};
+	enum EventType { NO_EVENT, QUIT, RESIZE, DISPLAY_RESIZE, REDRAW, BUTTON,
+						LMOUSE, MMOUSE, RMOUSE, MOVEMOUSE };
 	enum ButtonType { 
 		ENTER, 
 		LEFTARROW, RIGHTARROW, UPARROW, DOWNARROW,
@@ -69,16 +70,18 @@ public:
 		NO_BUTTON	
 	};
 
-	Event(EventType event, double time) : myType(event), myTime(time) { }
-
+	Event() : myType(NO_EVENT), myTime(0)								{ }
+	Event(EventType event, double time) : myType(event), myTime(time)	{ }
+	
 	void setSize(float w, float h)	{ u.mySize[0] = w; u.mySize[1] = h; }
-	void setButtonState(bool shift, bool ctl, bool alt)
+	void setButtonState(bool shift, bool ctl, bool alt, bool command)
 	{
 		u.myButton.c = 0;
 		u.myButton.b = NO_BUTTON;
 		u.myButton.shift = shift;
 		u.myButton.ctl = ctl;
 		u.myButton.alt = alt;
+		u.myButton.command = command;
 		u.myButton.pressed = false;
 	}
 
@@ -92,6 +95,7 @@ public:
 	bool		isShift() const					{ return u.myButton.shift; }
 	bool		isControl() const				{ return u.myButton.ctl; }
 	bool		isAlt() const					{ return u.myButton.alt; }
+	bool		isCommand() const				{ return u.myButton.command; }
 	bool		isButtonPressed() const			{ return u.myButton.pressed; }
 
 	void		setMouseState(bool left, bool middle, bool right)
@@ -112,9 +116,14 @@ public:
 	
 	EventType				getType() const					{ return myType; }
 	double					getTime() const					{ return myTime; }
-	const char*				getTypeString() const;
-	const char*				getButtonString() const;
 	Fusion::String			getEventInfoString() const;
+	Fusion::Value			createEventTable() const;
+	
+	static Event			getEventFromTable(const Fusion::Value& t);
+	static const char*		getButtonString(const ButtonType type);
+	static const char*		getTypeString(const EventType type);
+	static EventType		getEventTypeFromString(const Fusion::String& s);
+	static ButtonType		getButtonTypeFromString(const Fusion::String& s);
 	
 private:
 	EventType	myType;
@@ -127,6 +136,7 @@ private:
 			bool shift : 1;
 			bool ctl : 1;
 			bool alt : 1;
+			bool command : 1;
 			bool pressed : 1;
 		} myButton;
 		struct {
@@ -138,15 +148,4 @@ private:
 			bool pressed : 1;
 		} myMouse;
 	} u;
-};
-
-class EventManager
-{
-public:
-	static void sendEvent(Event& event);
-	
-protected:
-	
-private:
-
 };

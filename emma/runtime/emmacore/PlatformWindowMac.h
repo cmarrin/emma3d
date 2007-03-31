@@ -50,7 +50,7 @@ class PlatformWindowMac : public PlatformWindow
 	public:
 		virtual ~PlatformWindowMac();
 		
-		virtual Fusion::String	run();
+		virtual int32_t			run();
 		
 		virtual void			setTitle(const Fusion::String& title );
 		virtual Fusion::String	getTitle() const;
@@ -95,8 +95,11 @@ class PlatformWindowMac : public PlatformWindow
 		static pascal void _timerAction(EventLoopTimerRef timer, void* userData)
 		{
 			PlatformWindowMac* win = (PlatformWindowMac*) userData;
-			if (win->myParentWindow)
+			if (win->myParentWindow) {
 				win->myParentWindow->renderTimerFired();
+				if (win->myParentWindow->getReturnCode() != 0)
+					QuitApplicationEventLoop();
+			}
 		}
 		
 		void	_getButtonState(Event& event);

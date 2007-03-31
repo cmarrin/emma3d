@@ -9,6 +9,19 @@
 ##########################################################################
 ]]
 
+function handleEvent(event)
+	if not event.pressed and event.command then
+		if event.char == "r" then
+			return 1
+		elseif event.char == "o" then
+			return 2
+		elseif event.char == "q" then
+			return -1
+		end
+	end
+	return 0
+end
+
 fusion = require "fusion"
 
 -- check for command line args
@@ -47,13 +60,14 @@ while true do
 		break
 	else
 		local root = f()
-		if _G.run then
-			local rc = _G.run(root)
-			if (rc == "QUIT" or rc == nil) then
+		if System then
+			System:registerEventHandler("BUTTON", handleEvent)
+			local rc = System:run(root)
+			if (rc == -1 or rc == nil) then
 				break
-			elseif (rc == "OPEN") then
+			elseif (rc == 2) then
 				filename = nil
-			elseif (rc ~= "RELOAD") then
+			elseif (rc ~= 1) then
 				log("ERROR", "sa    ", "Unexpected return code '", rc, "'")
 				break
 			end

@@ -141,12 +141,12 @@ PlatformWindowMac::close()
 	}
 }
 
-String
+int32_t
 PlatformWindowMac::run()
 {
 	InstallEventLoopTimer (GetMainEventLoop(), 0, RENDER_INTERVAL, NewEventLoopTimerUPP(_timerAction), this, &myTimer);
 	RunApplicationEventLoop();
-	return "QUIT";
+	return myParentWindow->getReturnCode();
 }
 
 void
@@ -308,7 +308,8 @@ PlatformWindowMac::_getButtonState(Event& event)
 	
 	event.setButtonState((shiftKey & mod) != 0,
 					(controlKey & mod) != 0,
-					(optionKey & mod) != 0);
+					(optionKey & mod) != 0,
+					(cmdKey & mod) != 0);
 }
 
 void
@@ -475,7 +476,7 @@ PlatformWindowMac::_handleEvent(EventHandlerCallRef inRef, EventRef event)
 					}
 			
 					if (e.getButton() != Event::NO_BUTTON || e.getButtonChar() != 0)
-						EventManager::sendEvent(e);
+						emmacore::getEmmaCore()->sendEvent(e);
 
 					break;
 				}
@@ -509,7 +510,7 @@ PlatformWindowMac::_handleEvent(EventHandlerCallRef inRef, EventRef event)
 						e.setButton(Event::NO_BUTTON);
 
 					if (e.getButton() != Event::NO_BUTTON)
-						EventManager::sendEvent(e);
+						emmacore::getEmmaCore()->sendEvent(e);
 
 					break;
 				}

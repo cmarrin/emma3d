@@ -65,7 +65,7 @@ class PlatformImage;
 class Window : public Fusion::Object
 {
 protected:
-	Window() : myWindow(NULL), myBackgroundColor(1,1,1,1)  { }
+	Window() : myWindow(NULL), myBackgroundColor(1,1,1,1), myReturnCode(0)  { }
 	virtual ~Window();
 
 public:
@@ -85,11 +85,15 @@ public:
 
 	void					setRenderingPause(bool pause) { }
 	
+	int32_t					getReturnCode() const	{ return myReturnCode; }
+	
 private:
 	PlatformWindow* myWindow;
 	
 	PlatformImage*		myRenderBuffer2D;
 	Fusion::Matrix		myCameraMatrix;
 	Fusion::Color4f		myBackgroundColor;
+	
+	int32_t				myReturnCode;
 };
 

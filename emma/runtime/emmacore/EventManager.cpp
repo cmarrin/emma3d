@@ -34,17 +34,12 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 
 #include "EventManager.h"
-
-void
-EventManager::sendEvent(Event& event)
-{
-	printf(">>> event: %s\n", event.getEventInfoString().getString());
-}
+#include "FusionEngine.h"
 
 const char*
-Event::getTypeString() const
+Event::getTypeString(const EventType type)
 {
-	switch(myType) {
+	switch(type) {
 		case QUIT:				return "QUIT";
 		case RESIZE:			return "RESIZE";
 		case DISPLAY_RESIZE:	return "DISPLAY_RESIZE";
@@ -59,9 +54,9 @@ Event::getTypeString() const
 }
 
 const char*
-Event::getButtonString() const
+Event::getButtonString(const ButtonType type)
 {
-	switch(u.myButton.b) {
+	switch(type) {
 		case ENTER:			return "ENTER";
 		case LEFTARROW:		return "LEFTARROW";
 		case RIGHTARROW:	return "RIGHTARROW";
@@ -102,7 +97,7 @@ Event::getButtonString() const
 Fusion::String
 Event::getEventInfoString() const
 {
-	Fusion::String s = getTypeString();
+	Fusion::String s = getTypeString(myType);
 	
 	switch(myType) {
 		case QUIT:
@@ -118,7 +113,7 @@ Event::getEventInfoString() const
 			}
 			if (u.myButton.b != NO_BUTTON) {
 				s += "type=";
-				s += getButtonString();
+				s += getButtonString(u.myButton.b);
 				s += ",";
 			}
 			s += "shift=";
@@ -156,4 +151,159 @@ Event::getEventInfoString() const
 	}
 	return s;
 }
+
+Fusion::Value
+Event::createEventTable() const
+{
+	Fusion::Value event = Fusion::Value::createTable();
+	
+	event.setProperty("type", getTypeString(myType));
+	event.setProperty("time", myTime);
+	
+	wchar_t c[2] = L" ";
+	
+	switch(myType) {
+		case QUIT:
+		case REDRAW:
+			break;
+		case RESIZE:			
+		case DISPLAY_RESIZE:
+			event.setProperty("width", (double) u.mySize[0]);
+			event.setProperty("height", (double) u.mySize[1]);
+			break;
+		case BUTTON:
+			c[0]  = (wchar_t) u.myButton.c;
+			event.setProperty("char", Fusion::String(Fusion::UString(c)));
+			event.setProperty("button", getButtonString(u.myButton.b));
+			event.setProperty("shift", u.myButton.shift);
+			event.setProperty("control", u.myButton.ctl);
+			event.setProperty("alt", u.myButton.alt);
+			event.setProperty("command", u.myButton.command);
+			event.setProperty("pressed", u.myButton.pressed);
+			break;
+		case LMOUSE:
+		case MMOUSE:
+		case RMOUSE:
+		case MOVEMOUSE:
+			event.setProperty("x", (double) u.myMouse.x);
+			event.setProperty("y", (double) u.myMouse.y);
+			event.setProperty("left", u.myMouse.left);
+			event.setProperty("middle", u.myMouse.middle);
+			event.setProperty("right", u.myMouse.right);
+			event.setProperty("pressed", u.myMouse.pressed);
+			break;
+	}
+	return event;
+}
+
+Event
+Event::getEventFromTable(const Fusion::Value& event)
+{
+	// construct an event from the value
+	Event::EventType type = Event::getEventTypeFromString(event.getProperty("type").getString());
+	
+	Event e(type, Fusion::Basic::getTime());
+	switch(type) {
+		case Event::QUIT:
+			break;
+		case Event::RESIZE:
+		case Event::DISPLAY_RESIZE:	
+		case Event::REDRAW:
+			e.setSize((float) event.getProperty("width").getNumber(), 
+						(float) event.getProperty("height").getNumber());
+			break;
+		case Event::BUTTON:
+		{
+			e.setButtonState(event.getProperty("shift").getBoolean(),
+								event.getProperty("control").getBoolean(),
+								event.getProperty("alt").getBoolean(),
+								event.getProperty("command").getBoolean());
+								
+			Event::ButtonType buttonType = Event::getButtonTypeFromString(event.getProperty("button").getString());
+			
+			e.setButton(buttonType);
+			e.setButtonChar((uint16_t) event.getProperty("char").getNumber());
+			e.setButtonPressed(event.getProperty("pressed").getBoolean());
+			break;
+		}
+		case Event::LMOUSE:
+		case Event::MMOUSE:
+		case Event::RMOUSE:
+		case Event::MOVEMOUSE:
+			e.setMouseState(event.getProperty("left").getBoolean(), 
+								event.getProperty("middle").getBoolean(), 
+								event.getProperty("right").getBoolean());
+			e.setMousePos((uint16_t) event.getProperty("x").getNumber(), 
+							(uint16_t) event.getProperty("y").getNumber());
+			break;
+	}
+	
+	return e;
+}
+
+Event::EventType
+Event::getEventTypeFromString(const Fusion::String& t)
+{
+	EventType type = NO_EVENT;
+	
+	if (t == "QUIT")				type = Event::QUIT;
+	else if (t == "RESIZE")			type = Event::RESIZE;
+	else if (t == "DISPLAY_RESIZE")	type = Event::DISPLAY_RESIZE;
+	else if (t == "REDRAW")			type = Event::REDRAW;
+	else if (t == "BUTTON")			type = Event::BUTTON;
+	else if (t == "LMOUSE")			type = Event::LMOUSE;
+	else if (t == "MMOUSE")			type = Event::MMOUSE;
+	else if (t == "RMOUSE")			type = Event::RMOUSE;
+	else if (t == "MOVEMOUSE")		type = Event::MOVEMOUSE;
+	else
+		Fusion::Engine::getEngine()->log(Fusion::L_ERROR,"emcore", "unrecognized event type '%s'", t.getString());
+	return type;
+}
+
+Event::ButtonType
+Event::getButtonTypeFromString(const Fusion::String& bt)
+{
+	ButtonType buttonType = NO_BUTTON;
+	
+	if (bt == "ENTER")				buttonType = Event::ENTER;
+	else if (bt == "LEFTARROW")		buttonType = Event::LEFTARROW;
+	else if (bt == "RIGHTARROW")	buttonType = Event::RIGHTARROW;
+	else if (bt == "UPARROW")		buttonType = Event::UPARROW;
+	else if (bt == "DOWNARROW")		buttonType = Event::DOWNARROW;
+	else if (bt == "SHIFT")			buttonType = Event::SHIFT;
+	else if (bt == "CONTROL")		buttonType = Event::CONTROL;
+	else if (bt == "ALT")			buttonType = Event::ALT;
+	else if (bt == "PAGEUP")		buttonType = Event::PAGEUP;
+	else if (bt == "PAGEDOWN")		buttonType = Event::PAGEDOWN;
+	else if (bt == "HOME")			buttonType = Event::HOME;
+	else if (bt == "END")			buttonType = Event::END;
+	else if (bt == "INSERT")		buttonType = Event::INSERT;
+	else if (bt == "DEL")			buttonType = Event::DEL;
+	else if (bt == "BACKSPACE")		buttonType = Event::BACKSPACE;
+	else if (bt == "TAB")			buttonType = Event::TAB;
+	else if (bt == "ESC")			buttonType = Event::ESC;
+	else if (bt == "F1")			buttonType = Event::F1;
+	else if (bt == "F2")			buttonType = Event::F2;
+	else if (bt == "F3")			buttonType = Event::F3;
+	else if (bt == "F4")			buttonType = Event::F4;
+	else if (bt == "F5")			buttonType = Event::F5;
+	else if (bt == "F6")			buttonType = Event::F6;
+	else if (bt == "F7")			buttonType = Event::F7;
+	else if (bt == "F8")			buttonType = Event::F8;
+	else if (bt == "F9")			buttonType = Event::F9;
+	else if (bt == "F10")			buttonType = Event::F10;
+	else if (bt == "F11")			buttonType = Event::F11;
+	else if (bt == "F12")			buttonType = Event::F12;
+	else if (bt == "KP_MULTIPLY")	buttonType = Event::KP_MULTIPLY;
+	else if (bt == "KP_ADD")		buttonType = Event::KP_ADD;
+	else if (bt == "KP_SUBTRACT")	buttonType = Event::KP_SUBTRACT;
+	else if (bt == "KP_DIVIDE")		buttonType = Event::KP_DIVIDE;
+	else if (bt == "KP_ENTER")		buttonType = Event::KP_ENTER;
+	else if (bt == "NO_BUTTON")		buttonType = Event::NO_BUTTON;
+	else
+		Fusion::Engine::getEngine()->log(Fusion::L_ERROR,"emcore", "unrecognized button type '%s'", bt.getString());
+		
+	return buttonType;
+}
+
 

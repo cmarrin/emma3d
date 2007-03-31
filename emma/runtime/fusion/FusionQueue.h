@@ -68,11 +68,11 @@ namespace Fusion {
 			} else {
 				(*this)[myBack] = v;
 			}
-			myBack = (myBack + 1) % getNum();
+			myBack = (myBack + 1) % Vector<type>::getNum();
 		}
 
 		/// Remove the first element from the front of the queue
-		void remove()	{ if (!isEmpty()) myFront = (myFront+1) % getNum(); }
+		void remove()	{ if (!isEmpty()) myFront = (myFront+1) % Vector<type>::getNum(); }
 
 		/// Return true if the queue is empty
 		bool isEmpty()	{ return myFront == myBack; }
@@ -82,7 +82,7 @@ namespace Fusion {
 	    
 	private:
 		bool isFull()					
-		{ return (getNum() == 0 || myFront == ((myBack+1) % getNum())); }
+		{ return (Vector<type>::getNum() == 0 || myFront == ((myBack+1) % Vector<type>::getNum())); }
 	    
 		uint32_t	myFront, myBack;
 	};

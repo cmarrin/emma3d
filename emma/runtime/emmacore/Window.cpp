@@ -121,7 +121,7 @@ int
 Window::run(Args& args)
 {
 	// stack:window
-	String retval = "QUIT";
+	int32_t retval = -1;
 	
 	Window* win = dynamic_cast<Window*>(args[-1].getObject());
 	if (win != NULL && win->myWindow != NULL)
@@ -134,9 +134,16 @@ Window::run(Args& args)
 void
 Window::renderTimerFired()
 {
-	
+	if (myReturnCode != 0)
+		return;
+		
 	double ts = Fusion::Basic::getTime();
-	emmacore::callTimers(ts);
+	emmacore::getEmmaCore()->callTimers(ts);
+	
+	// exit rendering if we get a non-zero return
+	myReturnCode = emmacore::getEmmaCore()->processEvents(ts);
+	if (myReturnCode != 0)
+		return;
 	
 	myWindow->preRender();
 	

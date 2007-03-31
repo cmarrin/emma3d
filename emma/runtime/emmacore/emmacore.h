@@ -35,6 +35,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
 #include "FusionObject.h"
+#include "EventManager.h"
 
 #if defined(MACOS)
 #include <OpenGL/OpenGL.h>
@@ -85,9 +86,23 @@ protected:
 public:
 	DECLARE_CLASS(emmacore, Object);
 	
-	static int run(Fusion::Args& args);
+	int run(Fusion::Args& args);
 	
-	static void	registerTimer(Fusion::Object* timer);
-	static void	callTimers(double ts);
+	void sendEvent(const Event& event)			{ myEventQueue.add(event); }
+	
+	void		registerTimer(Fusion::Object* timer);
+	void		callTimers(double ts);
+	void		registerEventHandler(Event::EventType type, const Fusion::Value& func);
+	int32_t		processEvents(double ts);
+	
+	static	emmacore* getEmmaCore();
+
+protected:
+	void _sendEvent(const Fusion::Value& event);
+	void _registerEventHandler(const Fusion::String& type, const Fusion::Value& func);
+
+private:
+	Fusion::Vector< Fusion::Vector<Fusion::Value> >	myEventList;
+	Fusion::ThreadQueue<Event>						myEventQueue;
 };
 

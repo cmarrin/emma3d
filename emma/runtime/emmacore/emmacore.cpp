@@ -50,6 +50,8 @@ extern "C" {
 	FUSION_DIRECT_EXPORT int luaopen_emmacore (lua_State *L) {
 		Fusion::Args args(L);
 		Fusion::Object* obj = emmacore::getClassObject();
+		Fusion::Engine::getEngine()->getGlobal().setProperty("__emmacore", obj);
+		Fusion::Engine::getEngine()->getGlobal().setProperty("System", obj);
 		args.push(obj);
 		return 1;
 	}
@@ -58,7 +60,9 @@ extern "C" {
 Fusion::ResultType
 emmacore::initializeClass()
 {
-	registerStaticFunction("run", &emmacore::run);
+	registerFunction("run", &emmacore::run);
+	registerFunction("sendEvent", &emmacore::_sendEvent);
+	registerFunction("registerEventHandler", &emmacore::_registerEventHandler);
 
 	setProperty("Window", Window::getClassObject());
 	setProperty("image", Image::getClassObject());	// alias for SVG
@@ -87,7 +91,6 @@ emmacore::initializeClass()
 	setProperty("Polygon", SVGPolygon::getClassObject());
 	
 	Fusion::Engine::getEngine()->getGlobal().setProperty("__windows", Fusion::Value::createTable());
-	Fusion::Engine::getEngine()->getGlobal().setProperty("run", getProperty("run"));
 	
 	return Fusion::OK;
 }
@@ -98,11 +101,17 @@ emmacore::finalizeClass()
 	return Fusion::OK;
 }
 
+emmacore*
+emmacore::getEmmaCore()
+{
+	return dynamic_cast<emmacore*>(Fusion::Engine::getEngine()->getGlobal().getProperty("__emmacore").getObject());
+}
+
 int
 emmacore::run(Fusion::Args& args)
 {
 	// stack:root
-	Fusion::String retval = "NONE";
+	int32_t retval = 0;
 	
 	Fusion::Value windows = Fusion::Engine::getEngine()->getGlobal().getProperty("__windows");
 	
@@ -122,12 +131,12 @@ emmacore::run(Fusion::Args& args)
 	
 	assert(windows.getNum() > 0);
 	
-	while (retval == "NONE") {
-		retval = "QUIT";
+	while (retval == 0) {
+		retval = -1;
 		for (uint32_t i = 1; i <= windows.getNum(); ++i) {
 			Fusion::Value window = windows.getProperty(i);
 			if (window.isObject() && window.hasProperty("run"))
-				retval = window.callProperty("run", window).getString();
+				retval = window.callProperty("run", window).getInt32();
 		}
 	}
 	
@@ -168,6 +177,55 @@ emmacore::callTimers(double ts)
 				val.callProperty("handleEvent", val, ts);
 		}
 	}
+}
+
+void
+emmacore::registerEventHandler(Event::EventType type, const Fusion::Value& func)
+{
+	int i = (int) type;
+	if (i < 0) {
+		getEngine()->log(Fusion::L_ERROR,"emcore", "invalid event type %d", i);
+		return;
+	}
+	if (i >= (int) myEventList.getNum())
+		myEventList.setNum(i+1);
+	myEventList[i].append(func);
+}
+
+void
+emmacore::_registerEventHandler(const Fusion::String& type, const Fusion::Value& func)
+{
+	registerEventHandler(Event::getEventTypeFromString(type), func);
+}
+
+int32_t
+emmacore::processEvents(double ts)
+{
+	while (!myEventQueue.isEmpty()) {
+		Event event = *(myEventQueue.get());
+		myEventQueue.remove();
+		//printf(">>> event: %s\n", event->getEventInfoString().getString());
+		
+		int t = (int) event.getType();
+		if (t >= 0 && t < myEventList.getNum() && myEventList[t].getNum() > 0) {
+			// process events
+			Fusion::Vector<Fusion::Value>& v = myEventList[t];
+			
+			for (uint32_t i = 0; i < v.getNum(); ++i) {
+				int32_t ret = v[i].callValue(event.createEventTable()).getInt32();
+				if (ret != 0)
+					return ret;
+			}
+		}
+	}
+	return 0;
+}
+
+void
+emmacore::_sendEvent(const Fusion::Value& event)
+{
+	Event e = Event::getEventFromTable(event);
+	sendEvent(e);
 }
 
 

@@ -61,7 +61,7 @@ Timer::initialize(int32_t nargs)
 	Fusion::Object::initialize(nargs);
 	
 	Fusion::Args args(getEngine());
-	emmacore::registerTimer(this);
+	emmacore::getEmmaCore()->registerTimer(this);
 	return Fusion::OK;
 }
 
