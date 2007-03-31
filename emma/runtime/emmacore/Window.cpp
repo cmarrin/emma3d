@@ -46,6 +46,7 @@ ResultType
 Window::initializeClass()
 {
 	registerStaticFunction("run", &Window::run);
+	registerFunction("close", &Window::close);
 	return OK;
 }
 
@@ -97,8 +98,7 @@ Window::initialize(int32_t nargs)
 
 Window::~Window()
 {
-	if (myWindow != NULL)
-		delete myWindow;
+	close();
 }
 
 int
@@ -129,6 +129,19 @@ Window::run(Args& args)
 	
 	args.push(retval);
 	return 1;
+}
+
+void
+Window::close()
+{
+	if (myWindow) {
+		delete myWindow;
+		myWindow = NULL;
+	}
+	if (myRenderBuffer2D) {
+		delete myRenderBuffer2D;
+		myRenderBuffer2D = NULL;
+	}
 }
 
 void

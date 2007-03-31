@@ -80,8 +80,6 @@ class PlatformWindowMac : public PlatformWindow
 		bool					reportGLError();
 		
 	protected:
-		void			init(WindowRef window);
-		
 		bool			handleCommand(const HICommand& command);
 		bool			updateCommandStatus(const HICommand& command);
 		void			draw();
@@ -109,7 +107,6 @@ class PlatformWindowMac : public PlatformWindow
 		uint32_t			myWidth, myHeight;
 		Window*				myParentWindow;
 		WindowRef			myWindow;
-		CGrafPtr			myPort;
 		EventHandlerRef		myHandler;
 		AGLContext			myAGLContext;
 		EventLoopTimerRef	myTimer;

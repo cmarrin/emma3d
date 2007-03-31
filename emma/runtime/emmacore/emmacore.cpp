@@ -140,6 +140,13 @@ emmacore::run(Fusion::Args& args)
 		}
 	}
 	
+	// toss all the windows
+	for (uint32_t i = 1; i <= windows.getNum(); ++i) {
+		Fusion::Value window = windows.getProperty(i);
+		window.callProperty("close", window);
+		windows.setProperty(i, Fusion::Value());
+	}
+	
 	args.push(retval);
 	return 1;
 }

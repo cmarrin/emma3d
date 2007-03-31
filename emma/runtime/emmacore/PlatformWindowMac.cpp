@@ -64,6 +64,14 @@ static const EventTypeSpec kEvents[] =
 	{ kEventClassCommand, kEventCommandUpdateStatus }
 };
 
+static pascal OSStatus
+EventHandlerProc(EventHandlerCallRef handler, EventRef event, void* userData)
+{
+	PlatformWindowMac*		window = (PlatformWindowMac*) userData;
+	
+	return window->_handleEvent(handler, event );
+}
+
 PlatformWindow*
 PlatformWindow::create(Window* window, VWAttrs attrs, int32_t x, int32_t y, int32_t width, int32_t height)
 {
@@ -74,44 +82,19 @@ PlatformWindowMac::PlatformWindowMac(Window* win, VWAttrs attrs, int32_t x, int3
 																myParentWindow(win), myAGLContext(NULL), myLastModifierState(0)
 {
 	OSStatus			err;
-	WindowRef			window;
 	WindowAttributes	winattrs;
 	
 	// TODO: CFM - handle window attrs
 	winattrs = kWindowStandardDocumentAttributes | kWindowLiveResizeAttribute | kWindowCompositingAttribute;
 	Rect bounds = { x, y, width, height };
 	
-	err = CreateNewWindow(kDocumentWindowClass, winattrs, &bounds, &window);
-	init(window);
+	err = CreateNewWindow(kDocumentWindowClass, winattrs, &bounds, &myWindow);
 	
-	// reposition if we are using the default position
-	if (x < 0 && y < 0)
-		RepositionWindow(window, NULL, kWindowCascadeOnMainScreen);
-	
-	size(width, height);
-	show();
-	//draw();
-}
-
-static pascal OSStatus
-EventHandlerProc(EventHandlerCallRef handler, EventRef event, void* userData)
-{
-	PlatformWindowMac*		window = (PlatformWindowMac*) userData;
-	
-	return window->_handleEvent(handler, event );
-}
-
-void
-PlatformWindowMac::init(WindowRef window)
-{
+	// do some window initialization
 	WindowClass		theClass;
 	
-	myWindow = window;
-	myPort = GetWindowPort( myWindow );
-
 	SetWindowKind(myWindow, 2001);
-	SetWRefCon(myWindow, (long)this);
-	
+	SetWRefCon(myWindow, (long) this);
 	ChangeWindowAttributes(myWindow, kWindowStandardHandlerAttribute, 0);
 	
 	static EventHandlerUPP handlerProc = NULL;
@@ -122,8 +105,14 @@ PlatformWindowMac::init(WindowRef window)
 	InstallWindowEventHandler(myWindow, handlerProc, GetEventTypeCount(kEvents), kEvents, this, &myHandler);
 
 	GetWindowClass(myWindow, &theClass);
-	
 	_setWindowAsDrawableObject(myWindow);
+	
+	// reposition if we are using the default position
+	if (x < 0 && y < 0)
+		RepositionWindow(myWindow, NULL, kWindowCascadeOnMainScreen);
+	
+	size(width, height);
+	show();
 }
 
 PlatformWindowMac::~PlatformWindowMac()
@@ -135,6 +124,8 @@ void
 PlatformWindowMac::close()
 {
 	hide();
+	RemoveEventHandler(myHandler);
+	
 	if (myWindow) {
 		DisposeWindow(myWindow);
 		myWindow = NULL;
@@ -144,8 +135,9 @@ PlatformWindowMac::close()
 int32_t
 PlatformWindowMac::run()
 {
-	InstallEventLoopTimer (GetMainEventLoop(), 0, RENDER_INTERVAL, NewEventLoopTimerUPP(_timerAction), this, &myTimer);
+	InstallEventLoopTimer(GetMainEventLoop(), 0, RENDER_INTERVAL, NewEventLoopTimerUPP(_timerAction), this, &myTimer);
 	RunApplicationEventLoop();
+	RemoveEventLoopTimer(myTimer);
 	return myParentWindow->getReturnCode();
 }
 
