@@ -171,7 +171,7 @@
 				>
 			</File>
 			<File
-				RelativePath=".\EventManager.cpp"
+				RelativePath=".\Event.cpp"
 				>
 			</File>
 			<File
@@ -241,7 +241,7 @@
 				>
 			</File>
 			<File
-				RelativePath=".\EventManager.h"
+				RelativePath=".\Event.h"
 				>
 			</File>
 			<File

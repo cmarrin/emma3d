@@ -40,7 +40,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "FusionEngine.h"
 #include "FusionBasic.h"
 #include "PlatformWindowWin32.h"
-#include "EventManager.h"
+#include "Event.h"
 
 #define MYWIN_NORMAL				(WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN | WS_CLIPSIBLINGS)
 #define MYWIN_BORDERLESS			(WS_POPUP | WS_CLIPCHILDREN | WS_CLIPSIBLINGS)
@@ -195,7 +195,7 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 	case WM_CLOSE:
 		{
 			Event event(Event::QUIT, Fusion::Basic::getTime());
-			EventManager::sendEvent(event);
+			emmacore::getEmmaCore()->sendEvent(event);
 			return 0;
 		}
 	case WM_SIZE:
@@ -224,7 +224,7 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 				}
 			}
 			
-			EventManager::sendEvent(e);
+			emmacore::getEmmaCore()->sendEvent(e);
 			return 0;
 		}
 	case WM_ACTIVATE:
@@ -260,7 +260,7 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 				self->myDisplayHeight = height;
 				Event e(Event::DISPLAY_RESIZE, Fusion::Basic::getTime());
 				e.setSize((float) self->myDisplayWidth,(float) self->myDisplayHeight);
-				EventManager::sendEvent(e);
+				emmacore::getEmmaCore()->sendEvent(e);
 			}
 			break;
 		}
@@ -269,7 +269,7 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 			PAINTSTRUCT ps;
 			BeginPaint(_wnd, &ps);
 			Event e(Event::REDRAW, Fusion::Basic::getTime());
-			EventManager::sendEvent(e);
+			emmacore::getEmmaCore()->sendEvent(e);
 			EndPaint(_wnd, &ps);
 	
 			return 0;
@@ -289,10 +289,10 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 			Event e(Event::BUTTON, Fusion::Basic::getTime());
 			self->getButtonState(e);
 			
-			self->classifyButton(keyCode, (HIWORD(_lParam) & KF_EXTENDED) != 0, e);
+			self->classifyButton(keyCode, e);
 			
 			if (e.getButton() != Event::NO_BUTTON) {
-				EventManager::sendEvent(e);
+				emmacore::getEmmaCore()->sendEvent(e);
 			}
 			
 			return 0;
@@ -309,7 +309,7 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 			
 			e.setButtonChar(LOWORD(_wParam));
 			
-			EventManager::sendEvent(e);
+			emmacore::getEmmaCore()->sendEvent(e);
 			
 			unsigned int keyScanCode = HIWORD(_lParam) & 0xFF;
 			
@@ -337,7 +337,7 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 			
 			Event e(Event::BUTTON, Fusion::Basic::getTime());
 			self->getButtonState(e);
-			self->classifyButton(keyCode, (HIWORD(_lParam) & KF_EXTENDED) != 0, e);
+			self->classifyButton(keyCode, e);
 			
 			if (e.getButton() == Event::NO_BUTTON) {
 				for (uint32_t i=0; i<10; i++) {
@@ -350,7 +350,7 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 				}
 			}
 			
-			EventManager::sendEvent(e);
+			emmacore::getEmmaCore()->sendEvent(e);
 			
 			return 0;
 		}
@@ -364,7 +364,7 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 			e.setMousePos(LOWORD(_lParam), HIWORD(_lParam));
 			e.setMousePressed(true);
 						
-			EventManager::sendEvent(e);
+			emmacore::getEmmaCore()->sendEvent(e);
 			return 0;
 		}
 		
@@ -377,7 +377,7 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 			e.setMousePos(LOWORD(_lParam), HIWORD(_lParam));
 			e.setMousePressed(false);
 						
-			EventManager::sendEvent(e);
+			emmacore::getEmmaCore()->sendEvent(e);
 			return 0;
 		}
 
@@ -390,7 +390,7 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 			e.setMousePos(LOWORD(_lParam), HIWORD(_lParam));
 			e.setMousePressed(true);
 						
-			EventManager::sendEvent(e);
+			emmacore::getEmmaCore()->sendEvent(e);
 			return 0;
 		}
 		
@@ -403,7 +403,7 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 			e.setMousePos(LOWORD(_lParam), HIWORD(_lParam));
 			e.setMousePressed(false);
 						
-			EventManager::sendEvent(e);
+			emmacore::getEmmaCore()->sendEvent(e);
 			return 0;
 		}
 
@@ -416,7 +416,7 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 			e.setMousePos(LOWORD(_lParam), HIWORD(_lParam));
 			e.setMousePressed(true);
 						
-			EventManager::sendEvent(e);
+			emmacore::getEmmaCore()->sendEvent(e);
 			return 0;
 		}
 		
@@ -427,7 +427,7 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 			e.setMousePos(LOWORD(_lParam), HIWORD(_lParam));
 			e.setMousePressed(false);
 						
-			EventManager::sendEvent(e);
+			emmacore::getEmmaCore()->sendEvent(e);
 			return 0;
 		}
 		
@@ -450,7 +450,7 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 			Event e(Event::MOVEMOUSE, Fusion::Basic::getTime());
 			self->getMouseState(_wParam, e);
 			e.setMousePos(LOWORD(_lParam), HIWORD(_lParam));
-			EventManager::sendEvent(e);
+			emmacore::getEmmaCore()->sendEvent(e);
 			return 0;
 		}
 
@@ -549,109 +549,86 @@ PlatformWindowWin32::isButtonPressed(int32_t code, bool isChar)
 */
 
 void
-PlatformWindowWin32::classifyButton(unsigned int keyCode, bool ext, Event& e)
+PlatformWindowWin32::classifyButton(unsigned int keyCode, Event& e)
 {
 	Event::ButtonType specialButton = Event::NO_BUTTON;
 
     switch (keyCode) {
-		/*
     case VK_ADD:
-		specialButton = UPVOLUME;
+		specialButton = Event::KP_ADD;
 		break;
     case VK_RETURN:
-		if (ext) 
-			specialButton = DOWNVOLUME;
-		else 		
-			specialButton = ENTER;
+			specialButton = Event::ENTER;
 		break;
     case VK_LEFT:
-		specialButton = LEFTARROW;
+		specialButton = Event::LEFTARROW;
 		break;
     case VK_RIGHT:
-		specialButton = RIGHTARROW;
+		specialButton = Event::RIGHTARROW;
 		break;
     case VK_UP:
-		specialButton = UPARROW;
+		specialButton = Event::UPARROW;
 		break;
     case VK_DOWN:
-		specialButton = DOWNARROW;
+		specialButton = Event::DOWNARROW;
 		break;
     case VK_SHIFT:
-		specialButton = SHIFT;
+		specialButton = Event::SHIFT;
 		break;
     case VK_CONTROL:
-		specialButton = CONTROL;
+		specialButton = Event::CONTROL;
 		break;
     case VK_MENU:
-		specialButton = ALT;
+		specialButton = Event::ALT;
 		break;
     case VK_PRIOR :		// PageUp key
-		specialButton = PAGEUP;
+		specialButton = Event::PAGEUP;
 		break;
     case VK_NEXT :		// PageDown key
-		specialButton = ZOOMOUT;
+		specialButton = Event::PAGEDOWN;
 		break;
     case VK_HOME :
-		specialButton = HOME;
+		specialButton = Event::HOME;
 		break;
     case VK_END :
-		specialButton = END;
+		specialButton = Event::END;
 		break;
     case VK_DIVIDE:
-		specialButton = REWIND;
+		specialButton = Event::KP_DIVIDE;
 		break;
     case VK_MULTIPLY:
-		specialButton = STOPPLAY;
+		specialButton = Event::KP_MULTIPLY;
 		break;
     case VK_SUBTRACT:
-		specialButton = FASTFORWARD;
-		break;
-	case VK_SCROLL:
-		specialButton = LEFTJOYSTICK;
-		break;
-    case VK_PAUSE:
-		specialButton = RIGHTJOYSTICK;
+		specialButton = Event::KP_SUBTRACT;
 		break;
     case VK_INSERT:
-		specialButton = INSERT;
+		specialButton = Event::INSERT;
 		break;
     case VK_DELETE:
-		specialButton = DEL;
+		specialButton = Event::DEL;
 		break;
     case VK_BACK:
-		specialButton = BACKSPACE;
+		specialButton = Event::BACKSPACE;
 		break;
 	case VK_TAB:
-		specialButton = TAB;
+		specialButton = Event::TAB;
 		break;
 	case VK_ESCAPE:
-		specialButton = ESC;
+		specialButton = Event::ESC;
 		break;
-    case VK_F1: 
-    case VK_F2: 
-    case VK_F3: 
-    case VK_F4: 
-    case VK_F5: 
-    case VK_F6: 
-    case VK_F7: 
-    case VK_F8: 
-    case VK_F11:
-		specialButton = F1 + (keyCode - VK_F1);
-		break;
-    case VK_F9: 
-		if (e.isAlt())
-			specialButton = LEFTJOYSTICK;
-		else 
-			specialButton = F9;
-		break;
-    case VK_F10:
-		if (e.isAlt())
-			specialButton = RIGHTJOYSTICK;
-		else 
-			specialButton = F10;
-		break;
-		*/
-	case 0: break;
+    case VK_F1:  specialButton = Event::F1;		break;
+    case VK_F2:  specialButton = Event::F2;		break;
+    case VK_F3:  specialButton = Event::F3;		break;
+    case VK_F4:  specialButton = Event::F4;		break;
+    case VK_F5:  specialButton = Event::F5;		break;
+    case VK_F6:  specialButton = Event::F6;		break;
+    case VK_F7:  specialButton = Event::F7;		break;
+    case VK_F8:  specialButton = Event::F8;		break;
+    case VK_F9:  specialButton = Event::F9;		break;
+    case VK_F10: specialButton = Event::F10;	break;
+    case VK_F11: specialButton = Event::F11;	break;
+    case VK_F12: specialButton = Event::F12;	break;
     default:
 		specialButton = Event::NO_BUTTON;
 		break;
@@ -665,7 +642,8 @@ PlatformWindowWin32::getButtonState(Event& event)
 {
 	event.setButtonState((GetKeyState(VK_SHIFT) & 0x8000) != 0,
 					(GetKeyState(VK_CONTROL) & 0x8000) != 0,
-					(GetKeyState(VK_MENU) & 0x8000) != 0);
+					(GetKeyState(VK_MENU) & 0x8000) != 0,
+					(GetKeyState(VK_CONTROL) & 0x8000) != 0);
 }
 
 void
@@ -807,7 +785,7 @@ PlatformWindowWin32::setFullScreen(bool fs)
 
 		Event e(Event::RESIZE, Fusion::Basic::getTime());
 		e.setSize((float) myFullScreenWidth, (float)myFullScreenHeight);
-		EventManager::sendEvent(e);
+		emmacore::getEmmaCore()->sendEvent(e);
 	}
 	else {
 		if (!myIsWindowFullScreen)
@@ -832,7 +810,7 @@ PlatformWindowWin32::setFullScreen(bool fs)
 
 		Event e(Event::RESIZE, Fusion::Basic::getTime());
 		e.setSize((float) myWindowWidth, (float) myWindowHeight);
-		EventManager::sendEvent(e);
+		emmacore::getEmmaCore()->sendEvent(e);
 	}
 }
 
@@ -886,7 +864,7 @@ PlatformWindowWin32::setFullScreenSize(int32_t width, int32_t height)
 
 		Event e(Event::RESIZE, Fusion::Basic::getTime());
 		e.setSize((float) myFullScreenWidth, (float)myFullScreenHeight);
-		EventManager::sendEvent(e);
+		emmacore::getEmmaCore()->sendEvent(e);
 	}
 }
 
@@ -934,7 +912,7 @@ PlatformWindowWin32::close()
 	}
 }
 
-String
+int32_t
 PlatformWindowWin32::run()
 {
 	// install the timer
@@ -951,7 +929,7 @@ PlatformWindowWin32::run()
 			DispatchMessage (&msg);
 		}
     }
-	return "QUIT";
+	return myParentWindow->getReturnCode();
 }
 
 void

@@ -394,12 +394,6 @@ Basic::getAppPath()
 	return String(name); //.resolveFileName("");
 }
 
-threadid_t
-Basic::getCurrentThreadId()
-{
-	return (threadid_t) ::GetCurrentThreadId();
-}
-
 String
 Basic::getHTTPProxy(const String& url)
 {

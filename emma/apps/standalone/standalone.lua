@@ -10,7 +10,7 @@
 ]]
 
 function handleEvent(event)
-	if not event.pressed and event.command then
+	if not event.pressed--[[ and event.command ]] then
 		if event.char == "r" then
 			return 1
 		elseif event.char == "o" then

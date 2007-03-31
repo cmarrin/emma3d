@@ -56,7 +56,7 @@ class PlatformWindowWin32 : public PlatformWindow
 		virtual void			setTitle(const Fusion::String& title );
 		virtual Fusion::String	getTitle() const;
 		
-		virtual Fusion::String	run();
+		virtual int32_t			run();
 		
 		virtual void			close();
 		virtual void			show();
@@ -110,7 +110,7 @@ class PlatformWindowWin32 : public PlatformWindow
 		
 		void	getButtonState(Event& event);
 		void	getMouseState(WPARAM wParam, Event& e);
-		void	classifyButton(unsigned int keyCode, bool ext, Event& e);
+		void	classifyButton(unsigned int keyCode, Event& e);
 
 	private:
 		void		_initGL();

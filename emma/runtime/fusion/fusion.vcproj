@@ -297,6 +297,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\FusionWin32Thread.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\FusionXML.cpp"
 				>
 			</File>
@@ -400,6 +404,10 @@
 			</File>
 			<File
 				RelativePath=".\FusionString.h"
+				>
+			</File>
+			<File
+				RelativePath=".\FusionThread.h"
 				>
 			</File>
 			<File

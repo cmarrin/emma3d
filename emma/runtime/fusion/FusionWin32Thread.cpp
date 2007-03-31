@@ -57,9 +57,8 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
 
 #include <windows.h>
 
-#include "EmmaThread.h"
+#include "FusionThread.h"
 
-using namespace Emma;
 using namespace Fusion;
 
 void
@@ -75,10 +74,8 @@ Thread::_finalize()
 void
 Thread::start()
 {
-	// set the iinstance that started this thread
+	// TODO: CFM - set the iinstance that started this thread
 	// so the new thread can also set it as its own instance pointer
-	myIInstance = IInstance::getIInstance();
-	myIEngine = Fusion::IEngine::getIEngine();
 
 	terminate();
 
@@ -90,12 +87,18 @@ Thread::start()
 void 
 Thread::terminate()
 {
+	requestTermination();
 	myGate.wait();
-	CloseHandle( (HANDLE)myThread );
+	CloseHandle((HANDLE)myThread);
 	myThread = NULL;
 	myTermReq = false;
 }
 
+Fusion::threadid_t
+Thread::getCurrentThreadId()
+{
+	return (threadid_t) ::GetCurrentThreadId();
+}
 
 void
 Mutex::_initialize()
@@ -120,11 +123,11 @@ Mutex::lock()
 
 	EnterCriticalSection((CRITICAL_SECTION*) myMutex);
 	if (++myLockCount > 1) {
-		assert(myThreadId == Basic::getCurrentThreadId());
+		assert(myThreadId == Thread::getCurrentThreadId());
 		return true;
 	}
 	else {
-		myThreadId = Basic::getCurrentThreadId();
+		myThreadId = Thread::getCurrentThreadId();
 		return false;
 	}
 }
