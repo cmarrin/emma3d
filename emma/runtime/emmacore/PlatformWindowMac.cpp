@@ -38,7 +38,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "FusionBasic.h"
 #include "FusionEngine.h"
 #include "PlatformWindowMac.h"
-#include "EventManager.h"
+#include "Event.h"
 
 using namespace Fusion;
 

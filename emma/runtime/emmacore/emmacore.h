@@ -35,7 +35,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
 #include "FusionObject.h"
-#include "EventManager.h"
+#include "Event.h"
 
 #if defined(MACOS)
 #include <OpenGL/OpenGL.h>
