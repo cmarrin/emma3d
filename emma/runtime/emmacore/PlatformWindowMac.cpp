@@ -477,9 +477,6 @@ PlatformWindowMac::_handleEvent(EventHandlerCallRef inRef, EventRef event)
 					break;
 				case kEventRawKeyModifiersChanged:
 				{
-					Event e(Event::BUTTON, Fusion::Basic::getTime());
-					_getButtonState(e);
-
 					uint32_t modifiers;
 					GetEventParameter(event, kEventParamKeyModifiers, typeUInt32, NULL, sizeof(uint32_t), NULL, &modifiers);
 					
@@ -487,22 +484,23 @@ PlatformWindowMac::_handleEvent(EventHandlerCallRef inRef, EventRef event)
 					myLastModifierState = modifiers;
 					
 					if ((shiftKey & moddiff) != 0) {
-						e.setButton(Event::SHIFT);
+						Event e(Event::SHIFT, Fusion::Basic::getTime());
+						_getButtonState(e);
 						e.setButtonPressed(e.isShift());
+						emmacore::getEmmaCore()->sendEvent(e);
 					}
 					else if ((controlKey & moddiff) != 0) {
-						e.setButton(Event::CONTROL);
-						e.setButtonPressed(e.isControl());
+						Event e(Event::CONTROL, Fusion::Basic::getTime());
+						_getButtonState(e);
+						e.setButtonPressed(e.isShift());
+						emmacore::getEmmaCore()->sendEvent(e);
 					}
 					else if ((optionKey & moddiff) != 0) {
-						e.setButton(Event::ALT);
-						e.setButtonPressed(e.isAlt());
-					}
-					else
-						e.setButton(Event::NO_BUTTON);
-
-					if (e.getButton() != Event::NO_BUTTON)
+						Event e(Event::ALT, Fusion::Basic::getTime());
+						_getButtonState(e);
+						e.setButtonPressed(e.isShift());
 						emmacore::getEmmaCore()->sendEvent(e);
+					}
 
 					break;
 				}
