@@ -10,12 +10,12 @@
 ]]
 
 function handleEvent(event)
-	if not event.pressed--[[ and event.command ]] then
-		if event.char == "r" then
+	if not event.pressed then
+		if (event.command and event.char == "r") or event.char == "\18" then
 			return 1
-		elseif event.char == "o" then
+		elseif (event.command and event.char == "o") or event.char == "\15" then
 			return 2
-		elseif event.char == "q" then
+		elseif (event.command and event.char == "q") or event.char == "\17" then
 			return -1
 		end
 	end

@@ -285,6 +285,25 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 			// send a BUTTON event if this is a SHIFT, CTL, ALT, or an ARROW key
 			
 			unsigned int keyCode = LOWORD(_wParam);
+
+			if (keyCode == VK_SHIFT) {
+				Event e(Event::SHIFT, Fusion::Basic::getTime());
+				self->getButtonState(e);
+				e.setButtonPressed(true);
+				return 0;
+			}
+			else if (keyCode == VK_CONTROL) {
+				Event e(Event::CONTROL, Fusion::Basic::getTime());
+				self->getButtonState(e);
+				e.setButtonPressed(true);
+				return 0;
+			}
+			else if (keyCode == VK_MENU) {
+				Event e(Event::ALT, Fusion::Basic::getTime());
+				self->getButtonState(e);
+				e.setButtonPressed(true);
+				return 0;
+			}
 			
 			Event e(Event::BUTTON, Fusion::Basic::getTime());
 			self->getButtonState(e);
@@ -330,11 +349,30 @@ PlatformWindowWin32::MyRenderWindowProc(HWND _wnd, UINT _msg,
 	case WM_SYSKEYUP:
 		{
 			// intercept all key strokes
-			// send a BUTTON event if this is a SHIFT, CTL, ALT, or an ARROW KEY
+			// send a BUTTON event if this is a button
 			// or if the key scan code matches myDownScanCode
 			
 			unsigned int keyCode = LOWORD(_wParam);
 			
+			if (keyCode == VK_SHIFT) {
+				Event e(Event::SHIFT, Fusion::Basic::getTime());
+				self->getButtonState(e);
+				e.setButtonPressed(false);
+				return 0;
+			}
+			else if (keyCode == VK_CONTROL) {
+				Event e(Event::CONTROL, Fusion::Basic::getTime());
+				self->getButtonState(e);
+				e.setButtonPressed(false);
+				return 0;
+			}
+			else if (keyCode == VK_MENU) {
+				Event e(Event::ALT, Fusion::Basic::getTime());
+				self->getButtonState(e);
+				e.setButtonPressed(false);
+				return 0;
+			}
+
 			Event e(Event::BUTTON, Fusion::Basic::getTime());
 			self->getButtonState(e);
 			self->classifyButton(keyCode, e);
@@ -571,15 +609,6 @@ PlatformWindowWin32::classifyButton(unsigned int keyCode, Event& e)
 		break;
     case VK_DOWN:
 		specialButton = Event::DOWNARROW;
-		break;
-    case VK_SHIFT:
-		specialButton = Event::SHIFT;
-		break;
-    case VK_CONTROL:
-		specialButton = Event::CONTROL;
-		break;
-    case VK_MENU:
-		specialButton = Event::ALT;
 		break;
     case VK_PRIOR :		// PageUp key
 		specialButton = Event::PAGEUP;
@@ -920,7 +949,7 @@ PlatformWindowWin32::run()
 
     MSG	msg;
     // loop on the message queue
-    while (1) {
+    while (myParentWindow->getReturnCode() == 0) {
 		int retval = GetMessage(&msg, 0, 0, 0);
 		if (retval < 0)
 			Fusion::Engine::getEngine()->log(L_ERROR,"emcore","error receiving message");

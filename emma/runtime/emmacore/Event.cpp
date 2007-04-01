@@ -45,6 +45,9 @@ Event::getTypeString(const EventType type)
 		case DISPLAY_RESIZE:	return "DISPLAY_RESIZE";
 		case REDRAW:			return "REDRAW";
 		case BUTTON:			return "BUTTON";
+		case SHIFT:				return "SHIFT";
+		case CONTROL:			return "CONTROL";
+		case ALT:				return "ALT";
 		case LMOUSE:			return "LMOUSE";
 		case MMOUSE:			return "MMOUSE";
 		case RMOUSE:			return "RMOUSE";
@@ -62,9 +65,6 @@ Event::getButtonString(const ButtonType type)
 		case RIGHTARROW:	return "RIGHTARROW";
 		case UPARROW:		return "UPARROW";
 		case DOWNARROW:		return "DOWNARROW";
-		case SHIFT:			return "SHIFT";
-		case CONTROL:		return "CONTROL";
-		case ALT:			return "ALT";
 		case PAGEUP:		return "PAGEUP";
 		case PAGEDOWN:		return "PAGEDOWN";
 		case HOME:			return "HOME";
@@ -251,6 +251,9 @@ Event::getEventTypeFromString(const Fusion::String& t)
 	else if (t == "DISPLAY_RESIZE")	type = Event::DISPLAY_RESIZE;
 	else if (t == "REDRAW")			type = Event::REDRAW;
 	else if (t == "BUTTON")			type = Event::BUTTON;
+	else if (t == "SHIFT")			type = Event::SHIFT;
+	else if (t == "CONTROL")		type = Event::CONTROL;
+	else if (t == "ALT")			type = Event::ALT;
 	else if (t == "LMOUSE")			type = Event::LMOUSE;
 	else if (t == "MMOUSE")			type = Event::MMOUSE;
 	else if (t == "RMOUSE")			type = Event::RMOUSE;
@@ -270,9 +273,6 @@ Event::getButtonTypeFromString(const Fusion::String& bt)
 	else if (bt == "RIGHTARROW")	buttonType = Event::RIGHTARROW;
 	else if (bt == "UPARROW")		buttonType = Event::UPARROW;
 	else if (bt == "DOWNARROW")		buttonType = Event::DOWNARROW;
-	else if (bt == "SHIFT")			buttonType = Event::SHIFT;
-	else if (bt == "CONTROL")		buttonType = Event::CONTROL;
-	else if (bt == "ALT")			buttonType = Event::ALT;
 	else if (bt == "PAGEUP")		buttonType = Event::PAGEUP;
 	else if (bt == "PAGEDOWN")		buttonType = Event::PAGEDOWN;
 	else if (bt == "HOME")			buttonType = Event::HOME;
