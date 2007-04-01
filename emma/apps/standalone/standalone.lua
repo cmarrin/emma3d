@@ -56,6 +56,7 @@ while true do
 	
 	os.setenv("$CONTAINER_NAME", "standalone")
 	local f = fusion:load(file)
+	file:close()
 	if not f or type(f) ~= "function" then
 		break
 	else
