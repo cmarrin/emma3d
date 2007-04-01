@@ -211,7 +211,7 @@ emmacore::processEvents(double ts)
 	while (!myEventQueue.isEmpty()) {
 		Event event = *(myEventQueue.get());
 		myEventQueue.remove();
-		//printf(">>> event: %s\n", event->getEventInfoString().getString());
+		printf(">>> event: %s\n", event.getEventInfoString().getString());
 		
 		int t = (int) event.getType();
 		if (t >= 0 && t < myEventList.getNum() && myEventList[t].getNum() > 0) {
