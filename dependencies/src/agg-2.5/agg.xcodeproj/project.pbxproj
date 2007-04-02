@@ -272,6 +272,7 @@
 		495CEAFF0B5F32A600CABF4C /* trans_curve2_ft.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = trans_curve2_ft.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		495CEB010B5F32A600CABF4C /* trans_curve2_ft-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "trans_curve2_ft-Info.plist"; sourceTree = "<group>"; };
 		495CEB560B5F36C800CABF4C /* trans_curve1_ft.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; name = trans_curve1_ft.cpp; path = examples/trans_curve1_ft.cpp; sourceTree = "<group>"; };
+		49F9AA730BC1423100DA071B /* gradients.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; name = gradients.cpp; path = examples/gradients.cpp; sourceTree = "<group>"; };
 		D2AAC046055464E500DB518D /* libagg.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libagg.a; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -556,6 +557,7 @@
 		492B2E850B59EF620046CD30 /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				49F9AA730BC1423100DA071B /* gradients.cpp */,
 				495CEB560B5F36C800CABF4C /* trans_curve1_ft.cpp */,
 				495CE9F10B5D2D9800CABF4C /* interactive_polygon.cpp */,
 				495CE9F20B5D2D9800CABF4C /* interactive_polygon.h */,

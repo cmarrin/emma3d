@@ -120,7 +120,7 @@ emmacore::run(Fusion::Args& args)
 		Window* win = Window::create(0);
 		
 		// now add all the children of the root node to the window
-		Fusion::Value root = args[1];
+		Fusion::Value root = args[2];
 		if (root.isObject()) {
 			uint32_t n = root.getObject()->getNumChildren();
 			for (uint32_t j = 0; j < n; ++j) {
