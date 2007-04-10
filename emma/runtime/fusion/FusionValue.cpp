@@ -755,6 +755,28 @@ Value::getNum() const
 		}
 	case T_TABLE:
 		return _getTableSize(myValue.i);
+	case T_USERDATA: 
+		{
+			// if this is a float array, set the size
+			Args args(myState);
+			args.pushRef(myValue.i);			// v
+			args.pushMetatable(-1);				// v,mt
+			args.pushProperty(-1, -1);			// v,mt,type
+			if (!args.isNumber(-1)) {
+				args.pop(3);
+				return 0;
+			}
+
+			if ((ValueType) (int32_t) args.getNumber(-1) != T_FLOATARRAY) {
+				args.pop(3);
+				return 0;
+			}
+
+			FloatArray* a = (FloatArray*) args.getUserData(-3);
+			uint32_t n = a->getNum();
+			args.pop(3);
+			return n;
+		}
 	}
 	return 0;
 }
@@ -770,6 +792,26 @@ Value::setNum(uint32_t n)
 		uint32_t cur = getNum();
 		for ( ; n < cur; ++n)
 			setProperty(n+1, Value());
+	}
+	else if (myType == T_USERDATA) {
+		// if this is a float array, set the size
+		Args args(myState);
+		args.pushRef(myValue.i);			// v
+		args.pushMetatable(-1);				// v,mt
+		args.pushProperty(-1, -1);			// v,mt,type
+		if (!args.isNumber(-1)) {
+			args.pop(3);
+			return;
+		}
+
+		if ((ValueType) (int32_t) args.getNumber(-1) != T_FLOATARRAY) {
+			args.pop(3);
+			return;
+		}
+
+		FloatArray* a = (FloatArray*) args.getUserData(-3);
+		a->setNum(n);
+		args.pop(3);
 	}
 }
 

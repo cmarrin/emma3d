@@ -79,7 +79,7 @@ Interpolator::setIndex(lua_State* l)
 		if (args.isEqual("type", -2))
 			_setType(args[-1].getString());
 		if (args.isEqual("fraction", -2)) {
-			evaluate(myValue, 0,0,0, (float) args[-1].getNumber());
+			evaluate((float) args[-1].getNumber(), myValue);
 			if (myOnValueFunc.isFunction()) {
 				myOnValueFunc.callValue(Fusion::Value(this), myValue);
 			}
@@ -220,7 +220,7 @@ Interpolator::_setType(const Fusion::String& type)
 }
 
 void
-Interpolator::evaluate(Fusion::Value& vertex, int32_t offset, int32_t nelts, int32_t stride, float fraction)
+Interpolator::evaluate(float fraction, Fusion::Value& vertex, int32_t offset, int32_t nelts, int32_t stride)
 {
 	if (myNumValuesPerKey <= 0)
 		return;

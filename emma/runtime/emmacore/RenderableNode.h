@@ -77,6 +77,8 @@ public:
 	
 	bool			inheritProperty(const Fusion::String& prop, Fusion::Value& val);
 	
+	static Fusion::Value	getPropertyOrStyle(Fusion::Value& val, const Fusion::Id& id);
+	
 protected:
 	const Fusion::Matrix&	getMatrix();
 	bool					hasMatrix() const	{ return myTransform != NULL; }

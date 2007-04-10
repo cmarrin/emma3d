@@ -68,7 +68,7 @@ class Interpolator : public Fusion::Object {
 	virtual int		setIndex(lua_State* l);
 
 	virtual void onValue(Fusion::Value& func)		{ myOnValueFunc = func; setProperty("__onValueFunc", myOnValueFunc); }
-	virtual void evaluate(Fusion::Value& vertex, int32_t offset, int32_t nelts, int32_t stride, float fraction);
+	virtual void evaluate(float fraction, Fusion::Value& vertex, int32_t offset=0, int32_t nelts=0, int32_t stride=0);
 	
 	protected:
 	virtual void _setKey(const Fusion::Value& key);

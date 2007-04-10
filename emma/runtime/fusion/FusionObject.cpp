@@ -940,9 +940,11 @@ Object::_find(const String& name, Object* lib)
 	}
 	
 	// not found, look in lib
-	val = lib->getProperty(name);
-	if (val.isObject() || val.isFunction())
-		return val;
+	if (lib) {
+		val = lib->getProperty(name);
+		if (val.isObject() || val.isFunction())
+			return val;
+	}
 	
 	// not found in the chain, look in global
 	val = getEngine()->getGlobal().getProperty(name);

@@ -188,5 +188,25 @@ RenderableNode::getRenderer2D()
 	return renderer;
 }
 
+Fusion::Value
+RenderableNode::getPropertyOrStyle(Fusion::Value& val, const Fusion::Id& id)
+{
+	// get the passed id from the value's properties or from its style
+	Fusion::String style = val.getProperty("style").getString();
+	Fusion::Vector<Fusion::String>	a;
+	style.split(";", a);
+	for (uint32_t i = 0; i < a.getNum(); ++i) {
+		Fusion::Vector<Fusion::String>	aa;
+		a[i].split(":", aa);
+		if (aa.getNum() != 2)
+			continue;
+		if (aa[0] == id)
+			return Fusion::Value(aa[1]);
+	}
+	
+	// not found in style, just return the prop
+	return val.getProperty(id);
+}
+
 
 

@@ -103,6 +103,8 @@ protected:
 	void arcq2(double cx, double cy , double rx, double ry);
 	void arcq3(double cx, double cy , double rx, double ry);
 	void arcq4(double cx, double cy , double rx, double ry);
+	
+	Fusion::String			getColorRef(const Fusion::String& s) const;
 
 private:
 	bool					setAttr(const char* name, const Fusion::Value& val);
@@ -114,6 +116,7 @@ private:
 	agg::path_storage		myPath;
 
 	agg::rgba8				myFillColor;
+	Fusion::String			myFillRef;
 	agg::rgba8				myStrokeColor;
 	bool					myFillFlag;
 	bool					myStrokeFlag;

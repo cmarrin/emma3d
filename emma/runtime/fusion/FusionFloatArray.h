@@ -48,6 +48,7 @@ namespace Fusion {
 	class FloatArray {
 	public:
 		FUSION_EXPORT static void create(Args& args, int32_t nargs);
+		FUSION_EXPORT static Value create(const Vector<float>& a);
 
 		/**
 		 * Default constructor 

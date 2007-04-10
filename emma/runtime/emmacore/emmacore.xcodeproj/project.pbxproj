@@ -22,6 +22,7 @@
 		49B061070B67321C00DF39D1 /* PlatformMac.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49B061060B67321C00DF39D1 /* PlatformMac.cpp */; };
 		49B061990B6CEFAD00DF39D1 /* Text.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49B061970B6CEFAD00DF39D1 /* Text.cpp */; };
 		49F07CA70BBF1C4F00069A3A /* Event.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49F07CA50BBF1C4F00069A3A /* Event.cpp */; };
+		49F9AE660BC533D000DA071B /* Gradient.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49F9AE640BC533D000DA071B /* Gradient.cpp */; };
 		49FC56DF0BA11E8B00851F01 /* TSpan.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49FC56DD0BA11E8B00851F01 /* TSpan.cpp */; };
 		49FC56EF0BA1AFCE00851F01 /* Renderer2D.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49FC56ED0BA1AFCE00851F01 /* Renderer2D.cpp */; };
 		49FC597F0BA4CEBF00851F01 /* Path.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49FC597D0BA4CEBF00851F01 /* Path.cpp */; };
@@ -102,6 +103,8 @@
 		49BB520F0B7F669400117287 /* agg.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = agg.xcodeproj; path = "../../../dependencies/src/agg-2.5/agg.xcodeproj"; sourceTree = SOURCE_ROOT; };
 		49F07CA50BBF1C4F00069A3A /* Event.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Event.cpp; sourceTree = "<group>"; };
 		49F07CA60BBF1C4F00069A3A /* Event.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Event.h; sourceTree = "<group>"; };
+		49F9AE640BC533D000DA071B /* Gradient.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Gradient.cpp; sourceTree = "<group>"; };
+		49F9AE650BC533D000DA071B /* Gradient.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Gradient.h; sourceTree = "<group>"; };
 		49FC56DD0BA11E8B00851F01 /* TSpan.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = TSpan.cpp; sourceTree = "<group>"; };
 		49FC56DE0BA11E8B00851F01 /* TSpan.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = TSpan.h; sourceTree = "<group>"; };
 		49FC56ED0BA1AFCE00851F01 /* Renderer2D.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Renderer2D.cpp; sourceTree = "<group>"; };
@@ -162,6 +165,8 @@
 		08FB77ADFE841716C02AAC07 /* Source */ = {
 			isa = PBXGroup;
 			children = (
+				49F9AE640BC533D000DA071B /* Gradient.cpp */,
+				49F9AE650BC533D000DA071B /* Gradient.h */,
 				49F07CA50BBF1C4F00069A3A /* Event.cpp */,
 				49F07CA60BBF1C4F00069A3A /* Event.h */,
 				4999E9840B643D3000FD1A3D /* DataStreamMac.h */,
@@ -324,6 +329,7 @@
 				49FC597F0BA4CEBF00851F01 /* Path.cpp in Sources */,
 				4931F83A0BB022AB00166616 /* Group.cpp in Sources */,
 				49F07CA70BBF1C4F00069A3A /* Event.cpp in Sources */,
+				49F9AE660BC533D000DA071B /* Gradient.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

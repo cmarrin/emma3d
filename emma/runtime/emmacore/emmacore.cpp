@@ -36,6 +36,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "emmacore.h"
 #include "Window.h"
 #include "Image.h"
+#include "Gradient.h"
 #include "Group.h"
 #include "Path.h"
 #include "Text.h"
@@ -71,24 +72,30 @@ emmacore::initializeClass()
 	setProperty("Timer", Timer::getClassObject());
 	setProperty("Interpolator", Interpolator::getClassObject());
 	
-	setProperty("g", Group::getClassObject());		// alias for SVG
+	setProperty("g", Group::getClassObject());							// alias for SVG
 	setProperty("Group", Group::getClassObject());
 	
-	setProperty("path", Path::getClassObject());		// alias for SVG
+	setProperty("path", Path::getClassObject());						// alias for SVG
 	setProperty("Path", Path::getClassObject());
 	
-	setProperty("rect", SVGRect::getClassObject());		// alias for SVG
+	setProperty("rect", SVGRect::getClassObject());						// alias for SVG
 	setProperty("Rect", SVGRect::getClassObject());
-	setProperty("circle", SVGCircle::getClassObject());		// alias for SVG
+	setProperty("circle", SVGCircle::getClassObject());					// alias for SVG
 	setProperty("Circle", SVGCircle::getClassObject());
-	setProperty("ellipse", SVGEllipse::getClassObject());		// alias for SVG
+	setProperty("ellipse", SVGEllipse::getClassObject());				// alias for SVG
 	setProperty("Ellipse", SVGEllipse::getClassObject());
-	setProperty("line", SVGLine::getClassObject());		// alias for SVG
+	setProperty("line", SVGLine::getClassObject());						// alias for SVG
 	setProperty("Line", SVGLine::getClassObject());
-	setProperty("polyline", SVGPolyline::getClassObject());		// alias for SVG
+	setProperty("polyline", SVGPolyline::getClassObject());				// alias for SVG
 	setProperty("Polyline", SVGPolyline::getClassObject());
-	setProperty("polygon", SVGPolygon::getClassObject());		// alias for SVG
+	setProperty("polygon", SVGPolygon::getClassObject());				// alias for SVG
 	setProperty("Polygon", SVGPolygon::getClassObject());
+	setProperty("radialGradient", RadialGradient::getClassObject());	// alias for SVG
+	setProperty("RadialGradient", RadialGradient::getClassObject());
+	setProperty("linearGradient", LinearGradient::getClassObject());	// alias for SVG
+	setProperty("LinearGradient", LinearGradient::getClassObject());
+	setProperty("stop", Object::getClassObject());						// alias for SVG
+	setProperty("Stop", Object::getClassObject());
 	
 	Fusion::Engine::getEngine()->getGlobal().setProperty("__windows", Fusion::Value::createTable());
 	

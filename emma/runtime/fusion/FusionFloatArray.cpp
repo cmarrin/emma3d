@@ -35,6 +35,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #include "FusionFloatArray.h"
 #include "FusionArgs.h"
+#include "FusionEngine.h"
 
 using namespace Fusion;
 
@@ -185,3 +186,16 @@ FloatArray::create(Args& args, int32_t nargs)
 	args.setMetatable(-2);
 	__setargs(args, nargs+1);
 }
+
+Value
+FloatArray::create(const Vector<float>& a)
+{
+	Args args(Engine::getEngine());
+	create(args,0);
+	Value val = args[-1];
+	args.pop();
+	val.setNum(a.getNum());
+	memcpy(val.getFloatV(), &a[0], a.getNum() * sizeof(float));
+	return val;
+}
+
