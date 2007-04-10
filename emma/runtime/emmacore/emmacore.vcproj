@@ -175,6 +175,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\Gradient.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\Group.cpp"
 				>
 			</File>
@@ -242,6 +246,10 @@
 			</File>
 			<File
 				RelativePath=".\Event.h"
+				>
+			</File>
+			<File
+				RelativePath=".\Gradient.h"
 				>
 			</File>
 			<File
