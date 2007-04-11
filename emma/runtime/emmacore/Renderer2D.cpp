@@ -123,9 +123,8 @@ Renderer2D::renderText(Window* window, const Fusion::Value& spans, const Fusion:
 						curves& curve, PlatformImage* image, Fusion::Vec2f& orig)
 {
 	agg::pixfmt_bgra32 pixf(window->getRenderBuffer2D()->getAGGRenderBuffer());
-	renderer_base rb(pixf);
-	renderer_solid r(rb);
-	rb.clear(agg::rgba(0, 0, 0, 0));
+	renderer_base_bgra32 rb(pixf);
+	renderer_solid_bgra32 r(rb);
 
 	scanline_type sl;
 	agg::rasterizer_scanline_aa<> ras;
@@ -151,7 +150,9 @@ Renderer2D::renderText(Window* window, const Fusion::Value& spans, const Fusion:
 						(uint32_t) (color[2]*255), (uint32_t) (color[3]*255)));
 	uint32_t n = spans.getNum();
 	
-	for (uint32_t i = 0; i < n; ++i) {
+	// first pass, collect the size
+	uint32_t i;
+	for (i = 0; i < n; ++i) {
 		TSpan* span = dynamic_cast<TSpan*>(spans.getProperty(i).getObject());
 		if (span == NULL)
 			continue;
@@ -174,6 +175,34 @@ Renderer2D::renderText(Window* window, const Fusion::Value& spans, const Fusion:
 				if (glyphMaxX > maxX)	maxX = glyphMaxX;
 				if (glyphMaxY > maxY)	maxY = glyphMaxY;
 				
+				myFontManager.add_kerning(&x, &y);
+
+				// increment pen position
+				x += glyph->advance_x;
+				y += glyph->advance_y;
+			}
+			++p;
+		}
+	}
+	
+	// second pass, render
+	rb.copy_bar(minX, minY, maxX, maxY, agg::rgba(0, 0, 0, 0));
+	
+	x = (pos[0]+1) * (width/2);
+	y = (pos[1]+1) * (height/2);
+	
+	for (i = 0; i < n; ++i) {
+		TSpan* span = dynamic_cast<TSpan*>(spans.getProperty(i).getObject());
+		if (span == NULL)
+			continue;
+			
+		const char* p = span->getString().getString();
+		
+		while(*p)
+		{
+			const agg::glyph_cache* glyph = myFontManager.glyph(*p);
+			if(glyph)
+			{
 				myFontManager.add_kerning(&x, &y);
 				myFontManager.init_embedded_adaptors(glyph, x, y);
 

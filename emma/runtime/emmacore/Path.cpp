@@ -54,7 +54,6 @@ POSSIBILITY OF SUCH DAMAGE.
 #define CIRCLE_MAGIC	0.55228475
 
 typedef agg::rgba8 color_type;
-typedef agg::pixfmt_bgra32 pixfmt;
 
 // support for gradient fills
 struct color_function_profile
@@ -442,10 +441,9 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 	else if (myAffineTransformSet && inheritProperty("transform", val))
 		setAttr("transform", val);
 
-	pixfmt pixf(window->getRenderBuffer2D()->getAGGRenderBuffer());
-	Renderer2D::renderer_base rb(pixf);
-	Renderer2D::renderer_solid ren(rb);
-	rb.clear(agg::rgba(0, 0, 0, 0));
+	agg::pixfmt_bgra32 pixf(window->getRenderBuffer2D()->getAGGRenderBuffer());
+	Renderer2D::renderer_base_bgra32 rb(pixf);
+	Renderer2D::renderer_solid_bgra32 ren(rb);
 
 	Renderer2D::scanline_type sl;
 	agg::rasterizer_scanline_aa<> ras;
@@ -464,6 +462,7 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 	double minX, minY;
 	double maxX, maxY;
 	agg::conv_transform<agg::path_storage> trans(myPath, myAffineTransform);
+	rb.copy_bar(minX, minY, maxX, maxY, agg::rgba(0, 0, 0, 0));
 	
 	// bounding_rect needs to get an index from an array. So we send in a dummy one
 	unsigned dummy[1] = { 0 };

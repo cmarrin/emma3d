@@ -75,8 +75,8 @@ protected:
 	virtual ~Renderer2D();
 
 public:
-	typedef agg::renderer_base<agg::pixfmt_bgra32> renderer_base;
-	typedef agg::renderer_scanline_aa_solid<renderer_base> renderer_solid;
+	typedef agg::renderer_base<agg::pixfmt_bgra32> renderer_base_bgra32;
+	typedef agg::renderer_scanline_aa_solid<renderer_base_bgra32> renderer_solid_bgra32;
 	typedef agg::scanline_p8 scanline_type;
 	typedef agg::font_engine_freetype_int32 font_engine_type;
 	typedef agg::font_cache_manager<font_engine_type> font_manager_type;
