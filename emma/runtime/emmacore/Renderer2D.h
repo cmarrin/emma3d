@@ -38,6 +38,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "agg_renderer_base.h"
 #include "agg_renderer_scanline.h"
 #include "agg_pixfmt_rgba.h"
+#include "agg_pixfmt_gray.h"
 #include "agg_scanline_p.h"
 #include "agg_rasterizer_scanline_aa.h"
 #include "agg_font_freetype.h"
@@ -76,6 +77,7 @@ protected:
 
 public:
 	typedef agg::renderer_base<agg::pixfmt_bgra32> renderer_base_bgra32;
+	typedef agg::renderer_base<agg::pixfmt_gray8> renderer_base_gray8;
 	typedef agg::renderer_scanline_aa_solid<renderer_base_bgra32> renderer_solid_bgra32;
 	typedef agg::scanline_p8 scanline_type;
 	typedef agg::font_engine_freetype_int32 font_engine_type;

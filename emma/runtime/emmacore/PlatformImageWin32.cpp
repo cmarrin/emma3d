@@ -46,9 +46,15 @@ PlatformImage::create(const String& src)
 }
 
 PlatformImage*
+PlatformImage::create(const uint8_t* buf, size_t size)
+{
+	return new PlatformImageWin32(buf, size);
+}
+
+PlatformImage*
 PlatformImage::create(int32_t width, int32_t height, PixelFormat pixfmt)
 {
-	return new PlatformImageWin32(width, height, pixfmt);
+	return new PlatformImage(width, height, pixfmt);
 }
 
 PlatformImageWin32::PlatformImageWin32(const String& src) : myStride(0)
@@ -90,22 +96,43 @@ PlatformImageWin32::PlatformImageWin32(const String& src) : myStride(0)
 	delete bitmap;
 }
 
-PlatformImageWin32::PlatformImageWin32(int32_t width, int32_t height, PixelFormat pixfmt)
+PlatformImageWin32::PlatformImageWin32(const uint8_t* buf, size_t size) : myStride(0)
 {
-	myPixelFormat = pixfmt;
-	setWidth(width);
-	setHeight(height);
-	
-	if (width == 0 || height == 0)
-		return;
-
-	int32_t rowlen = 1;
-	switch(pixfmt) {
-		case PF_BGRA32:		rowlen = width << 2; break;
+	// For Win32:
+	//	- init GDI+
+	//	- create Bitmap object using IStream (DataStreamWin32?)
+	//	- Save the bitmap until rendering time
+	//
+	// At rendering time:
+	//	- Do LockBits to get a BitmapData object
+	//	- Setup GL texture
+	//	- do glTexImage2D with pointer in BitmapData
+	//	- UnlockBits and delete Bitmap
+	static ULONG_PTR gGDIPlusPtr = NULL;
+	if (gGDIPlusPtr == NULL) {
+		Gdiplus::GdiplusStartupInput input;
+		Gdiplus::GdiplusStartup(&gGDIPlusPtr, &input, NULL);
 	}
-	
-	setData(malloc(rowlen*height), false);
-	getAGGRenderBuffer().attach((agg::int8u*) getData(), getWidth(), getHeight(), rowlen);
+
+	// create bitmap object
+	DataStreamWin32 ds;
+	ds.openBuffer(buf, size);
+    IStream* stream = ds.createIStream();
+	Gdiplus::Bitmap* bitmap = Gdiplus::Bitmap::FromStream(stream);
+	setWidth((size_t) bitmap->GetWidth());
+	setHeight((size_t) bitmap->GetHeight());
+    stream->Release();
+
+	Gdiplus::BitmapData bitmapData;
+	Gdiplus::Rect rect(0, 0, getWidth(), getWidth());
+	Gdiplus::Status status = bitmap->LockBits(&rect, Gdiplus::ImageLockModeRead, 
+												PixelFormat32bppARGB, &bitmapData);
+
+	myStride = bitmapData.Stride / 4;
+	setData(calloc(myStride*4, getHeight()), true);
+	memcpy(getData(), bitmapData.Scan0, myStride * 4 * getHeight());
+	bitmap->UnlockBits(&bitmapData);
+	delete bitmap;
 }
 
 PlatformImageWin32::~PlatformImageWin32()

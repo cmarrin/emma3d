@@ -443,8 +443,6 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 
 	agg::pixfmt_bgra32 pixf(window->getRenderBuffer2D()->getAGGRenderBuffer());
 	Renderer2D::renderer_base_bgra32 rb(pixf);
-	Renderer2D::renderer_solid_bgra32 ren(rb);
-
 	Renderer2D::scanline_type sl;
 	agg::rasterizer_scanline_aa<> ras;
 
@@ -462,7 +460,6 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 	double minX, minY;
 	double maxX, maxY;
 	agg::conv_transform<agg::path_storage> trans(myPath, myAffineTransform);
-	rb.copy_bar(minX, minY, maxX, maxY, agg::rgba(0, 0, 0, 0));
 	
 	// bounding_rect needs to get an index from an array. So we send in a dummy one
 	unsigned dummy[1] = { 0 };
@@ -473,6 +470,7 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 	minY -= myStrokeWidth;
 	maxX += myStrokeWidth;
 	maxY += myStrokeWidth;
+	rb.copy_bar(minX, minY, maxX, maxY, agg::rgba(0, 0, 0, 0));
 
 	agg::trans_affine mtx;
 	//mtx.translate(myStrokeWidth,-myStrokeWidth);
@@ -574,12 +572,11 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 
 		color = myFillColor;
 		color.opacity(color.opacity() * opacity);
-		ren.color(color);
 
 		if (myFillFlag && !myFillRef.isEmpty())
 			agg::render_scanlines_aa(ras, sl, rb, span_alloc, span_gen);
 		else
-			agg::render_scanlines(ras, sl, ren);
+			agg::render_scanlines_aa_solid(ras, sl, rb, color);
 	}
 
 	if(myStrokeFlag)
@@ -604,8 +601,7 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 		ras.add_path(m_curved_stroked_trans, 0);
 		color = myStrokeColor;
 		color.opacity(color.opacity() * opacity);
-		ren.color(color);
-		agg::render_scanlines(ras, sl, ren);
+		agg::render_scanlines_aa_solid(ras, sl, rb, color);
 	}
 
 	myOrigin[0] = (float) minX;

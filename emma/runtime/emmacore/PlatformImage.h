@@ -36,23 +36,32 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #include "emmacore.h"
 #include "FusionString.h"
+#include "Renderer2D.h"
 #include "agg_rendering_buffer.h"
 
 class PlatformImage
 {
 	public:
-		enum PixelFormat { PF_BGRA32 };
+		enum PixelFormat { PF_BGRA32, PF_GRAY };
 		
-		PlatformImage() :	myTextureName(0), myWidth(0), myHeight(0), myData(NULL), 
-							myIsDataTemp(false), myIsPowerOf2(false) { }
-		virtual ~PlatformImage()			{ }
+		PlatformImage() :	myTextureName(0), myWidth(0), myHeight(0), myData(NULL)
+							,myPixelFormat(PF_BGRA32), myStride(0)
+							,myIsDataTemp(false), myIsPowerOf2(false)
+							,myPixelFormatBGRA32(myBuffer)
+							,myPixelFormatGray8(myBuffer)
+							,myRendererBaseBGRA32(myPixelFormatBGRA32)
+							,myRendererBaseGray8(myPixelFormatGray8)
+		{ }
+		PlatformImage(int32_t width, int32_t height, PixelFormat pixfmt);
+
+		virtual ~PlatformImage();
 		
 		static PlatformImage*	create(const Fusion::String& src);
 		static PlatformImage*	create(const uint8_t* buf, size_t size);
 		static PlatformImage*	create(int32_t width, int32_t height, PixelFormat pixfmt);
 		
-		virtual void			setTexture() = 0;
-		virtual void			copyTexture(PlatformImage* img, int32_t x, int32_t y, int32_t w, int32_t h) = 0;
+		virtual void			setTexture();
+		virtual void			copyTexture(PlatformImage* img, int32_t x, int32_t y, int32_t w, int32_t h);
 		
 		void					setWidth(size_t w)		{ myWidth = w; myIsPowerOf2 = _ispot(myWidth) && _ispot(myHeight); }
 		size_t					getWidth() const		{ return myWidth; }
@@ -80,7 +89,9 @@ class PlatformImage
 			}
 		}
 		
-		agg::rendering_buffer&	getAGGRenderBuffer()	{ return myBuffer; }
+		agg::rendering_buffer&						getAGGRenderBuffer()			{ return myBuffer; }
+		Renderer2D::renderer_base_bgra32&			getAGGRendererBaseBGRA32()		{ return myRendererBaseBGRA32; }
+		Renderer2D::renderer_base_gray8&			getAGGRendererBaseGray8()		{ return myRendererBaseGray8; }
 		
 		PixelFormat				getPixelFormat() const	{ return myPixelFormat; }
 	
@@ -91,6 +102,7 @@ class PlatformImage
 		
 	protected:
 		PixelFormat				myPixelFormat;
+		uint32_t				myStride;
 		
 		bool					_ispot(size_t s)
 		{
@@ -104,7 +116,12 @@ class PlatformImage
 		}
 		
 	private:
-		agg::rendering_buffer	myBuffer;
+		agg::rendering_buffer				myBuffer;
+		agg::pixfmt_bgra32					myPixelFormatBGRA32;
+		agg::pixfmt_gray8					myPixelFormatGray8;
+		Renderer2D::renderer_base_bgra32	myRendererBaseBGRA32;
+		Renderer2D::renderer_base_gray8		myRendererBaseGray8;
+		
 		GLuint					myTextureName;
 		size_t					myWidth, myHeight;
 		void*					myData;

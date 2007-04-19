@@ -49,10 +49,6 @@ class PlatformImageMac : public PlatformImage
 		virtual bool			isNormalizedTexCoords() const	{ return isPowerOf2(); }
 
 	public:
-		virtual ~PlatformImageMac();
-		
-		virtual void			setTexture();
-		virtual void			copyTexture(PlatformImage* img, int32_t x, int32_t y, int32_t w, int32_t h);
 		
 	private:
 };
