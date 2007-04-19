@@ -470,7 +470,7 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 	minY -= myStrokeWidth;
 	maxX += myStrokeWidth;
 	maxY += myStrokeWidth;
-	rb.copy_bar(minX, minY, maxX, maxY, agg::rgba(0, 0, 0, 0));
+	rb.copy_bar((int) minX, (int) minY, (int) maxX, (int) maxY, agg::rgba(0, 0, 0, 0));
 
 	agg::trans_affine mtx;
 	//mtx.translate(myStrokeWidth,-myStrokeWidth);

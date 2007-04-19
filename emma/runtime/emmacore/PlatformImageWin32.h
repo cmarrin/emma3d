@@ -45,7 +45,7 @@ class PlatformImageWin32 : public PlatformImage
 	
 	protected:
 		PlatformImageWin32(const Fusion::String& src);
-		PlatformImageMac(const uint8_t* buf, size_t size);
+		PlatformImageWin32(const uint8_t* buf, size_t size);
 		PlatformImageWin32(int32_t width, int32_t height, PixelFormat pixfmt);
 		
 	public:
