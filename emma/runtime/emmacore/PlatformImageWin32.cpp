@@ -57,7 +57,7 @@ PlatformImage::create(int32_t width, int32_t height, PixelFormat pixfmt)
 	return new PlatformImage(width, height, pixfmt);
 }
 
-PlatformImageWin32::PlatformImageWin32(const String& src)
+PlatformImageWin32::PlatformImageWin32(const String& src) : PlatformImage(0,0,PF_BGRA32)
 {
 	// For Win32:
 	//	- init GDI+
@@ -96,7 +96,7 @@ PlatformImageWin32::PlatformImageWin32(const String& src)
 	delete bitmap;
 }
 
-PlatformImageWin32::PlatformImageWin32(const uint8_t* buf, size_t size)
+PlatformImageWin32::PlatformImageWin32(const uint8_t* buf, size_t size) : PlatformImage(0,0,PF_BGRA32)
 {
 	// For Win32:
 	//	- init GDI+

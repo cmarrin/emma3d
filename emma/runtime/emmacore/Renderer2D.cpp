@@ -186,7 +186,7 @@ Renderer2D::renderText(Window* window, const Fusion::Value& spans, const Fusion:
 	}
 	
 	// second pass, render
-	rb.copy_bar(minX, minY, maxX, maxY, agg::rgba(0, 0, 0, 0));
+	rb.copy_bar((int32_t) minX, (int32_t) minY, (int32_t) maxX, (int32_t) maxY, agg::rgba(0, 0, 0, 0));
 	
 	x = (pos[0]+1) * (width/2);
 	y = (pos[1]+1) * (height/2);

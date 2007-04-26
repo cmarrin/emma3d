@@ -390,7 +390,7 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 	minY -= myStrokeWidth;
 	maxX += myStrokeWidth;
 	maxY += myStrokeWidth;
-	img->clear(minX, minY, maxX, maxY, Fusion::Color4f(0, 0, 0, 0));
+	img->clear((int32_t) minX, (int32_t) minY, (int32_t) maxX, (int32_t) maxY, Fusion::Color4f(0, 0, 0, 0));
 
 	agg::trans_affine mtx;
 	//mtx.translate(myStrokeWidth,-myStrokeWidth);
