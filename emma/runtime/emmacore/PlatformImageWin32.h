@@ -49,14 +49,9 @@ class PlatformImageWin32 : public PlatformImage
 		PlatformImageWin32(int32_t width, int32_t height, PixelFormat pixfmt);
 		
 	public:
-		virtual ~PlatformImageWin32();
-		
-		virtual void			setTexture();
-		virtual void			copyTexture(PlatformImage* img, int32_t x, int32_t y, int32_t w, int32_t h);
 		
 		// On Win32, we assume texture rectangle extension support, so npot textures are always non-normalized
 		virtual bool			isNormalizedTexCoords() const	{ return isPowerOf2(); }
 
 	private:
-		uint32_t myStride;
 };

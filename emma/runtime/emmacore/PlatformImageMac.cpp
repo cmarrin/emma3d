@@ -58,7 +58,7 @@ PlatformImage::create(int32_t width, int32_t height, PixelFormat pixfmt)
 	return new PlatformImage(width, height, pixfmt);
 }
 
-PlatformImageMac::PlatformImageMac(const String& src)
+PlatformImageMac::PlatformImageMac(const String& src) : PlatformImage(0,0,PF_BGRA32)
 {
 	// create an image from an image file
 	DataStreamMac ds;
@@ -87,7 +87,7 @@ PlatformImageMac::PlatformImageMac(const String& src)
 	CGContextRelease(bitmapContext);
 }
 
-PlatformImageMac::PlatformImageMac(const uint8_t* buf, size_t size)
+PlatformImageMac::PlatformImageMac(const uint8_t* buf, size_t size) : PlatformImage(0,0,PF_BGRA32)
 {
 	// create an image from a datastream
 	DataStreamMac ds;

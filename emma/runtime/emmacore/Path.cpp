@@ -36,7 +36,6 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "emmacore.h"
 #include "Path.h"
 #include "Window.h"
-#include "Interpolator.h"
 #include "PlatformImage.h"
 #include "Platform.h"
 #include "FusionEngine.h"
@@ -52,44 +51,6 @@ POSSIBILITY OF SUCH DAMAGE.
 // value of (1,0), (1,0.55228475), (0.55228475,1), (0,1) will produce
 // a circular arc in the first quadrant.
 #define CIRCLE_MAGIC	0.55228475
-
-typedef agg::rgba8 color_type;
-
-// support for gradient fills
-struct color_function_profile
-{
-    color_function_profile() {}
-    color_function_profile(const color_type* colors) :
-        m_colors(colors) {}
-
-    static unsigned size() { return 256; }
-    const color_type& operator [] (unsigned v) const
-    { 
-        return m_colors[v]; 
-    }
-
-    const color_type* m_colors;
-};
-
-class gradient_polymorphic_wrapper_base
-{
-public:
-    virtual int calculate(int x, int y, int) const = 0;
-};
-
-template<class GradientF> 
-class gradient_polymorphic_wrapper : public gradient_polymorphic_wrapper_base
-{
-public:
-    gradient_polymorphic_wrapper() : m_adaptor(m_gradient) {}
-
-    virtual int calculate(int x, int y, int d) const
-    {
-        return m_gradient.calculate(x, y, d);
-    }
-    GradientF m_gradient;
-    agg::gradient_reflect_adaptor<GradientF> m_adaptor;
-};
 
 // path tokenizer, from AGG
 class path_tokenizer
@@ -227,26 +188,6 @@ private:
 const char path_tokenizer::s_commands[]   = "+-MmZzLlHhVvCcSsQqTtAaFfPp";
 const char path_tokenizer::s_numeric[]    = ".Ee0123456789";
 const char path_tokenizer::s_separators[] = " ,\t\n\r";
-
-template<class VertexSource> class conv_count
-{
-public:
-	conv_count(VertexSource& vs) : m_source(&vs), m_count(0) {}
-
-	void count(unsigned n) { m_count = n; }
-	unsigned count() const { return m_count; }
-
-	void rewind(unsigned path_id) { m_source->rewind(path_id); }
-	unsigned vertex(double* x, double* y) 
-	{ 
-		++m_count; 
-		return m_source->vertex(x, y); 
-	}
-
-private:
-	VertexSource* m_source;
-	unsigned m_count;
-};
 
 Fusion::ResultType
 Path::initializeClass()
@@ -398,22 +339,6 @@ Path::setIndex(lua_State* l)
 	return RenderableNode::setIndex(l);
 }
 
-typedef agg::conv_curve<agg::path_storage>	curved;
-typedef conv_count<curved>					curved_count;
-
-typedef agg::conv_stroke<curved_count>      curved_stroked;
-typedef agg::conv_transform<curved_stroked> curved_stroked_trans;
-
-typedef agg::conv_transform<curved_count>   curved_trans;
-typedef agg::conv_contour<curved_trans>     curved_trans_contour;
-
-typedef agg::span_interpolator_linear<> interpolator_type;
-typedef agg::span_gradient<color_type, 
-						   interpolator_type,
-						   gradient_polymorphic_wrapper_base,
-						   color_function_profile> gradient_span_gen;
-typedef agg::span_allocator<gradient_span_gen::color_type> gradient_span_alloc;
-	
 void
 Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 {
@@ -441,11 +366,6 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 	else if (myAffineTransformSet && inheritProperty("transform", val))
 		setAttr("transform", val);
 
-	agg::pixfmt_bgra32 pixf(window->getRenderBuffer2D()->getAGGRenderBuffer());
-	Renderer2D::renderer_base_bgra32 rb(pixf);
-	Renderer2D::scanline_type sl;
-	agg::rasterizer_scanline_aa<> ras;
-
 	PlatformImage* img = window->getRenderBuffer2D();
 	//float width = (float) img->getWidth();
 	//float height = (float) img->getHeight();
@@ -470,7 +390,7 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 	minY -= myStrokeWidth;
 	maxX += myStrokeWidth;
 	maxY += myStrokeWidth;
-	rb.copy_bar((int) minX, (int) minY, (int) maxX, (int) maxY, agg::rgba(0, 0, 0, 0));
+	img->clear(minX, minY, maxX, maxY, Fusion::Color4f(0, 0, 0, 0));
 
 	agg::trans_affine mtx;
 	//mtx.translate(myStrokeWidth,-myStrokeWidth);
@@ -480,8 +400,7 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
     //mtx *= agg::trans_affine_rotation(agg::deg2rad(m_rotate.value()));
     //mtx *= agg::trans_affine_translation((m_min_x + m_max_x) * 0.5 + m_x, (m_min_y + m_max_y) * 0.5 + m_y + 30);
 
-	
-	const agg::rect_i& cb = rb.clip_box();
+	img->initializeClipBox();
 	double opacity = 1.0;
 
 	curved					m_curved(myPath);
@@ -503,31 +422,13 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 	m_curved.angle_tolerance(0.0);
 	
 	// gradient related
-	color_type* color_profile = NULL;
-	gradient_polymorphic_wrapper_base* gr_ptr = NULL;
 	agg::trans_affine gradientMat;
 	
 	if (myFillFlag && !myFillRef.isEmpty()) {
 		// setup a gradient fill
 		Fusion::Value gradient = _find(myFillRef, NULL);
-		Interpolator* interp = dynamic_cast<Interpolator*>(gradient.callProperty("getGradient", gradient).getObject());
-		color_profile = new color_type[256];
-		Fusion::Color4f c;
-		Fusion::Value val(c);
-		
-		for (int i = 0; i < 256; ++i) {
-			interp->evaluate(i ? ((float) i/256.0f) : 0.0f, val);
-			val.getValue(c);
-			color_profile[i] = color_type(agg::rgba(c[0], c[1], c[2], c[3]));
-		}
-		
-		gradient_polymorphic_wrapper<agg::gradient_radial>       gr_circle;
-		gradient_polymorphic_wrapper<agg::gradient_x>            gr_x;
-		
 		Fusion::String gradientType = gradient.callProperty("getGradientType", gradient).getString();
 		if (gradientType == "RADIAL") {
-			gr_ptr = new gradient_polymorphic_wrapper<agg::gradient_radial>();
-
 			// radial gradient
 			double gradientScale = 512/(maxY-minY-myStrokeWidth*2);
 			gradientMat *= agg::trans_affine_translation(-((maxX-minX-myStrokeWidth*2)/2+minX+myStrokeWidth), 
@@ -535,8 +436,6 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 			gradientMat *= agg::trans_affine_scaling(gradientScale, gradientScale);
 		}
 		else {
-			gr_ptr = new gradient_polymorphic_wrapper<agg::gradient_x>();
-			
 			// TODO: CFM - for now we assume linear gradient is in y
 			// linear gradient in Y
 			double gradientScale = 256/(maxY-minY-myStrokeWidth*2);
@@ -544,39 +443,32 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 			gradientMat *= agg::trans_affine_translation((maxY-myStrokeWidth), 0);
 			gradientMat *= agg::trans_affine_scaling(gradientScale, gradientScale);
 		}
+		
+		img->setGradient(gradient, gradientType == "RADIAL", gradientMat);
 	}
-			
-	ras.clip_box(cb.x1, cb.y1, cb.x2, cb.y2);
-	
-	// more gradient values
-	gradient_span_alloc    span_alloc;
-	color_function_profile colors(color_profile);
-	interpolator_type      inter(gradientMat);
-	gradient_span_gen      span_gen(inter, *gr_ptr, colors, 0, 256);
 
 	agg::rgba8 color;
 
 	if(myFillFlag)
 	{
-		ras.reset();
-		ras.filling_rule(myEvenOddFlag ? agg::fill_even_odd : agg::fill_non_zero);
+		img->resetRasterizer(myEvenOddFlag ? agg::fill_even_odd : agg::fill_non_zero);
 		if(fabs(m_curved_trans_contour.width()) < 0.0001)
 		{
-			ras.add_path(m_curved_trans, 0);
+			img->addPath(m_curved_trans);
 		}
 		else
 		{
 			m_curved_trans_contour.miter_limit(myMiterLimit);
-			ras.add_path(m_curved_trans_contour, 0);
+			img->addPath(m_curved_trans_contour);
 		}
 
-		color = myFillColor;
-		color.opacity(color.opacity() * opacity);
-
-		if (myFillFlag && !myFillRef.isEmpty())
-			agg::render_scanlines_aa(ras, sl, rb, span_alloc, span_gen);
-		else
-			agg::render_scanlines_aa_solid(ras, sl, rb, color);
+		if (!myFillFlag || myFillRef.isEmpty()) {
+			color = myFillColor;
+			color.opacity(color.opacity() * opacity);
+			img->setColor(color);
+		}
+		
+		img->render();
 	}
 
 	if(myStrokeFlag)
@@ -596,12 +488,12 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 		{
 			m_curved.angle_tolerance(0.2);
 		}
-		ras.reset();
-		ras.filling_rule(agg::fill_non_zero);
-		ras.add_path(m_curved_stroked_trans, 0);
+		img->resetRasterizer(agg::fill_non_zero);
+		img->addPath(m_curved_stroked_trans);
 		color = myStrokeColor;
 		color.opacity(color.opacity() * opacity);
-		agg::render_scanlines_aa_solid(ras, sl, rb, color);
+		img->setColor(color);
+		img->render();
 	}
 
 	myOrigin[0] = (float) minX;

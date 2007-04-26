@@ -35,9 +35,24 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #include "PlatformImage.h"
 #include "FusionEngine.h"
+#include "Interpolator.h"
 
 using namespace Fusion;
 
+/*
+PlatformImage::PlatformImage() :	myTextureName(0), myWidth(0), myHeight(0), myData(NULL)
+							,myPixelFormat(PF_BGRA32), myStride(0)
+							,myIsDataTemp(false), myIsPowerOf2(false)
+							,myPixelFormatBGRA32(myBuffer)
+							,myPixelFormatGray8(myBuffer)
+							,myRendererBaseBGRA32(myPixelFormatBGRA32)
+							,myRendererBaseGray8(myPixelFormatGray8)
+							,mySpanGenRGBA8Radial(myInterpolatorType, myRadialGradient, myRGBAGradient, 0, 256)
+							,mySpanGenGray8Radial(myInterpolatorType, myRadialGradient, myGrayGradient, 0, 256)
+							,mySpanGenRGBA8Axial(myInterpolatorType, myAxialGradient, myRGBAGradient, 0, 256)
+							,mySpanGenGray8Axial(myInterpolatorType, myAxialGradient, myGrayGradient, 0, 256)
+{ }
+*/
 PlatformImage::PlatformImage(int32_t width, int32_t height, PixelFormat pixfmt) :	
 							 myTextureName(0), myWidth(width), myHeight(height), myData(NULL)
 							,myPixelFormat(pixfmt), myStride(0)
@@ -46,6 +61,10 @@ PlatformImage::PlatformImage(int32_t width, int32_t height, PixelFormat pixfmt) 
 							,myPixelFormatGray8(myBuffer)
 							,myRendererBaseBGRA32(myPixelFormatBGRA32)
 							,myRendererBaseGray8(myPixelFormatGray8)
+							,mySpanGenRGBA8Radial(myInterpolatorType, myRadialGradient, myRGBAGradient, 0, 256)
+							,mySpanGenGray8Radial(myInterpolatorType, myRadialGradient, myGrayGradient, 0, 256)
+							,mySpanGenRGBA8Axial(myInterpolatorType, myAxialGradient, myRGBAGradient, 0, 256)
+							,mySpanGenGray8Axial(myInterpolatorType, myAxialGradient, myGrayGradient, 0, 256)
 {
 	if (width == 0 || height == 0) {
 		// no image size yet, it will get set later
@@ -60,6 +79,10 @@ PlatformImage::PlatformImage(int32_t width, int32_t height, PixelFormat pixfmt) 
 	
 	setData(malloc(rowlen*height), false);
 	getAGGRenderBuffer().attach((agg::int8u*) getData(), getWidth(), getHeight(), rowlen);
+	myPixelFormatBGRA32.attach(getAGGRenderBuffer());
+	myPixelFormatGray8.attach(getAGGRenderBuffer());
+	myRendererBaseBGRA32.attach(myPixelFormatBGRA32);
+	myRendererBaseGray8.attach(myPixelFormatGray8);
 }
 
 PlatformImage::~PlatformImage()
@@ -137,4 +160,91 @@ PlatformImage::copyTexture(PlatformImage* img, int32_t x, int32_t y, int32_t w, 
 	glDisable(GL_TEXTURE_GEN_T);
 }
 
+void
+PlatformImage::clear(int32_t minX, int32_t minY, int32_t maxX, int32_t maxY, const Fusion::Color4f& color)
+{
+}
 
+void
+PlatformImage::initializeClipBox()
+{
+	agg::rect_i cb;
+	switch(getPixelFormat()) {
+		case PF_BGRA32:
+		default:
+			cb = myRendererBaseBGRA32.clip_box();
+		case PF_GRAY:
+			cb = myRendererBaseGray8.clip_box();
+	}
+	
+	myRasterizer.clip_box(cb.x1, cb.y1, cb.x2, cb.y2);
+}
+
+void
+PlatformImage::render()
+{
+	if (myIsGradient) {
+		if (getPixelFormat() == PF_GRAY) {
+			if (myIsRadialGradient)
+				agg::render_scanlines_aa(myRasterizer, myScanline, myRendererBaseGray8, mySpanAllocGray8, mySpanGenGray8Radial);
+			else
+				agg::render_scanlines_aa(myRasterizer, myScanline, myRendererBaseGray8, mySpanAllocGray8, mySpanGenGray8Axial);
+		}
+		else {
+			if (myIsRadialGradient)
+				agg::render_scanlines_aa(myRasterizer, myScanline, myRendererBaseBGRA32, mySpanAllocRGBA8, mySpanGenRGBA8Radial);
+			else
+				agg::render_scanlines_aa(myRasterizer, myScanline, myRendererBaseBGRA32, mySpanAllocRGBA8, mySpanGenRGBA8Axial);
+		}
+	}
+	else {
+		if (getPixelFormat() == PF_GRAY)
+			agg::render_scanlines_aa_solid(myRasterizer, myScanline, myRendererBaseGray8, myColor);
+		else
+			agg::render_scanlines_aa_solid(myRasterizer, myScanline, myRendererBaseBGRA32, myColor);
+	}
+}
+
+void
+PlatformImage::setGradient(const Value& gradient, bool isRadial, agg::trans_affine mat)
+{
+	// setup a gradient fill
+	myIsGradient = true;
+	myIsRadialGradient = isRadial;
+	myGradientMatrix = mat;
+	myInterpolatorType.transformer(mat);
+	
+	Interpolator* interp = dynamic_cast<Interpolator*>(gradient.callProperty("getGradient", gradient).getObject());
+	
+	switch(getPixelFormat()) {
+		case PF_BGRA32:
+		default:
+		{
+			Fusion::Color4f c;
+			Fusion::Value val(c);
+	
+			for (int i = 0; i < 256; ++i) {
+				interp->evaluate(i ? ((float) i/256.0f) : 0.0f, val);
+				val.getValue(c);
+				myRGBAGradient.m_colors[i] = agg::rgba(c[0], c[1], c[2], c[3]);
+			}
+			mySpanGenRGBA8Radial.color_function(myRGBAGradient);
+			mySpanGenRGBA8Axial.color_function(myRGBAGradient);
+		}
+		case PF_GRAY:
+		{
+			Fusion::Color4f c;
+			Fusion::Value val(c);
+	
+			for (int i = 0; i < 256; ++i) {
+				interp->evaluate(i ? ((float) i/256.0f) : 0.0f, val);
+				val.getValue(c);
+				float h,s,v,a;
+				c.getHSVAValue(h, s, v, a);
+				myGrayGradient.m_colors[i] = (agg::int8u) (v*255);
+			}
+			mySpanGenGray8Radial.color_function(myGrayGradient);
+			mySpanGenGray8Axial.color_function(myGrayGradient);
+		}
+	}
+}
