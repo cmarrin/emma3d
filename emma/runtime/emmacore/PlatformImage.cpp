@@ -163,6 +163,11 @@ PlatformImage::copyTexture(PlatformImage* img, int32_t x, int32_t y, int32_t w, 
 void
 PlatformImage::clear(int32_t minX, int32_t minY, int32_t maxX, int32_t maxY, const Fusion::Color4f& color)
 {
+	agg::rgba8 c((uint32_t) (color[0]*255), 
+				(uint32_t) (color[1]*255),
+				(uint32_t) (color[2]*255), 
+				(uint32_t) (color[3]*255));
+	myRendererBaseBGRA32.copy_bar(minX, minY, maxX, maxY, c);
 }
 
 void
@@ -206,7 +211,7 @@ PlatformImage::render()
 }
 
 void
-PlatformImage::setGradient(const Value& gradient, bool isRadial, agg::trans_affine mat)
+PlatformImage::setGradient(const Value& gradient, bool isRadial, const agg::trans_affine& mat)
 {
 	// setup a gradient fill
 	myIsGradient = true;

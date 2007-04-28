@@ -180,7 +180,8 @@ class PlatformImage
 		void					render();
 		
 		// setting the color clears the gradient and vice versa
-		void					setGradient(const Fusion::Value& gradient, bool isRadial, agg::trans_affine mat);
+		void					setGradient(const Fusion::Value& gradient, 
+											bool isRadial, const agg::trans_affine& mat);
 		void					setColor(const agg::rgba8& color)
 		{
 			myIsGradient = false;

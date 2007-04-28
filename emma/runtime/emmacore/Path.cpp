@@ -428,7 +428,9 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 		// setup a gradient fill
 		Fusion::Value gradient = _find(myFillRef, NULL);
 		Fusion::String gradientType = gradient.callProperty("getGradientType", gradient).getString();
-		if (gradientType == "RADIAL") {
+		bool isRadial = gradientType == "RADIAL";
+
+		if (isRadial) {
 			// radial gradient
 			double gradientScale = 512/(maxY-minY-myStrokeWidth*2);
 			gradientMat *= agg::trans_affine_translation(-((maxX-minX-myStrokeWidth*2)/2+minX+myStrokeWidth), 
@@ -444,7 +446,7 @@ Path::renderPath(Window* window, const Fusion::Matrix& matrix)
 			gradientMat *= agg::trans_affine_scaling(gradientScale, gradientScale);
 		}
 		
-		img->setGradient(gradient, gradientType == "RADIAL", gradientMat);
+		img->setGradient(gradient, isRadial, gradientMat);
 	}
 
 	agg::rgba8 color;
