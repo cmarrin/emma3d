@@ -27,6 +27,7 @@
 		49FC56DF0BA11E8B00851F01 /* TSpan.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49FC56DD0BA11E8B00851F01 /* TSpan.cpp */; };
 		49FC56EF0BA1AFCE00851F01 /* Renderer2D.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49FC56ED0BA1AFCE00851F01 /* Renderer2D.cpp */; };
 		49FC597F0BA4CEBF00851F01 /* Path.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49FC597D0BA4CEBF00851F01 /* Path.cpp */; };
+		831F743C0BFB5F94003558E3 /* Mesh.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 831F743A0BFB5F94003558E3 /* Mesh.cpp */; };
 		8D01CCCA0486CAD60068D4B7 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 089C167DFE841241C02AAC07 /* InfoPlist.strings */; };
 		8D01CCCE0486CAD60068D4B7 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 08EA7FFBFE8413EDC02AAC07 /* Carbon.framework */; };
 /* End PBXBuildFile section */
@@ -113,6 +114,8 @@
 		49FC56EE0BA1AFCE00851F01 /* Renderer2D.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Renderer2D.h; sourceTree = "<group>"; };
 		49FC597D0BA4CEBF00851F01 /* Path.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Path.cpp; sourceTree = "<group>"; };
 		49FC597E0BA4CEBF00851F01 /* Path.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Path.h; sourceTree = "<group>"; };
+		831F743A0BFB5F94003558E3 /* Mesh.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Mesh.cpp; sourceTree = "<group>"; };
+		831F743B0BFB5F94003558E3 /* Mesh.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Mesh.h; sourceTree = "<group>"; };
 		8D01CCD10486CAD60068D4B7 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8D01CCD20486CAD60068D4B7 /* emmacore.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = emmacore.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -167,20 +170,22 @@
 		08FB77ADFE841716C02AAC07 /* Source */ = {
 			isa = PBXGroup;
 			children = (
-				49F9AE640BC533D000DA071B /* Gradient.cpp */,
-				49F9AE650BC533D000DA071B /* Gradient.h */,
+				4999E9840B643D3000FD1A3D /* DataStreamMac.h */,
+				494E9CD10B4A10AC0032DC20 /* emmacore.cpp */,
+				494E9CD00B4A10AC0032DC20 /* emmacore.h */,
+				32BAE0B30371A71500C91783 /* emmacore_Prefix.pch */,
 				49F07CA50BBF1C4F00069A3A /* Event.cpp */,
 				49F07CA60BBF1C4F00069A3A /* Event.h */,
-				4999E9840B643D3000FD1A3D /* DataStreamMac.h */,
-				32BAE0B30371A71500C91783 /* emmacore_Prefix.pch */,
-				494E9CD00B4A10AC0032DC20 /* emmacore.h */,
-				494E9CD10B4A10AC0032DC20 /* emmacore.cpp */,
+				49F9AE640BC533D000DA071B /* Gradient.cpp */,
+				49F9AE650BC533D000DA071B /* Gradient.h */,
 				4931F8380BB022AB00166616 /* Group.cpp */,
 				4931F8390BB022AB00166616 /* Group.h */,
 				4999E9CA0B643F9800FD1A3D /* Image.cpp */,
 				4999E9CB0B643F9800FD1A3D /* Image.h */,
 				4996C7E80B74E200000C317F /* Interpolator.cpp */,
 				4996C7E90B74E200000C317F /* Interpolator.h */,
+				831F743A0BFB5F94003558E3 /* Mesh.cpp */,
+				831F743B0BFB5F94003558E3 /* Mesh.h */,
 				49FC597D0BA4CEBF00851F01 /* Path.cpp */,
 				49FC597E0BA4CEBF00851F01 /* Path.h */,
 				49B061050B67321C00DF39D1 /* Platform.h */,
@@ -334,6 +339,7 @@
 				49F07CA70BBF1C4F00069A3A /* Event.cpp in Sources */,
 				49F9AE660BC533D000DA071B /* Gradient.cpp in Sources */,
 				4974861A0BD7AEC500FB8C0C /* PlatformImage.cpp in Sources */,
+				831F743C0BFB5F94003558E3 /* Mesh.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -364,11 +370,7 @@
 			buildSettings = {
 				ARCHS = i386;
 				COPY_PHASE_STRIP = NO;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(FRAMEWORK_SEARCH_PATHS_QUOTED_1)",
-					"$(FRAMEWORK_SEARCH_PATHS_QUOTED_2)",
-				);
+				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
 				FRAMEWORK_SEARCH_PATHS_QUOTED_1 = "\"$(SRCROOT)/../../../../../Library/Frameworks\"";
 				FRAMEWORK_SEARCH_PATHS_QUOTED_2 = "\"$(SRCROOT)/../fusion/build/Debug\"";
 				GCC_DYNAMIC_NO_PIC = NO;

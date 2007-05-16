@@ -266,6 +266,7 @@
 			hasScannedForEncodings = 1;
 			mainGroup = 08FB7794FE84155DC02AAC07 /* lua */;
 			projectDirPath = "";
+			projectRoot = "";
 			targets = (
 				D2AAC0620554660B00DB518D /* lua */,
 			);

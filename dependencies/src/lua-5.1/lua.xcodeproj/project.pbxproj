@@ -184,6 +184,7 @@
 					ProjectRef = C30F92040A2277AF004FDD84 /* liblua.xcodeproj */;
 				},
 			);
+			projectRoot = "";
 			targets = (
 				8DD76FA90486AB0100D96B5E /* lua */,
 				C37728410A22879E00216098 /* luac */,

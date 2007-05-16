@@ -257,7 +257,7 @@
 		492B2E4C0B59EAF90046CD30 /* agg_color_conv_rgb16.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = agg_color_conv_rgb16.h; path = include/util/agg_color_conv_rgb16.h; sourceTree = "<group>"; };
 		492B2E4D0B59EAF90046CD30 /* agg_color_conv.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = agg_color_conv.h; path = include/util/agg_color_conv.h; sourceTree = "<group>"; };
 		492B2E4E0B59EAF90046CD30 /* agg_color_conv_rgb8.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = agg_color_conv_rgb8.h; path = include/util/agg_color_conv_rgb8.h; sourceTree = "<group>"; };
-		492B2E7F0B59EF530046CD30 /* truetype_test.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = truetype_test.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		492B2E7F0B59EF530046CD30 /* truetype_test.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = truetype_test.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		492B2E810B59EF530046CD30 /* truetype_test-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "truetype_test-Info.plist"; sourceTree = "<group>"; };
 		495CE90E0B5AC32E00CABF4C /* agg_font_freetype.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = agg_font_freetype.h; path = font_freetype/agg_font_freetype.h; sourceTree = "<group>"; };
 		495CE9100B5AC33D00CABF4C /* agg_font_freetype.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; name = agg_font_freetype.cpp; path = font_freetype/agg_font_freetype.cpp; sourceTree = "<group>"; };
@@ -674,6 +674,7 @@
 			hasScannedForEncodings = 1;
 			mainGroup = 08FB7794FE84155DC02AAC07 /* agg */;
 			projectDirPath = "";
+			projectRoot = "";
 			targets = (
 				D2AAC045055464E500DB518D /* agg */,
 				492B2E7E0B59EF530046CD30 /* freetype_test */,
