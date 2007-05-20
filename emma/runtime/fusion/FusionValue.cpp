@@ -30,6 +30,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "FusionObject.h"
 #include "FusionArgs.h"
 #include "FusionFloatArray.h"
+#include "FusionInt32Array.h"
 
 extern "C" {
 	#include "lua.h"
@@ -573,6 +574,53 @@ Value::_makeVector(ValueType t) const
 					break;
 			}
 		}
+		case T_INT32ARRAY:
+		{
+			// Since we don't have an int32_t array type, we will
+			// convert the float array into the passed in preferred type
+			Int32Array* a = (Int32Array*) args.getUserData(-3);
+			switch(t) {
+				case T_VEC2F:
+					if (a->getNum() < 2)
+						return Value();
+					val = Vec2f((float) (*a)[0], (float) (*a)[1]);
+					break;
+				case T_VEC3F:
+					if (a->getNum() < 3)
+						return Value();
+					val = Vec3f((float) (*a)[0], (float) (*a)[1], (float) (*a)[2]);
+					break;
+				case T_VEC4F:
+					if (a->getNum() < 4)
+						return Value();
+					val = Vec4f((float) (*a)[0], (float) (*a)[1], (float) (*a)[2], (float) (*a)[3]);
+					break;
+				case T_ROTATION:
+					if (a->getNum() < 4)
+						return Value();
+					val = Rotation(Vec3f((float) (*a)[0], (float) (*a)[1], (float) (*a)[2]), (float) (*a)[3]);
+					break;
+				case T_COLOR3F:
+					if (a->getNum() < 3)
+						return Value();
+					val = Color3f((float) (*a)[0], (float) (*a)[1], (float) (*a)[2]);
+					break;
+				case T_COLOR4F:
+					if (a->getNum() < 4)
+						return Value();
+					val = Color4f((float) (*a)[0], (float) (*a)[1], (float) (*a)[2], (float) (*a)[3]);
+					break;
+				case T_MATRIX:
+					if (a->getNum() < 16)
+						return Value();
+					float m[16] = {	(float) (*a)[0], (float) (*a)[1], (float) (*a)[2], (float) (*a)[3],
+									(float) (*a)[4], (float) (*a)[5], (float) (*a)[6], (float) (*a)[7],
+									(float) (*a)[8], (float) (*a)[9], (float) (*a)[10], (float) (*a)[11],
+									(float) (*a)[12], (float) (*a)[13], (float) (*a)[14], (float) (*a)[15] };
+					val = Matrix(m);
+					break;
+			}
+		}
 	}
 
 	args.pop(3);
@@ -645,14 +693,25 @@ Value::_setVectorProperty(int32_t i, double v)
 		{
 			FloatArray* a = (FloatArray*) args.getUserData(-3);
 			if (i >= (int32_t) a->getNum())
-				a->setNum(i+1);
+				a->setNum(i);
 				
 			(*a)[i] = (float) v;
 			retval = true;
 			break;
 		}
+	case T_INT32ARRAY:
+		{
+			Int32Array* a = (Int32Array*) args.getUserData(-3);
+			if (i >= (int32_t) a->getNum())
+				a->setNum(i);
+				
+			(*a)[i] = (int32_t) v;
+			retval = true;
+			break;
+		}
 	}
 	
+	args.pop(3);
 	return retval;
 }
 
@@ -689,7 +748,7 @@ Value::_getVectorFloatV()
 	case T_FLOATARRAY: 
 		{
 			FloatArray* f = (FloatArray*) args.getUserData(-3);
-			return f->getNum() ? &((*f)[0]) : NULL;
+			return f->getNum() ? &((*f)[1]) : NULL;
 		}
 	}
 	
@@ -767,15 +826,21 @@ Value::getNum() const
 				return 0;
 			}
 
-			if ((ValueType) (int32_t) args.getNumber(-1) != T_FLOATARRAY) {
+			if ((ValueType) (int32_t) args.getNumber(-1) == T_FLOATARRAY) {
+				FloatArray* a = (FloatArray*) args.getUserData(-3);
+				uint32_t n = a->getNum();
 				args.pop(3);
-				return 0;
+				return n;
 			}
-
-			FloatArray* a = (FloatArray*) args.getUserData(-3);
-			uint32_t n = a->getNum();
+			else if ((ValueType) (int32_t) args.getNumber(-1) == T_INT32ARRAY) {
+				Int32Array* a = (Int32Array*) args.getUserData(-3);
+				uint32_t n = a->getNum();
+				args.pop(3);
+				return n;
+			}
+			
 			args.pop(3);
-			return n;
+			return 0;
 		}
 	}
 	return 0;
@@ -804,14 +869,17 @@ Value::setNum(uint32_t n)
 			return;
 		}
 
-		if ((ValueType) (int32_t) args.getNumber(-1) != T_FLOATARRAY) {
-			args.pop(3);
-			return;
+		if ((ValueType) (int32_t) args.getNumber(-1) == T_FLOATARRAY) {
+			FloatArray* a = (FloatArray*) args.getUserData(-3);
+			a->setNum(n);
 		}
-
-		FloatArray* a = (FloatArray*) args.getUserData(-3);
-		a->setNum(n);
+		if ((ValueType) (int32_t) args.getNumber(-1) == T_INT32ARRAY) {
+			Int32Array* a = (Int32Array*) args.getUserData(-3);
+			a->setNum(n);
+		}
+		
 		args.pop(3);
+		return;
 	}
 }
 
@@ -1024,6 +1092,12 @@ Value::isCallable() const
 	return f;
 }
 
+bool
+Value::isPrototypeOf(Object* obj) const
+{
+	return isObject() ? getObject()->isPrototypeOf(obj) : false;
+}
+
 Value
 Value::callProperty(const Id& id) const
 { Args args(myState); return callProperty(id, args, 0); }
@@ -1211,6 +1285,24 @@ Value::getFloatV()
 int32_t*
 Value::getInt32V()
 {
+	if (getType() == T_USERDATA) {
+		Args args(myState);
+	
+		args.pushRef(myValue.i);			// v
+		args.pushMetatable(-1);				// v,mt
+		args.pushProperty(-1, -1);			// v,mt,type
+		if (!args.isNumber(-1)) {
+			args.pop(3);
+			return NULL;
+		}
+	
+		if ((ValueType) (int32_t) args.getNumber(-1) != T_INT32ARRAY)
+			return NULL;
+			
+		Int32Array* f = (Int32Array*) args.getUserData(-3);
+		return f->getNum() ? &((*f)[1]) : NULL;
+	}
+	
 	if (getType() != T_OBJECT)
 		return NULL;
 
@@ -1614,6 +1706,122 @@ Value::remove(int32_t i)
 		
 	setNum(n-1);
 	return val;
+}
+
+// generic array copier with lots of optimizations
+void
+Value::copyArray(const Value& _val)
+{
+	// There are lots of optimizations we can do here.
+	// The val and this might just be the same object
+	if (isObject() && _val.getObject() == getObject())
+		return;
+
+	// if the value is a string parse it first
+	Value val = _val;
+
+	if (val.isString())
+		val = val.parse();
+
+	uint32_t nsrc = val.getNum();
+	uint32_t ndst = nsrc;
+
+	// If the source or destination can be represented by an 
+	// array of floats or int32s (which many can) we can do some good
+	// optimizations. For this sort of numeric copying we have 4 
+	// cases, depending on the number of values in each element of
+	// the array. For instance, a Vec3f has 3 values,
+	// so when it is represented as an array of floats, it has 3 floats
+	// This is represented by the getElementSize() method, which
+	// returns 1 for scalars and >1 for vectors.
+	uint32_t neltdst = getElementSize();
+	uint32_t neltsrc = val.getElementSize();
+
+	assert(neltsrc > 0 && neltdst > 0);
+	if (neltsrc == 0 || neltdst == 0)
+		return;
+
+	// first determine the destination size
+	bool isFast = true;
+
+	if (neltsrc != neltdst) {
+		if (neltsrc == 1)
+			ndst /= neltdst;
+		else if (neltdst == 1)
+			ndst *= neltsrc;
+		else {
+			// both src and dst are vecs and don't have the same 
+			// number of values per element. If there are more
+			// src values than dst, leave off the extra values.
+			// Otherwise, pad each value with zeroes. Either
+			// way, ndst equals nsrc. But we can't do this
+			// with any kind of fast copy
+			isFast = false;
+		}
+	}
+	setNum(ndst);
+
+	if (isFast) {
+		const float* srcf = val.getFloatV();
+		if (srcf != NULL) {
+			float* dstf = Value(this).getFloatV();
+			if (dstf != NULL) {
+				// float-to-float case
+				assert(neltsrc*nsrc == neltdst*ndst);
+				memcpy(dstf, srcf, neltdst*ndst*sizeof(float));
+				return;
+			}
+		}
+		else {
+			const int32_t* srci = val.getInt32V();
+			if (srci != NULL) {
+				int32_t* dsti = Value(this).getInt32V();
+				if (dsti != NULL) {
+					// int-to-int case
+					assert(neltsrc*nsrc == neltdst*ndst);
+					memcpy(dsti, srci, neltdst*ndst*sizeof(int32_t));
+					return;
+				}
+			}
+		}
+	}
+
+	// do the slow, element by element case
+	if (nsrc == ndst) {
+		for (uint32_t i = 1; i <= ndst; ++i) {
+			Value v = val.getProperty(i);
+			setProperty(i, v);
+		}
+	}
+	else if (nsrc > ndst) {
+		// collect up multiple src elements into a single dst element
+		assert(neltsrc == 1);
+		Value v;
+
+		for (uint32_t i = 0; i < ndst; ++i) {
+			Value elt = getProperty(i);
+
+			for (uint32_t j = 0; j < neltdst; ++j) {
+				v = val.getProperty(i*neltdst+j);
+				elt.setProperty(j, v);
+			}
+			setProperty(i, elt);
+		}
+	}
+	else {
+		// split out components of src element and put in consecutive dst elements
+		assert(neltdst == 1);
+		Value v;
+
+		for (uint32_t i = 0; i < nsrc; ++i) {
+			Value elt = val.getProperty(i);
+
+			for (uint32_t j = 0; j < neltsrc; ++j) {
+				v = elt.getProperty(j);
+				setProperty(i*neltsrc+j, v);
+			}
+		}
+	}
 }
 
 Value::Iterator::Iterator(const Value& val) : myTable(val)

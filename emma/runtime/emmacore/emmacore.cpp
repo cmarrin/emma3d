@@ -38,6 +38,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "Image.h"
 #include "Gradient.h"
 #include "Group.h"
+#include "Mesh.h"
 #include "Path.h"
 #include "Text.h"
 #include "Timer.h"
@@ -77,6 +78,8 @@ emmacore::initializeClass()
 	
 	setProperty("path", Path::getClassObject());						// alias for SVG
 	setProperty("Path", Path::getClassObject());
+	
+	setProperty("Mesh", Mesh::getClassObject());
 	
 	setProperty("rect", SVGRect::getClassObject());						// alias for SVG
 	setProperty("Rect", SVGRect::getClassObject());

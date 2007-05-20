@@ -49,6 +49,7 @@ XML::initializeClass()
 	
 	getEngine()->getGlobal().callProperty("registerStreamHandler", "xml", "text/xml", this);
 	getEngine()->getGlobal().callProperty("registerStreamHandler", "svg", "text/svg", this);
+	getEngine()->getGlobal().callProperty("registerStreamHandler", "xma", "text/x-xma", this);
 	return OK;
 }
 
@@ -229,7 +230,7 @@ XML::toLua(const Value& root)
 		myFileBase = getFileBase();
 	
 	// generate lua
-	myLine = 5;
+	myLine = 6;
 	
 	// make sure the root element matches the doctype
 	if (root.getProperty("tag").getString() != myDoctypeName) {
@@ -246,9 +247,10 @@ XML::toLua(const Value& root)
 		"]]\n"
 		"\n"
 		"--[[    5:-----]] fusion = require(\"fusion\")\n"
+		"--[[    6:-----]] emma = fusion\n"
 	);
 	
-	if (myDoctypeName != "fusion") {
+	if (myDoctypeName != "fusion" && myDoctypeName != "emma") {
 		_indent(myOStream, 0, ++myLine, -1);
 		myOStream.write(myDoctypeName.getString());
 		myOStream.write(" = require(\"");
@@ -378,11 +380,18 @@ XML::_emitNode(const Value& node, int indent)
 			else {
 				String text = _stripwhite(val.getString().getString());
 				if (!text.isEmpty()) {
-					myOStream.write(",\n");
-					_indent(myOStream, indent+1, ++myLine, line);
-					myOStream.write("\"");
-					myOStream.write(text.getString());
-					myOStream.write("\"");
+					// format the lines of text
+					Vector<String> array;
+					text.split("\n", array);
+					
+					myOStream.write(", [=[");					
+					for (uint32_t i = 0; i < array.getNum(); ++i) {
+						String sline = _stripwhite(array[i].getString());
+						myOStream.write("\n");
+						_indent(myOStream, indent+1, ++myLine, line);
+						myOStream.write(sline.getString());
+					}
+					myOStream.write(" ]=]");
 				}
 			}
 		}

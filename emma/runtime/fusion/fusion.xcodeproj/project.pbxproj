@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4912A7750BFD6A1100D13BEB /* FusionInt32Array.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4912A7730BFD6A1100D13BEB /* FusionInt32Array.cpp */; };
+		4912A7760BFD6A1100D13BEB /* FusionInt32Array.h in Headers */ = {isa = PBXBuildFile; fileRef = 4912A7740BFD6A1100D13BEB /* FusionInt32Array.h */; };
 		4945D2BB0B319DEF001D3FC9 /* bundle.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49370B6E0B31980000F0868B /* bundle.cpp */; };
 		4945D2DA0B319DF6001D3FC9 /* luafusion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8DC2EF5B0486A6940098B216 /* luafusion.framework */; };
 		4949ADD20B35DE5D00DDE726 /* initFusion.h in Headers */ = {isa = PBXBuildFile; fileRef = 4949ADD10B35DE5D00DDE726 /* initFusion.h */; };
@@ -145,6 +147,8 @@
 		0867D6A5FE840307C02AAC07 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = /System/Library/Frameworks/AppKit.framework; sourceTree = "<absolute>"; };
 		089C1667FE841158C02AAC07 /* English */ = {isa = PBXFileReference; fileEncoding = 10; lastKnownFileType = text.plist.strings; name = English; path = English.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		32DBCF5E0370ADEE00C91783 /* fusion_Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = fusion_Prefix.pch; sourceTree = "<group>"; };
+		4912A7730BFD6A1100D13BEB /* FusionInt32Array.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = FusionInt32Array.cpp; sourceTree = "<group>"; };
+		4912A7740BFD6A1100D13BEB /* FusionInt32Array.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = FusionInt32Array.h; sourceTree = "<group>"; };
 		49370B520B3196C600F0868B /* liblua.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = liblua.xcodeproj; path = "../../../dependencies/src/lua-5.1/liblua.xcodeproj"; sourceTree = SOURCE_ROOT; };
 		49370B6E0B31980000F0868B /* bundle.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = bundle.cpp; sourceTree = "<group>"; };
 		4945D2AB0B319DE0001D3FC9 /* fusion.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = fusion.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -277,16 +281,9 @@
 		08FB77AEFE84172EC02AAC07 /* fusion source */ = {
 			isa = PBXGroup;
 			children = (
-				49F079570BBBFE0E00069A3A /* FusionPosixThread.cpp */,
-				49F079550BBBFD9B00069A3A /* FusionThread.h */,
+				4912A7730BFD6A1100D13BEB /* FusionInt32Array.cpp */,
+				4912A7740BFD6A1100D13BEB /* FusionInt32Array.h */,
 				49F0755B0BB421E500069A3A /* base64.c */,
-				4996C84F0B755792000C317F /* FusionFloatArray.cpp */,
-				4996C8500B755792000C317F /* FusionFloatArray.h */,
-				49CA2FA00B3B9DC4007D1CD0 /* FusionIObject.h */,
-				4949AE290B364DF400DDE726 /* FusionXML.cpp */,
-				4949AE2A0B364DF400DDE726 /* FusionXML.h */,
-				835B33760A96197B005CA169 /* FusionMatrix.cpp */,
-				835B33770A96197B005CA169 /* FusionMatrix.h */,
 				83D726360A4768310095C711 /* format.cpp */,
 				83D726370A4768310095C711 /* Fusion.h */,
 				83D726380A4768310095C711 /* FusionArgs.cpp */,
@@ -307,21 +304,28 @@
 				83D726470A4768310095C711 /* FusionEngine.h */,
 				83D726480A4768310095C711 /* FusionFile.cpp */,
 				83D726490A4768310095C711 /* FusionFile.h */,
+				4996C84F0B755792000C317F /* FusionFloatArray.cpp */,
+				4996C8500B755792000C317F /* FusionFloatArray.h */,
 				83D7264A0A4768310095C711 /* FusionIDataStreamHandler.h */,
 				83D7264C0A4768310095C711 /* FusionILogger.h */,
+				49CA2FA00B3B9DC4007D1CD0 /* FusionIObject.h */,
 				83D7264F0A4768310095C711 /* FusionLoader.h */,
 				83D726500A4768310095C711 /* FusionMacOS.h */,
 				83D726510A4768310095C711 /* FusionMacOSLoader.cpp */,
 				83D726520A4768310095C711 /* FusionMath.cpp */,
 				83D726530A4768310095C711 /* FusionMath.h */,
+				835B33760A96197B005CA169 /* FusionMatrix.cpp */,
+				835B33770A96197B005CA169 /* FusionMatrix.h */,
 				83D726540A4768310095C711 /* FusionObject.cpp */,
 				83D726550A4768310095C711 /* FusionObject.h */,
 				83D726560A4768310095C711 /* FusionOrderedArray.h */,
+				49F079570BBBFE0E00069A3A /* FusionPosixThread.cpp */,
 				83D726570A4768310095C711 /* FusionQueue.h */,
 				83D726580A4768310095C711 /* FusionRotation.cpp */,
 				83D726590A4768310095C711 /* FusionRotation.h */,
 				83D7265A0A4768310095C711 /* FusionString.cpp */,
 				83D7265B0A4768310095C711 /* FusionString.h */,
+				49F079550BBBFD9B00069A3A /* FusionThread.h */,
 				83D7265C0A4768310095C711 /* FusionValue.cpp */,
 				83D7265D0A4768310095C711 /* FusionValue.h */,
 				83D7265E0A4768310095C711 /* FusionVec2f.cpp */,
@@ -331,6 +335,8 @@
 				83D726620A4768310095C711 /* FusionVec4f.cpp */,
 				83D726630A4768310095C711 /* FusionVec4f.h */,
 				83D726640A4768310095C711 /* FusionVector.h */,
+				4949AE290B364DF400DDE726 /* FusionXML.cpp */,
+				4949AE2A0B364DF400DDE726 /* FusionXML.h */,
 			);
 			name = "fusion source";
 			sourceTree = "<group>";
@@ -413,6 +419,7 @@
 				49CA2FA10B3B9DC4007D1CD0 /* FusionIObject.h in Headers */,
 				4996C8520B755792000C317F /* FusionFloatArray.h in Headers */,
 				49F079560BBBFD9B00069A3A /* FusionThread.h in Headers */,
+				4912A7760BFD6A1100D13BEB /* FusionInt32Array.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -553,6 +560,7 @@
 				4996C8510B755792000C317F /* FusionFloatArray.cpp in Sources */,
 				49F0755C0BB421E500069A3A /* base64.c in Sources */,
 				49F079580BBBFE0E00069A3A /* FusionPosixThread.cpp in Sources */,
+				4912A7750BFD6A1100D13BEB /* FusionInt32Array.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

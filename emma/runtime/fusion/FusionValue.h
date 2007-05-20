@@ -197,21 +197,22 @@ namespace Fusion {
 		friend class Args;
 
 	public:
-		// Note: T_FLOATARRAY never appears in the type field. A FloatArray
+		// Note: T_FLOATARRAY and T_INT32ARRAY never appear in the type field. They
 		// always appears as a userdata. But this is used to determine if
-		// the userdata is a FloatArray so it can be converted to and from a 
-		// vector
+		// the userdata is a FloatArray or Int32Array so it can be converted to and 
+		// from a vector
 		enum ValueType { T_BOOLEAN, T_INT32, T_INT64, T_NUMBER, T_UTF8STRING, 
 						 T_OBJECT, T_TABLE, T_FUNCTION, T_ID_S, T_ID_I, 
 						 T_VEC2F, T_VEC3F, T_VEC4F, T_ROTATION, T_COLOR3F, T_COLOR4F, 
-						 T_MATRIX, T_USERDATA, T_LIGHTUSERDATA, T_FLOATARRAY, T_NIL, T_UNDEFINED };
+						 T_MATRIX, T_USERDATA, T_LIGHTUSERDATA, 
+						 T_FLOATARRAY, T_INT32ARRAY, T_NIL, T_UNDEFINED };
 
 		Value()						 : myState(NULL), myType(T_INT32)	  { setValue(); }
 		Value(double v)				 : myState(NULL), myType(T_INT32)	  { setValue(v); }
 		Value(int32_t v)			 : myState(NULL), myType(T_INT32)	  { setValue(v); }
 		Value(int64_t v)			 : myState(NULL), myType(T_INT32)	  { setValue(v); }
 		Value(const Id& v)			 : myState(NULL), myType(T_INT32)	  { setValue(v); }
-		Value(const String& s)	 : myState(NULL), myType(T_INT32)	  { setValue(s); }
+		Value(const String& s)		 : myState(NULL), myType(T_INT32)	  { setValue(s); }
 		Value(const char* s)		 : myState(NULL), myType(T_INT32)	  { setValue(s); }
 		Value(bool v)				 : myState(NULL), myType(T_INT32)	  { setValue(v); }
 		Value(Object* obj)			 : myState(NULL), myType(T_INT32)	  { setValue(obj); }
@@ -300,7 +301,8 @@ namespace Fusion {
 			Value val = getProperty(id);
 			return val.isCallable();
 		}
-
+		
+		FUSION_CW_EXPORT bool					isPrototypeOf(Object* obj) const;
 		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id) const;
 		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, const Value& val1) const;
 		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, const Value& val1, const Value& val2) const;
@@ -534,6 +536,8 @@ namespace Fusion {
 		
 		Value				remove(int32_t i);
 		Value				remove()						{ return remove(-1); }
+		
+		void				copyArray(const Value& _val);
 		
 		Value				parse()
 		{

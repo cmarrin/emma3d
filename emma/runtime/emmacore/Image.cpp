@@ -100,6 +100,9 @@ Image::render(Window* window)
 {
 	if (myImage == NULL)
 		return;
+	
+	GLint ntex;
+	glGetIntegerv(GL_MAX_TEXTURE_UNITS_ARB, &ntex);
 		
 	Fusion::Matrix matrix;
 	if (hasMatrix()) {

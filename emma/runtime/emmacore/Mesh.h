@@ -61,6 +61,8 @@ protected:
 	virtual ~Mesh();
 
 public:
+	enum VertexType { VT_V2F, VT_V3F, VT_V4F, VT_N3F, VT_T2F, VT_T4F, VT_C3F, VT_C4F, VT_C4UB };
+	
 	DECLARE_CLASS(Mesh, RenderableNode);
 	
 	virtual Fusion::ResultType	initialize(int32_t nargs);
@@ -72,4 +74,19 @@ public:
 protected:
 
 private:
+	typedef struct {
+		VertexType	type;
+		uint32_t	offset;
+		GLint		size;
+	} VertexEntry;
+	
+	Fusion::Vector<VertexEntry>		myVertexEntries;
+	GLsizei							myStride;
+	
+	bool	myHaveVertex, myHaveNormal, myHaveColor;
+	int		myNumTexCoords;
+	GLenum	myMode;
+	bool	myVertexChanged;
+	bool	myIndexChanged;
+	
 };

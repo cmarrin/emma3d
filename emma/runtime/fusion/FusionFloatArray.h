@@ -49,6 +49,7 @@ namespace Fusion {
 	public:
 		FUSION_EXPORT static void create(Args& args, int32_t nargs);
 		FUSION_EXPORT static Value create(const Vector<float>& a);
+		FUSION_EXPORT static Value create();
 
 		/**
 		 * Default constructor 
@@ -91,8 +92,8 @@ namespace Fusion {
 		/**
 		 * [] operator to make it look like a normal matrix
 		 */
-		FUSION_EXPORT float& operator [](int i) { return myArray[i]; }
-		FUSION_EXPORT const float& operator [](int i) const { return myArray[i]; }
+		FUSION_EXPORT float& operator [](int i) { return myArray[i-1]; }
+		FUSION_EXPORT const float& operator [](int i) const { return myArray[i-1]; }
 	    
 		/**
 		 * assignment operators

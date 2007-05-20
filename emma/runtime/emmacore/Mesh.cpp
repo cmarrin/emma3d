@@ -36,6 +36,8 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "emmacore.h"
 #include "Mesh.h"
 #include "FusionEngine.h"
+#include "FusionFloatArray.h"
+#include "FusionInt32Array.h"
 
 Fusion::ResultType
 Mesh::initializeClass()
@@ -53,6 +55,9 @@ Mesh::finalizeClass()
 Fusion::ResultType
 Mesh::initialize(int32_t nargs)
 {
+	myVertexChanged = true;
+	myIndexChanged = true;
+	myMode = GL_TRIANGLES;
 	RenderableNode::initialize(nargs);
 	
 	return Fusion::OK;
@@ -73,14 +78,215 @@ Mesh::setIndex(lua_State* l)
 	Fusion::Args args(l);
 	
 	if (args.isString(-2)) {
-		//if (args.isEqual("d", -2)) {
-		//}
+		if (args.isEqual("vertex", -2)) {
+			Fusion::Value v = args[-1];
+			if (v.getFloatV() == NULL) {
+				// create a FloatArray and copy the values into it
+				Fusion::Value array = Fusion::FloatArray::create();
+				array.copyArray(v);
+				
+				// replace the passed value with this one
+				args.pop();
+				args.push(array);
+				
+				myVertexChanged = true;
+			}
+		}
+		else if (args.isEqual("index", -2)) {
+			Fusion::Value v = args[-1];
+			if (v.getInt32V() == NULL) {
+				// create an Int32Array and copy the values into it
+				Fusion::Value array = Fusion::Int32Array::create();
+				array.copyArray(v);
+				
+				// replace the passed value with this one
+				args.pop();
+				args.push(array);
+				
+				myIndexChanged = true;
+			}
+		}
+		else if (args.isEqual("type", -2)) {
+			Fusion::String s = args[-1].getString();
+			if (s == "POINTS")
+				myMode = GL_POINTS;
+			else if (s == "LINE_STRIP")
+				myMode = GL_LINE_STRIP;
+			else if (s == "LINE_LOOP")
+				myMode = GL_LINE_LOOP;
+			else if (s == "LINES")
+				myMode = GL_LINES;
+			else if (s == "TRIANGLE_STRIP")
+				myMode = GL_TRIANGLE_STRIP;
+			else if (s == "TRIANGLE_FAN")
+				myMode = GL_TRIANGLE_FAN;
+			else if (s == "TRIANGLES")
+				myMode = GL_TRIANGLES;
+			else if (s == "QUAD_STRIP")
+				myMode = GL_QUAD_STRIP;
+			else if (s == "QUADS")
+				myMode = GL_QUADS;
+			else if (s == "POLYGON")
+				myMode = GL_POLYGON;
+			else {
+				getEngine()->log(Fusion::L_ERROR,"emcore ", "Mesh type '%s' not recognized", s.getString());
+				myMode = GL_TRIANGLES;
+			}
+		}
+		else if (args.isEqual("format", -2)) {
+			Fusion::String s = args[-1].getString();
+			Fusion::Vector<Fusion::String>	array;
+			s.split(" ", array);
+			
+			// Now build the vertex entry table
+			myVertexEntries.setNum(0);
+			myHaveVertex = false; myHaveNormal = false; myHaveColor = false;
+			myNumTexCoords = 0;
+			myStride = 0;
+			GLint offset = 0;
+			
+			for (uint32_t i = 0; i < array.getNum(); ++i) {
+				GLint size;
+				VertexEntry entry;
+				if (array[i] == "V2F")			{ entry.type = VT_V2F;  size = 2; }
+				else if (array[i] == "V3F")		{ entry.type = VT_V3F;  size = 3; }
+				else if (array[i] == "V4F")		{ entry.type = VT_V4F;  size = 4; }
+				else if (array[i] == "N3F")		{ entry.type = VT_N3F;  size = 3; }
+				else if (array[i] == "T2F")		{ entry.type = VT_T2F;  size = 2; }
+				else if (array[i] == "T4F")		{ entry.type = VT_T4F;  size = 4; }
+				else if (array[i] == "C3F")		{ entry.type = VT_C3F;  size = 3; }
+				else if (array[i] == "C4F")		{ entry.type = VT_C4F;  size = 4; }
+				else if (array[i] == "C4UB")	{ entry.type = VT_C4UB; size = 4; }
+				else {
+					getEngine()->log(Fusion::L_ERROR,"emcore ", "Mesh format entry '%s' not recognized", array[i].getString());
+					continue;
+				}
+				
+				// check to make sure we are legal
+				if (entry.type == VT_V2F || entry.type == VT_V3F || entry.type == VT_V4F) {
+					if (myHaveVertex) {
+						getEngine()->log(Fusion::L_ERROR,"emcore ", "Only one Vertex entry allowed for Mesh format");
+						continue;
+					}
+					else
+						myHaveVertex = true;
+				}
+					
+				if (entry.type == VT_N3F) {
+					if (myHaveNormal) {
+						getEngine()->log(Fusion::L_ERROR,"emcore ", "Only one Normal entry allowed for Mesh format");
+						continue;
+					}
+					else
+						myHaveNormal = true;
+				}
+					
+				if (entry.type == VT_C3F || entry.type == VT_C4F || entry.type == VT_C4UB) {
+					if (myHaveColor) {
+						getEngine()->log(Fusion::L_ERROR,"emcore ", "Only one Color entry allowed for Mesh format");
+						continue;
+					}
+					else
+						myHaveColor = true;
+				}
+					
+				if (entry.type == VT_T2F || entry.type == VT_T4F) {
+					if (myNumTexCoords >= 4) {
+						getEngine()->log(Fusion::L_ERROR,"emcore ", "Only 4 TexCoord entries allowed for Mesh format");
+						continue;
+					}
+					else
+						myNumTexCoords++;
+				}
+					
+				entry.size = size;
+				entry.offset = offset;
+				offset += size * ((entry.type == VT_C4UB) ? 1 : sizeof(float));
+				myVertexEntries.append(entry);
+			}
+			
+			myStride = offset;
+			
+			if (myVertexEntries.getNum() == 0) {
+				// the list was empty, handle as just v3f
+				myHaveVertex = true;
+				VertexEntry entry;
+				entry.type = VT_V3F;
+				entry.size = 3;
+				entry.offset = 0;
+				myVertexEntries.append(entry);
+			}
+			else if (!myHaveVertex)
+				getEngine()->log(Fusion::L_ERROR,"emcore ", "Must have Vertex entry in Mesh format");
+		}
 	}
 
+	
 	return RenderableNode::setIndex(l);
 }
 
 void
 Mesh::render(Window* window)
 {
+	if (!myHaveVertex)
+		return;
+		
+	char* vertex = (char*) getProperty("vertex").getFloatV();
+	if (vertex == NULL)
+		return;
+	
+	Fusion::Value indexVal = getProperty("index");
+	void* index = indexVal.getInt32V();
+	uint32_t indexSize = indexVal.getNum();
+	if (index == NULL || indexSize == 0)
+		return;
+	
+	GLenum texUnit = GL_TEXTURE0_ARB;
+	
+	for (uint32_t i = 0; i < myVertexEntries.getNum(); ++i) {
+		uint32_t size = myVertexEntries[i].size;
+		void* p = (void*) (vertex + myVertexEntries[i].offset);
+		
+		switch(myVertexEntries[i].type) {
+			case VT_V2F:
+			case VT_V3F:
+			case VT_V4F:
+				glEnableClientState(GL_VERTEX_ARRAY);
+				glVertexPointer(size, GL_FLOAT, myStride, p);
+				break;
+			case VT_N3F:
+				glEnableClientState(GL_NORMAL_ARRAY);
+				glNormalPointer(GL_FLOAT, myStride, p);
+				break;
+			case VT_T2F:
+			case VT_T4F:
+				glActiveTextureARB(texUnit);
+				texUnit++;
+				glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+				glTexCoordPointer(size, GL_FLOAT, myStride, p);
+				break;
+			case VT_C3F:
+			case VT_C4F:
+				glEnableClientState(GL_COLOR_ARRAY);
+				glColorPointer(size, GL_FLOAT, myStride, p);
+				break;
+			case VT_C4UB:
+				glEnableClientState(GL_COLOR_ARRAY);
+				glColorPointer(size, GL_UNSIGNED_BYTE, myStride, p);
+				break;
+		}
+	}
+	
+	glDrawElements(myMode, indexSize, GL_UNSIGNED_INT, index);
+	
+	glDisableClientState(GL_VERTEX_ARRAY);
+	if (myHaveNormal)
+		glDisableClientState(GL_NORMAL_ARRAY);
+	if (myHaveColor)
+		glDisableClientState(GL_COLOR_ARRAY);
+	
+	for (int i = 0, texUnit = GL_TEXTURE0_ARB; i < myNumTexCoords; ++i, ++texUnit) {
+		glActiveTextureARB(texUnit);
+		glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+	}
 }

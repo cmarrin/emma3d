@@ -199,3 +199,14 @@ FloatArray::create(const Vector<float>& a)
 	return val;
 }
 
+Value
+FloatArray::create()
+{
+	Args args(Engine::getEngine());
+	create(args,0);
+	Value val = args[-1];
+	args.pop();
+	return val;
+}
+
+
