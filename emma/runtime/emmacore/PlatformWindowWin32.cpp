@@ -1102,6 +1102,13 @@ PlatformWindowWin32::_shutdownGL()
 	myGLContext = NULL;
 }
 
+void
+PlatformWindowWin32::setActiveTexture(GLenum texUnit)
+{
+	// TODO: CFM - Need to implement extension queries, etc.
+}
+
+
 /*
 bool
 PlatformWindowMac::reportGLError()

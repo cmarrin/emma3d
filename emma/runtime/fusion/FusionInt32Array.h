@@ -92,8 +92,8 @@ namespace Fusion {
 		/**
 		 * [] operator to make it look like a normal matrix
 		 */
-		FUSION_EXPORT int32_t& operator [](int i) { return myArray[i]; }
-		FUSION_EXPORT const int32_t& operator [](int i) const { return myArray[i]; }
+		FUSION_EXPORT int32_t& operator [](int i) { return myArray[i-1]; }
+		FUSION_EXPORT const int32_t& operator [](int i) const { return myArray[i-1]; }
 	    
 		/**
 		 * assignment operators

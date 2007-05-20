@@ -79,6 +79,8 @@ class PlatformWindowMac : public PlatformWindow
 		
 		bool					reportGLError();
 		
+		virtual void			setActiveTexture(GLenum texUnit);
+
 	protected:
 		bool			handleCommand(const HICommand& command);
 		bool			updateCommandStatus(const HICommand& command);

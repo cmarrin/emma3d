@@ -257,6 +257,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\FusionInt32Array.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\FusionMath.cpp"
 				>
 			</File>
@@ -368,6 +372,10 @@
 			</File>
 			<File
 				RelativePath=".\FusionILogger.h"
+				>
+			</File>
+			<File
+				RelativePath=".\FusionInt32Array.h"
 				>
 			</File>
 			<File

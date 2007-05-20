@@ -692,7 +692,7 @@ Value::_setVectorProperty(int32_t i, double v)
 	case T_FLOATARRAY:
 		{
 			FloatArray* a = (FloatArray*) args.getUserData(-3);
-			if (i >= (int32_t) a->getNum())
+			if (i > (int32_t) a->getNum())
 				a->setNum(i);
 				
 			(*a)[i] = (float) v;
@@ -702,7 +702,7 @@ Value::_setVectorProperty(int32_t i, double v)
 	case T_INT32ARRAY:
 		{
 			Int32Array* a = (Int32Array*) args.getUserData(-3);
-			if (i >= (int32_t) a->getNum())
+			if (i > (int32_t) a->getNum())
 				a->setNum(i);
 				
 			(*a)[i] = (int32_t) v;

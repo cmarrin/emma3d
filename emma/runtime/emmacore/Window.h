@@ -35,6 +35,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
 #include "FusionObject.h"
+#include "emmacore.h"
 #include "PlatformWindow.h"
 #include "agg_pixfmt_rgba.h"
 #include "agg_renderer_base.h"
@@ -88,6 +89,13 @@ public:
 	void					setRenderingPause(bool pause) { }
 	
 	int32_t					getReturnCode() const	{ return myReturnCode; }
+
+	// GL extension support
+	void	setActiveTexture(GLenum texUnit)
+	{
+		if (myWindow)
+			myWindow->setActiveTexture(texUnit);
+	}
 	
 private:
 	PlatformWindow* myWindow;

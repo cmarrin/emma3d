@@ -191,6 +191,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\Mesh.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\Path.cpp"
 				>
 			</File>
@@ -266,6 +270,10 @@
 			</File>
 			<File
 				RelativePath=".\Interpolator.h"
+				>
+			</File>
+			<File
+				RelativePath=".\Mesh.h"
 				>
 			</File>
 			<File

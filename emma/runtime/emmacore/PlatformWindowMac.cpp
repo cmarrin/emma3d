@@ -561,3 +561,8 @@ PlatformWindowMac::reportGLError()
     return err != AGL_NO_ERROR;
 }
 
+void
+PlatformWindowMac::setActiveTexture(GLenum texUnit)
+{
+	glActiveTextureARB(texUnit);
+}

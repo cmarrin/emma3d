@@ -90,6 +90,8 @@ class PlatformWindowWin32 : public PlatformWindow
 		uint32_t				getDisplayHeight(bool f) const;
 		void					setIconVisible(bool b);
 
+		virtual void			setActiveTexture(GLenum texUnit);
+
 	protected:
 		void			draw();
 		void			activated();

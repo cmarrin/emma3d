@@ -35,6 +35,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #include "emmacore.h"
 #include "Mesh.h"
+#include "Window.h"
 #include "FusionEngine.h"
 #include "FusionFloatArray.h"
 #include "FusionInt32Array.h"
@@ -260,7 +261,7 @@ Mesh::render(Window* window)
 				break;
 			case VT_T2F:
 			case VT_T4F:
-				glActiveTextureARB(texUnit);
+				window->setActiveTexture(texUnit);
 				texUnit++;
 				glEnableClientState(GL_TEXTURE_COORD_ARRAY);
 				glTexCoordPointer(size, GL_FLOAT, myStride, p);
@@ -286,7 +287,7 @@ Mesh::render(Window* window)
 		glDisableClientState(GL_COLOR_ARRAY);
 	
 	for (int i = 0, texUnit = GL_TEXTURE0_ARB; i < myNumTexCoords; ++i, ++texUnit) {
-		glActiveTextureARB(texUnit);
+		window->setActiveTexture(texUnit);
 		glDisableClientState(GL_TEXTURE_COORD_ARRAY);
 	}
 }
