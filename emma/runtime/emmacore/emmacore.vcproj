@@ -223,6 +223,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\StateNode.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\Text.cpp"
 				>
 			</File>
@@ -306,6 +310,10 @@
 			</File>
 			<File
 				RelativePath=".\Renderer2D.h"
+				>
+			</File>
+			<File
+				RelativePath=".\StateNode.h"
 				>
 			</File>
 			<File
