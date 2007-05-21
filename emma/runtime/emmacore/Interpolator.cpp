@@ -429,7 +429,7 @@ Interpolator::evaluate(float fraction, Fusion::Value& vertex, int32_t offset, in
 		}
 		else {
 			for (int32_t i = 0; i < nelts; ++i) {
-				vertex.setProperty(offset+i, v[i]);
+				vertex.setProperty(offset+i+1, v[i]);
 			}
 		}
 		

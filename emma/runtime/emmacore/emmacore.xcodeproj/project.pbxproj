@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4912A9AA0C01D72A00D13BEB /* StateNode.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4912A9A80C01D72A00D13BEB /* StateNode.cpp */; };
 		4931F83A0BB022AB00166616 /* Group.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4931F8380BB022AB00166616 /* Group.cpp */; };
 		494E9CD20B4A10AC0032DC20 /* emmacore.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 494E9CD10B4A10AC0032DC20 /* emmacore.cpp */; };
 		494E9D100B4A12EF0032DC20 /* luafusion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 494E9D0F0B4A12EF0032DC20 /* luafusion.framework */; };
@@ -74,6 +75,8 @@
 		089C167EFE841241C02AAC07 /* English */ = {isa = PBXFileReference; fileEncoding = 10; lastKnownFileType = text.plist.strings; name = English; path = English.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		08EA7FFBFE8413EDC02AAC07 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = /System/Library/Frameworks/Carbon.framework; sourceTree = "<absolute>"; };
 		32BAE0B30371A71500C91783 /* emmacore_Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = emmacore_Prefix.pch; sourceTree = "<group>"; };
+		4912A9A80C01D72A00D13BEB /* StateNode.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = StateNode.cpp; sourceTree = "<group>"; };
+		4912A9A90C01D72A00D13BEB /* StateNode.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = StateNode.h; sourceTree = "<group>"; };
 		4931F8380BB022AB00166616 /* Group.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Group.cpp; sourceTree = "<group>"; };
 		4931F8390BB022AB00166616 /* Group.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Group.h; sourceTree = "<group>"; };
 		494E9CD00B4A10AC0032DC20 /* emmacore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = emmacore.h; sourceTree = "<group>"; };
@@ -201,6 +204,8 @@
 				4999E7870B62BA8B00FD1A3D /* RenderableNode.h */,
 				49FC56ED0BA1AFCE00851F01 /* Renderer2D.cpp */,
 				49FC56EE0BA1AFCE00851F01 /* Renderer2D.h */,
+				4912A9A80C01D72A00D13BEB /* StateNode.cpp */,
+				4912A9A90C01D72A00D13BEB /* StateNode.h */,
 				49B061970B6CEFAD00DF39D1 /* Text.cpp */,
 				49B061980B6CEFAD00DF39D1 /* Text.h */,
 				4996C7EA0B74E200000C317F /* Timer.cpp */,
@@ -340,6 +345,7 @@
 				49F9AE660BC533D000DA071B /* Gradient.cpp in Sources */,
 				4974861A0BD7AEC500FB8C0C /* PlatformImage.cpp in Sources */,
 				831F743C0BFB5F94003558E3 /* Mesh.cpp in Sources */,
+				4912A9AA0C01D72A00D13BEB /* StateNode.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -384,14 +384,14 @@ XML::_emitNode(const Value& node, int indent)
 					Vector<String> array;
 					text.split("\n", array);
 					
-					myOStream.write(", [=[");					
+					myOStream.write(", \"");					
 					for (uint32_t i = 0; i < array.getNum(); ++i) {
 						String sline = _stripwhite(array[i].getString());
-						myOStream.write("\n");
-						_indent(myOStream, indent+1, ++myLine, line);
+						if (i != 0)
+							myOStream.write("\\n");
 						myOStream.write(sline.getString());
 					}
-					myOStream.write(" ]=]");
+					myOStream.write("\"");
 				}
 			}
 		}

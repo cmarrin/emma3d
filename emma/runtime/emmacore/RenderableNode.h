@@ -34,7 +34,7 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 #pragma once
 
-#include "FusionObject.h"
+#include "StateNode.h"
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -50,39 +50,31 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #ifdef SDK
 /// RenderableNode is a...
-/// @remarks Base class <i>Object</i>
+/// @remarks Base class <i>StateNode</i>
 /// @author Chris Marrin @date 1/1/2006
 #endif // SDK
 
 class Window;
 class Renderer2D;
 
-class RenderableNode : public Fusion::Object
+class RenderableNode : public StateNode
 {
 protected:
-	RenderableNode() : myTransform(NULL), myParent(NULL)		{ }
-	virtual ~RenderableNode();
+	RenderableNode() : myTransform(NULL)		{ }
+	virtual ~RenderableNode()					{ }
 
 public:
-	DECLARE_CLASS(RenderableNode, Object);
-	
-	virtual Fusion::ResultType	initialize(int32_t nargs);
+	DECLARE_CLASS(RenderableNode, StateNode);
 	
 	virtual int setIndex(lua_State* l);
 
 	virtual void render(Window* window) { }
 	
 	virtual bool	isTransformDirty();
-	void			setInheritance(RenderableNode* parent)		{ myParent = parent; }
-	
-	bool			inheritProperty(const Fusion::String& prop, Fusion::Value& val);
-	
-	static Fusion::Value	getPropertyOrStyle(Fusion::Value& val, const Fusion::Id& id);
-	
+
 protected:
 	const Fusion::Matrix&	getMatrix();
 	bool					hasMatrix() const	{ return myTransform != NULL; }
-	
 	
 	Renderer2D*				getRenderer2D();
 	
@@ -92,5 +84,4 @@ private:
 	Transform*	getTransform();
 	
 	Transform*		myTransform;
-	RenderableNode*	myParent;
 };

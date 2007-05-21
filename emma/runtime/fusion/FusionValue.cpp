@@ -540,39 +540,40 @@ Value::_makeVector(ValueType t) const
 				case T_VEC2F:
 					if (a->getNum() < 2)
 						return Value();
-					val = Vec2f((*a)[0], (*a)[1]);
+					val = Vec2f((*a)[1], (*a)[2]);
 					break;
 				case T_VEC3F:
 					if (a->getNum() < 3)
 						return Value();
-					val = Vec3f((*a)[0], (*a)[1], (*a)[2]);
+					val = Vec3f((*a)[1], (*a)[2], (*a)[3]);
 					break;
 				case T_VEC4F:
 					if (a->getNum() < 4)
 						return Value();
-					val = Vec4f((*a)[0], (*a)[1], (*a)[2], (*a)[3]);
+					val = Vec4f((*a)[1], (*a)[2], (*a)[3], (*a)[4]);
 					break;
 				case T_ROTATION:
 					if (a->getNum() < 4)
 						return Value();
-					val = Rotation(Vec3f((*a)[0], (*a)[1], (*a)[2]), (*a)[3]);
+					val = Rotation(Vec3f((*a)[1], (*a)[2], (*a)[3]), (*a)[4]);
 					break;
 				case T_COLOR3F:
 					if (a->getNum() < 3)
 						return Value();
-					val = Color3f((*a)[0], (*a)[1], (*a)[2]);
+					val = Color3f((*a)[1], (*a)[2], (*a)[3]);
 					break;
 				case T_COLOR4F:
 					if (a->getNum() < 4)
 						return Value();
-					val = Color4f((*a)[0], (*a)[1], (*a)[2], (*a)[3]);
+					val = Color4f((*a)[1], (*a)[2], (*a)[3], (*a)[4]);
 					break;
 				case T_MATRIX:
 					if (a->getNum() < 16)
 						return Value();
-					val = Matrix(&(*a)[0]);
+					val = Matrix(&(*a)[1]);
 					break;
 			}
+			break;
 		}
 		case T_INT32ARRAY:
 		{
@@ -583,43 +584,44 @@ Value::_makeVector(ValueType t) const
 				case T_VEC2F:
 					if (a->getNum() < 2)
 						return Value();
-					val = Vec2f((float) (*a)[0], (float) (*a)[1]);
+					val = Vec2f((float) (*a)[1], (float) (*a)[2]);
 					break;
 				case T_VEC3F:
 					if (a->getNum() < 3)
 						return Value();
-					val = Vec3f((float) (*a)[0], (float) (*a)[1], (float) (*a)[2]);
+					val = Vec3f((float) (*a)[1], (float) (*a)[2], (float) (*a)[3]);
 					break;
 				case T_VEC4F:
 					if (a->getNum() < 4)
 						return Value();
-					val = Vec4f((float) (*a)[0], (float) (*a)[1], (float) (*a)[2], (float) (*a)[3]);
+					val = Vec4f((float) (*a)[1], (float) (*a)[2], (float) (*a)[3], (float) (*a)[4]);
 					break;
 				case T_ROTATION:
 					if (a->getNum() < 4)
 						return Value();
-					val = Rotation(Vec3f((float) (*a)[0], (float) (*a)[1], (float) (*a)[2]), (float) (*a)[3]);
+					val = Rotation(Vec3f((float) (*a)[1], (float) (*a)[2], (float) (*a)[3]), (float) (*a)[4]);
 					break;
 				case T_COLOR3F:
 					if (a->getNum() < 3)
 						return Value();
-					val = Color3f((float) (*a)[0], (float) (*a)[1], (float) (*a)[2]);
+					val = Color3f((float) (*a)[1], (float) (*a)[2], (float) (*a)[3]);
 					break;
 				case T_COLOR4F:
 					if (a->getNum() < 4)
 						return Value();
-					val = Color4f((float) (*a)[0], (float) (*a)[1], (float) (*a)[2], (float) (*a)[3]);
+					val = Color4f((float) (*a)[1], (float) (*a)[2], (float) (*a)[3], (float) (*a)[4]);
 					break;
 				case T_MATRIX:
 					if (a->getNum() < 16)
 						return Value();
-					float m[16] = {	(float) (*a)[0], (float) (*a)[1], (float) (*a)[2], (float) (*a)[3],
-									(float) (*a)[4], (float) (*a)[5], (float) (*a)[6], (float) (*a)[7],
-									(float) (*a)[8], (float) (*a)[9], (float) (*a)[10], (float) (*a)[11],
-									(float) (*a)[12], (float) (*a)[13], (float) (*a)[14], (float) (*a)[15] };
+					float m[16] = {	(float) (*a)[1], (float) (*a)[2], (float) (*a)[3], (float) (*a)[4], 
+									(float) (*a)[5], (float) (*a)[6], (float) (*a)[7], (float) (*a)[8], 
+									(float) (*a)[9], (float) (*a)[10], (float) (*a)[11], (float) (*a)[12], 
+									(float) (*a)[13], (float) (*a)[14], (float) (*a)[15], (float) (*a)[16] };
 					val = Matrix(m);
 					break;
 			}
+			break;
 		}
 	}
 
