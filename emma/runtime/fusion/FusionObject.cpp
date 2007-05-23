@@ -963,16 +963,13 @@ Object::addChild(const Value& val)
 {
 	// default behavior is to add children to a hidden list. This
 	// can be overridden
-	if (!val.isObject())
-		return;
-		
 	Value c = getProperty("__children");
 	if (c.isUndefined()) {
 		c = getEngine()->createObject("Array");
 		setProperty("__children", c);
 	}
 	
-	c.callProperty("append", c, val.getObject());
+	c.callProperty("append", c, val);
 }
 
 uint32_t
@@ -1002,7 +999,15 @@ Object::_addChild(const Value& obj)
 		addChild(obj);
 	else {
 		// it is a property object, add it as an attr
-		setProperty(prop, obj.getProperty("value"));
+		Value val = obj.getProperty("value");
+		if (val.isUndefined()) {
+			// We can also accept a single child
+			if (obj.isObject())
+				val = obj.getObject()->getChild(0);
+		}
+		
+		if (!val.isUndefined())
+			setProperty(prop, val);
 	}
 }
 
@@ -1265,10 +1270,12 @@ Object::createEventFunction(const String& func)
 	// arguments (self, value) and the resulting function
 	// will be given the parent's table as its fenv. If there
 	// is no parent, it will be given the object's table.
+	
+	// get rid of any '\n' sequences
 	Value f;
-	Fusion::String s = "return function(self, value) ";
+	Fusion::String s = "return function(self, value)\n";
 	s += func;
-	s += " end";
+	s += "\nend";
 	f.setValue();
 	f = eval(s);
 	
