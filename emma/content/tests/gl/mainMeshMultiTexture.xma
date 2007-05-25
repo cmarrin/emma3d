@@ -57,6 +57,7 @@
 
 	<emmacore:Timer interval="30" loop="true">
 		<onFraction>
+			MESH.rotation = { 0,1,0,value*math.pi*2 }
 			--local a = MESH.vertex
 			--a[1] = -6.0
 			--MESH.vertex = a

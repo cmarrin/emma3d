@@ -59,7 +59,7 @@ protected:
 	virtual ~Material() { }
 	
 public:
-	Material() { }
+	Material();
 	
 	DECLARE_CLASS(Material, StateNode);
 	

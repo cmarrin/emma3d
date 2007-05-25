@@ -35,6 +35,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
 #include "RenderableNode.h"
+#include "Material.h"
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -67,6 +68,7 @@ public:
 	
 	virtual Fusion::ResultType	initialize(int32_t nargs);
 	
+	virtual void	addChild(const Fusion::Value& val);
 	virtual int		setIndex(lua_State* l);
 	
 	virtual void	render(Window* window);
@@ -83,10 +85,11 @@ private:
 	Fusion::Vector<VertexEntry>		myVertexEntries;
 	GLsizei							myStride;
 	
-	bool	myHaveVertex, myHaveNormal, myHaveColor;
-	int		myNumTexCoords;
-	GLenum	myMode;
-	bool	myVertexChanged;
-	bool	myIndexChanged;
-	
+	bool		myHaveVertex, myHaveNormal, myHaveColor;
+	int			myNumTexCoords;
+	GLenum		myMode;
+	Material*	myMaterial;
+	char*		myVertex;
+	void*		myIndex;
+	uint32_t	myIndexSize;
 };

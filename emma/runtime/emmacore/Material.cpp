@@ -54,6 +54,10 @@ Material::finalizeClass()
 	return Fusion::OK;
 }
 
+Material::Material() : myAmbientColor(_gDefaultAmbientColor), myDiffuseColor(_gDefaultDiffuseColor)
+{
+}
+
 int
 Material::setIndex(lua_State* l)
 {
@@ -97,13 +101,13 @@ Material::getIndex(lua_State* l)
 void
 Material::pushRenderState(Window* window)
 {
-	glMaterialfv(GL_FRONT, GL_AMBIENT, (GLfloat*) &(myAmbientColor[0]));
-	glMaterialfv(GL_FRONT, GL_DIFFUSE, (GLfloat*) &(myDiffuseColor[0]));
+	glMaterialfv(GL_FRONT_AND_BACK, GL_AMBIENT, (GLfloat*) &(myAmbientColor[0]));
+	glMaterialfv(GL_FRONT_AND_BACK, GL_DIFFUSE, (GLfloat*) &(myDiffuseColor[0]));
 }
 
 void
 Material::popRenderState(Window* window)
 {
-	glMaterialfv(GL_FRONT, GL_AMBIENT, _gDefaultAmbientColor);
-	glMaterialfv(GL_FRONT, GL_DIFFUSE, _gDefaultDiffuseColor);
+	glMaterialfv(GL_FRONT_AND_BACK, GL_AMBIENT, _gDefaultAmbientColor);
+	glMaterialfv(GL_FRONT_AND_BACK, GL_DIFFUSE, _gDefaultDiffuseColor);
 }

@@ -56,8 +56,6 @@ Mesh::finalizeClass()
 Fusion::ResultType
 Mesh::initialize(int32_t nargs)
 {
-	myVertexChanged = true;
-	myIndexChanged = true;
 	myMode = GL_TRIANGLES;
 	RenderableNode::initialize(nargs);
 	
@@ -70,6 +68,14 @@ Mesh::Mesh()
 
 Mesh::~Mesh()
 {
+}
+
+void
+Mesh::addChild(const Fusion::Value& val)
+{
+	if (Material::getClassObject()->isPrototypeOf(val.getObject()))
+		myMaterial = dynamic_cast<Material*>(val.getObject());
+	RenderableNode::addChild(val);
 }
 
 int
@@ -89,9 +95,10 @@ Mesh::setIndex(lua_State* l)
 				// replace the passed value with this one
 				args.pop();
 				args.push(array);
-				
-				myVertexChanged = true;
+				v = array;
 			}
+			
+			myVertex = (char*) v.getFloatV();
 		}
 		else if (args.isEqual("index", -2)) {
 			Fusion::Value v = args[-1];
@@ -103,9 +110,11 @@ Mesh::setIndex(lua_State* l)
 				// replace the passed value with this one
 				args.pop();
 				args.push(array);
-				
-				myIndexChanged = true;
+				v = array;
 			}
+			
+			myIndex = v.getInt32V();
+			myIndexSize = v.getNum();
 		}
 		else if (args.isEqual("type", -2)) {
 			Fusion::String s = args[-1].getString();
@@ -229,24 +238,28 @@ Mesh::setIndex(lua_State* l)
 void
 Mesh::render(Window* window)
 {
-	if (!myHaveVertex)
-		return;
-		
-	char* vertex = (char*) getProperty("vertex").getFloatV();
-	if (vertex == NULL)
+	if (!myHaveVertex || myVertex == NULL || myIndex == NULL || myIndexSize == 0)
 		return;
 	
-	Fusion::Value indexVal = getProperty("index");
-	void* index = indexVal.getInt32V();
-	uint32_t indexSize = indexVal.getNum();
-	if (index == NULL || indexSize == 0)
-		return;
+	// setup the matrix
+	Fusion::Matrix matrix;
+	if (hasMatrix()) {
+		matrix = getMatrix();
+		glMatrixMode(GL_MODELVIEW);
+		glPushMatrix();
+		glMultMatrixf(matrix.getValue());
+	}
 	
+	// set up the material
+	if (myMaterial)
+		myMaterial->pushRenderState(window);
+	
+	// send the arrays
 	GLenum texUnit = GL_TEXTURE0_ARB;
 	
 	for (uint32_t i = 0; i < myVertexEntries.getNum(); ++i) {
 		uint32_t size = myVertexEntries[i].size;
-		void* p = (void*) (vertex + myVertexEntries[i].offset);
+		void* p = (void*) (myVertex + myVertexEntries[i].offset);
 		
 		switch(myVertexEntries[i].type) {
 			case VT_V2F:
@@ -278,8 +291,10 @@ Mesh::render(Window* window)
 		}
 	}
 	
-	glDrawElements(myMode, indexSize, GL_UNSIGNED_INT, index);
+	// draw the elements
+	glDrawElements(myMode, myIndexSize, GL_UNSIGNED_INT, myIndex);
 	
+	// tear down the arrays
 	glDisableClientState(GL_VERTEX_ARRAY);
 	if (myHaveNormal)
 		glDisableClientState(GL_NORMAL_ARRAY);
@@ -289,5 +304,14 @@ Mesh::render(Window* window)
 	for (int i = 0, texUnit = GL_TEXTURE0_ARB; i < myNumTexCoords; ++i, ++texUnit) {
 		window->setActiveTexture(texUnit);
 		glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+	}
+	
+	// tear down the material
+	if (myMaterial)
+		myMaterial->popRenderState(window);
+
+	// pop the matrix
+	if (hasMatrix()) {
+		glPopMatrix();
 	}
 }
