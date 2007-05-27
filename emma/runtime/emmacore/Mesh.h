@@ -35,7 +35,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
 #include "RenderableNode.h"
-#include "Material.h"
+#include "StateNode.h"
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -88,8 +88,9 @@ private:
 	bool		myHaveVertex, myHaveNormal, myHaveColor;
 	int			myNumTexCoords;
 	GLenum		myMode;
-	Material*	myMaterial;
 	char*		myVertex;
 	void*		myIndex;
 	uint32_t	myIndexSize;
+	
+	Fusion::Vector<StateNode*>		myChildren;
 };

@@ -36,6 +36,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "PlatformImage.h"
 #include "FusionEngine.h"
 #include "Interpolator.h"
+#include "Window.h"
 
 using namespace Fusion;
 
@@ -93,11 +94,10 @@ PlatformImage::~PlatformImage()
 }
 
 void
-PlatformImage::setTexture()
+PlatformImage::setTexture(Window* window, uint32_t texUnit)
 {
 	GLint tex = isPowerOf2() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB;
-	glDisable(!isPowerOf2() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB);
-		
+	
 	if (getTextureName() == 0) {
 		GLuint tn;
 		glGenTextures(1, &tn);
@@ -111,18 +111,43 @@ PlatformImage::setTexture()
 		glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
 		glTexImage2D(tex, 0, GL_RGBA8, getWidth(), getHeight(), 0, GL_BGRA_EXT, GL_UNSIGNED_INT_8_8_8_8_REV, getData());
-		glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-		glDisable(GL_TEXTURE_GEN_S);
-		glDisable(GL_TEXTURE_GEN_T);
+		glBindTexture(tex, 0);
 		freeDataIfNeeded();
 	}
 
+	window->setActiveTexture(GL_TEXTURE0_ARB+texUnit);
+	
+	glDisable(!isPowerOf2() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB);
+		
 	if (getTextureName() == 0)
 		glDisable(tex);
-	else
+	else {
 		glEnable(tex);
+		glBindTexture(tex, getTextureName());
+		
+		//glTexEnvf (GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_COMBINE_ARB);
+		//glTexEnvf (GL_TEXTURE_ENV, GL_COMBINE_RGB_ARB, (texUnit == 0) ? GL_REPLACE : GL_DECAL);
+		
+		glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+		
+		glDisable(GL_TEXTURE_GEN_S);
+		glDisable(GL_TEXTURE_GEN_T);
+	}
+	
+	window->setActiveTexture(GL_TEXTURE0_ARB);
+}
 
-	glBindTexture(tex, getTextureName());
+void
+PlatformImage::unsetTexture(Window* window, uint32_t texUnit)
+{
+	window->setActiveTexture(GL_TEXTURE0_ARB+texUnit);
+	
+	GLint tex = isPowerOf2() ? GL_TEXTURE_2D : GL_TEXTURE_RECTANGLE_ARB;
+	
+	glDisable(GL_TEXTURE_2D);
+	glDisable(GL_TEXTURE_RECTANGLE_ARB);
+	glBindTexture(tex, 0);
+	window->setActiveTexture(GL_TEXTURE0_ARB);
 }
 
 void

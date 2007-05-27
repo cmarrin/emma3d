@@ -66,7 +66,7 @@ class PlatformImage;
 class Window : public Fusion::Object
 {
 protected:
-	Window() : myWindow(NULL), myRenderBuffer2D(NULL), myBackgroundColor(1,1,1,1), myReturnCode(0)  { }
+	Window() : myWindow(NULL), myRenderBuffer2D(NULL), myBackgroundColor(1,1,1,1), myCurTexUnit(0), myReturnCode(0)  { }
 	virtual ~Window();
 
 public:
@@ -88,6 +88,10 @@ public:
 
 	void					setRenderingPause(bool pause) { }
 	
+	uint32_t				getCurTexUnit() const	{ return myCurTexUnit; }
+	void					incCurTexUnit()			{ myCurTexUnit++; }
+	void					decCurTexUnit()			{ myCurTexUnit--; }
+	
 	int32_t					getReturnCode() const	{ return myReturnCode; }
 
 	// GL extension support
@@ -103,6 +107,7 @@ private:
 	PlatformImage*		myRenderBuffer2D;
 	Fusion::Matrix		myCameraMatrix;
 	Fusion::Color4f		myBackgroundColor;
+	uint32_t			myCurTexUnit;
 	
 	int32_t				myReturnCode;
 };

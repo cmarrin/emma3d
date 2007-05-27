@@ -69,6 +69,9 @@ public:
 	
 	virtual int setIndex(lua_State* l);
 	
+	virtual void pushRenderState(Window* window);
+	virtual void popRenderState(Window* window);
+	
 	virtual void render(Window* window);
 	
 private:

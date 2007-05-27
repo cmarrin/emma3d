@@ -36,6 +36,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "emmacore.h"
 #include "Image.h"
 #include "PlatformImage.h"
+#include "Window.h"
 
 Fusion::ResultType
 Image::initializeClass()
@@ -101,9 +102,6 @@ Image::render(Window* window)
 	if (myImage == NULL)
 		return;
 	
-	GLint ntex;
-	glGetIntegerv(GL_MAX_TEXTURE_UNITS_ARB, &ntex);
-		
 	Fusion::Matrix matrix;
 	if (hasMatrix()) {
 		matrix = getMatrix();
@@ -112,7 +110,7 @@ Image::render(Window* window)
 		glMultMatrixf(matrix.getValue());
 	}
 	
-	myImage->setTexture();
+	myImage->setTexture(window, 0);
 	glBegin(GL_QUADS);
 	glTexCoord2f(0,myImage->getMaxTexCoordT());
 	glVertex3f(-1.0, -1.0, 0);
@@ -123,9 +121,28 @@ Image::render(Window* window)
 	glTexCoord2f(0,0);
 	glVertex3f(-1.0, 1.0, 0); 
 	glEnd();
+	myImage->unsetTexture(window, 0);
 
 	if (hasMatrix()) {
 		glPopMatrix();
+	}
+}
+
+void
+Image::pushRenderState(Window* window)
+{
+	if (myImage) {
+		myImage->setTexture(window, window->getCurTexUnit());
+		window->incCurTexUnit();
+	}
+}
+
+void
+Image::popRenderState(Window* window)
+{
+	if (myImage) {
+		window->decCurTexUnit();
+		myImage->unsetTexture(window, window->getCurTexUnit());
 	}
 }
 

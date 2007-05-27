@@ -528,7 +528,7 @@ Path::render(Window* window)
 	if (myImage == NULL)
 		return;
 		
-	myImage->setTexture();
+	myImage->setTexture(window, 0);
 	
 	float width = (float) myImage->getWidth() - 1;
 	float height = (float) myImage->getHeight() - 1;
@@ -558,6 +558,8 @@ Path::render(Window* window)
 	glDisable(GL_BLEND);
 	glEnable(GL_DEPTH_TEST);
 
+	myImage->unsetTexture(window, 0);
+	
 	glMatrixMode(GL_PROJECTION);
 	glPopMatrix();
 	glMatrixMode(GL_MODELVIEW);

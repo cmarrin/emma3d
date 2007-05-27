@@ -132,7 +132,8 @@ class PlatformImage
 		static PlatformImage*	create(const uint8_t* buf, size_t size);
 		static PlatformImage*	create(int32_t width, int32_t height, PixelFormat pixfmt);
 		
-		virtual void			setTexture();
+		virtual void			setTexture(Window* window, uint32_t texUnit);
+		virtual void			unsetTexture(Window* window, uint32_t texUnit);
 		virtual void			copyTexture(PlatformImage* img, int32_t x, int32_t y, int32_t w, int32_t h);
 		
 		void					setWidth(size_t w)		{ myWidth = w; myIsPowerOf2 = _ispot(myWidth) && _ispot(myHeight); }

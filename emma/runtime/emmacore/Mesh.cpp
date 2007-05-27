@@ -73,8 +73,8 @@ Mesh::~Mesh()
 void
 Mesh::addChild(const Fusion::Value& val)
 {
-	if (Material::getClassObject()->isPrototypeOf(val.getObject()))
-		myMaterial = dynamic_cast<Material*>(val.getObject());
+	if (StateNode::getClassObject()->isPrototypeOf(val.getObject()))
+		myChildren.append(dynamic_cast<StateNode*>(val.getObject()));
 	RenderableNode::addChild(val);
 }
 
@@ -251,13 +251,17 @@ Mesh::render(Window* window)
 	}
 	
 	// set up the material
-	if (myMaterial)
-		myMaterial->pushRenderState(window);
+	uint32_t i;
+	
+	for (i = 0; i < myChildren.getNum(); ++i)
+		myChildren[i]->pushRenderState(window);
+		
+	uint32_t ntex = window->getCurTexUnit();
 	
 	// send the arrays
 	GLenum texUnit = GL_TEXTURE0_ARB;
 	
-	for (uint32_t i = 0; i < myVertexEntries.getNum(); ++i) {
+	for (i = 0; i < myVertexEntries.getNum(); ++i) {
 		uint32_t size = myVertexEntries[i].size;
 		void* p = (void*) (myVertex + myVertexEntries[i].offset);
 		
@@ -274,7 +278,7 @@ Mesh::render(Window* window)
 				break;
 			case VT_T2F:
 			case VT_T4F:
-				window->setActiveTexture(texUnit);
+				glClientActiveTextureARB(texUnit);
 				texUnit++;
 				glEnableClientState(GL_TEXTURE_COORD_ARRAY);
 				glTexCoordPointer(size, GL_FLOAT, myStride, p);
@@ -307,8 +311,8 @@ Mesh::render(Window* window)
 	}
 	
 	// tear down the material
-	if (myMaterial)
-		myMaterial->popRenderState(window);
+	for (i = myChildren.getNum(); i > 0; --i)
+		myChildren[i-1]->popRenderState(window);
 
 	// pop the matrix
 	if (hasMatrix()) {

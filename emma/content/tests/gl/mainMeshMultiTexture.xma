@@ -38,21 +38,18 @@
 		
 	<emmacore:Mesh id="MESH"
 		vertex="
-			-2, 2, 0,  0.0, 0.0,
-			  2, 2, 0,  1.0, 0.0,
-			-2,-2, 0,  0.0, 1.0,
-			  2,-2, 0,  1.0, 1.0"
+			-2, 2, 0,  0.0, 0.0, 0.0, 0.0,
+			  2, 2, 0,  1.0, 0.0, 1.0, 0.0,
+			-2,-2, 0,  0.0, 1.0, 0.0, 1.0,
+			  2,-2, 0,  1.0, 1.0, 1.0, 1.0"
 		index="
 			0, 3, 1,
 			0, 2, 3"
 		type="TRIANGLES"
-		format="V3F T2F">
-		<emmacore:Material ambient="1 1 1 1">
-		<!--
-			<emmacore:Texture src="../assets/wall_stone.jpg"/>
-			<emmacore:Texture src="../assets/10points.png"/>
-		-->
-		</emmacore:Material>
+		format="V3F T2F T2F">
+		<emmacore:Material ambient="1 1 1 1"/>
+		<emmacore:Image src="../assets/wall_stone.jpg"/>
+		<emmacore:Image src="../assets/10points.png"/>
 	</emmacore:Mesh>
 
 	<emmacore:Timer interval="30" loop="true">
