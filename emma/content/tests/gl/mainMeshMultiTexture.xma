@@ -49,7 +49,7 @@
 		format="V3F T2F">
 		<emmacore:Material ambient="1 1 1 1"/>
 		<emmacore:Image src="../assets/wall_stone.jpg"/>
-		<emmacore:Image src="../assets/10points.png"/>
+		<emmacore:Image src="../assets/10points.JPG"/>
 	</emmacore:Mesh>
 
 	<emmacore:Timer interval="30" loop="true">

@@ -302,7 +302,7 @@ Mesh::render(Window* window)
 	// if we have fewer tex coords specified than textures being applied
 	// generate the rest of the textures. For now always just use the first
 	// set of tex coords
-	if (myNumTexCoords < ntex) {
+	if (myNumTexCoords < (int) ntex) {
 		if (iFirstTexUnit >= 0) {
 			uint32_t size = myVertexEntries[iFirstTexUnit].size;
 			void* p = (void*) (myVertex + myVertexEntries[iFirstTexUnit].offset);
@@ -336,7 +336,7 @@ Mesh::render(Window* window)
 	if (myHaveColor)
 		glDisableClientState(GL_COLOR_ARRAY);
 	
-	for (int i = 0, texUnit = GL_TEXTURE0_ARB; i < ntex; ++i, ++texUnit) {
+	for (int i = 0, texUnit = GL_TEXTURE0_ARB; i < (int) ntex; ++i, ++texUnit) {
 		window->setActiveTexture(texUnit);
 		glDisableClientState(GL_TEXTURE_COORD_ARRAY);
 	}
