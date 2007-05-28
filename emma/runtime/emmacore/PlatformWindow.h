@@ -73,4 +73,5 @@ class PlatformWindow
 		virtual uint32_t		getHeight() const = 0;
 
 		virtual void			setActiveTexture(GLenum texUnit) = 0;
+		virtual void			setClientActiveTexture(GLenum texUnit) = 0;
 };

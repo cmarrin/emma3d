@@ -33,6 +33,8 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 
+#define GL_GLEXT_PROTOTYPES
+
 #include "emmacore.h"
 #include "Mesh.h"
 #include "Window.h"
@@ -278,7 +280,7 @@ Mesh::render(Window* window)
 				break;
 			case VT_T2F:
 			case VT_T4F:
-				glClientActiveTextureARB(texUnit);
+				window->setClientActiveTexture(texUnit);
 				texUnit++;
 				glEnableClientState(GL_TEXTURE_COORD_ARRAY);
 				glTexCoordPointer(size, GL_FLOAT, myStride, p);

@@ -67,7 +67,9 @@ PlatformWindowWin32::PlatformWindowWin32(Window* win, VWAttrs attrs, int32_t x, 
 	myIsWindowBorderless(false),
 	myIsFirstRedraw(false),
 	myIsIconified(false),
-	myIsMouseOver(false)
+	myIsMouseOver(false),
+	myActiveTextureProc(NULL),
+	myClientActiveTextureProc(NULL)
 {
 	DEVMODE dmSettings;									// Device Mode variable - Needed to change modes
 
@@ -1086,6 +1088,12 @@ PlatformWindowWin32::_initGL()
 
     // create the render context
     myGLContext = wglCreateContext(myDC);
+	wglMakeCurrent(myDC, myGLContext);
+
+	myActiveTextureProc = 
+		(PFNGLACTIVETEXTUREARBPROC) wglGetProcAddress("glActiveTexture");
+	myClientActiveTextureProc = 
+		(PFNGLCLIENTACTIVETEXTUREARBPROC) wglGetProcAddress("glClientActiveTexture");
 }
 
 void
@@ -1105,7 +1113,15 @@ PlatformWindowWin32::_shutdownGL()
 void
 PlatformWindowWin32::setActiveTexture(GLenum texUnit)
 {
-	// TODO: CFM - Need to implement extension queries, etc.
+	if (myActiveTextureProc)
+		myActiveTextureProc(texUnit);
+}
+
+void
+PlatformWindowWin32::setClientActiveTexture(GLenum texUnit)
+{
+	if (myClientActiveTextureProc)
+		myClientActiveTextureProc(texUnit);
 }
 
 

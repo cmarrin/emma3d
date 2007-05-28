@@ -566,3 +566,9 @@ PlatformWindowMac::setActiveTexture(GLenum texUnit)
 {
 	glActiveTextureARB(texUnit);
 }
+
+void
+PlatformWindowMac::setClientActiveTexture(GLenum texUnit)
+{
+	glClientActiveTextureARB(texUnit);
+}

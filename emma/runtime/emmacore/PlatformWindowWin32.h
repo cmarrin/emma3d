@@ -91,6 +91,7 @@ class PlatformWindowWin32 : public PlatformWindow
 		void					setIconVisible(bool b);
 
 		virtual void			setActiveTexture(GLenum texUnit);
+		virtual void			setClientActiveTexture(GLenum texUnit);
 
 	protected:
 		void			draw();
@@ -151,5 +152,8 @@ class PlatformWindowWin32 : public PlatformWindow
 		bool		myIsIconified;
 
 		bool		myIsMouseOver;
+
+		PFNGLACTIVETEXTUREARBPROC		myActiveTextureProc;
+		PFNGLCLIENTACTIVETEXTUREARBPROC	myClientActiveTextureProc;
 };
 

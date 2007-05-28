@@ -101,6 +101,12 @@ public:
 			myWindow->setActiveTexture(texUnit);
 	}
 	
+	void	setClientActiveTexture(GLenum texUnit)
+	{
+		if (myWindow)
+			myWindow->setClientActiveTexture(texUnit);
+	}
+	
 private:
 	PlatformWindow* myWindow;
 	
