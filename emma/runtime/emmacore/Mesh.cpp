@@ -262,6 +262,7 @@ Mesh::render(Window* window)
 	
 	// send the arrays
 	GLenum texUnit = GL_TEXTURE0_ARB;
+	int32_t iFirstTexUnit = -1;
 	
 	for (i = 0; i < myVertexEntries.getNum(); ++i) {
 		uint32_t size = myVertexEntries[i].size;
@@ -280,6 +281,7 @@ Mesh::render(Window* window)
 				break;
 			case VT_T2F:
 			case VT_T4F:
+				iFirstTexUnit = (int32_t) i;
 				window->setClientActiveTexture(texUnit);
 				texUnit++;
 				glEnableClientState(GL_TEXTURE_COORD_ARRAY);
@@ -297,6 +299,33 @@ Mesh::render(Window* window)
 		}
 	}
 	
+	// if we have fewer tex coords specified than textures being applied
+	// generate the rest of the textures. For now always just use the first
+	// set of tex coords
+	if (myNumTexCoords < ntex) {
+		if (iFirstTexUnit >= 0) {
+			uint32_t size = myVertexEntries[iFirstTexUnit].size;
+			void* p = (void*) (myVertex + myVertexEntries[iFirstTexUnit].offset);
+	
+			for (i = myNumTexCoords; i < ntex; ++i) {
+				window->setClientActiveTexture(GL_TEXTURE0_ARB+i);
+				glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+				glTexCoordPointer(size, GL_FLOAT, myStride, p);
+			}
+		}
+		else {
+			// we have no texture coords to draw on, use generated texture
+			// TODO: CFM - need to generate and cache tex coords, then send them
+			/*
+			for (i = 0; i < ntex; ++i) {
+				window->setClientActiveTexture(GL_TEXTURE0_ARB+i);
+				glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+				glTexCoordPointer(size, GL_FLOAT, myStride, p);
+			}
+			*/
+		}
+	}
+	
 	// draw the elements
 	glDrawElements(myMode, myIndexSize, GL_UNSIGNED_INT, myIndex);
 	
@@ -307,7 +336,7 @@ Mesh::render(Window* window)
 	if (myHaveColor)
 		glDisableClientState(GL_COLOR_ARRAY);
 	
-	for (int i = 0, texUnit = GL_TEXTURE0_ARB; i < myNumTexCoords; ++i, ++texUnit) {
+	for (int i = 0, texUnit = GL_TEXTURE0_ARB; i < ntex; ++i, ++texUnit) {
 		window->setActiveTexture(texUnit);
 		glDisableClientState(GL_TEXTURE_COORD_ARRAY);
 	}
