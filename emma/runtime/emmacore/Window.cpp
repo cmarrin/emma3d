@@ -96,6 +96,10 @@ Window::initialize(int32_t nargs)
 	return OK;
 }
 
+Window::Window() : myWindow(NULL), myRenderBuffer2D(NULL), myBackgroundColor(0,0,0,0), myCurTexUnit(0), myReturnCode(0) 
+{
+}
+
 Window::~Window()
 {
 	close();

@@ -66,7 +66,7 @@ class PlatformImage;
 class Window : public Fusion::Object
 {
 protected:
-	Window() : myWindow(NULL), myRenderBuffer2D(NULL), myBackgroundColor(1,1,1,1), myCurTexUnit(0), myReturnCode(0)  { }
+	Window();
 	virtual ~Window();
 
 public:

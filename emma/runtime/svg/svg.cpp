@@ -34,8 +34,7 @@ POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 
 #include "svg.h"
-#include "FusionEngine.h"
-#include "FusionArray.h"
+#include "FusionObject.h"
 
 // The svg library is really just an alias for emmacore, with mapped names
 extern "C" {
@@ -46,6 +45,8 @@ extern "C" {
 		args.push("emmacore");
 		int ret = args.call(1,1);
 		Fusion::Object* obj = (ret == 0) ? args[-1].getObject() : NULL;
+		if (obj)
+			obj->setProperty("_isSVG", true);
 		args.pop(1);
 		args.push(obj);
 		return 1;

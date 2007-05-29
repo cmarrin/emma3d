@@ -130,6 +130,9 @@ emmacore::run(Fusion::Args& args)
 	// if there are no windows, add one to the root
 	if (windows.getNum() == 0) {
 		Window* win = Window::create(0);
+		Fusion::Value isSVG = getProperty("_isSVG");
+		if (!isSVG.isUndefined() && isSVG.getBoolean())
+			win->setProperty("backgroundColor", "1,1,1,1");
 		
 		// now add all the children of the root node to the window
 		Fusion::Value root = args[2];
