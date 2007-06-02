@@ -1,189 +1,130 @@
 <?xml version="1.0" encoding="Windows-1252"?>
 <VisualStudioProject
 	ProjectType="Visual C++"
-	Version="8.00"
+	Version="7.10"
 	Name="emma"
 	ProjectGUID="{EB173E84-E943-46AE-9CB6-449A29BBAFEF}"
 	RootNamespace="emma"
-	Keyword="Win32Proj"
-	>
+	Keyword="Win32Proj">
 	<Platforms>
 		<Platform
-			Name="Win32"
-		/>
+			Name="Win32"/>
 	</Platforms>
-	<ToolFiles>
-	</ToolFiles>
 	<Configurations>
 		<Configuration
 			Name="Debug|Win32"
 			OutputDirectory="Debug"
 			IntermediateDirectory="Debug"
 			ConfigurationType="2"
-			InheritedPropertySheets="$(VCInstallDir)VCProjectDefaults\UpgradeFromVC71.vsprops"
-			CharacterSet="2"
-			>
-			<Tool
-				Name="VCPreBuildEventTool"
-				CommandLine="sh genbuilddefs &gt; $(IntDir)\builddefs.cpp&#x0D;&#x0A;&quot;$(VCInstallDir)\bin\cl&quot; /MDd /nologo /c $(IntDir)\builddefs.cpp /Fo$(IntDir)\builddefs.obj&#x0D;&#x0A;"
-			/>
-			<Tool
-				Name="VCCustomBuildTool"
-			/>
-			<Tool
-				Name="VCXMLDataGeneratorTool"
-			/>
-			<Tool
-				Name="VCWebServiceProxyGeneratorTool"
-			/>
-			<Tool
-				Name="VCMIDLTool"
-			/>
+			CharacterSet="2">
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				InlineFunctionExpansion="0"
 				AdditionalIncludeDirectories="../fusion;&quot;../../../dependencies/src/SDL-1.2.9/include&quot;;&quot;..\..\..\dependencies\src\curl-7.15.1\include&quot;;&quot;..\..\..\dependencies\src\lua-5.1\src&quot;"
 				PreprocessorDefinitions="WIN32;_DEBUG;_WINDOWS;_USRDLL;EMMA_SELF_BUILD;CURL_STATICLIB"
-				MinimalRebuild="true"
+				MinimalRebuild="TRUE"
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="3"
-				RuntimeTypeInfo="true"
+				RuntimeTypeInfo="TRUE"
 				UsePrecompiledHeader="0"
 				WarningLevel="3"
-				Detect64BitPortabilityProblems="true"
-				DebugInformationFormat="3"
-			/>
+				Detect64BitPortabilityProblems="TRUE"
+				DebugInformationFormat="3"/>
 			<Tool
-				Name="VCManagedResourceCompilerTool"
-			/>
-			<Tool
-				Name="VCResourceCompilerTool"
-			/>
-			<Tool
-				Name="VCPreLinkEventTool"
-			/>
+				Name="VCCustomBuildTool"/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="ssleay32.lib libeay32.lib Ws2_32.lib Winmm.lib $(IntDir)\builddefs.obj"
+				AdditionalDependencies="ssleay32.lib libeay32.lib Ws2_32.lib Winmm.lib  $(IntDir)\builddefs.obj"
 				OutputFile="../../bin/$(ConfigurationName)/emma.dll"
 				LinkIncremental="2"
 				AdditionalLibraryDirectories="../../lib/$(ConfigurationName); ../../../dependencies/lib/win32/openssl-0.9.8a/out32dll"
 				ModuleDefinitionFile=""
-				GenerateDebugInformation="true"
+				GenerateDebugInformation="TRUE"
 				ProgramDatabaseFile="$(OutDir)/emma.pdb"
-				GenerateMapFile="true"
+				GenerateMapFile="TRUE"
 				MapFileName="$(IntDir)/emma.map"
 				SubSystem="2"
 				ImportLibrary="$(OutDir)/emma.lib"
-				TargetMachine="1"
-			/>
+				TargetMachine="1"/>
 			<Tool
-				Name="VCALinkTool"
-			/>
+				Name="VCMIDLTool"/>
 			<Tool
-				Name="VCManifestTool"
-			/>
+				Name="VCPostBuildEventTool"/>
 			<Tool
-				Name="VCXDCMakeTool"
-			/>
+				Name="VCPreBuildEventTool"
+				CommandLine="sh genbuilddefs &gt; $(IntDir)\builddefs.cpp
+&quot;$(VCInstallDir)\bin\cl&quot; /MDd /nologo /c $(IntDir)\builddefs.cpp /Fo$(IntDir)\builddefs.obj
+"/>
 			<Tool
-				Name="VCBscMakeTool"
-			/>
+				Name="VCPreLinkEventTool"/>
 			<Tool
-				Name="VCFxCopTool"
-			/>
+				Name="VCResourceCompilerTool"/>
 			<Tool
-				Name="VCAppVerifierTool"
-			/>
+				Name="VCWebServiceProxyGeneratorTool"/>
 			<Tool
-				Name="VCWebDeploymentTool"
-			/>
+				Name="VCXMLDataGeneratorTool"/>
 			<Tool
-				Name="VCPostBuildEventTool"
-			/>
+				Name="VCWebDeploymentTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
 		</Configuration>
 		<Configuration
 			Name="Release|Win32"
 			OutputDirectory="Release"
 			IntermediateDirectory="Release"
 			ConfigurationType="2"
-			InheritedPropertySheets="$(VCInstallDir)VCProjectDefaults\UpgradeFromVC71.vsprops"
-			CharacterSet="2"
-			>
-			<Tool
-				Name="VCPreBuildEventTool"
-				CommandLine="sh genbuilddefs &gt; $(IntDir)\builddefs.cpp&#x0D;&#x0A;&quot;$(VCInstallDir)\bin\cl&quot; /MD /nologo /c $(IntDir)\builddefs.cpp /Fo$(IntDir)\builddefs.obj&#x0D;&#x0A;&#x0D;&#x0A;"
-			/>
-			<Tool
-				Name="VCCustomBuildTool"
-			/>
-			<Tool
-				Name="VCXMLDataGeneratorTool"
-			/>
-			<Tool
-				Name="VCWebServiceProxyGeneratorTool"
-			/>
-			<Tool
-				Name="VCMIDLTool"
-			/>
+			CharacterSet="2">
 			<Tool
 				Name="VCCLCompilerTool"
 				AdditionalIncludeDirectories="../fusion;&quot;../../../dependencies/src/SDL-1.2.9/include&quot;;&quot;..\..\..\dependencies\src\curl-7.15.1\include&quot;;&quot;..\..\..\dependencies\src\lua-5.1\src&quot;"
 				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS;_USRDLL;EMMA_SELF_BUILD;CURL_STATICLIB"
 				RuntimeLibrary="2"
-				RuntimeTypeInfo="true"
+				RuntimeTypeInfo="TRUE"
 				UsePrecompiledHeader="0"
 				WarningLevel="3"
-				Detect64BitPortabilityProblems="true"
-				DebugInformationFormat="3"
-			/>
+				Detect64BitPortabilityProblems="TRUE"
+				DebugInformationFormat="3"/>
 			<Tool
-				Name="VCManagedResourceCompilerTool"
-			/>
-			<Tool
-				Name="VCResourceCompilerTool"
-			/>
-			<Tool
-				Name="VCPreLinkEventTool"
-			/>
+				Name="VCCustomBuildTool"/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="ssleay32.lib libeay32.lib Ws2_32.lib Winmm.lib $(IntDir)\builddefs.obj"
+				AdditionalDependencies="ssleay32.lib libeay32.lib Ws2_32.lib Winmm.lib  $(IntDir)\builddefs.obj"
 				OutputFile="../../bin/$(ConfigurationName)/emma.dll"
 				LinkIncremental="1"
 				AdditionalLibraryDirectories="../../lib/$(ConfigurationName); ../../../dependencies/lib/win32/openssl-0.9.8a/out32dll"
-				GenerateDebugInformation="true"
+				GenerateDebugInformation="TRUE"
 				SubSystem="2"
 				OptimizeReferences="2"
 				EnableCOMDATFolding="2"
 				ImportLibrary="$(OutDir)/emma.lib"
-				TargetMachine="1"
-			/>
+				TargetMachine="1"/>
 			<Tool
-				Name="VCALinkTool"
-			/>
+				Name="VCMIDLTool"/>
 			<Tool
-				Name="VCManifestTool"
-			/>
+				Name="VCPostBuildEventTool"/>
 			<Tool
-				Name="VCXDCMakeTool"
-			/>
+				Name="VCPreBuildEventTool"
+				CommandLine="sh genbuilddefs &gt; $(IntDir)\builddefs.cpp
+&quot;$(VCInstallDir)\bin\cl&quot; /MD /nologo /c $(IntDir)\builddefs.cpp /Fo$(IntDir)\builddefs.obj
+
+"/>
 			<Tool
-				Name="VCBscMakeTool"
-			/>
+				Name="VCPreLinkEventTool"/>
 			<Tool
-				Name="VCFxCopTool"
-			/>
+				Name="VCResourceCompilerTool"/>
 			<Tool
-				Name="VCAppVerifierTool"
-			/>
+				Name="VCWebServiceProxyGeneratorTool"/>
 			<Tool
-				Name="VCWebDeploymentTool"
-			/>
+				Name="VCXMLDataGeneratorTool"/>
 			<Tool
-				Name="VCPostBuildEventTool"
-			/>
+				Name="VCWebDeploymentTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
 		</Configuration>
 	</Configurations>
 	<References>
@@ -192,474 +133,361 @@
 		<Filter
 			Name="Source Files"
 			Filter="cpp;c;cxx;def;odl;idl;hpj;bat;asm;asmx"
-			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}"
-			>
+			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}">
 			<File
-				RelativePath=".\Debug\builddefs.cpp"
-				>
+				RelativePath=".\Release\builddefs.cpp">
 				<FileConfiguration
 					Name="Debug|Win32"
-					ExcludedFromBuild="true"
-					>
+					ExcludedFromBuild="TRUE">
 					<Tool
-						Name="VCCLCompilerTool"
-					/>
+						Name="VCCLCompilerTool"/>
 				</FileConfiguration>
 				<FileConfiguration
 					Name="Release|Win32"
-					ExcludedFromBuild="true"
-					>
+					ExcludedFromBuild="TRUE">
 					<Tool
-						Name="VCCLCompilerTool"
-					/>
+						Name="VCCLCompilerTool"/>
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath=".\Release\builddefs.cpp"
-				>
+				RelativePath=".\Debug\builddefs.cpp">
 				<FileConfiguration
 					Name="Debug|Win32"
-					ExcludedFromBuild="true"
-					>
+					ExcludedFromBuild="TRUE">
 					<Tool
-						Name="VCCLCompilerTool"
-					/>
+						Name="VCCLCompilerTool"/>
 				</FileConfiguration>
 				<FileConfiguration
 					Name="Release|Win32"
-					ExcludedFromBuild="true"
-					>
+					ExcludedFromBuild="TRUE">
 					<Tool
-						Name="VCCLCompilerTool"
-					/>
+						Name="VCCLCompilerTool"/>
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath=".\EmmaAudioManager.cpp"
-				>
+				RelativePath=".\EmmaAudioManager.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaBaseApp.cpp"
-				>
+				RelativePath=".\EmmaBaseApp.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaBox2f.cpp"
-				>
+				RelativePath=".\EmmaBox2f.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaBox3f.cpp"
-				>
+				RelativePath=".\EmmaBox3f.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaCameraHelper.cpp"
-				>
+				RelativePath=".\EmmaCameraHelper.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaChildNode.cpp"
-				>
+				RelativePath=".\EmmaChildNode.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaColor.cpp"
-				>
+				RelativePath=".\EmmaColor.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaHttp.cpp"
-				>
+				RelativePath=".\EmmaHttp.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaInstance.cpp"
-				>
+				RelativePath=".\EmmaInstance.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaLine.cpp"
-				>
+				RelativePath=".\EmmaLine.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaLogger.cpp"
-				>
+				RelativePath=".\EmmaLogger.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaMatrix.cpp"
-				>
+				RelativePath=".\EmmaMatrix.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaMatrix2D.cpp"
-				>
+				RelativePath=".\EmmaMatrix2D.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaMFColor3f.cpp"
-				>
+				RelativePath=".\EmmaMFColor3f.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaMFColor4f.cpp"
-				>
+				RelativePath=".\EmmaMFColor4f.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaMFField.cpp"
-				>
+				RelativePath=".\EmmaMFField.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaMFNode.cpp"
-				>
+				RelativePath=".\EmmaMFNode.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaMFRotation.cpp"
-				>
+				RelativePath=".\EmmaMFRotation.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaMFScalar.cpp"
-				>
+				RelativePath=".\EmmaMFScalar.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaMFString.cpp"
-				>
+				RelativePath=".\EmmaMFString.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaMFVec2f.cpp"
-				>
+				RelativePath=".\EmmaMFVec2f.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaMFVec3f.cpp"
-				>
+				RelativePath=".\EmmaMFVec3f.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaMFVec4f.cpp"
-				>
+				RelativePath=".\EmmaMFVec4f.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaNode.cpp"
-				>
+				RelativePath=".\EmmaNode.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaNormalGenerator.cpp"
-				>
+				RelativePath=".\EmmaNormalGenerator.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaPlane.cpp"
-				>
+				RelativePath=".\EmmaPlane.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaRaw.cpp"
-				>
+				RelativePath=".\EmmaRaw.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaSceneRootHelper.cpp"
-				>
+				RelativePath=".\EmmaSceneRootHelper.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaSFMatrix3D.cpp"
-				>
+				RelativePath=".\EmmaSFMatrix3D.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaSFURL.cpp"
-				>
+				RelativePath=".\EmmaSFURL.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaSphere.cpp"
-				>
+				RelativePath=".\EmmaSphere.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaStream.cpp"
-				>
+				RelativePath=".\EmmaStream.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaTranslator.cpp"
-				>
+				RelativePath=".\EmmaTranslator.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaWin32Logger.cpp"
-				>
+				RelativePath=".\EmmaWin32Logger.cpp">
 				<FileConfiguration
-					Name="Debug|Win32"
-					>
+					Name="Debug|Win32">
 					<Tool
 						Name="VCCLCompilerTool"
-						Detect64BitPortabilityProblems="false"
-					/>
+						Detect64BitPortabilityProblems="FALSE"/>
 				</FileConfiguration>
 				<FileConfiguration
-					Name="Release|Win32"
-					>
+					Name="Release|Win32">
 					<Tool
 						Name="VCCLCompilerTool"
-						Detect64BitPortabilityProblems="false"
-					/>
+						Detect64BitPortabilityProblems="FALSE"/>
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath=".\EmmaWin32Thread.cpp"
-				>
+				RelativePath=".\EmmaWin32Thread.cpp">
 			</File>
 		</Filter>
 		<Filter
 			Name="Header Files"
 			Filter="h;hpp;hxx;hm;inl;inc;xsd"
-			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}"
-			>
+			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}">
 			<File
-				RelativePath=".\Emma.h"
-				>
+				RelativePath=".\Emma.h">
 			</File>
 			<File
-				RelativePath=".\EmmaAudioManager.h"
-				>
+				RelativePath=".\EmmaAudioManager.h">
 			</File>
 			<File
-				RelativePath=".\EmmaBaseApp.h"
-				>
+				RelativePath=".\EmmaBaseApp.h">
 			</File>
 			<File
-				RelativePath=".\EmmaBox2f.h"
-				>
+				RelativePath=".\EmmaBox2f.h">
 			</File>
 			<File
-				RelativePath=".\EmmaBox3f.h"
-				>
+				RelativePath=".\EmmaBox3f.h">
 			</File>
 			<File
-				RelativePath=".\EmmaCameraHelper.h"
-				>
+				RelativePath=".\EmmaCameraHelper.h">
 			</File>
 			<File
-				RelativePath=".\EmmaChildNode.h"
-				>
+				RelativePath=".\EmmaChildNode.h">
 			</File>
 			<File
-				RelativePath=".\EmmaColor.h"
-				>
+				RelativePath=".\EmmaColor.h">
 			</File>
 			<File
-				RelativePath=".\EmmaEvent.h"
-				>
+				RelativePath=".\EmmaEvent.h">
 			</File>
 			<File
-				RelativePath=".\EmmaEventHandler.h"
-				>
+				RelativePath=".\EmmaEventHandler.h">
 			</File>
 			<File
-				RelativePath=".\EmmaExtension.h"
-				>
+				RelativePath=".\EmmaExtension.h">
 			</File>
 			<File
-				RelativePath=".\EmmaHttp.h"
-				>
+				RelativePath=".\EmmaHttp.h">
 			</File>
 			<File
-				RelativePath=".\EmmaIBaseApp.h"
-				>
+				RelativePath=".\EmmaIBaseApp.h">
 			</File>
 			<File
-				RelativePath=".\EmmaICamera.h"
-				>
+				RelativePath=".\EmmaICamera.h">
 			</File>
 			<File
-				RelativePath=".\EmmaIChild.h"
-				>
+				RelativePath=".\EmmaIChild.h">
 			</File>
 			<File
-				RelativePath=".\EmmaIGeometry.h"
-				>
+				RelativePath=".\EmmaIGeometry.h">
 			</File>
 			<File
-				RelativePath=".\EmmaIInstance.h"
-				>
+				RelativePath=".\EmmaIInstance.h">
 			</File>
 			<File
-				RelativePath=".\EmmaIMaterial.h"
-				>
+				RelativePath=".\EmmaIMaterial.h">
 			</File>
 			<File
-				RelativePath=".\EmmaInstance.h"
-				>
+				RelativePath=".\EmmaInstance.h">
 			</File>
 			<File
-				RelativePath=".\EmmaIParent.h"
-				>
+				RelativePath=".\EmmaIParent.h">
 			</File>
 			<File
-				RelativePath=".\EmmaIRenderable.h"
-				>
+				RelativePath=".\EmmaIRenderable.h">
 			</File>
 			<File
-				RelativePath=".\EmmaIRenderable2D.h"
-				>
+				RelativePath=".\EmmaIRenderable2D.h">
 			</File>
 			<File
-				RelativePath=".\EmmaIRenderableGroup.h"
-				>
+				RelativePath=".\EmmaIRenderableGroup.h">
 			</File>
 			<File
-				RelativePath=".\EmmaIRenderManager.h"
-				>
+				RelativePath=".\EmmaIRenderManager.h">
 			</File>
 			<File
-				RelativePath=".\EmmaIScene.h"
-				>
+				RelativePath=".\EmmaIScene.h">
 			</File>
 			<File
-				RelativePath=".\EmmaIThread.h"
-				>
+				RelativePath=".\EmmaIThread.h">
 			</File>
 			<File
-				RelativePath=".\EmmaITransform.h"
-				>
+				RelativePath=".\EmmaITransform.h">
 			</File>
 			<File
-				RelativePath=".\EmmaIWindow.h"
-				>
+				RelativePath=".\EmmaIWindow.h">
 			</File>
 			<File
-				RelativePath=".\EmmaLine.h"
-				>
+				RelativePath=".\EmmaLine.h">
 			</File>
 			<File
-				RelativePath=".\EmmaLogger.h"
-				>
+				RelativePath=".\EmmaLogger.h">
 			</File>
 			<File
-				RelativePath=".\EmmaMatrix.h"
-				>
+				RelativePath=".\EmmaMatrix.h">
 			</File>
 			<File
-				RelativePath=".\EmmaMatrix2D.h"
-				>
+				RelativePath=".\EmmaMatrix2D.h">
 			</File>
 			<File
-				RelativePath=".\EmmaMFColor3f.h"
-				>
+				RelativePath=".\EmmaMFColor3f.h">
 			</File>
 			<File
-				RelativePath=".\EmmaMFColor4f.h"
-				>
+				RelativePath=".\EmmaMFColor4f.h">
 			</File>
 			<File
-				RelativePath=".\EmmaMFField.h"
-				>
+				RelativePath=".\EmmaMFField.h">
 			</File>
 			<File
-				RelativePath=".\EmmaMFNode.h"
-				>
+				RelativePath=".\EmmaMFNode.h">
 			</File>
 			<File
-				RelativePath=".\EmmaMFRotation.h"
-				>
+				RelativePath=".\EmmaMFRotation.h">
 			</File>
 			<File
-				RelativePath=".\EmmaMFScalar.h"
-				>
+				RelativePath=".\EmmaMFScalar.h">
 			</File>
 			<File
-				RelativePath=".\EmmaMFString.h"
-				>
+				RelativePath=".\EmmaMFString.h">
 			</File>
 			<File
-				RelativePath=".\EmmaMFVec2f.h"
-				>
+				RelativePath=".\EmmaMFVec2f.h">
 			</File>
 			<File
-				RelativePath=".\EmmaMFVec3f.h"
-				>
+				RelativePath=".\EmmaMFVec3f.h">
 			</File>
 			<File
-				RelativePath=".\EmmaMFVec4f.h"
-				>
+				RelativePath=".\EmmaMFVec4f.h">
 			</File>
 			<File
-				RelativePath=".\EmmaNode.h"
-				>
+				RelativePath=".\EmmaNode.h">
 			</File>
 			<File
-				RelativePath=".\EmmaNormalGenerator.h"
-				>
+				RelativePath=".\EmmaNormalGenerator.h">
 			</File>
 			<File
-				RelativePath=".\EmmaPlane.h"
-				>
+				RelativePath=".\EmmaPlane.h">
 			</File>
 			<File
-				RelativePath=".\EmmaRaw.h"
-				>
+				RelativePath=".\EmmaRaw.h">
 			</File>
 			<File
-				RelativePath=".\EmmaSceneRootHelper.h"
-				>
+				RelativePath=".\EmmaSceneRootHelper.h">
 			</File>
 			<File
-				RelativePath=".\EmmaSFMatrix3D.h"
-				>
+				RelativePath=".\EmmaSFMatrix3D.h">
 			</File>
 			<File
-				RelativePath=".\EmmaSFURL.h"
-				>
+				RelativePath=".\EmmaSFURL.h">
 			</File>
 			<File
-				RelativePath=".\EmmaSphere.h"
-				>
+				RelativePath=".\EmmaSphere.h">
 			</File>
 			<File
-				RelativePath=".\EmmaStream.h"
-				>
+				RelativePath=".\EmmaStream.h">
 			</File>
 			<File
-				RelativePath=".\EmmaThread.h"
-				>
+				RelativePath=".\EmmaThread.h">
 			</File>
 			<File
-				RelativePath=".\EmmaTranslator.h"
-				>
+				RelativePath=".\EmmaTranslator.h">
 			</File>
 			<File
-				RelativePath=".\initlua.inc"
-				>
+				RelativePath=".\initlua.inc">
 			</File>
 			<File
-				RelativePath=".\resource.h"
-				>
+				RelativePath=".\resource.h">
 			</File>
 		</Filter>
 		<Filter
 			Name="Resource Files"
 			Filter="rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx"
-			UniqueIdentifier="{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}"
-			>
+			UniqueIdentifier="{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}">
 			<File
-				RelativePath=".\emma.rc"
-				>
+				RelativePath=".\emma.rc">
 			</File>
 		</Filter>
 		<File
-			RelativePath=".\genbuilddefs"
-			>
+			RelativePath=".\genbuilddefs">
 		</File>
 		<File
-			RelativePath=".\init.lua"
-			>
+			RelativePath=".\init.lua">
 			<FileConfiguration
-				Name="Debug|Win32"
-				>
+				Name="Debug|Win32">
 				<Tool
 					Name="VCCustomBuildTool"
 					Description="building initlua.inc"
-					CommandLine="bash ../makec initlua init.lua &gt; initlua.inc&#x0D;&#x0A;"
-					Outputs="initlua.inc"
-				/>
+					CommandLine="bash ../makec initlua init.lua &gt; initlua.inc
+"
+					Outputs="initlua.inc"/>
 			</FileConfiguration>
 			<FileConfiguration
-				Name="Release|Win32"
-				>
+				Name="Release|Win32">
 				<Tool
 					Name="VCCustomBuildTool"
 					Description="building initlua.inc"
-					CommandLine="bash ../makec initlua init.lua &gt; initlua.inc&#x0D;&#x0A;"
-					Outputs="initlua.inc"
-				/>
+					CommandLine="bash ../makec initlua init.lua &gt; initlua.inc
+"
+					Outputs="initlua.inc"/>
 			</FileConfiguration>
 		</File>
 	</Files>
 	<Globals>
 		<Global
 			Name="DevPartner_IsInstrumented"
-			Value="1"
-		/>
+			Value="1"/>
 	</Globals>
 </VisualStudioProject>

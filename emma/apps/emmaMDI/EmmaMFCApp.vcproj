@@ -1,201 +1,137 @@
-<?xml version="1.0" encoding="Windows-1252"?>
+<?xml version="1.0" encoding="shift_jis"?>
 <VisualStudioProject
 	ProjectType="Visual C++"
-	Version="8.00"
+	Version="7.10"
 	Name="EmmaMFCApp"
 	ProjectGUID="{718C5562-0B13-4AAB-8B48-F160BE2F7E57}"
 	RootNamespace="EmmaMFCApp"
-	Keyword="MFCProj"
-	>
+	Keyword="MFCProj">
 	<Platforms>
 		<Platform
-			Name="Win32"
-		/>
+			Name="Win32"/>
 	</Platforms>
-	<ToolFiles>
-	</ToolFiles>
 	<Configurations>
 		<Configuration
 			Name="Debug|Win32"
 			OutputDirectory="Debug"
 			IntermediateDirectory="Debug"
 			ConfigurationType="1"
-			InheritedPropertySheets="$(VCInstallDir)VCProjectDefaults\UpgradeFromVC71.vsprops"
 			UseOfMFC="2"
-			CharacterSet="2"
-			>
-			<Tool
-				Name="VCPreBuildEventTool"
-			/>
-			<Tool
-				Name="VCCustomBuildTool"
-			/>
-			<Tool
-				Name="VCXMLDataGeneratorTool"
-			/>
-			<Tool
-				Name="VCWebServiceProxyGeneratorTool"
-			/>
-			<Tool
-				Name="VCMIDLTool"
-				PreprocessorDefinitions="_DEBUG"
-				MkTypLibCompatible="false"
-				TypeLibraryName="$(IntDir)/$(ProjectName).tlb"
-			/>
+			CharacterSet="2">
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				AdditionalIncludeDirectories="..\..\runtime\emma;..\..\runtime\fusion; &quot;../../../dependencies/src/SDL-1.2.9/include&quot;;"
 				PreprocessorDefinitions="WIN32;_WINDOWS;_DEBUG;WINVER=0x0400;"
-				MinimalRebuild="true"
+				MinimalRebuild="TRUE"
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="3"
-				TreatWChar_tAsBuiltInType="false"
-				RuntimeTypeInfo="true"
-				UsePrecompiledHeader="2"
+				TreatWChar_tAsBuiltInType="FALSE"
+				RuntimeTypeInfo="TRUE"
+				UsePrecompiledHeader="3"
 				WarningLevel="3"
-				Detect64BitPortabilityProblems="false"
-				DebugInformationFormat="3"
-			/>
+				Detect64BitPortabilityProblems="FALSE"
+				DebugInformationFormat="3"/>
 			<Tool
-				Name="VCManagedResourceCompilerTool"
-			/>
-			<Tool
-				Name="VCResourceCompilerTool"
-				PreprocessorDefinitions="_DEBUG"
-				Culture="1033"
-				AdditionalIncludeDirectories="$(IntDir)"
-			/>
-			<Tool
-				Name="VCPreLinkEventTool"
-			/>
+				Name="VCCustomBuildTool"/>
 			<Tool
 				Name="VCLinkerTool"
 				OutputFile="../../bin/$(ConfigurationName)/EmmaMFCApp.exe"
 				LinkIncremental="2"
 				AdditionalLibraryDirectories="../../bin/debug"
 				IgnoreDefaultLibraryNames="oleaut32.dll"
-				GenerateDebugInformation="true"
+				GenerateDebugInformation="TRUE"
 				SubSystem="2"
-				TargetMachine="1"
-			/>
+				TargetMachine="1"/>
 			<Tool
-				Name="VCALinkTool"
-			/>
-			<Tool
-				Name="VCManifestTool"
-			/>
-			<Tool
-				Name="VCXDCMakeTool"
-			/>
-			<Tool
-				Name="VCBscMakeTool"
-			/>
-			<Tool
-				Name="VCFxCopTool"
-			/>
-			<Tool
-				Name="VCAppVerifierTool"
-			/>
-			<Tool
-				Name="VCWebDeploymentTool"
-			/>
+				Name="VCMIDLTool"
+				PreprocessorDefinitions="_DEBUG"
+				MkTypLibCompatible="FALSE"
+				TypeLibraryName="$(IntDir)/$(ProjectName).tlb"/>
 			<Tool
 				Name="VCPostBuildEventTool"
 				Description="Performing registration"
-				CommandLine="&quot;$(TargetPath)&quot; /RegServer"
-			/>
+				CommandLine="&quot;$(TargetPath)&quot; /RegServer"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="_DEBUG"
+				Culture="1033"
+				AdditionalIncludeDirectories="$(IntDir)"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCWebDeploymentTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
 		</Configuration>
 		<Configuration
 			Name="Release|Win32"
 			OutputDirectory="Release"
 			IntermediateDirectory="Release"
 			ConfigurationType="1"
-			InheritedPropertySheets="$(VCInstallDir)VCProjectDefaults\UpgradeFromVC71.vsprops"
 			UseOfMFC="2"
-			CharacterSet="2"
-			>
-			<Tool
-				Name="VCPreBuildEventTool"
-			/>
-			<Tool
-				Name="VCCustomBuildTool"
-			/>
-			<Tool
-				Name="VCXMLDataGeneratorTool"
-			/>
-			<Tool
-				Name="VCWebServiceProxyGeneratorTool"
-			/>
-			<Tool
-				Name="VCMIDLTool"
-				PreprocessorDefinitions="NDEBUG"
-				MkTypLibCompatible="false"
-				TypeLibraryName="$(IntDir)/$(ProjectName).tlb"
-			/>
+			CharacterSet="2">
 			<Tool
 				Name="VCCLCompilerTool"
 				AdditionalIncludeDirectories="..\..\runtime\emma;..\..\runtime\fusion; &quot;../../../dependencies/src/SDL-1.2.9/include&quot;;"
 				PreprocessorDefinitions="WIN32;_WINDOWS;NDEBUG;WINVER=0x0400;"
-				MinimalRebuild="false"
+				MinimalRebuild="FALSE"
 				RuntimeLibrary="2"
-				TreatWChar_tAsBuiltInType="false"
-				RuntimeTypeInfo="true"
-				UsePrecompiledHeader="2"
+				TreatWChar_tAsBuiltInType="FALSE"
+				RuntimeTypeInfo="TRUE"
+				UsePrecompiledHeader="3"
 				WarningLevel="3"
-				Detect64BitPortabilityProblems="false"
-				DebugInformationFormat="3"
-			/>
+				Detect64BitPortabilityProblems="FALSE"
+				DebugInformationFormat="3"/>
 			<Tool
-				Name="VCManagedResourceCompilerTool"
-			/>
-			<Tool
-				Name="VCResourceCompilerTool"
-				PreprocessorDefinitions="NDEBUG"
-				Culture="1033"
-				AdditionalIncludeDirectories="$(IntDir)"
-			/>
-			<Tool
-				Name="VCPreLinkEventTool"
-			/>
+				Name="VCCustomBuildTool"/>
 			<Tool
 				Name="VCLinkerTool"
 				OutputFile="../../bin/$(ConfigurationName)/EmmaMFCApp.exe"
 				LinkIncremental="1"
 				AdditionalLibraryDirectories="../../../../bin/$(OutDir)"
 				IgnoreDefaultLibraryNames="oleaut32.dll"
-				GenerateDebugInformation="true"
+				GenerateDebugInformation="TRUE"
 				SubSystem="2"
 				OptimizeReferences="2"
 				EnableCOMDATFolding="2"
-				TargetMachine="1"
-			/>
+				TargetMachine="1"/>
 			<Tool
-				Name="VCALinkTool"
-			/>
-			<Tool
-				Name="VCManifestTool"
-			/>
-			<Tool
-				Name="VCXDCMakeTool"
-			/>
-			<Tool
-				Name="VCBscMakeTool"
-			/>
-			<Tool
-				Name="VCFxCopTool"
-			/>
-			<Tool
-				Name="VCAppVerifierTool"
-			/>
-			<Tool
-				Name="VCWebDeploymentTool"
-			/>
+				Name="VCMIDLTool"
+				PreprocessorDefinitions="NDEBUG"
+				MkTypLibCompatible="FALSE"
+				TypeLibraryName="$(IntDir)/$(ProjectName).tlb"/>
 			<Tool
 				Name="VCPostBuildEventTool"
 				Description="Performing registration"
-				CommandLine="&quot;$(TargetPath)&quot; /RegServer"
-			/>
+				CommandLine="&quot;$(TargetPath)&quot; /RegServer"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="NDEBUG"
+				Culture="1033"
+				AdditionalIncludeDirectories="$(IntDir)"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCWebDeploymentTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
 		</Configuration>
 	</Configurations>
 	<References>
@@ -204,202 +140,175 @@
 		<Filter
 			Name="Source Files"
 			Filter="cpp;c;cxx;def;odl;idl;hpj;bat;asm;asmx"
-			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}"
-			>
+			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}">
 			<File
-				RelativePath=".\ChildFrm.cpp"
-				>
+				RelativePath=".\ChildFrm.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaMFCApp.cpp"
-				>
+				RelativePath=".\EmmaMFCApp.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaMFCApp.idl"
-				>
+				RelativePath=".\EmmaMFCApp.idl">
 			</File>
 			<File
-				RelativePath=".\EmmaMFCAppDoc.cpp"
-				>
+				RelativePath=".\EmmaMFCAppDoc.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaMFCAppView.cpp"
-				>
+				RelativePath=".\EmmaMFCAppView.cpp">
 			</File>
 			<File
-				RelativePath=".\EmmaMFCContainer.cpp"
-				>
+				RelativePath=".\EmmaMFCContainer.cpp">
 				<FileConfiguration
-					Name="Debug|Win32"
-					>
+					Name="Debug|Win32">
 					<Tool
 						Name="VCCLCompilerTool"
-						UsePrecompiledHeader="0"
-					/>
+						UsePrecompiledHeader="0"/>
 				</FileConfiguration>
 				<FileConfiguration
-					Name="Release|Win32"
-					>
+					Name="Release|Win32">
 					<Tool
 						Name="VCCLCompilerTool"
-						UsePrecompiledHeader="0"
-					/>
+						UsePrecompiledHeader="0"/>
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath=".\MainFrm.cpp"
-				>
+				RelativePath=".\MainFrm.cpp">
 			</File>
 			<File
-				RelativePath=".\stdafx.cpp"
-				>
+				RelativePath=".\stdafx.cpp">
 				<FileConfiguration
-					Name="Debug|Win32"
-					>
+					Name="Debug|Win32">
 					<Tool
 						Name="VCCLCompilerTool"
-						UsePrecompiledHeader="1"
-					/>
+						UsePrecompiledHeader="1"/>
 				</FileConfiguration>
 				<FileConfiguration
-					Name="Release|Win32"
-					>
+					Name="Release|Win32">
 					<Tool
 						Name="VCCLCompilerTool"
-						UsePrecompiledHeader="1"
-					/>
+						UsePrecompiledHeader="1"/>
 				</FileConfiguration>
 			</File>
 		</Filter>
 		<Filter
 			Name="Header Files"
 			Filter="h;hpp;hxx;hm;inl;inc;xsd"
-			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}"
-			>
+			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}">
 			<File
-				RelativePath=".\ChildFrm.h"
-				>
+				RelativePath=".\ChildFrm.h">
 			</File>
 			<File
-				RelativePath="..\..\..\..\include\EmmaIContainer.h"
-				>
+				RelativePath="..\..\..\..\include\EmmaIContainer.h">
 			</File>
 			<File
-				RelativePath=".\EmmaMFCApp.h"
-				>
+				RelativePath=".\EmmaMFCApp.h">
 			</File>
 			<File
-				RelativePath=".\EmmaMFCAppDoc.h"
-				>
+				RelativePath=".\EmmaMFCAppDoc.h">
 			</File>
 			<File
-				RelativePath=".\EmmaMFCAppView.h"
-				>
+				RelativePath=".\EmmaMFCAppView.h">
 			</File>
 			<File
-				RelativePath=".\EmmaMFCContainer.h"
-				>
+				RelativePath=".\EmmaMFCContainer.h">
 			</File>
 			<File
-				RelativePath="..\..\runtime\emma\EmmaWin32KeyHelper.h"
-				>
+				RelativePath="..\..\runtime\emma\EmmaWin32KeyHelper.h">
 			</File>
 			<File
-				RelativePath=".\MainFrm.h"
-				>
+				RelativePath=".\MainFrm.h">
 			</File>
 			<File
-				RelativePath=".\Resource.h"
-				>
+				RelativePath=".\Resource.h">
 				<FileConfiguration
-					Name="Debug|Win32"
-					>
+					Name="Debug|Win32">
 					<Tool
 						Name="VCCustomBuildTool"
 						Description="Generating map file for help compiler..."
-						CommandLine="echo // Generated Help Map file.  Used by $(ProjectName).hpj. &gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo. &gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo // Commands (ID_* and IDM_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;makehm ID_,HID_,0x10000 IDM_,HIDM_,0x10000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo. &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo // Prompts (IDP_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;makehm IDP_,HIDP_,0x30000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo. &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo // Resources (IDR_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;makehm IDR_,HIDR_,0x20000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo. &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo // Dialogs (IDD_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;makehm IDD_,HIDD_,0x20000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo. &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo // Frame Controls (IDW_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;makehm IDW_,HIDW_,0x50000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;"
-						Outputs="hlp\$(ProjectName).hm"
-					/>
+						CommandLine="echo // Generated Help Map file.  Used by $(ProjectName).hpj. &gt; &quot;hlp\$(ProjectName).hm&quot;
+echo. &gt; &quot;hlp\$(ProjectName).hm&quot;
+echo // Commands (ID_* and IDM_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+makehm ID_,HID_,0x10000 IDM_,HIDM_,0x10000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+echo. &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+echo // Prompts (IDP_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+makehm IDP_,HIDP_,0x30000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+echo. &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+echo // Resources (IDR_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+makehm IDR_,HIDR_,0x20000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+echo. &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+echo // Dialogs (IDD_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+makehm IDD_,HIDD_,0x20000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+echo. &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+echo // Frame Controls (IDW_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+makehm IDW_,HIDW_,0x50000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+"
+						Outputs="hlp\$(ProjectName).hm"/>
 				</FileConfiguration>
 				<FileConfiguration
-					Name="Release|Win32"
-					>
+					Name="Release|Win32">
 					<Tool
 						Name="VCCustomBuildTool"
 						Description="Generating map file for help compiler..."
-						CommandLine="echo // Generated Help Map file.  Used by $(ProjectName).hpj. &gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo. &gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo // Commands (ID_* and IDM_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;makehm ID_,HID_,0x10000 IDM_,HIDM_,0x10000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo. &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo // Prompts (IDP_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;makehm IDP_,HIDP_,0x30000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo. &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo // Resources (IDR_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;makehm IDR_,HIDR_,0x20000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo. &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo // Dialogs (IDD_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;makehm IDD_,HIDD_,0x20000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo. &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;echo // Frame Controls (IDW_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;makehm IDW_,HIDW_,0x50000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;&#x0D;&#x0A;"
-						Outputs="hlp\$(ProjectName).hm"
-					/>
+						CommandLine="echo // Generated Help Map file.  Used by $(ProjectName).hpj. &gt; &quot;hlp\$(ProjectName).hm&quot;
+echo. &gt; &quot;hlp\$(ProjectName).hm&quot;
+echo // Commands (ID_* and IDM_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+makehm ID_,HID_,0x10000 IDM_,HIDM_,0x10000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+echo. &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+echo // Prompts (IDP_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+makehm IDP_,HIDP_,0x30000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+echo. &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+echo // Resources (IDR_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+makehm IDR_,HIDR_,0x20000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+echo. &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+echo // Dialogs (IDD_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+makehm IDD_,HIDD_,0x20000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+echo. &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+echo // Frame Controls (IDW_*) &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+makehm IDW_,HIDW_,0x50000 &quot;$(InputFileName)&quot; &gt;&gt; &quot;hlp\$(ProjectName).hm&quot;
+"
+						Outputs="hlp\$(ProjectName).hm"/>
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath=".\stdafx.h"
-				>
+				RelativePath=".\stdafx.h">
 			</File>
 		</Filter>
 		<Filter
 			Name="Resource Files"
 			Filter="rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx"
-			UniqueIdentifier="{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}"
-			>
+			UniqueIdentifier="{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}">
 			<File
-				RelativePath=".\res\EmmaMFCApp.ico"
-				>
+				RelativePath=".\res\EmmaMFCApp.ico">
 			</File>
 			<File
-				RelativePath=".\EmmaMFCApp.rc"
-				>
+				RelativePath=".\EmmaMFCApp.rc">
 			</File>
 			<File
-				RelativePath=".\res\EmmaMFCApp.rc2"
-				>
+				RelativePath=".\res\EmmaMFCApp.rc2">
 			</File>
 			<File
-				RelativePath=".\res\EmmaMFCAppDoc.ico"
-				>
+				RelativePath=".\res\EmmaMFCAppDoc.ico">
 			</File>
 			<File
-				RelativePath=".\res\icon1.ico"
-				>
+				RelativePath=".\res\icon1.ico">
 			</File>
 			<File
-				RelativePath=".\res\Toolbar.bmp"
-				>
+				RelativePath=".\res\Toolbar.bmp">
 			</File>
 		</Filter>
 		<File
-			RelativePath=".\res\EmmaMFCApp.manifest"
-			>
-			<FileConfiguration
-				Name="Debug|Win32"
-				ExcludedFromBuild="true"
-				>
-				<Tool
-					Name="VCCustomBuildTool"
-				/>
-			</FileConfiguration>
-			<FileConfiguration
-				Name="Release|Win32"
-				ExcludedFromBuild="true"
-				>
-				<Tool
-					Name="VCCustomBuildTool"
-				/>
-			</FileConfiguration>
+			RelativePath=".\res\EmmaMFCApp.manifest">
 		</File>
 		<File
-			RelativePath=".\EmmaMFCApp.reg"
-			>
+			RelativePath=".\EmmaMFCApp.reg">
 		</File>
 		<File
-			RelativePath=".\ReadMe.txt"
-			>
+			RelativePath=".\ReadMe.txt">
 		</File>
 	</Files>
 	<Globals>
 		<Global
 			Name="DevPartner_IsInstrumented"
-			Value="0"
-		/>
+			Value="0"/>
 	</Globals>
 </VisualStudioProject>

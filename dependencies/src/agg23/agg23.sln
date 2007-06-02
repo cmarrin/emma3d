@@ -1,0 +1,48 @@
+Microsoft Visual Studio Solution File, Format Version 8.00
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "agg23", "agg23.vcproj", "{DD78DC04-C6FA-4C90-BC85-ABBBCC70F75B}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "truetype_test", "examples\win32_api\truetype_test\truetype_test.vcproj", "{35DE6B59-4BAD-470E-98B4-8DD9B590B269}"
+	ProjectSection(ProjectDependencies) = postProject
+		{DD78DC04-C6FA-4C90-BC85-ABBBCC70F75B} = {DD78DC04-C6FA-4C90-BC85-ABBBCC70F75B}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "raster_text", "examples\win32_api\raster_text\raster_text.vcproj", "{5D99EE4F-11A3-4001-BF8A-B40A8339C59C}"
+	ProjectSection(ProjectDependencies) = postProject
+		{DD78DC04-C6FA-4C90-BC85-ABBBCC70F75B} = {DD78DC04-C6FA-4C90-BC85-ABBBCC70F75B}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "aa_demo", "examples\win32_api\aa_demo\aa_demo.vcproj", "{46650549-28A7-4EA5-B8CC-EA0E9ABF4E90}"
+	ProjectSection(ProjectDependencies) = postProject
+		{DD78DC04-C6FA-4C90-BC85-ABBBCC70F75B} = {DD78DC04-C6FA-4C90-BC85-ABBBCC70F75B}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfiguration) = preSolution
+		Debug = Debug
+		Release = Release
+	EndGlobalSection
+	GlobalSection(ProjectConfiguration) = postSolution
+		{DD78DC04-C6FA-4C90-BC85-ABBBCC70F75B}.Debug.ActiveCfg = Debug|Win32
+		{DD78DC04-C6FA-4C90-BC85-ABBBCC70F75B}.Debug.Build.0 = Debug|Win32
+		{DD78DC04-C6FA-4C90-BC85-ABBBCC70F75B}.Release.ActiveCfg = Release|Win32
+		{DD78DC04-C6FA-4C90-BC85-ABBBCC70F75B}.Release.Build.0 = Release|Win32
+		{35DE6B59-4BAD-470E-98B4-8DD9B590B269}.Debug.ActiveCfg = Debug|Win32
+		{35DE6B59-4BAD-470E-98B4-8DD9B590B269}.Debug.Build.0 = Debug|Win32
+		{35DE6B59-4BAD-470E-98B4-8DD9B590B269}.Release.ActiveCfg = Release|Win32
+		{35DE6B59-4BAD-470E-98B4-8DD9B590B269}.Release.Build.0 = Release|Win32
+		{5D99EE4F-11A3-4001-BF8A-B40A8339C59C}.Debug.ActiveCfg = Debug|Win32
+		{5D99EE4F-11A3-4001-BF8A-B40A8339C59C}.Debug.Build.0 = Debug|Win32
+		{5D99EE4F-11A3-4001-BF8A-B40A8339C59C}.Release.ActiveCfg = Release|Win32
+		{5D99EE4F-11A3-4001-BF8A-B40A8339C59C}.Release.Build.0 = Release|Win32
+		{46650549-28A7-4EA5-B8CC-EA0E9ABF4E90}.Debug.ActiveCfg = Debug|Win32
+		{46650549-28A7-4EA5-B8CC-EA0E9ABF4E90}.Debug.Build.0 = Debug|Win32
+		{46650549-28A7-4EA5-B8CC-EA0E9ABF4E90}.Release.ActiveCfg = Release|Win32
+		{46650549-28A7-4EA5-B8CC-EA0E9ABF4E90}.Release.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+	EndGlobalSection
+	GlobalSection(ExtensibilityAddIns) = postSolution
+	EndGlobalSection
+EndGlobal

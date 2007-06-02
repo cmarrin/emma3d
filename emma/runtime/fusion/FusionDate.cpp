@@ -340,7 +340,7 @@ Date::finalizeClass()
 }
 
 ResultType
-Date::initialize(int32_t nargs)
+Date::initialize()
 {
 	// init myLocalTZA. This is done with some hackery. We take the current time
 	// and convert it into a date string. Then we parse that string and the result
@@ -362,12 +362,12 @@ Date::initialize(int32_t nargs)
 
 	Args args(getEngine());
 
-	if (nargs <= 0) {
+	if (args.getNum() < 2) {
 		myValue = _getCurrentTime();
 		return OK;
 	}
 
-	if (nargs <= 1) {
+	if (args.getNum() < 3) {
 		Value val = args[-1];
 		if (val.isString() || (val.isObject() && val.getObject()->isString())) {
 			myValue = parse(val.getString());
@@ -385,19 +385,19 @@ Date::initialize(int32_t nargs)
 	int32_t seconds = 0;
 	int32_t ms = 0;
 
-	year = args[-nargs].getInt32();
-	month = args[-nargs+1].getInt32();
+	year = args[2].getInt32();
+	month = args[3].getInt32();
 
-	if (nargs > 2) {
-		date = args[-nargs+2].getInt32();
-		if (nargs > 3) {
-			hours = args[-nargs+3].getInt32();
-			if (nargs > 4) {
-				minutes = args[-nargs+4].getInt32();
-				if (nargs > 5) {
-					seconds = args[-nargs+5].getInt32();
-					if (nargs > 6) {
-						ms = args[-nargs+6].getInt32();
+	if (args.getNum() > 3) {
+		date = args[4].getInt32();
+		if (args.getNum() > 4) {
+			hours = args[5].getInt32();
+			if (args.getNum() > 5) {
+				minutes = args[7].getInt32();
+				if (args.getNum() > 6) {
+					seconds = args[7].getInt32();
+					if (args.getNum() > 7) {
+						ms = args[8].getInt32();
 					}
 				}
 			}
@@ -405,7 +405,6 @@ Date::initialize(int32_t nargs)
 	}
 
 	myValue = UTCTime(MakeDate(MakeDay(date, month, year), MakeTime(hours, minutes, seconds, ms)));
-	
 	return OK;
 }
 

@@ -25,6 +25,7 @@ http://www.gnu.org/copyleft/lesser.txt
 
 
 #include <errno.h>
+#include <cmath>
 #include <cstdarg>
 
 #include "Fusion.h"
@@ -432,24 +433,6 @@ String::resolveFileName(const String& fileBase) const
 	return path;
 }
 
-String
-String::getFileBase() const
-{
-	int32_t i = last('/');
-	if (i < 0)
-		return "";
-	return getSubString(0, i);
-}
-
-String
-String::getFileTail() const
-{
-	int32_t i = last('/');
-	if (i < 0)
-		return "";
-	return getSubString(i+1);
-}
-
 bool
 String::isspace(uint32_t index) const
 {
@@ -459,7 +442,7 @@ String::isspace(uint32_t index) const
 String
 String::tolower() const
 {
-	char* s = _strdup(getString());
+	char* s = strdup(getString());
 	for (char* p = s; *p != 0; ++p)
 		*p = ::tolower(*p);
 
@@ -471,7 +454,7 @@ String::tolower() const
 String
 String::toupper() const
 {
-	char* s = _strdup(getString());
+	char* s = strdup(getString());
 	for (char* p = s; *p != 0; ++p)
 		*p = ::toupper(*p);
 
@@ -483,7 +466,7 @@ String::toupper() const
 int32_t
 String::first(const String& str) const
 {
-	const char* found = ::strstr(getString(), str.getString());
+	char* found = ::strstr(getString(), str.getString());
 	return found ? ((int32_t) (found-getString())) : -1;
 }
 
@@ -498,14 +481,14 @@ String::first(int c) const
 	wchar_t s[2];
 	s[0] = c;
 	s[1] = '\0';
-	String us(UString(s).getString());
+	const char* us = String(UString(s)).getString();
 
-	if (us.getString()[1] == '\0') {
-		const char* found = strchr(getString(), c);
+	if (us[1] == '\0') {
+		char* found = strchr(getString(), c);
 		return found ? ((int32_t) (found-getString())) : -1;
 	}
 
-	const char* found = strstr(getString(), us.getString());
+	char* found = strstr(getString(), us);
 	return found ? ((int32_t) (found-getString())) : -1;
 }
 
@@ -521,19 +504,19 @@ String::last(int c) const
 	wchar_t s[2];
 	s[0] = c;
 	s[1] = '\0';
-	String us(UString(s).getString());
+	const char* us = String(UString(s)).getString();
 
-	if (us.getString()[1] == '\0') {
+	if (us[1] == '\0') {
 		// do it the fast way
-		const char* found = strrchr(getString(), c);
+		char* found = strrchr(getString(), c);
 		return found ? ((int32_t) (found-getString())) : -1;
 	}
 
 	// do it the slow way
-	const char* last = NULL;
+	char* last = NULL;
 
 	while(true) {
-		const char* next = strstr(getString(), us.getString());
+		char* next = strstr(getString(), us);
 		if (next == NULL) {
 			return last ? ((int32_t) (last-getString())) : -1;
 		}

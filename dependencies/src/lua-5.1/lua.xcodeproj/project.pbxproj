@@ -15,6 +15,21 @@
 		C37728580A2288AF00216098 /* print.c in Sources */ = {isa = PBXBuildFile; fileRef = C37728560A2288AB00216098 /* print.c */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXBuildStyle section */
+		014CEA520018CE5811CA2923 /* Debug */ = {
+			isa = PBXBuildStyle;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		014CEA530018CE5811CA2923 /* Release */ = {
+			isa = PBXBuildStyle;
+			buildSettings = {
+			};
+			name = Release;
+		};
+/* End PBXBuildStyle section */
+
 /* Begin PBXContainerItemProxy section */
 		C30F92090A2277AF004FDD84 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -53,7 +68,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		8DD76FB20486AB0100D96B5E /* lua */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = lua; sourceTree = BUILT_PRODUCTS_DIR; };
+		8DD76FB20486AB0100D96B5E /* lua */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "compiled.mach-o.executable"; path = lua; sourceTree = BUILT_PRODUCTS_DIR; };
 		C30F92010A227790004FDD84 /* lua.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; name = lua.c; path = src/lua.c; sourceTree = "<group>"; };
 		C30F92040A2277AF004FDD84 /* liblua.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = liblua.xcodeproj; sourceTree = "<group>"; };
 		C340A6010A227C0C000D4EFE /* liblua.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = liblua.dylib; path = build/Release/liblua.dylib; sourceTree = "<group>"; };
@@ -143,6 +158,8 @@
 			);
 			buildRules = (
 			);
+			buildSettings = {
+			};
 			dependencies = (
 				C30F920C0A2277C7004FDD84 /* PBXTargetDependency */,
 			);
@@ -161,6 +178,14 @@
 			);
 			buildRules = (
 			);
+			buildSettings = {
+				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_MODEL_TUNING = G5;
+				INSTALL_PATH = "$(HOME)/bin";
+				PREBINDING = NO;
+				PRODUCT_NAME = luac;
+				ZERO_LINK = YES;
+			};
 			dependencies = (
 				C377284C0A2287F100216098 /* PBXTargetDependency */,
 			);
@@ -175,6 +200,12 @@
 		08FB7793FE84155DC02AAC07 /* Project object */ = {
 			isa = PBXProject;
 			buildConfigurationList = 1DEB928908733DD80010E9CD /* Build configuration list for PBXProject "lua" */;
+			buildSettings = {
+			};
+			buildStyles = (
+				014CEA520018CE5811CA2923 /* Debug */,
+				014CEA530018CE5811CA2923 /* Release */,
+			);
 			hasScannedForEncodings = 1;
 			mainGroup = 08FB7794FE84155DC02AAC07 /* lua */;
 			projectDirPath = "";
@@ -184,7 +215,6 @@
 					ProjectRef = C30F92040A2277AF004FDD84 /* liblua.xcodeproj */;
 				},
 			);
-			projectRoot = "";
 			targets = (
 				8DD76FA90486AB0100D96B5E /* lua */,
 				C37728410A22879E00216098 /* luac */,
@@ -245,7 +275,10 @@
 				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				INSTALL_PATH = "$(HOME)/bin";
-				LIBRARY_SEARCH_PATHS = "";
+				LIBRARY_SEARCH_PATHS = (
+					"$(LIBRARY_SEARCH_PATHS)",
+					"$(SRCROOT)/build/Release",
+				);
 				PRODUCT_NAME = lua;
 				ZERO_LINK = YES;
 			};
@@ -254,7 +287,10 @@
 		1DEB928708733DD80010E9CD /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = i386;
+				ARCHS = (
+					ppc,
+					i386,
+				);
 				DEPLOYMENT_LOCATION = NO;
 				DSTROOT = "";
 				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;

@@ -25,107 +25,46 @@ http://www.gnu.org/copyleft/lesser.txt
 #pragma once
 
 #include "Fusion.h"
-#include "FusionObject.h"
+#include "FusionIEngine.h"
 #include "FusionValue.h"
-#include "FusionArgs.h"
 
 struct lua_State;
 
 namespace Fusion {
 
-//////////////////////////////////////////////////////////////////////////////
-//
-//  Class: Engine
-//
-//  Main engine class. This is what gets instantiated when you 
-//	'require "fusion"'
-//
-//////////////////////////////////////////////////////////////////////////////
-	
-	#ifdef CDK
-	/// Engine is the main engine class.
-	#endif //CDK
+	//////////////////////////////////////////////////////////////////////////////
+	//
+	//  Class: Engine
+	//
+	//  Engine class. This gets instantiated to start the runtime.
+	//	Then you can load() a .lua file and run it
+	//
+	//////////////////////////////////////////////////////////////////////////////
 
-	#ifdef SDK
-	/// Engine is the main engine class.
-	/// @remarks Base class <i>none</i>
-	/// @author Chris Marrin @date 12/20/2006
-	#endif // SDK
-
-	class Engine : public Fusion::Object
+	class Engine : public IEngine
 	{
 		friend class Args;
-		friend class Value;
 
-protected:
-		FUSION_EXPORT Engine();
-		FUSION_EXPORT virtual ~Engine();
+	private:
+		virtual ~Engine();
 
-public:
-		DECLARE_CLASS(Engine, Object);
-		
-		static Engine* createEngine(lua_State* L=NULL);
-	
-		FUSION_EXPORT Value getGlobal();
+	public:
+		Engine(lua_State*);
 
 		// IEngine methods
-		virtual Object*		createObject(const String& name) const
-		{ Args args(myState); return createObject(name, args, 0); }
+		virtual IObject*		createObject(const String& name) const;
+		virtual IObject*		createObject(const String& name, const Value& val) const;
+		virtual IObject*		createObject(const String& name, Args& args, int32_t nargs) const;
 
-		virtual Object*		createObject(const String& name, const Value& val) const
-		{
-			Args args(myState);
-			args.push(val);
-			return createObject(name, args, 1);
-		}
-		
-		virtual Object*		createObject(const String& name, const Value& val1, const Value& val2) const
-		{
-			Args args(myState); 
-			args.push(val1); args.push(val2); 
-			return createObject(name, args, 2); 
-		}
-		
-		virtual Object*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3) const
-		{
-			Args args(myState); 
-			args.push(val1); args.push(val2); args.push(val3); 
-			return createObject(name, args, 3); 
-		}
-		
-		virtual Object*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3, 
-											 const Value& val4) const
-		{
-			Args args(myState); 
-			args.push(val1); args.push(val2); args.push(val3);  args.push(val4);
-			return createObject(name, args, 4); 
-		}
-		
-		virtual Object*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3, 
-											 const Value& val4, const Value& val5) const
-		{
-			Args args(myState); 
-			args.push(val1); args.push(val2); args.push(val3);  args.push(val4); args.push(val5);
-			return createObject(name, args, 5); 
-		}
-		
-		virtual Object*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3, 
-											 const Value& val4, const Value& val5, const Value& val6) const
-		{
-			Args args(myState); 
-			args.push(val1); args.push(val2); args.push(val3);  args.push(val4); args.push(val5); args.push(val6);
-			return createObject(name, args, 6); 
-		}
-		
-		virtual Object*		createObject(const String& name, const Value& val1, const Value& val2, const Value& val3, 
-											 const Value& val4, const Value& val5, const Value& val6, const Value& val7) const
-		{
-			Args args(myState); 
-			args.push(val1); args.push(val2); args.push(val3);  args.push(val4); args.push(val5); args.push(val6); args.push(val7);
-			return createObject(name, args, 7); 
-		}
-		
-		virtual Object*		createObject(const String& name, Args& args, int32_t nargs) const;
+		// set, get or call a property of the global state
+		virtual ResultType		setProperty(const Id& id, const Value& val);
+		virtual ResultType		getProperty(const Id& id, Value& val) const;
+		virtual ResultType		callProperty(const Id& id, Value& retval) const;
+		virtual ResultType		callProperty(const Id& id, Value& retval, const Value& val) const;
+		virtual ResultType		callProperty(const Id& id, Value& retval, Args& args, int32_t nargs) const;
+		virtual ResultType		callValue(const Value& func, Value& retval) const;
+		virtual ResultType		callValue(const Value& func, Value& retval, const Value& val) const;
+		virtual ResultType		callValue(const Value& func, Value& retval, Args& args, int32_t nargs) const;
 
 		virtual ResultType		eval(const char* str, Value& val, const Value& env, const Value& self, const char* name, bool showError);
 		virtual bool			load(DataStream* ds, Value& val, const Value& env, const char* name);
@@ -139,6 +78,9 @@ public:
 
 		static ResultType		doCall(const Id& id, Args& args, int32_t nargs, Value& retval);
 
+		void					registerGlobalObject(const char* name, Object* obj);
+
+
 		virtual ILogger*		setLogger(ILogger* logger)
 		{
 			ILogger* oldlogger = myLogger;
@@ -150,25 +92,31 @@ public:
 
 		virtual void			log(LogLevelType, const char* module, const char*, ... );
 
-		FUSION_EXPORT static lua_State*		getStaticState();
-		FUSION_EXPORT static void				setStaticState(lua_State* L);
-
-		static Engine*			getEngine()
+		virtual void			setThreadOwner(bool take)
 		{
-			lua_State* L = getStaticState();
-			assert(L);
-			if (L == NULL)
-				return NULL;
-			Args args(L);
-			args.pushProperty("__engine");
-			Engine* engine = dynamic_cast<Engine*>(args[-1].getObject());
-			args.pop();
-			return engine;
+			if (mygTLSKey == TLS_NOKEY) {
+				mygTLSKey = tlsAlloc();
+			}
+			tlsSetValue(mygTLSKey, take ? ((void*) this) : NULL);
 		}
-#ifndef CDK
-		/// Global load function
-		static int load(lua_State *L);
 
+		static IEngine*			getIEngine()
+		{
+			if (mygTLSKey == TLS_NOKEY) {
+				return NULL;
+			}
+			return static_cast<IEngine*>(tlsGetValue(mygTLSKey));
+		}
+		static void				setIEngine(IEngine*e)
+		{
+			assert(e);
+			if (mygTLSKey == TLS_NOKEY) {
+				return;
+			}
+			tlsSetValue(mygTLSKey,e);
+		}
+
+#ifndef CDK
 		/// Global print function
 		static int print(lua_State *L);
 
@@ -189,9 +137,6 @@ public:
 
 		/// Global isFinite function
 		static int isFinite(lua_State *L);
-
-		/// Global resolveFileName function
-		static int resolveFileName(lua_State *L);
 #endif
 
 		// override the pairs and ipairs Lua functions so we can handle
@@ -211,14 +156,6 @@ public:
 			if (--myRefCount <= 0)
 				delete this;
 		}
-		
-		String		getFileBase() const				{ return myFileBase; }
-		void		setFileBase(const String& s)
-		{
-			myFileBase = s;
-			if (myFileBase.getSubString(-2) != "/")
-				myFileBase += "/";
-		}
 
 	protected:
 		lua_State*				getState()		{ return myState; }
@@ -229,7 +166,6 @@ public:
 		ILogger*				myLogger;
 		static tlskey_t			mygTLSKey;
 		int32_t					myRefCount;
-		String					myFileBase;
 
 		struct ACLEntry {
 			String	path;

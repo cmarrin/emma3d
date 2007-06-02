@@ -32,24 +32,24 @@ using namespace Fusion;
 ResultType
 Math::initializeClass()
 {
-	registerStaticFunction("abs", &Math::abs);
-	registerStaticFunction("acos", &Math::acos);
-	registerStaticFunction("asin", &Math::asin);
-	registerStaticFunction("atan", &Math::atan);
-	registerStaticFunction("atan2", &Math::atan2);
-	registerStaticFunction("ceil", &Math::ceil);
-	registerStaticFunction("cos", &Math::cos);
-	registerStaticFunction("exp", &Math::exp);
-	registerStaticFunction("floor", &Math::floor);
-	registerStaticFunction("log", &Math::log);
-	registerStaticFunction("max", &Math::max);
-	registerStaticFunction("min", &Math::min);
-	registerStaticFunction("pow", &Math::pow);
-	registerStaticFunction("random", &Math::random);
-	registerStaticFunction("round", &Math::round);
-	registerStaticFunction("sin", &Math::sin);
-	registerStaticFunction("sqrt", &Math::sqrt);
-	registerStaticFunction("tan", &Math::tan);
+	registerFunction("abs", &Math::abs);
+	registerFunction("acos", &Math::acos);
+	registerFunction("asin", &Math::asin);
+	registerFunction("atan", &Math::atan);
+	registerFunction("atan2", &Math::atan2);
+	registerFunction("ceil", &Math::ceil);
+	registerFunction("cos", &Math::cos);
+	registerFunction("exp", &Math::exp);
+	registerFunction("floor", &Math::floor);
+	registerFunction("log", &Math::log);
+	registerFunction("max", &Math::max);
+	registerFunction("min", &Math::min);
+	registerFunction("pow", &Math::pow);
+	registerFunction("random", &Math::random);
+	registerFunction("round", &Math::round);
+	registerFunction("sin", &Math::sin);
+	registerFunction("sqrt", &Math::sqrt);
+	registerFunction("tan", &Math::tan);
 
 	setProperty("E", Value(2.7182818284590452354));
 	setProperty("LN10", Value(2.302585092994046));
