@@ -1,17 +1,3 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE layer SYSTEM "Cassoulet-1.0.dtd">
-
-<!--
-/*########################################################################
-#
-#   Description:
-#   Simple Test
-#
-#   Author(s) : Chris Marrin
-#
-##########################################################################*/
--->
-
 <emma version="0.6">
 
 <meta name="description" content="Simple fundamental engine test"/>

@@ -189,8 +189,6 @@ public:
 
 	// perform simple filename resolution
     FUSION_EXPORT String	resolveFileName(const String& fileBase) const;
-	FUSION_EXPORT String	getFileBase() const;
-	FUSION_EXPORT String	getFileTail() const;	
 
 	FUSION_EXPORT bool		isspace(uint32_t index) const;
 	FUSION_EXPORT String	tolower() const;

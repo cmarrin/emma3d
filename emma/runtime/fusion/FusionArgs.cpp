@@ -67,9 +67,6 @@ Args::upvalueindex(int32_t i)
 void
 Args::push(const Fusion::Value& v)
 {
-	if (myState == NULL)
-		return;
-		
 	switch(v.getType()) {
 		case Value::T_BOOLEAN:		lua_pushboolean(myState, v.getBoolean()); return;
 		case Value::T_INT32:
@@ -213,7 +210,7 @@ Args::getNumber(int32_t i) const
 	// object on stack is not a number, convert it to one.
 	Value val;
 	get(i, val);
-	if (val.isUndefined()) {
+	if (val.isNil()) {
 		return M_NAN;
 	}
 
@@ -252,53 +249,6 @@ void
 Args::pushRef(int32_t r)
 {
 	lua_rawgeti(myState, LUA_REGISTRYINDEX, r);
-}
-
-int32_t
-Args::weakref()
-{
-	pushProperty("__weakRefTable");
-	if (!isTable(-1)) {
-		pop();
-		createTable();
-		push("v");
-		setProperty("__mode", -2, true);
-		dup(-1);
-		setMetatable(-2);
-		dup(-1);
-		setProperty("__weakRefTable");
-	}
-	insert(-2);
-	int32_t i = luaL_ref(myState, -2);
-	pop();
-	return i;
-}
-
-void
-Args::weakunref(int32_t r)
-{
-	pushProperty("__weakRefTable");
-	if (!isTable(-1)) {
-		pop();
-		return;
-	}
-	
-	luaL_unref(myState, -1, r);
-	pop();
-}
-
-void
-Args::pushWeakRef(int32_t r)
-{
-	pushProperty("__weakRefTable");
-	if (!isTable(-1)) {
-		pop();
-		push();
-		return;
-	}
-	
-	lua_rawgeti(myState, -1, r);
-	remove(-2);
 }
 
 bool
@@ -561,27 +511,18 @@ skipwhitespace(const char* s)
 	return s;
 }
 
-static int getHexDigit(char c)
-{
-	if (!isxdigit(c))
-		return -1;
-	if (c >= 'a')
-		return (int) (c-'a'+10);
-	if (c >= 'A')
-		return (int) (c-'A'+10);
-	return (int) (c-0x30);
-}
-
 void
 Args::parseString(const String& text)
 {
-	// Parse the text and return with a table containing the results on TOS.
-	// String can start with whitespace, which is ignored. Whitespace includes 
-	// commas. Text can contain strings, numbers or boolean values separated 
-	// by whitespace Text can end with more whitespace. If an element is not 
-	// string nor number nor boolean, store it as an "expression". This is stored 
-	// as a table containing a single string value in a property called "expr".
-	
+	// Parse the text and add the appropriate values.
+	// String can start with whitespace, which is ignored.
+	// Whitespace includes commas.
+	// Text can contain strings, numbers or boolean values
+	// separated by whitespace
+	// Text can end with more whitespace. If an element is
+	// not string nor number nor boolean, store it as an
+	// "expression". This is stored as a table containing
+	// a single string value in a property called "expr".
 	createTable();
 	const char* p = skipwhitespace(text.getString());
 	int32_t i = 1;
@@ -653,52 +594,6 @@ Args::parseString(const String& text)
 			createTable();
 			push(String(s, (int32_t) (p-s)));
 			setProperty("expr", -2);
-			setProperty(i++, -2);
-		}
-		else if (*p == '#') {
-			// check for number formats
-			//
-			// Allowable formats are:
-			//		#rgb			- 1 hex digit for r,g,b (0-F)
-			//		#rrggbb			- 2 hex digits for r,g,b (00-FF)
-			//		rgb(r,g,b)		- 4 numeric values for rgba (0-1)
-			//		rgba(r,g,b,a)	- 4 numeric values for rgba (0-1)
-			//		<color string>	- a w3c color  name
-			
-			// get text up to the next whitespace
-			const char* s = p;
-			while (!iswhitespace(*p) && *p != '\0') ++p;
-			String str(s, (int32_t) (p-s));
-			
-			int r1,r2,g1,g2,b1,b2;
-			
-			if (str.length() == 4) {
-				r1 = getHexDigit(str[1]); r2 = r1;
-				g1 = getHexDigit(str[2]); g2 = g1;
-				b1 = getHexDigit(str[3]); b2 = b1;
-			}
-			else if (str.length() == 7) {
-				r1 = getHexDigit(str[1]); r2 = getHexDigit(str[2]);
-				g1 = getHexDigit(str[3]); g2 = getHexDigit(str[4]);
-				b1 = getHexDigit(str[5]); b2 = getHexDigit(str[6]);
-			}
-			else {
-				push("invalid hex color length");
-				error();
-				return;
-			}
-
-			if (r1<0 || r2<0 || g1<0 || g2<0 || b1<0 || b2<0) {
-				push("invalid hex color digit");
-				error();
-				return;
-			}
-			
-			push(Value((float) ((r1*16)+r2)/255));
-			setProperty(i++, -2);
-			push(Value((float) ((g1*16)+g2)/255));
-			setProperty(i++, -2);
-			push(Value((float) ((b1*16)+b2)/255));
 			setProperty(i++, -2);
 		}
 		else {

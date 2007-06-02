@@ -40,6 +40,7 @@
 
 #include <stdlib.h>
 #include <locale.h>
+#include <cmath>
 #include <cstdarg>
 
 #include "Fusion.h"

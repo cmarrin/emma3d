@@ -61,6 +61,21 @@
 		C3663E4E0A22768600F8A2A7 /* lzio.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663E1A0A22768600F8A2A7 /* lzio.h */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXBuildStyle section */
+		014CEA520018CE5811CA2923 /* Debug */ = {
+			isa = PBXBuildStyle;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		014CEA530018CE5811CA2923 /* Release */ = {
+			isa = PBXBuildStyle;
+			buildSettings = {
+			};
+			name = Release;
+		};
+/* End PBXBuildStyle section */
+
 /* Begin PBXFileReference section */
 		C3663DE70A22768600F8A2A7 /* lapi.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; name = lapi.c; path = src/lapi.c; sourceTree = "<group>"; };
 		C3663DE80A22768600F8A2A7 /* lapi.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = lapi.h; path = src/lapi.h; sourceTree = "<group>"; };
@@ -250,6 +265,8 @@
 			);
 			buildRules = (
 			);
+			buildSettings = {
+			};
 			dependencies = (
 			);
 			name = lua;
@@ -263,10 +280,15 @@
 		08FB7793FE84155DC02AAC07 /* Project object */ = {
 			isa = PBXProject;
 			buildConfigurationList = 1DEB914E08733D8E0010E9CD /* Build configuration list for PBXProject "liblua" */;
+			buildSettings = {
+			};
+			buildStyles = (
+				014CEA520018CE5811CA2923 /* Debug */,
+				014CEA530018CE5811CA2923 /* Release */,
+			);
 			hasScannedForEncodings = 1;
 			mainGroup = 08FB7794FE84155DC02AAC07 /* lua */;
 			projectDirPath = "";
-			projectRoot = "";
 			targets = (
 				D2AAC0620554660B00DB518D /* lua */,
 			);
@@ -316,7 +338,6 @@
 		1DEB914B08733D8E0010E9CD /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = i386;
 				COPY_PHASE_STRIP = NO;
 				EXECUTABLE_PREFIX = lib;
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -333,8 +354,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = (
-					i386,
 					ppc,
+					i386,
 				);
 				EXECUTABLE_PREFIX = lib;
 				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
@@ -348,10 +369,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				DSTROOT = "";
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					MACOS,
-					LUA_USE_MACOSX,
-				);
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				PREBINDING = NO;
@@ -362,10 +379,6 @@
 		1DEB915008733D8E0010E9CD /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = (
-					i386,
-					ppc,
-				);
 				DEPLOYMENT_LOCATION = NO;
 				DSTROOT = "";
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;

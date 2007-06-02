@@ -41,8 +41,7 @@
 
 #if defined(LUA_USE_MACOSX)
 #define LUA_USE_POSIX
-#define LUA_DL_DLOPEN
-//#define LUA_DL_DYLD		/* does not need extra library */
+#define LUA_DL_DYLD		/* does not need extra library */
 #endif
 
 
@@ -90,9 +89,7 @@
 		"./?.lua;"  LUA_LDIR"?.lua;"  LUA_LDIR"?/init.lua;" \
 		            LUA_CDIR"?.lua;"  LUA_CDIR"?/init.lua"
 #define LUA_CPATH_DEFAULT \
-	"./?.so;./?;./?.bundle/Contents/MacOS/?;./?.bundle;" \
-	LUA_CDIR"?.so;" LUA_CDIR"?;" LUA_CDIR"?.bundle/Contents/MacOS/?;" LUA_CDIR"?.bundle;" \
-	LUA_CDIR"loadall.so"
+	"./?.so;"  LUA_CDIR"?.so;" LUA_CDIR"loadall.so"
 #endif
 
 

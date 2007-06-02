@@ -29,7 +29,6 @@ http://www.gnu.org/copyleft/lesser.txt
 #include <ctime>
 
 #include "FusionBasic.h"
-#include "Carbon/Carbon.h"
 
 using namespace Fusion;
 
@@ -73,82 +72,10 @@ Basic::searchDirectory(Vector<String> &files,
 	return 0;
 }
 
-static Handle NewOpenHandle(OSType applicationSignature, short numTypes, OSType typeList[])
-{
-	Handle hdl = NULL;
-	
-	if ( numTypes > 0 )
-	{
-	
-		hdl = NewHandle(sizeof(NavTypeList) + numTypes * sizeof(OSType));
-	
-		if ( hdl != NULL )
-		{
-			NavTypeListHandle open		= (NavTypeListHandle)hdl;
-			
-			(*open)->componentSignature = applicationSignature;
-			(*open)->osTypeCount		= numTypes;
-			BlockMoveData(typeList, (*open)->osType, numTypes * sizeof(OSType));
-		}
-	}
-	
-	return hdl;
-}
-
 bool
 Basic::openFileDialog(String& name, const char** filter)
 {
-	OSStatus err;
-	
-ProcessSerialNumber psn = {0, kCurrentProcess};
-
-err = TransformProcessType( &psn, kProcessTransformToForegroundApplication );
-err = SetFrontProcess( &psn );
-
-	NavDialogCreationOptions dialogOptions;
-	err = ::NavGetDefaultDialogCreationOptions( &dialogOptions );
-	if( err != noErr)
-		return	false;
-	
-	///dialogOptions.optionFlags = kNavNoTypePopup + kNavSupportPackages + kNavAllowOpenPackages;
-	dialogOptions.modality = kWindowModalityAppModal;
-
-	bool outOK = false;
-
-	//OSType* typeList;
-	///short numTypes;
-	//NavTypeListHandle openList = (NavTypeListHandle) NewOpenHandle( 'fusn', numTypes, typeList );
-	
-	NavDialogRef	dialogRef = NULL;
-	err = NavCreateGetFileDialog(&dialogOptions, NULL, NULL, NULL, NULL, NULL, &dialogRef);
-
-	if( (err == noErr) && (dialogRef != NULL) )
-	{
-		err = NavDialogRun( dialogRef );
-		if( err == noErr )
-		{
-			NavUserAction theAction = NavDialogGetUserAction( dialogRef );
-			if( (theAction != kNavUserActionCancel) && (theAction != kNavUserActionNone) )
-			{
-				NavReplyRecord		reply;
-				err = NavDialogGetReply(dialogRef, &reply);
-				if(err == noErr)
-				{
-					FSRef fileAsFSRef;
-					err = AEGetNthPtr(&(reply.selection), 1, typeFSRef, NULL, NULL, &fileAsFSRef, sizeof(FSRef), NULL);
-					uint8_t path[128];
-					err = FSRefMakePath(&fileAsFSRef, path, 127);
-					NavDisposeReply( &reply );
-					name = (char*) path;
-					outOK = true;
-				}
-			}
-		}
-		
-		 NavDialogDispose( dialogRef );
-	}
-
-	return outOK;
+    return false;
 }
 
 void
@@ -230,6 +157,12 @@ String
 Basic::getAppPath()
 {
 	return getenv("PWD");
+}
+
+threadid_t
+Basic::getCurrentThreadId()
+{
+	return pthread_self();
 }
 
 String

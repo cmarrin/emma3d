@@ -1,151 +1,101 @@
 <?xml version="1.0" encoding="Windows-1252"?>
 <VisualStudioProject
 	ProjectType="Visual C++"
-	Version="8.00"
+	Version="7.10"
 	Name="RaknetLibStatic"
 	ProjectGUID="{6533BDAE-0F0C-45E4-8FE7-ADD0F37FE063}"
-	Keyword="Win32Proj"
-	>
+	Keyword="Win32Proj">
 	<Platforms>
 		<Platform
-			Name="Win32"
-		/>
+			Name="Win32"/>
 	</Platforms>
-	<ToolFiles>
-	</ToolFiles>
 	<Configurations>
 		<Configuration
 			Name="Debug|Win32"
 			OutputDirectory="Debug"
 			IntermediateDirectory="Debug"
 			ConfigurationType="4"
-			InheritedPropertySheets="$(VCInstallDir)VCProjectDefaults\UpgradeFromVC71.vsprops"
-			CharacterSet="2"
-			>
-			<Tool
-				Name="VCPreBuildEventTool"
-			/>
-			<Tool
-				Name="VCCustomBuildTool"
-			/>
-			<Tool
-				Name="VCXMLDataGeneratorTool"
-			/>
-			<Tool
-				Name="VCWebServiceProxyGeneratorTool"
-			/>
-			<Tool
-				Name="VCMIDLTool"
-			/>
+			CharacterSet="2">
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				AdditionalIncludeDirectories="./../../Include"
 				PreprocessorDefinitions="WIN32;_DEBUG;_LIB"
-				MinimalRebuild="true"
+				MinimalRebuild="TRUE"
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="1"
-				DisableLanguageExtensions="false"
+				DisableLanguageExtensions="FALSE"
 				UsePrecompiledHeader="0"
 				ProgramDataBaseFileName="$(OutDir)/../../RakNetLibStaticDebug"
 				WarningLevel="3"
-				Detect64BitPortabilityProblems="true"
-				DebugInformationFormat="4"
-			/>
+				Detect64BitPortabilityProblems="TRUE"
+				DebugInformationFormat="4"/>
 			<Tool
-				Name="VCManagedResourceCompilerTool"
-			/>
-			<Tool
-				Name="VCResourceCompilerTool"
-			/>
-			<Tool
-				Name="VCPreLinkEventTool"
-			/>
+				Name="VCCustomBuildTool"/>
 			<Tool
 				Name="VCLibrarianTool"
 				OutputFile="$(OutDir)/../../RakNetLibStaticDebug.lib"
-				IgnoreDefaultLibraryNames=""
-			/>
+				IgnoreDefaultLibraryNames=""/>
 			<Tool
-				Name="VCALinkTool"
-			/>
+				Name="VCMIDLTool"/>
 			<Tool
-				Name="VCXDCMakeTool"
-			/>
+				Name="VCPostBuildEventTool"/>
 			<Tool
-				Name="VCBscMakeTool"
-			/>
+				Name="VCPreBuildEventTool"/>
 			<Tool
-				Name="VCFxCopTool"
-			/>
+				Name="VCPreLinkEventTool"/>
 			<Tool
-				Name="VCPostBuildEventTool"
-			/>
+				Name="VCResourceCompilerTool"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
 		</Configuration>
 		<Configuration
 			Name="Release|Win32"
 			OutputDirectory="Release"
 			IntermediateDirectory="Release"
 			ConfigurationType="4"
-			InheritedPropertySheets="$(VCInstallDir)VCProjectDefaults\UpgradeFromVC71.vsprops"
-			CharacterSet="2"
-			>
-			<Tool
-				Name="VCPreBuildEventTool"
-			/>
-			<Tool
-				Name="VCCustomBuildTool"
-			/>
-			<Tool
-				Name="VCXMLDataGeneratorTool"
-			/>
-			<Tool
-				Name="VCWebServiceProxyGeneratorTool"
-			/>
-			<Tool
-				Name="VCMIDLTool"
-			/>
+			CharacterSet="2">
 			<Tool
 				Name="VCCLCompilerTool"
 				AdditionalIncludeDirectories="./../../Include"
 				PreprocessorDefinitions="WIN32;NDEBUG;_LIB"
 				RuntimeLibrary="0"
-				BufferSecurityCheck="false"
+				BufferSecurityCheck="FALSE"
 				UsePrecompiledHeader="0"
 				ProgramDataBaseFileName="$(OutDir)/../../RakNetLibStatic"
 				WarningLevel="3"
-				Detect64BitPortabilityProblems="true"
-				DebugInformationFormat="3"
-			/>
+				Detect64BitPortabilityProblems="TRUE"
+				DebugInformationFormat="3"/>
 			<Tool
-				Name="VCManagedResourceCompilerTool"
-			/>
-			<Tool
-				Name="VCResourceCompilerTool"
-			/>
-			<Tool
-				Name="VCPreLinkEventTool"
-			/>
+				Name="VCCustomBuildTool"/>
 			<Tool
 				Name="VCLibrarianTool"
 				OutputFile="$(OutDir)/../../RakNetLibStatic.lib"
-				IgnoreDefaultLibraryNames=""
-			/>
+				IgnoreDefaultLibraryNames=""/>
 			<Tool
-				Name="VCALinkTool"
-			/>
+				Name="VCMIDLTool"/>
 			<Tool
-				Name="VCXDCMakeTool"
-			/>
+				Name="VCPostBuildEventTool"/>
 			<Tool
-				Name="VCBscMakeTool"
-			/>
+				Name="VCPreBuildEventTool"/>
 			<Tool
-				Name="VCFxCopTool"
-			/>
+				Name="VCPreLinkEventTool"/>
 			<Tool
-				Name="VCPostBuildEventTool"
-			/>
+				Name="VCResourceCompilerTool"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
 		</Configuration>
 	</Configurations>
 	<References>
@@ -154,329 +104,248 @@
 		<Filter
 			Name="Source Files"
 			Filter="cpp;c;cxx;def;odl;idl;hpj;bat;asm;asmx"
-			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}"
-			>
+			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}">
 			<File
-				RelativePath="..\..\Source\AsynchronousFileIO.cpp"
-				>
+				RelativePath="..\..\Source\AsynchronousFileIO.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\BitStream.cpp"
-				>
+				RelativePath="..\..\Source\BitStream.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\CheckSum.cpp"
-				>
+				RelativePath="..\..\Source\CheckSum.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\DataBlockEncryptor.cpp"
-				>
+				RelativePath="..\..\Source\DataBlockEncryptor.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\DataReplicator.cpp"
-				>
+				RelativePath="..\..\Source\DataReplicator.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\ExtendedOverlappedPool.cpp"
-				>
+				RelativePath="..\..\Source\ExtendedOverlappedPool.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\FullyConnectedMesh.cpp"
-				>
+				RelativePath="..\..\Source\FullyConnectedMesh.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\GetTime.cpp"
-				>
+				RelativePath="..\..\Source\GetTime.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\HuffmanEncodingTree.cpp"
-				>
+				RelativePath="..\..\Source\HuffmanEncodingTree.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\HuffmanEncodingTreeFactory.cpp"
-				>
+				RelativePath="..\..\Source\HuffmanEncodingTreeFactory.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\InternalPacketPool.cpp"
-				>
+				RelativePath="..\..\Source\InternalPacketPool.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\NetworkIDGenerator.cpp"
-				>
+				RelativePath="..\..\Source\NetworkIDGenerator.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\NetworkTypes.cpp"
-				>
+				RelativePath="..\..\Source\NetworkTypes.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\PacketLogger.cpp"
-				>
+				RelativePath="..\..\Source\PacketLogger.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\PacketPool.cpp"
-				>
+				RelativePath="..\..\Source\PacketPool.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\PluginInterface.cpp"
-				>
+				RelativePath="..\..\Source\PluginInterface.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\RakClient.cpp"
-				>
+				RelativePath="..\..\Source\RakClient.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\RakNetStatistics.cpp"
-				>
+				RelativePath="..\..\Source\RakNetStatistics.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\RakNetworkFactory.cpp"
-				>
+				RelativePath="..\..\Source\RakNetworkFactory.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\RakPeer.cpp"
-				>
+				RelativePath="..\..\Source\RakPeer.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\RakServer.cpp"
-				>
+				RelativePath="..\..\Source\RakServer.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\rand.cpp"
-				>
+				RelativePath="..\..\Source\rand.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\ReliabilityLayer.cpp"
-				>
+				RelativePath="..\..\Source\ReliabilityLayer.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\rijndael.cpp"
-				>
+				RelativePath="..\..\Source\rijndael.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\RPCMap.cpp"
-				>
+				RelativePath="..\..\Source\RPCMap.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\SHA1.cpp"
-				>
+				RelativePath="..\..\Source\SHA1.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\SimpleMutex.cpp"
-				>
+				RelativePath="..\..\Source\SimpleMutex.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\SocketLayer.cpp"
-				>
+				RelativePath="..\..\Source\SocketLayer.cpp">
 			</File>
 			<File
-				RelativePath="..\..\Source\StringCompressor.cpp"
-				>
+				RelativePath="..\..\Source\StringCompressor.cpp">
 			</File>
 		</Filter>
 		<Filter
 			Name="Header Files"
 			Filter="h;hpp;hxx;hm;inl;inc;xsd"
-			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}"
-			>
+			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}">
 			<File
-				RelativePath="..\..\Include\ArrayList.h"
-				>
+				RelativePath="..\..\Include\ArrayList.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\AsynchronousFileIO.h"
-				>
+				RelativePath="..\..\Include\AsynchronousFileIO.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\BigTypes.h"
-				>
+				RelativePath="..\..\Include\BigTypes.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\BinarySearchTree.h"
-				>
+				RelativePath="..\..\Include\BinarySearchTree.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\BitStream.h"
-				>
+				RelativePath="..\..\Include\BitStream.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\CheckSum.h"
-				>
+				RelativePath="..\..\Include\CheckSum.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\ClientContextStruct.h"
-				>
+				RelativePath="..\..\Include\ClientContextStruct.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\DataBlockEncryptor.h"
-				>
+				RelativePath="..\..\Include\DataBlockEncryptor.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\DataReplicator.h"
-				>
+				RelativePath="..\..\Include\DataReplicator.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\ExtendedOverlappedPool.h"
-				>
+				RelativePath="..\..\Include\ExtendedOverlappedPool.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\FullyConnectedMesh.h"
-				>
+				RelativePath="..\..\Include\FullyConnectedMesh.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\GetTime.h"
-				>
+				RelativePath="..\..\Include\GetTime.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\HuffmanEncodingTree.h"
-				>
+				RelativePath="..\..\Include\HuffmanEncodingTree.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\HuffmanEncodingTreeFactory.h"
-				>
+				RelativePath="..\..\Include\HuffmanEncodingTreeFactory.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\HuffmanEncodingTreeNode.h"
-				>
+				RelativePath="..\..\Include\HuffmanEncodingTreeNode.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\InternalPacket.h"
-				>
+				RelativePath="..\..\Include\InternalPacket.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\InternalPacketPool.h"
-				>
+				RelativePath="..\..\Include\InternalPacketPool.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\LinkedList.h"
-				>
+				RelativePath="..\..\Include\LinkedList.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\MTUSize.h"
-				>
+				RelativePath="..\..\Include\MTUSize.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\Multiplayer.h"
-				>
+				RelativePath="..\..\Include\Multiplayer.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\NetworkIDGenerator.h"
-				>
+				RelativePath="..\..\Include\NetworkIDGenerator.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\NetworkTypes.h"
-				>
+				RelativePath="..\..\Include\NetworkTypes.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\OrderedList.h"
-				>
+				RelativePath="..\..\Include\OrderedList.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\PacketEnumerations.h"
-				>
+				RelativePath="..\..\Include\PacketEnumerations.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\PacketLogger.h"
-				>
+				RelativePath="..\..\Include\PacketLogger.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\PacketPool.h"
-				>
+				RelativePath="..\..\Include\PacketPool.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\PacketPriority.h"
-				>
+				RelativePath="..\..\Include\PacketPriority.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\PluginInterface.h"
-				>
+				RelativePath="..\..\Include\PluginInterface.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\QueueLinkedList.h"
-				>
+				RelativePath="..\..\Include\QueueLinkedList.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\RakClient.h"
-				>
+				RelativePath="..\..\Include\RakClient.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\RakClientInterface.h"
-				>
+				RelativePath="..\..\Include\RakClientInterface.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\RakNetQueue.h"
-				>
+				RelativePath="..\..\Include\RakNetQueue.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\RakNetStatistics.h"
-				>
+				RelativePath="..\..\Include\RakNetStatistics.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\RakNetworkFactory.h"
-				>
+				RelativePath="..\..\Include\RakNetworkFactory.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\RakPeer.h"
-				>
+				RelativePath="..\..\Include\RakPeer.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\RakPeerInterface.h"
-				>
+				RelativePath="..\..\Include\RakPeerInterface.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\RakServer.h"
-				>
+				RelativePath="..\..\Include\RakServer.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\RakServerInterface.h"
-				>
+				RelativePath="..\..\Include\RakServerInterface.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\Rand.h"
-				>
+				RelativePath="..\..\Include\Rand.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\ReliabilityLayer.h"
-				>
+				RelativePath="..\..\Include\ReliabilityLayer.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\rijndael-boxes.h"
-				>
+				RelativePath="..\..\Include\rijndael-boxes.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\rijndael.h"
-				>
+				RelativePath="..\..\Include\rijndael.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\RPCMap.h"
-				>
+				RelativePath="..\..\Include\RPCMap.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\RSACrypt.h"
-				>
+				RelativePath="..\..\Include\RSACrypt.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\SHA1.h"
-				>
+				RelativePath="..\..\Include\SHA1.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\SimpleMutex.h"
-				>
+				RelativePath="..\..\Include\SimpleMutex.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\SingleProducerConsumer.h"
-				>
+				RelativePath="..\..\Include\SingleProducerConsumer.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\SocketLayer.h"
-				>
+				RelativePath="..\..\Include\SocketLayer.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\StringCompressor.h"
-				>
+				RelativePath="..\..\Include\StringCompressor.h">
 			</File>
 			<File
-				RelativePath="..\..\Include\Types.h"
-				>
+				RelativePath="..\..\Include\Types.h">
 			</File>
 		</Filter>
 	</Files>

@@ -23,6 +23,7 @@ Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA or go to
 http://www.gnu.org/copyleft/lesser.txt
 -------------------------------------------------------------------------*/
 
+#include <float.h>
 #include <time.h>
 
 extern "C" {
@@ -45,71 +46,76 @@ extern "C" {
 #include "FusionFile.h"
 #include "FusionILogger.h"
 #include "FusionVec2f.h"
-#include "FusionXML.h"
-#include "FusionFloatArray.h"
+
+#include "initFusionLua.inc"
 
 //#define DEBUG_LEAKS
-//#define INIT_FROM_FILE
 
-#ifndef INIT_FROM_FILE
-#include "initFusion.h"
-#endif
+Fusion::tlskey_t	Fusion::Engine::mygTLSKey = TLS_NOKEY;
+
+// Global Lua functions
+static int _gcFusion(lua_State* L)
+{
+	// stack: table
+	lua_getfield(L, -1, "__fusion");
+	Fusion::Engine** engine = static_cast<Fusion::Engine**>(lua_touserdata(L, -1));
+	if (engine != NULL) {
+		(*engine)->unref();
+	}
+	lua_pop(L, 2);
+	return 0;
+}
+
+static const luaL_reg fusionlib[] = {
+	{"print", Fusion::Engine::print},
+	{"log", Fusion::Engine::log},
+	{"debugBreak", Fusion::Engine::debugBreak},
+	{"parseInt", Fusion::Engine::parseInt},
+	{"parseFloat", Fusion::Engine::parseFloat},
+	{"isNaN", Fusion::Engine::isNaN},
+	{"isFinite", Fusion::Engine::isFinite},
+	{"__gc", _gcFusion },
+	{NULL, NULL}
+};
+
+// Exported function
+extern "C" {
+	FUSION_EXPORT int luaopen_luafusion (lua_State *L) {
+		// make sure we have a good random seed
+		srand((unsigned int)time(NULL));
+
+		// make functions global
+		lua_pushvalue(L, LUA_GLOBALSINDEX);
+		luaL_register(L, NULL, fusionlib);
+
+		// register functions
+		luaL_register(L, "fusion", fusionlib);
+
+		// TOS now has new table
+		lua_pushvalue(L, -1);
+		lua_setfield(L, -2, "__index");
+		lua_pushvalue(L, -1);
+
+		// we need a userdata to hold a pointer to the engine
+		// so we can put an __gc metamethod on it to delete
+		// the engine when we are done.
+		Fusion::Engine* engine = new Fusion::Engine(L);
+		engine->ref();
+		void* ud = lua_newuserdata(L, sizeof(Fusion::Engine*));
+		*((Fusion::Engine**) ud) = engine;
+
+		// make the fusion table the metatable, because it has a __gc metamethod
+		lua_pushvalue(L, -2);
+		lua_setmetatable(L, -2);
+
+		// and put a pointer to the ud in the table
+		lua_setfield(L, -2, "__fusion");
+		return 1;
+	}
+}
 
 using namespace Fusion;
 
-Fusion::tlskey_t	Engine::mygTLSKey = TLS_NOKEY;
-
-ResultType
-Engine::initializeClass()
-{
-	return OK;
-}
-
-ResultType
-Engine::finalizeClass()
-{
-	return OK;
-}
-
-int
-Engine::load(lua_State *L)
-{
-	// stack:engine,filename or engine,File
-	Args args(L);
-	Engine* engine = dynamic_cast<Engine*>(args[1].getObject());
-	if (engine == NULL)
-		return 0;
-	
-	Value val = args[2];
-	if (val.isString()) {
-		// filename
-		Value retval;
-		String name = "@";
-		name += val.getString();
-		if (engine->load(val.getString(), retval, engine, name)) {
-			args.push(retval);
-			return 1;
-		}
-		
-		return 0;
-	}
-	else {
-		File* file = dynamic_cast<File*>(val.getObject());
-		if (file == NULL)
-			return 0;
-		
-		Value retval;
-		String name = "@";
-		name += file->getDataStream()->getFileName();
-		if (engine->load(file->getDataStream(), retval, engine, name)) {
-			args.push(retval);
-			return 1;
-		}
-	}
-	
-	return 0;
-}
-		
 // This is just like print, except that it expects the first 2 params to 
 // be strings. The first is the log level and the second is the subsystem.
 int
@@ -153,7 +159,7 @@ Engine::log(lua_State *L) {
 		lua_pop(L, 1);  /* pop result */
 	}
 
-	Engine::getEngine()->log(level,module,str);
+	IEngine::getIEngine()->log(level,module,str);
 	return 0;
 }
 
@@ -194,7 +200,7 @@ Engine::print (lua_State *L) {
 		str = tmp;
 	}
 
-	Engine::getEngine()->log(L_INFO,"lua   ",str);
+	IEngine::getIEngine()->log(L_INFO,"lua   ",str);
 	return 0;
 }
 
@@ -203,7 +209,7 @@ Engine::debugBreak(lua_State *L)
 {
 	double n = lua_tonumber(L,1);
 	const char* s = lua_tostring(L,2);
-	Engine::getEngine()->log(L_INFO,"lua   ","debug break(%d):%hs", (int) n, s);
+	IEngine::getIEngine()->log(L_INFO,"lua   ","debug break(%d):%hs", (int) n, s);
 
 	// this switch statement allows you to set breakpoints
 	int dummy;
@@ -285,27 +291,13 @@ Engine::isFinite(lua_State *L)
 	return 1;
 }
 
-int
-Engine::resolveFileName(lua_State *L)
-{
-	// stack: filename,filebase
-	// return: string
-	Args args(L);
-	String filename = args.getString(1);
-	String filebase = args.getString(2);
-	filename = filename.resolveFileName(filebase);
-	args.pop(2);
-	args.push(filename);
-	return 1;
-}
-
 static int
 _next(lua_State *L)
 {
 	Args args(L);
 	if (!Object::isObject(args, 1)) {
 		if (!lua_istable(L, 1)) {
-			Engine::getEngine()->log(L_ERROR,"lua   ","bad argument #1 to next (must be table or Fusion Object)");
+			IEngine::getIEngine()->log(L_ERROR,"lua   ","bad argument #1 to next (must be table or Fusion Object)");
 			return 0;
 		}
 	}
@@ -336,7 +328,7 @@ _inext(lua_State *L)
 	Args args(L);
 	if (!Object::isObject(args, 1)) {
 		if (!lua_istable(L, 1)) {
-			Engine::getEngine()->log(L_ERROR,"lua   ","bad argument #1 to inext (must be table or Fusion Object)");
+			IEngine::getIEngine()->log(L_ERROR,"lua   ","bad argument #1 to inext (must be table or Fusion Object)");
 			return 0;
 		}
 	}
@@ -370,7 +362,7 @@ Engine::pairs(lua_State *L)
 	Args args(L);
 	if (!Object::isObject(args, 1)) {
 		if (!args.isTable(1)) {
-			Engine::getEngine()->log(L_ERROR,"lua   ","bad argument #1 to pairs (must be table or Fusion Object)");
+			IEngine::getIEngine()->log(L_ERROR,"lua   ","bad argument #1 to pairs (must be table or Fusion Object)");
 			return 0;
 		}
 	}
@@ -390,7 +382,7 @@ Engine::ipairs(lua_State *L)
 	Args args(L);
 	if (!Object::isObject(args, 1)) {
 		if (!args.isTable(1)) {
-			Engine::getEngine()->log(L_ERROR,"lua   ","bad argument #1 to ipairs (must be table or Fusion Object)");
+			IEngine::getIEngine()->log(L_ERROR,"lua   ","bad argument #1 to ipairs (must be table or Fusion Object)");
 			return 0;
 		}
 	}
@@ -435,163 +427,258 @@ _primitiveIndex(lua_State* L)
 	return 0;
 }
 
-Engine*
-Engine::createEngine(lua_State* L)
-{
-	if (L == NULL) {
-		L = lua_open();
-		luaL_openlibs(L);
-	}
-	
-	Engine::setStaticState(L);
-	Engine* engine = new Engine();
-	engine->setPrototype(engine->getProperty("Object"));
-	return engine;
-}	
-
-Engine::Engine() :
-	myState(getStaticState()),
+Engine::Engine(lua_State* L) :
+	myState(L),
 	myLogger(NULL),
 	myRefCount(0)
 {
-	// first we set the engine pointer so everything else can reference the state
-	ref();
-	setEngine(this);
-	
-	// add a pointer to the engine to the global object
-	getGlobal().setProperty("__engine", this);
-	
-	// make sure we have a good random seed
-	srand((unsigned int)time(NULL));
-	
+	// do TLS init
+	setThreadOwner(true);
+
 	// replace the pairs and ipairs global functions
-	lua_pushcfunction(myState, _next);
-	lua_pushcclosure(myState, pairs, 1);
-	lua_setfield(myState, LUA_GLOBALSINDEX, "pairs");
+	lua_pushcfunction(L, _next);
+	lua_pushcclosure(L, pairs, 1);
+	lua_setfield(L, LUA_GLOBALSINDEX, "pairs");
 
-	lua_pushcfunction(myState, _inext);
-	lua_pushcclosure(myState, ipairs, 1);
-	lua_setfield(myState, LUA_GLOBALSINDEX, "ipairs");
+	lua_pushcfunction(L, _inext);
+	lua_pushcclosure(L, ipairs, 1);
+	lua_setfield(L, LUA_GLOBALSINDEX, "ipairs");
 
-	// create a table to use as the metatable for primitive types (number, string, boolean)
-	lua_newtable(myState);						// t
-	lua_pushcfunction(myState, _primitiveIndex);	// t,func
-	lua_setfield(myState, -2, "__index");			// t
-	lua_pushnumber(myState, 0);					// t,0
-	lua_pushvalue(myState, -2);					// t,0,t
-	lua_setmetatable(myState, -2);				// t,0
-	lua_pop(myState, 1);							// t
-	lua_pushstring(myState, "");					// t,""
-	lua_pushvalue(myState, -2);					// t,"",t
-	lua_setmetatable(myState, -2);				// t,""
-	lua_pop(myState, 1);							// t
-	lua_pushboolean(myState, true);				// t,true
-	lua_pushvalue(myState, -2);					// t,true,t
-	lua_setmetatable(myState, -2);				// t,true
-	lua_pop(myState, 2);
-
-	// add base classes
-	setProperty("Object", Object::getClassObject());
-	setProperty("Array", Array::getClassObject());
-	setProperty("Math", Math::getClassObject());
-	setProperty("Date", Date::getClassObject());
-	setProperty("File", File::getClassObject());
-	
-	// instantiate light object protos
-	Args args(getState());
-	args.push(this);
-	Vec2f::create(args, 0);
-	args.setProperty("Vec2f", -2);
-	Vec3f::create(args, 0);
-	args.setProperty("Vec3f", -2);
-	Vec4f::create(args, 0);
-	args.setProperty("Vec4f", -2);
-	Rotation::create(args, 0);
-	args.setProperty("Rotation", -2);
-	Color3f::create(args, 0);
-	args.setProperty("Color3f", -2);
-	Color4f::create(args, 0);
-	args.setProperty("Color4f", -2);
-	Matrix::create(args, 0);
-	args.setProperty("Matrix", -2);
-	FloatArray::create(args, 0);
-	args.setProperty("FloatArray", -2);
-	
-	// add the static functions
-	args.push(&Engine::load);
-	args.setProperty("load", -2);
-	args.push(&Engine::print);
-	args.setProperty("print", -2);
-	args.push(&Engine::log);
-	args.setProperty("log", -2);
-	args.push(&Engine::debugBreak);
-	args.setProperty("debugBreak", -2);
-	args.push(&Engine::parseInt);
-	args.setProperty("parseInt", -2);
-	args.push(&Engine::parseFloat);
-	args.setProperty("parseFloat", -2);
-	args.push(&Engine::isNaN);
-	args.setProperty("isNaN", -2);
-	args.push(&Engine::isFinite);
-	args.setProperty("isFinite", -2);
-	args.push(&Engine::resolveFileName);
-	args.setProperty("resolveFileName", -2);
-	
-	args.pop();
-
-	// add the constants
+	// add properties from ECMAScript
 	setProperty("NaN", M_NAN);
 	setProperty("Infinity", M_INF);
 	setProperty("undefined", Value());
 
+	// create a table to use as the metatable for primitive types (number, string, boolean)
+	lua_newtable(L);						// t
+	lua_pushcfunction(L, _primitiveIndex);	// t,func
+	lua_setfield(L, -2, "__index");			// t
+	lua_pushnumber(L, 0);					// t,0
+	lua_pushvalue(L, -2);					// t,0,t
+	lua_setmetatable(L, -2);				// t,0
+	lua_pop(L, 1);							// t
+	lua_pushstring(L, "");					// t,""
+	lua_pushvalue(L, -2);					// t,"",t
+	lua_setmetatable(L, -2);				// t,""
+	lua_pop(L, 1);							// t
+	lua_pushboolean(L, true);				// t,true
+	lua_pushvalue(L, -2);					// t,true,t
+	lua_setmetatable(L, -2);				// t,true
+	lua_pop(L, 2);
+
+	// instantiate the base protos
+	registerGlobalObject("Object", Object::newClassObject());
+	registerGlobalObject("Array", Array::newClassObject());
+	registerGlobalObject("Math", Math::newClassObject());
+	registerGlobalObject("Date", Date::newClassObject());
+	registerGlobalObject("File", File::newClassObject());
+	
+	// instantiate light object protos
+	Args args(L);
+	Vec2f::create(args, 0);
+	args.setProperty("Vec2f");
+	Vec3f::create(args, 0);
+	args.setProperty("Vec3f");
+	Vec4f::create(args, 0);
+	args.setProperty("Vec4f");
+	Rotation::create(args, 0);
+	args.setProperty("Rotation");
+	Color3f::create(args, 0);
+	args.setProperty("Color3f");
+	Color4f::create(args, 0);
+	args.setProperty("Color4f");
+
 	// put a wide open ACL entry in and let the higher level logic tighten it up
 	addACLEntry("", ACL_ALLOW|ACL_READ|ACL_WRITE|ACL_EXEC|ACL_RENAME|ACL_REMOVE|ACL_DIR);
 
-	// Now load the initFusion.lua file
+	// Now load the init.lua file
 	DataStream ds;
+	String s(::initFusionLua);
+
 	Value val;
 
-#ifndef INIT_FROM_FILE
-	if (ds.openString(initFusion)) {
-		ds.setMimeType("application/x-lua");
-#else
-	if (ds.open("initFusion.lua")) {
-#endif
+	if (ds.openString(s)) {
 		load(&ds, val, Value(), "@initFusion.lua");
 		ds.close();
 	}
-	
-	// the XML object uses things in initFusion, so create it here.
-	setProperty("XML", XML::getClassObject());	
 }
 
 Engine::~Engine()
 {	
+	Value retval;
+	callProperty("finalize", retval);
 }
 
-Value
-Engine::getGlobal()
+void
+Engine::registerGlobalObject(const char* name, Object* obj)
 {
-	Args args(getState());
-	return args[LUA_GLOBALSINDEX];
+	setProperty(name, obj);
+	if (obj != NULL)
+		obj->unref();
 }
 
-Object*
+IObject*
+Engine::createObject(const String& name) const
+{
+	Args args(myState);
+	return createObject(name, args, 0);
+}
+
+IObject*
+Engine::createObject(const String& name, const Value& val) const
+{
+	Args args(myState);
+	args.push(val);
+	return createObject(name, args, 1);
+}
+
+IObject*
 Engine::createObject(const String& name, Args& args, int32_t nargs) const
 {
-	Value objval = getProperty(name);
-	if (!objval.isObject()) {
-		Engine::getEngine()->log(L_ERROR,"engine","Can't create object: '%hs' does not exist", name.getString());
+	Value val;
+	if (NOTFOUND == callProperty(name, val, args, nargs)) {
+		IEngine::getIEngine()->log(L_ERROR,"engine","Can't create object: '%hs' does not exist", name.getString());
 		return NULL;
 	}
 
-	Value val = objval.callValue(args, nargs);
-	
 	// ref the object here so it doesn't go away when the Value does
 	Object* obj = dynamic_cast<Object*>(val.getObject());
 	if (obj != NULL)
 		obj->ref();
 	return obj;
+}
+
+ResultType
+Engine::setProperty(const Id& id, const Value& val)
+{
+	Args args(myState);
+	args.push(val);
+	if (id.isString()) {
+		args.setProperty(id.getBuffer());
+	}
+	else {
+		args.setProperty(id.getInt());
+	}
+	return OK;
+}
+
+ResultType
+Engine::getProperty(const Id& id, Value& val) const
+{
+	Args args(myState);
+	if (id.isString()) {
+		args.pushProperty(id.getBuffer());
+	}
+	else {
+		args.pushProperty(id.getInt());
+	}
+	args.get(-1, val);
+	args.pop();
+	return OK;
+}
+
+ResultType
+Engine::callValue(const Value& func, Value& retval) const
+{
+	Args args(myState);
+	return callValue(func, retval, args, 0);
+}
+
+ResultType
+Engine::callValue(const Value& func, Value& retval, const Value& val) const
+{
+	Args args(myState);
+	args.push(val);
+	return callValue(func, retval, args, 1);
+}
+
+ResultType
+Engine::callValue(const Value& val, Value& retval, Args& args, int32_t nargs) const
+{
+	if (val.isFunction() || val.isUserData() || val.isTable() || val.isObject()) {
+		args.push(val);
+	}
+	else if (val.isString()) {
+		int err = args.loadString(val.getString(), "Engine::callValue");
+		if (err != 0) {
+			Value v;
+			args.get(-1, v);
+			args.pop();
+			IEngine::getIEngine()->log(L_ERROR,"lua   ","parse error:%s", v.getString().getString());
+			return FAILED;
+		}
+	}
+	else
+		return FAILED;
+
+	// f is now at TOS, move it down before the args
+	args.insert(-(nargs+1));
+	return doCall("", args, nargs, retval);
+}
+
+ResultType
+Engine::callProperty(const Id& id, Value& retval) const
+{
+	Args args(myState);
+	return callProperty(id, retval, args, 0);
+}
+
+ResultType
+Engine::callProperty(const Id& id, Value& retval, const Value& val) const
+{
+	Args args(myState);
+	args.push(val);
+	return callProperty(id, retval, args, 1);
+}
+
+ResultType
+Engine::callProperty(const Id& id, Value& retval, Args& args, int32_t nargs) const
+{
+	if (id.isString()) {
+		args.pushProperty(id.getBuffer());
+	}
+	else {
+		args.pushProperty(id.getInt());
+	}
+
+	// f is now at TOS, move it down before the args
+	args.insert(-(nargs+1));
+	return doCall(id, args, nargs, retval);
+}
+
+ResultType
+Engine::doCall(const Id& id, Args& args, int32_t nargs, Value& retval)
+{
+	// make sure we have a valid function
+	if (!args.isCallable(-1-nargs)) {
+		args.pop(nargs+1);
+		return NOTFOUND;
+	}
+
+	int err = args.call(nargs, 1);
+	if (err == 0) {
+		args.get(-1, retval);
+		args.pop();
+		return OK;
+	}
+
+	// for now we handle all errors the same. TOS has an error message
+	// which we will log and then return false
+	Value errval;
+	args.get(-1, errval);
+	args.pop();
+	String prop = id.isString() ? id.getBuffer() : String(id.getInt()).getString();
+	if (prop.isEmpty()) {
+		IEngine::getIEngine()->log(L_ERROR,"engine","calling function:%hs", 
+						errval.getString().getString());
+	}
+	else {
+		IEngine::getIEngine()->log(L_ERROR,"engine","calling property '%hs':%hs", 
+						prop.getString(), errval.getString().getString());
+	}
+
+	retval.setValue();
+	return FAILED;
 }
 
 // Lua loading interface. Can load from a string or a file
@@ -622,15 +709,7 @@ static const char *
 luaChunkreaderDataStream(lua_State *L, void *ud, size_t *size)
 {
 	LuaLoadDataStream *ds = (LuaLoadDataStream *) ud;
-	int32_t sz = ds->ds->read(ds->buf, sizeof(ds->buf));
-	if (sz < 0) {
-		Engine::getEngine()->log(L_ERROR,"lua   ","error reading '%s':%s", 
-								   ds->ds->getFileName().getString(), Fusion::DataStream::getErrorString(ds->ds->getErrorCode()).getString());
-		*size = 0;
-	}
-	else {
-		*size = (size_t) sz;
-	}
+	*size = ds->ds->read(ds->buf, sizeof(ds->buf));
 	return ds->buf;
 }
 
@@ -645,20 +724,20 @@ _eval(lua_State* L, lua_Chunkreader reader, void* data, Value& val, const Value&
 		args.get(-1, v);
 		args.pop();
 		if (showError) {
-			Engine::getEngine()->log(L_ERROR,"lua   ","parse error:%s", v.getString().getString());
+			IEngine::getIEngine()->log(L_ERROR,"lua   ","parse error:%s", v.getString().getString());
 			String line = args.getWhere(1);
 			if (!line.isEmpty()) {
-				Engine::getEngine()->log(L_ERROR,"lua   ","    called from:%s", line.getString());
+				IEngine::getIEngine()->log(L_ERROR,"lua   ","    called from:%s", line.getString());
 			}
 		}
 		return FAILED;
 	}
 
 	// set env as the environment obj
-	//if (env.isTable() || env.isObject() || env.isUserData()) {
-	//	args.push(env);
-	///	args.setfenv(-2);
-	//}
+	if (env.isTable() || env.isObject() || env.isUserData()) {
+		args.push(env);
+		args.setfenv(-2);
+	}
 
 	args.push(self);
 	err = args.call(1,1);
@@ -667,10 +746,10 @@ _eval(lua_State* L, lua_Chunkreader reader, void* data, Value& val, const Value&
 		Value v;
 		args.get(-1, v);
 		args.pop();
-		Engine::getEngine()->log(L_ERROR,"engine","eval error:%s", v.getString().getString());
+		IEngine::getIEngine()->log(L_ERROR,"engine","eval error:%s", v.getString().getString());
 		String line = args.getWhere(1);
 		if (!line.isEmpty()) {
-			Engine::getEngine()->log(L_ERROR,"lua   ","    called from:%s", line.getString());
+			IEngine::getIEngine()->log(L_ERROR,"lua   ","    called from:%s", line.getString());
 		}
 		return OK;
 	}
@@ -692,33 +771,14 @@ Engine::eval(const char* str, Value& val, const Value& env, const Value& self, c
 bool
 Engine::load(const String& filename, Value& val, const Value& env, const char* name)
 {
-	// convert to an absolute path
-	String f = filename.resolveFileName(myFileBase);
 	DataStream ds;
-	ds.open(f);
+	ds.open(filename);
 	return load(&ds, val, env, name);
 }
 
 bool
 Engine::load(DataStream* ds, Value& val, const Value& env, const char* name)
 {
-	if (ds->getMimeType() != "application/x-lua" && ds->getExtension() != "lua") {
-		// use generic loader
-		Value obj = getGlobal().callProperty("getStreamHandler", Value(ds->getMimeType()), Value(ds->getExtension()));
-		if (obj.isObject()) {
-			File* f = File::create(0);
-			f->setDataStream(ds);
-			val = obj.callProperty("loadStream", obj, Value(f));
-			return true;
-		}
-		
-		if (ds->getMimeType().isEmpty())
-			Engine::getEngine()->log(L_ERROR,"lua   ","file extension '%s' not recognized", ds->getExtension().getString());
-		else
-			Engine::getEngine()->log(L_ERROR,"lua   ","file type '%s' not recognized", ds->getMimeType().getString());
-		return false;
-	}
-	
 	LuaLoadDataStream* lds = new LuaLoadDataStream;
 	lds->ds = ds;
 
@@ -730,7 +790,7 @@ Engine::load(DataStream* ds, Value& val, const Value& env, const char* name)
 	else {
 		_eval(myState, luaChunkreaderDataStream, lds, val, env, Value(), name, true);
 	}
-	
+
 	delete lds;
 	return true;
 }
@@ -766,17 +826,31 @@ Engine::log(LogLevelType level, const char* module, const char* fmt, ... )
 		// now format the string
 		String str = String::format("%s:%s: ", strLevel.getString(), strModule);
 		str += String::vformat(fmt, arglist);
+		fprintf(stderr, str.getString());
+		if ( str[str.getLength()-1] != '\n' ) {
+			fprintf(stderr, "\n");
+		}
 
 		Basic::print(str.getString());
-		if ( str[str.getLength()-1] != '\n' ) {
-			Basic::print("\n");
-		}
+		Basic::print("\n");
 	}
 	else {
 		myLogger->log(level, module, fmt, arglist);
 	}
 
 	va_end(arglist);
+}
+
+IEngine*
+IEngine::getIEngine()
+{
+	return Engine::getIEngine();
+}
+
+void
+IEngine::setIEngine(IEngine* e)
+{
+	return Engine::setIEngine(e);
 }
 
 void
@@ -853,23 +927,4 @@ Engine::isACLAllowed(const String filename, uint32_t perm, String& approvedPath)
 	}
 
 	return false;
-}
-
-lua_State*
-Engine::getStaticState()
-{
-	if (mygTLSKey == TLS_NOKEY) {
-		return NULL;
-	}
-	return static_cast<lua_State*>(tlsGetValue(mygTLSKey));
-}
-
-void
-Engine::setStaticState(lua_State* L)
-{
-	assert(L);
-	if (mygTLSKey == TLS_NOKEY) {
-		mygTLSKey = tlsAlloc();
-	}
-	tlsSetValue(mygTLSKey, L);
 }

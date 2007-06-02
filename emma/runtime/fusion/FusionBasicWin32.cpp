@@ -242,7 +242,7 @@ Basic::setenv(const String& var, const String& str)
 	String env = var;
 	env += "=";
 	env += str;
-	::_putenv(env.getString());
+	::putenv(env.getString());
 }
 
 String
@@ -261,7 +261,7 @@ String
 Basic::getcwd()
 {
 	char buf[_MAX_PATH+1];
-	return String(::_getcwd(buf, _MAX_PATH));
+	return String(::getcwd(buf, _MAX_PATH));
 }
 
 bool
@@ -276,7 +276,7 @@ Basic::setcwd(const String& path)
 	// 1=A, 2=B, 3=C, ...
 	String s = path;
 	char* temp = (char*)(s.getString());
-	temp = _strupr(temp);
+	temp = strupr(temp);
 	int drive = temp[0] - 'A' + 1;
 
 	if ( (drive>0) && (drive<32) )
@@ -288,7 +288,7 @@ Basic::setcwd(const String& path)
 	}
 
 	// chdir only changes the default directory
-	if ( -1 == _chdir(path.getString()) )
+	if ( -1 == chdir(path.getString()) )
 	{
 		return false;
 	}
@@ -392,6 +392,12 @@ Basic::getAppPath()
 	}
 
 	return String(name); //.resolveFileName("");
+}
+
+threadid_t
+Basic::getCurrentThreadId()
+{
+	return (threadid_t) ::GetCurrentThreadId();
 }
 
 String

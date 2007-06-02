@@ -1,7 +1,7 @@
 --#
 --# genthunks.lua
 --#
---# usage: lua genthunks.lua > thunks.h
+--# usage: lua genthunks.lua
 --#
 --# This script generates the thunks for EmmaObject.h
 --#
@@ -184,7 +184,7 @@ function emit(f, isvoid, t, nparams)
 	f:write("\n")
 end
 
-local f = io.stdout
+local f = io.open("thunks.inc", "w")
 
 for i = 0, 8 do
 	emit(f, true, "MEMBER", i)
@@ -195,4 +195,5 @@ for i = 0, 8 do
 	emit(f, false, "STATIC", i)
 end
 
+f:close()
 

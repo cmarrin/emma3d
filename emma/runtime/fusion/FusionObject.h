@@ -24,11 +24,12 @@ http://www.gnu.org/copyleft/lesser.txt
 -------------------------------------------------------------------------*/
 #pragma once
 
+#include <cmath>
 #include <cstdarg>
 
 #include "Fusion.h"
+#include "FusionIObject.h"
 #include "FusionArgs.h"
-#include "FusionOrderedArray.h"
 
 namespace Fusion {
 
@@ -42,30 +43,18 @@ namespace Fusion {
 #define OBJ_UD_OBJ_PTR(ud)	(*(Object**)(ud+1))
 
 #define DECLARE_CLASS(type,parent) \
-public: \
 	virtual Fusion::ResultType			initializeClass(); \
 	virtual Fusion::ResultType			finalizeClass(); \
-	static Fusion::Object*				getClassObject()			{ return _getClassObject(_newObject, #type, parent::getClassObject(), (void*) &create); } \
-	static const char*					getTypeName()				{ return #type; } \
-	static type*						create(int32_t nargs)		{ return (type*) _createObject(new type(), getClassObject(), nargs); } \
-protected: \
-	virtual Fusion::Object*				newObject()					{ return new type(); } \
-private: \
-	static Fusion::Object*				_newObject()				{ return new type(); } \
-public:
+	static Fusion::Object*				newClassObject()	{ return _createClassObject(new type, #type, #parent); } \
+	static const char*					getTypeName()		{ return #type; } \
+	virtual Fusion::Object*				newObject()			{ return new type(); }
 
 #define DECLARE_CLASS_LINKAGE(linkage, type,parent) \
-public: \
 	linkage virtual Fusion::ResultType			initializeClass(); \
 	linkage virtual Fusion::ResultType			finalizeClass(); \
-	linkage static Fusion::Object*				getClassObject()			{ return _getClassObject(_newObject, #type, parent::getClassObject(), (void*) &create); } \
-	linkage static const char*					getTypeName()				{ return #type; } \
-	linkage static type*						create(int32_t nargs)		{ return (type*) _createObject(new type(), getClassObject(), nargs); } \
-protected: \
-	linkage virtual Fusion::Object*				newObject()					{ return new type(); } \
-private: \
-	linkage static Fusion::Object*				_newObject()				{ return new type(); } \
-public:
+	linkage static Fusion::Object*				newClassObject()	{ return _createClassObject(new type, #type, #parent); } \
+	linkage static const char*					getTypeName()		{ return #type; } \
+	linkage virtual Fusion::Object*				newObject()			{ return new type(); }
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -104,7 +93,7 @@ public:
 //	| __index                   |
 //	| __newindex                | <-----------------------------------+
 //	| __call                    |                                     |
-//	| __luagc                   |                                     |
+//	| __gc                      |                                     |
 //  | __concat                  | <--+                                |
 //  | __tostring                |    |                                |
 //	| etc.                      |    |                                |
@@ -171,42 +160,41 @@ public:
 	/// @author Chris Marrin @date 3/17/2005
 	#endif // SDK
 
-	class Object {
+	class Object : public IObject {
 		friend class Args;
-		
 	protected:
 		FUSION_EXPORT Object();
 		FUSION_EXPORT virtual ~Object();
 
 	public:
-		FUSION_EXPORT static Object*			getClassObject()			{ return _getClassObject(_newObject, "Object", NULL, (void*) &create); } \
-		FUSION_EXPORT virtual Object*			newObject()					{ return new Object(); }
-		FUSION_EXPORT static Object*			create(int32_t nargs)		{ return _createObject(new Object(), getClassObject(), nargs); }
-		
-	private:
-		static Object* _newObject()	{ return new Object(); }
-		
-	public:
+		FUSION_EXPORT static Object*			newClassObject()	{ return _createClassObject(new Object, "Object", NULL); } \
+		FUSION_EXPORT virtual Object*			newObject()			{ return new Object(); }
+
+		// implementations from IObject
 
 		// EVERY object subclass must define an initializeClass() method which at least
 		// simply returns OK. This is to prevent the base class method from running
 		// and defining unnecessary properties of the subclasses
 		FUSION_EXPORT virtual ResultType		initializeClass();
 		FUSION_EXPORT virtual ResultType		finalizeClass();
-		FUSION_EXPORT virtual ResultType		initialize(int32_t nargs);
-		FUSION_EXPORT virtual Value				getProperty(const Id& id) const;
+		FUSION_EXPORT virtual ResultType		initialize();
+		FUSION_EXPORT virtual ResultType		finalize()											{ return OK; }
+		FUSION_EXPORT virtual ResultType		getProperty(const Id& id, Value& val) const;
 		FUSION_EXPORT virtual ResultType		setProperty(const Id& id, const Value& val);
-		FUSION_EXPORT virtual Value				callProperty(const Id& id) const;
-		FUSION_EXPORT virtual Value				callProperty(const Id& id, const Value& val) const;
-		FUSION_EXPORT virtual Value				callProperty(const Id& id, Args& args, int32_t nargs) const;
+		FUSION_EXPORT virtual ResultType		callProperty(const Id& id, Value& retval) const;
+		FUSION_EXPORT virtual ResultType		callProperty(const Id& id, Value& retval, const Value& val) const;
+		FUSION_EXPORT virtual ResultType		callProperty(const Id& id, Value& retval, Args& args, int32_t nargs) const;
 
 		FUSION_EXPORT virtual Fusion::ResultType	preInitialize() { return OK; }
 
-		FUSION_EXPORT virtual Value				getValue(HintType=HINT_NONE) const;
+		FUSION_EXPORT virtual ResultType		getValue(Value& s, HintType=HINT_NONE) const		{ return OK; }
 		FUSION_EXPORT virtual ResultType		setValue(const Value& val)	{ return OK; }
 		FUSION_EXPORT virtual ResultType		toString(String& s) const;
 		FUSION_EXPORT virtual double			getNumber() const									{ return M_NAN; }
-		FUSION_EXPORT virtual String			getName() const;
+		FUSION_EXPORT virtual IObject*			create();
+		FUSION_EXPORT virtual IObject*			create(const Value& val);
+		FUSION_EXPORT virtual IObject*			create(Args& args, int32_t nargs);
+		FUSION_EXPORT virtual String		getName() const;
 		FUSION_EXPORT virtual uint32_t			getElementSize() const								{ return 1; }
 
 		FUSION_EXPORT virtual float*			getFloatV()				{ return NULL; }
@@ -227,7 +215,7 @@ public:
 
 		FUSION_EXPORT virtual Value			valueOf() const;
 
-		FUSION_EXPORT virtual bool			isPrototypeOf(Object* obj) const;
+		FUSION_EXPORT virtual bool			isPrototypeOf(IObject* obj) const;
 
 		FUSION_EXPORT virtual String		toString() const
 		{
@@ -246,29 +234,23 @@ public:
 		FUSION_EXPORT bool					isProto() const						{ return myIsProto; }
 		FUSION_EXPORT void					setProto(bool b)					{ myIsProto = b; }
 
-		FUSION_EXPORT String				getFileBase() const;
+		FUSION_EXPORT virtual String		getFileBase() const					{ return String(); }
 
 		FUSION_EXPORT virtual void		ref();
 		FUSION_EXPORT virtual void		unref();
 		FUSION_EXPORT virtual int32_t	getRefCount() const	{ return myRefCount; }
-		
-		FUSION_EXPORT void				setParent(Value parent);
-		FUSION_EXPORT Value				getParent();
-		FUSION_EXPORT const Value		getParent() const	{ return (const_cast<Object*>(this))->getParent(); }
-		FUSION_EXPORT void				setPrototype(Object* obj);
+
+		FUSION_EXPORT void				setPrototype(const char* name);
+		FUSION_EXPORT void				setPrototype(IObject* obj);
 		FUSION_EXPORT Object*			getPrototype() const;
 
 		// Interface methods
 		FUSION_EXPORT virtual void			registerInterface(const String& name, const Value& iface, const String& imp);
-		FUSION_EXPORT virtual Object*	queryInterface(const String& name);
+		FUSION_EXPORT virtual IObject*	queryInterface(const String& name);
 
 		// This method will replace the the C++ instance and table
 		// with the ones in the passed object.
-		FUSION_EXPORT void assimilate(Object* obj);
-		
-		FUSION_EXPORT virtual void		addChild(const Value& val);
-		FUSION_EXPORT virtual Value		getChild(int32_t i);
-		FUSION_EXPORT virtual uint32_t	getNumChildren() const;
+		FUSION_EXPORT void assimilate(IObject* obj);
 
 		// These methods are called when the corresponding metamethods are called.
 		// They use the Lua signature and pass values in and out on the Lua stack for
@@ -283,8 +265,6 @@ public:
 		// property references.
 		FUSION_EXPORT static int		pushautofenv(Args& args);
 		FUSION_EXPORT Value				getautofenv();
-		
-		FUSION_EXPORT Value				createEventFunction(const String& func);
 
 		/// <b>eval(expression)</b><br>
 		/// Returns the value of the string <i>expression</i> evaluated as a lua expression.</p>
@@ -309,18 +289,11 @@ public:
 
 		/// remove num items at the passed index.
 		///
-		/// Note: both numbers are passed as doubles so we can determine if they were set or not
-		/// If at is not set, we remove from the end of the array. If num is not set, we remove
-		/// one element
-		FUSION_EXPORT virtual void		remove(double at, double num)
+		/// Note: num is passed as a double so we can determine if it was set or not
+		/// If it is not set, it will be a NaN. If so, we will just delete one item.
+		FUSION_EXPORT virtual void		remove(int32_t at, double num)
 		{
-			int32_t inum = 1;
-			if (!IS_NAN(num))
-				inum = (int32_t) num;
-			
-			int32_t iat = IS_NAN(at) ? -inum : ((int32_t) at);
-			
-			shuffle(Value(), 0, 0, 0, iat, inum, 0, 1);
+			shuffle(Value(), 0, 0, 0, at, IS_NAN(num) ? 1 : (int32_t) num, 0, 1);
 		}
 
 		/// Insert the passed items before the item at start after deleting
@@ -353,39 +326,65 @@ public:
 		FUSION_EXPORT void shuffle(const Value& src, int32_t srcStart, int32_t srcCount, int32_t srcSkip,
 								int32_t dstStart, int32_t dstDeleteCount, int32_t dstSkip, 
 								int32_t repeatCount);
-		
-		/// find is used to locate objects with the passed name.
-		///
-		/// The name is first searched for in the object. If not found, it is searched for in
-		/// the object's parent (as set in setParent()). This continues up the parent chain
-		/// until the object is found or the parent in NULL. If no object is found, it is
-		/// searched for in the global object. The result is returned.
-		FUSION_EXPORT Value _find(const String& name, Object* lib);
-
-		/// add the passed object as a child of this object
-		FUSION_EXPORT void _addChild(const Value& obj);
-
-		/// add the passed object as a child of this object
-		FUSION_EXPORT void _addAttrs(const Value& attrs);
-
-		/// make this the fenv for the passed function
-		FUSION_EXPORT void _setfenv(const Value& f);
-
-		/// make this the fenv for the passed function
-		FUSION_EXPORT Value _getTable();
-		
-		/// add the passed function to be called when the passed property is set
-		FUSION_EXPORT void	addEventProperty(Value& container, const String& prop, Value& func);
-
-		/// remove the passsed property from the event list
-		FUSION_EXPORT void removeEventProperty(const Fusion::String& prop);
 
 	public:
+		/**
+		 * Property iterator class
+		 * Handy class for iterating over all of the properties of an object.
+		 * Example usage:
+		 *   for ( Object::PropertyIter i(this); !i.isDone(); i.next() ) {
+		 *       Value key = i.key();
+		 *       Value val = i.value();
+		 *       ... do something with key and val ...
+		 *   }
+		 */
+		class PropertyIter {
+		public:
+			PropertyIter(const Value& val) : myTable(val)
+			{
+				if (myTable.isObject()) {
+					Args args(myTable.getObject()->getEngine());
+					args.push(myTable);
+					args.pushfenv(-1);
+					myTable = args[-1];
+					args.pop(2);
+				}
+				else if (!myTable.isTable()) {
+					// invalid
+					return;
+				}
+				next();
+			}
+			~PropertyIter() { }
+			
+			bool isDone() { return myCurProp.isNil(); }
+			void next() {
+				if (!myTable.isTable()) {
+					return;
+				}
+				Args args(myTable.getState());
+				args.push(myTable);				// t
+				args.push(myCurProp);			// t,prop
+				if (args.next(-2) == 0) {		// t,[prop,val]
+					myCurProp = Value();
+					args.pop();
+					return;
+				}
+				myCurProp = args[-2];
+				myCurVal = args[-1];
+				args.pop(3);
+			}
+			Value key() { return myCurProp; }
+			Value value() { return myCurVal; }
+				
+		private:
+			Value		myTable;
+			Value		myCurProp, myCurVal;
+		};
+		
 		FUSION_EXPORT Engine* getEngine() const	{ return myEngine; }
 
 	protected:
-		FUSION_EXPORT void	setEngine(Engine* engine)		{ myEngine = engine; }
-		
 		// For all these functions, the this pointer is a passed object
 		// and (for all but unm) the other param is passed on the Lua stack.
 		// If isop1 is true, this is the left operand and the right operand is
@@ -402,8 +401,15 @@ public:
 		FUSION_EXPORT virtual bool		le(const Value& val, bool isop1) const						{ return false; }
 		FUSION_EXPORT virtual bool		eq(const Value& val, bool isop1) const						{ return false; }
 
-		FUSION_EXPORT static Object* _createObject(Object* obj, Object* proto, int32_t nargs);
-		FUSION_EXPORT static Object* _getClassObject(Object* (*objfunc)(), const char* name, Object* parent, void* id);
+		FUSION_EXPORT static Object* _createClassObject(Object* obj, const char* name, const char* parent)
+		{
+			obj->myIsProto = true;
+			obj->initializeClass();
+			obj->setProperty("__name", name);
+			obj->setPrototype(parent);
+			return obj;
+		}
+
 		FUSION_EXPORT static void reportNotFusionObjectError();
 
 		// Virtual function registration
@@ -414,7 +420,7 @@ public:
 			FUSION_EXPORT void registerFunction(const char* name, int (Callee::*func)(Args& args))
 		{
 			Args args(getEngine());
-			_registerSetup(name, *((BaseFunc*) (void**) &func), args);
+			_registerSetup(name, reinterpret_cast<BaseFunc>(func), args);
 			args.push(thunk<Callee>, 1);
 			_registerFinish(args);
 		}
@@ -423,7 +429,7 @@ public:
 			FUSION_EXPORT void registerFunction(const char* name, int (Callee::*func)(Args& args) const)
 		{
 			Args args(getEngine());
-			_registerSetup(name, *((BaseFunc*) (void**) &func), args);
+			_registerSetup(name, reinterpret_cast<BaseFunc>(func), args);
 			args.push(constthunk<Callee>, 1);
 			_registerFinish(args);
 		}
@@ -440,7 +446,6 @@ public:
 		{
 			typedef int (Callee::*F)(Args& args);
 			union { F f; void* p; } u;
-			u.f = NULL;
 			u.p = _getFuncUpvalue(s);
 			Args args(s);
 			Callee *obj = _getCallee<Callee>(args, 1);
@@ -450,14 +455,13 @@ public:
 			}
 			return (obj->*(u.f))(args);
 		}
-		
+
 		template<typename Callee>
 		static int constthunk(lua_State* s)
 		{
 			typedef int (Callee::*F)(Args& args) const;
 			union { F f; void* p; } u;
 			Args args(s);
-			u.f = NULL;
 			u.p = args.getUserData(Args::getUpValueIndex(1));
 			Callee *obj = _getCallee<Callee>(args, 1);
 			if (!_checkObj(obj,args)) {
@@ -509,14 +513,14 @@ public:
 		FUSION_EXPORT static void* _getFuncUpvalue(lua_State* s);
 
 		// include the remainder of the registration functions and thunks
-#include "thunks.h"
+#include "thunks.inc"
 
 	protected:
 		FUSION_EXPORT void pushPrototype(Args& args) const		{ args.pushRef(myPrototype); }
 		FUSION_EXPORT void* getUserData() const					{ return myUserData; }
 
 		// common array access methods
-		FUSION_EXPORT static int push(Object* obj, Args& args);
+		FUSION_EXPORT static int push(IObject* obj, Args& args);
 
 		// Lua metamethods
 		FUSION_EXPORT static int __index(lua_State* l)
@@ -533,7 +537,6 @@ public:
 		FUSION_EXPORT static int __newindex(lua_State* l)
 		{
 			Args args(l);
-			
 			Object* self = dynamic_cast<Object*>(args.getObject(1));
 			if (self == NULL) {
 				args.clear();
@@ -553,8 +556,36 @@ public:
 			return self->call(l);
 		}
 
-		FUSION_EXPORT static int __luagc(lua_State* l);
-		
+		FUSION_EXPORT static int __gc(lua_State* l)
+		{
+			// userdata is passed on the stack. Get the obj pointer from it
+			// and delete it.
+			Args args(l);
+			Object* self = dynamic_cast<Object*>(args.getObject(1));
+			if (self == NULL) {
+				args.clear();
+				return 0;
+			}
+
+			assert(!self->myIsDeleted);
+			bool isProto = self->hasOwnProperty("__isproto");
+			Value retval;
+
+			if (self->myIsProto || isProto) {
+				self->callProperty("finalizeClass", retval);
+				self->finalizeClass();
+			}
+			else {
+				self->callProperty("finalize", retval);
+				self->finalize();
+			}
+
+			self->myIsDeleted = true;
+			OBJ_UD_OBJ_PTR(self->myUserData) = NULL;
+			delete self;
+			return 0;
+		}
+
 		FUSION_EXPORT static int __tostring(lua_State* l)
 		{
 			Args args(l);
@@ -769,9 +800,6 @@ public:
 		int32_t		myPrototype;
 		void**		myUserData;
 		Engine*		myEngine;
-		int32_t		myParent;
-		
-		OrderedArray<String,Value>*	myEventList;
 
 		// bit flags
 		bool		myIsProto : 1;

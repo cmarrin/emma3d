@@ -1,146 +1,96 @@
 <?xml version="1.0" encoding="Windows-1252"?>
 <VisualStudioProject
 	ProjectType="Visual C++"
-	Version="8.00"
+	Version="7.10"
 	Name="libcurl"
 	ProjectGUID="{E18725D1-FF66-4E49-9233-31AE79B45FFE}"
-	Keyword="Win32Proj"
-	>
+	Keyword="Win32Proj">
 	<Platforms>
 		<Platform
-			Name="Win32"
-		/>
+			Name="Win32"/>
 	</Platforms>
-	<ToolFiles>
-	</ToolFiles>
 	<Configurations>
 		<Configuration
 			Name="Debug|Win32"
 			OutputDirectory="Debug"
 			IntermediateDirectory="Debug"
 			ConfigurationType="4"
-			InheritedPropertySheets="$(VCInstallDir)VCProjectDefaults\UpgradeFromVC71.vsprops"
-			CharacterSet="2"
-			>
-			<Tool
-				Name="VCPreBuildEventTool"
-			/>
-			<Tool
-				Name="VCCustomBuildTool"
-			/>
-			<Tool
-				Name="VCXMLDataGeneratorTool"
-			/>
-			<Tool
-				Name="VCWebServiceProxyGeneratorTool"
-			/>
-			<Tool
-				Name="VCMIDLTool"
-			/>
+			CharacterSet="2">
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				AdditionalIncludeDirectories="..\lib;.;..\include;..\..\zlib123;../../../lib/win32/openssl-0.9.8a/inc32/openssl;../../../lib/win32/openssl-0.9.8a/inc32;"
 				PreprocessorDefinitions="WIN32;_DEBUG;_LIBWIN32;_WINDOWS;CURL_STATICLIB;HAVE_LIBZ;HAVE_ZLIB_H;USE_SSLEAY"
-				MinimalRebuild="true"
+				MinimalRebuild="TRUE"
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="3"
-				UsePrecompiledHeader="0"
+				UsePrecompiledHeader="2"
 				WarningLevel="3"
-				Detect64BitPortabilityProblems="false"
+				Detect64BitPortabilityProblems="FALSE"
 				DebugInformationFormat="4"
-				CallingConvention="0"
-			/>
+				CallingConvention="0"/>
 			<Tool
-				Name="VCManagedResourceCompilerTool"
-			/>
-			<Tool
-				Name="VCResourceCompilerTool"
-			/>
-			<Tool
-				Name="VCPreLinkEventTool"
-			/>
+				Name="VCCustomBuildTool"/>
 			<Tool
 				Name="VCLibrarianTool"
-				OutputFile="$(OutDir)/libcurl.lib"
-			/>
+				OutputFile="$(OutDir)/libcurl.lib"/>
 			<Tool
-				Name="VCALinkTool"
-			/>
+				Name="VCMIDLTool"/>
 			<Tool
-				Name="VCXDCMakeTool"
-			/>
+				Name="VCPostBuildEventTool"/>
 			<Tool
-				Name="VCBscMakeTool"
-			/>
+				Name="VCPreBuildEventTool"/>
 			<Tool
-				Name="VCFxCopTool"
-			/>
+				Name="VCPreLinkEventTool"/>
 			<Tool
-				Name="VCPostBuildEventTool"
-			/>
+				Name="VCResourceCompilerTool"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
 		</Configuration>
 		<Configuration
 			Name="Release|Win32"
 			OutputDirectory="Release"
 			IntermediateDirectory="Release"
 			ConfigurationType="4"
-			InheritedPropertySheets="$(VCInstallDir)VCProjectDefaults\UpgradeFromVC71.vsprops"
-			CharacterSet="2"
-			>
-			<Tool
-				Name="VCPreBuildEventTool"
-			/>
-			<Tool
-				Name="VCCustomBuildTool"
-			/>
-			<Tool
-				Name="VCXMLDataGeneratorTool"
-			/>
-			<Tool
-				Name="VCWebServiceProxyGeneratorTool"
-			/>
-			<Tool
-				Name="VCMIDLTool"
-			/>
+			CharacterSet="2">
 			<Tool
 				Name="VCCLCompilerTool"
 				AdditionalIncludeDirectories="..\lib;.;..\include;..\..\zlib123;../../../lib/win32/openssl-0.9.8a/inc32/openssl;../../../lib/win32/openssl-0.9.8a/inc32;"
 				PreprocessorDefinitions="WIN32;NDEBUG;_LIB;CURL_STATICLIB;_LIBWIN32;_WINDOWS;HAVE_LIBZ;HAVE_ZLIB_H;USE_SSLEAY"
 				RuntimeLibrary="2"
-				UsePrecompiledHeader="0"
+				UsePrecompiledHeader="2"
 				WarningLevel="3"
-				Detect64BitPortabilityProblems="false"
-				DebugInformationFormat="3"
-			/>
+				Detect64BitPortabilityProblems="FALSE"
+				DebugInformationFormat="3"/>
 			<Tool
-				Name="VCManagedResourceCompilerTool"
-			/>
-			<Tool
-				Name="VCResourceCompilerTool"
-			/>
-			<Tool
-				Name="VCPreLinkEventTool"
-			/>
+				Name="VCCustomBuildTool"/>
 			<Tool
 				Name="VCLibrarianTool"
-				OutputFile="$(OutDir)/libcurl.lib"
-			/>
+				OutputFile="$(OutDir)/libcurl.lib"/>
 			<Tool
-				Name="VCALinkTool"
-			/>
+				Name="VCMIDLTool"/>
 			<Tool
-				Name="VCXDCMakeTool"
-			/>
+				Name="VCPostBuildEventTool"/>
 			<Tool
-				Name="VCBscMakeTool"
-			/>
+				Name="VCPreBuildEventTool"/>
 			<Tool
-				Name="VCFxCopTool"
-			/>
+				Name="VCPreLinkEventTool"/>
 			<Tool
-				Name="VCPostBuildEventTool"
-			/>
+				Name="VCResourceCompilerTool"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
 		</Configuration>
 	</Configurations>
 	<References>
@@ -149,474 +99,358 @@
 		<Filter
 			Name="Source Files"
 			Filter="cpp;c;cxx;def;odl;idl;hpj;bat;asm;asmx"
-			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}"
-			>
+			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}">
 			<File
-				RelativePath="..\lib\base64.c"
-				>
+				RelativePath="..\lib\base64.c">
 			</File>
 			<File
-				RelativePath="..\lib\connect.c"
-				>
+				RelativePath="..\lib\connect.c">
 			</File>
 			<File
-				RelativePath="..\lib\content_encoding.c"
-				>
+				RelativePath="..\lib\content_encoding.c">
 			</File>
 			<File
-				RelativePath="..\lib\cookie.c"
-				>
+				RelativePath="..\lib\cookie.c">
 			</File>
 			<File
-				RelativePath="..\lib\dict.c"
-				>
+				RelativePath="..\lib\dict.c">
 			</File>
 			<File
-				RelativePath="..\lib\easy.c"
-				>
+				RelativePath="..\lib\easy.c">
 				<FileConfiguration
-					Name="Debug|Win32"
-					>
+					Name="Debug|Win32">
 					<Tool
 						Name="VCCLCompilerTool"
-						AssemblerOutput="4"
-					/>
+						AssemblerOutput="4"/>
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\lib\escape.c"
-				>
+				RelativePath="..\lib\escape.c">
 			</File>
 			<File
-				RelativePath="..\lib\file.c"
-				>
+				RelativePath="..\lib\file.c">
 			</File>
 			<File
-				RelativePath="..\lib\formdata.c"
-				>
+				RelativePath="..\lib\formdata.c">
 			</File>
 			<File
-				RelativePath="..\lib\ftp.c"
-				>
+				RelativePath="..\lib\ftp.c">
 			</File>
 			<File
-				RelativePath="..\lib\getenv.c"
-				>
+				RelativePath="..\lib\getenv.c">
 			</File>
 			<File
-				RelativePath="..\lib\getinfo.c"
-				>
+				RelativePath="..\lib\getinfo.c">
 			</File>
 			<File
-				RelativePath="..\lib\gtls.c"
-				>
+				RelativePath="..\lib\gtls.c">
 			</File>
 			<File
-				RelativePath="..\lib\hash.c"
-				>
+				RelativePath="..\lib\hash.c">
 			</File>
 			<File
-				RelativePath="..\lib\hostares.c"
-				>
+				RelativePath="..\lib\hostares.c">
 			</File>
 			<File
-				RelativePath="..\lib\hostasyn.c"
-				>
+				RelativePath="..\lib\hostasyn.c">
 			</File>
 			<File
-				RelativePath="..\lib\hostip.c"
-				>
+				RelativePath="..\lib\hostip.c">
 			</File>
 			<File
-				RelativePath="..\lib\hostip4.c"
-				>
+				RelativePath="..\lib\hostip4.c">
 			</File>
 			<File
-				RelativePath="..\lib\hostip6.c"
-				>
+				RelativePath="..\lib\hostip6.c">
 			</File>
 			<File
-				RelativePath="..\lib\hostsyn.c"
-				>
+				RelativePath="..\lib\hostsyn.c">
 			</File>
 			<File
-				RelativePath="..\lib\hostthre.c"
-				>
+				RelativePath="..\lib\hostthre.c">
 			</File>
 			<File
-				RelativePath="..\lib\http.c"
-				>
+				RelativePath="..\lib\http.c">
 			</File>
 			<File
-				RelativePath="..\lib\http_chunks.c"
-				>
+				RelativePath="..\lib\http_chunks.c">
 			</File>
 			<File
-				RelativePath="..\lib\http_digest.c"
-				>
+				RelativePath="..\lib\http_digest.c">
 			</File>
 			<File
-				RelativePath="..\lib\http_negotiate.c"
-				>
+				RelativePath="..\lib\http_negotiate.c">
 			</File>
 			<File
-				RelativePath="..\lib\http_ntlm.c"
-				>
+				RelativePath="..\lib\http_ntlm.c">
 			</File>
 			<File
-				RelativePath="..\lib\if2ip.c"
-				>
+				RelativePath="..\lib\if2ip.c">
 			</File>
 			<File
-				RelativePath="..\lib\inet_ntop.c"
-				>
+				RelativePath="..\lib\inet_ntop.c">
 			</File>
 			<File
-				RelativePath="..\lib\inet_pton.c"
-				>
+				RelativePath="..\lib\inet_pton.c">
 			</File>
 			<File
-				RelativePath="..\lib\krb4.c"
-				>
+				RelativePath="..\lib\krb4.c">
 			</File>
 			<File
-				RelativePath="..\lib\ldap.c"
-				>
+				RelativePath="..\lib\ldap.c">
 			</File>
 			<File
-				RelativePath="..\lib\llist.c"
-				>
+				RelativePath="..\lib\llist.c">
 			</File>
 			<File
-				RelativePath="..\lib\md5.c"
-				>
+				RelativePath="..\lib\md5.c">
 			</File>
 			<File
-				RelativePath="..\lib\memdebug.c"
-				>
+				RelativePath="..\lib\memdebug.c">
 			</File>
 			<File
-				RelativePath="..\lib\mprintf.c"
-				>
+				RelativePath="..\lib\mprintf.c">
 			</File>
 			<File
-				RelativePath="..\lib\multi.c"
-				>
+				RelativePath="..\lib\multi.c">
 			</File>
 			<File
-				RelativePath="..\lib\netrc.c"
-				>
+				RelativePath="..\lib\netrc.c">
 			</File>
 			<File
-				RelativePath="..\lib\parsedate.c"
-				>
+				RelativePath="..\lib\parsedate.c">
 			</File>
 			<File
-				RelativePath="..\lib\progress.c"
-				>
+				RelativePath="..\lib\progress.c">
 			</File>
 			<File
-				RelativePath="..\lib\security.c"
-				>
+				RelativePath="..\lib\security.c">
 			</File>
 			<File
-				RelativePath="..\lib\select.c"
-				>
+				RelativePath="..\lib\select.c">
 			</File>
 			<File
-				RelativePath="..\lib\sendf.c"
-				>
+				RelativePath="..\lib\sendf.c">
 			</File>
 			<File
-				RelativePath="..\lib\share.c"
-				>
+				RelativePath="..\lib\share.c">
 			</File>
 			<File
-				RelativePath="..\lib\speedcheck.c"
-				>
+				RelativePath="..\lib\speedcheck.c">
 			</File>
 			<File
-				RelativePath="..\lib\sslgen.c"
-				>
+				RelativePath="..\lib\sslgen.c">
 			</File>
 			<File
-				RelativePath="..\lib\ssluse.c"
-				>
+				RelativePath="..\lib\ssluse.c">
 			</File>
 			<File
-				RelativePath="..\lib\strequal.c"
-				>
+				RelativePath="..\lib\strequal.c">
 			</File>
 			<File
-				RelativePath="..\lib\strerror.c"
-				>
+				RelativePath="..\lib\strerror.c">
 			</File>
 			<File
-				RelativePath="..\lib\strtok.c"
-				>
+				RelativePath="..\lib\strtok.c">
 			</File>
 			<File
-				RelativePath="..\lib\strtoofft.c"
-				>
+				RelativePath="..\lib\strtoofft.c">
 			</File>
 			<File
-				RelativePath="..\lib\telnet.c"
-				>
+				RelativePath="..\lib\telnet.c">
 			</File>
 			<File
-				RelativePath="..\lib\tftp.c"
-				>
+				RelativePath="..\lib\tftp.c">
 			</File>
 			<File
-				RelativePath="..\lib\timeval.c"
-				>
+				RelativePath="..\lib\timeval.c">
 			</File>
 			<File
-				RelativePath="..\lib\transfer.c"
-				>
+				RelativePath="..\lib\transfer.c">
 			</File>
 			<File
-				RelativePath="..\lib\url.c"
-				>
+				RelativePath="..\lib\url.c">
 			</File>
 			<File
-				RelativePath="..\lib\version.c"
-				>
+				RelativePath="..\lib\version.c">
 			</File>
 		</Filter>
 		<Filter
 			Name="Header Files"
 			Filter="h;hpp;hxx;hm;inl;inc;xsd"
-			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}"
-			>
+			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}">
 			<File
-				RelativePath="..\lib\arpa_telnet.h"
-				>
+				RelativePath="..\lib\arpa_telnet.h">
 			</File>
 			<File
-				RelativePath="..\lib\base64.h"
-				>
+				RelativePath="..\lib\base64.h">
 			</File>
 			<File
-				RelativePath="..\lib\ca-bundle.h"
-				>
+				RelativePath="..\lib\ca-bundle.h">
 			</File>
 			<File
-				RelativePath="..\lib\config-win32.h"
-				>
+				RelativePath="..\lib\config-win32.h">
 			</File>
 			<File
-				RelativePath="..\lib\connect.h"
-				>
+				RelativePath="..\lib\connect.h">
 			</File>
 			<File
-				RelativePath="..\lib\content_encoding.h"
-				>
+				RelativePath="..\lib\content_encoding.h">
 			</File>
 			<File
-				RelativePath="..\lib\cookie.h"
-				>
+				RelativePath="..\lib\cookie.h">
 			</File>
 			<File
-				RelativePath="..\lib\curlx.h"
-				>
+				RelativePath="..\lib\curlx.h">
 			</File>
 			<File
-				RelativePath="..\lib\dict.h"
-				>
+				RelativePath="..\lib\dict.h">
 			</File>
 			<File
-				RelativePath="..\lib\easyif.h"
-				>
+				RelativePath="..\lib\easyif.h">
 			</File>
 			<File
-				RelativePath="..\lib\escape.h"
-				>
+				RelativePath="..\lib\escape.h">
 			</File>
 			<File
-				RelativePath="..\lib\file.h"
-				>
+				RelativePath="..\lib\file.h">
 			</File>
 			<File
-				RelativePath="..\lib\formdata.h"
-				>
+				RelativePath="..\lib\formdata.h">
 			</File>
 			<File
-				RelativePath="..\lib\ftp.h"
-				>
+				RelativePath="..\lib\ftp.h">
 			</File>
 			<File
-				RelativePath="..\lib\getinfo.h"
-				>
+				RelativePath="..\lib\getinfo.h">
 			</File>
 			<File
-				RelativePath="..\lib\gtls.h"
-				>
+				RelativePath="..\lib\gtls.h">
 			</File>
 			<File
-				RelativePath="..\lib\hash.h"
-				>
+				RelativePath="..\lib\hash.h">
 			</File>
 			<File
-				RelativePath="..\lib\hostip.h"
-				>
+				RelativePath="..\lib\hostip.h">
 			</File>
 			<File
-				RelativePath="..\lib\http.h"
-				>
+				RelativePath="..\lib\http.h">
 			</File>
 			<File
-				RelativePath="..\lib\http_chunks.h"
-				>
+				RelativePath="..\lib\http_chunks.h">
 			</File>
 			<File
-				RelativePath="..\lib\http_digest.h"
-				>
+				RelativePath="..\lib\http_digest.h">
 			</File>
 			<File
-				RelativePath="..\lib\http_negotiate.h"
-				>
+				RelativePath="..\lib\http_negotiate.h">
 			</File>
 			<File
-				RelativePath="..\lib\http_ntlm.h"
-				>
+				RelativePath="..\lib\http_ntlm.h">
 			</File>
 			<File
-				RelativePath="..\lib\if2ip.h"
-				>
+				RelativePath="..\lib\if2ip.h">
 			</File>
 			<File
-				RelativePath="..\lib\inet_ntoa_r.h"
-				>
+				RelativePath="..\lib\inet_ntoa_r.h">
 			</File>
 			<File
-				RelativePath="..\lib\inet_ntop.h"
-				>
+				RelativePath="..\lib\inet_ntop.h">
 			</File>
 			<File
-				RelativePath="..\lib\inet_pton.h"
-				>
+				RelativePath="..\lib\inet_pton.h">
 			</File>
 			<File
-				RelativePath="..\lib\krb4.h"
-				>
+				RelativePath="..\lib\krb4.h">
 			</File>
 			<File
-				RelativePath="..\lib\ldap.h"
-				>
+				RelativePath="..\lib\ldap.h">
 			</File>
 			<File
-				RelativePath="..\lib\llist.h"
-				>
+				RelativePath="..\lib\llist.h">
 			</File>
 			<File
-				RelativePath="..\lib\md5.h"
-				>
+				RelativePath="..\lib\md5.h">
 			</File>
 			<File
-				RelativePath="..\lib\memdebug.h"
-				>
+				RelativePath="..\lib\memdebug.h">
 			</File>
 			<File
-				RelativePath="..\lib\memory.h"
-				>
+				RelativePath="..\lib\memory.h">
 			</File>
 			<File
-				RelativePath="..\lib\multiif.h"
-				>
+				RelativePath="..\lib\multiif.h">
 			</File>
 			<File
-				RelativePath="..\lib\netrc.h"
-				>
+				RelativePath="..\lib\netrc.h">
 			</File>
 			<File
-				RelativePath="..\lib\parsedate.h"
-				>
+				RelativePath="..\lib\parsedate.h">
 			</File>
 			<File
-				RelativePath="..\lib\progress.h"
-				>
+				RelativePath="..\lib\progress.h">
 			</File>
 			<File
-				RelativePath="..\lib\select.h"
-				>
+				RelativePath="..\lib\select.h">
 			</File>
 			<File
-				RelativePath="..\lib\sendf.h"
-				>
+				RelativePath="..\lib\sendf.h">
 			</File>
 			<File
-				RelativePath="..\lib\setup.h"
-				>
+				RelativePath="..\lib\setup.h">
 			</File>
 			<File
-				RelativePath="..\lib\share.h"
-				>
+				RelativePath="..\lib\share.h">
 			</File>
 			<File
-				RelativePath="..\lib\speedcheck.h"
-				>
+				RelativePath="..\lib\speedcheck.h">
 			</File>
 			<File
-				RelativePath="..\lib\sslgen.h"
-				>
+				RelativePath="..\lib\sslgen.h">
 			</File>
 			<File
-				RelativePath="..\lib\ssluse.h"
-				>
+				RelativePath="..\lib\ssluse.h">
 			</File>
 			<File
-				RelativePath="..\lib\strequal.h"
-				>
+				RelativePath="..\lib\strequal.h">
 			</File>
 			<File
-				RelativePath="..\lib\strerror.h"
-				>
+				RelativePath="..\lib\strerror.h">
 			</File>
 			<File
-				RelativePath="..\lib\strtok.h"
-				>
+				RelativePath="..\lib\strtok.h">
 			</File>
 			<File
-				RelativePath="..\lib\strtoofft.h"
-				>
+				RelativePath="..\lib\strtoofft.h">
 			</File>
 			<File
-				RelativePath="..\lib\telnet.h"
-				>
+				RelativePath="..\lib\telnet.h">
 			</File>
 			<File
-				RelativePath="..\lib\tftp.h"
-				>
+				RelativePath="..\lib\tftp.h">
 			</File>
 			<File
-				RelativePath="..\lib\timeval.h"
-				>
+				RelativePath="..\lib\timeval.h">
 			</File>
 			<File
-				RelativePath="..\lib\transfer.h"
-				>
+				RelativePath="..\lib\transfer.h">
 			</File>
 			<File
-				RelativePath="..\lib\url.h"
-				>
+				RelativePath="..\lib\url.h">
 			</File>
 			<File
-				RelativePath="..\lib\urldata.h"
-				>
+				RelativePath="..\lib\urldata.h">
 			</File>
 		</Filter>
 		<Filter
 			Name="Resource Files"
 			Filter="rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx"
-			UniqueIdentifier="{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}"
-			>
+			UniqueIdentifier="{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}">
 		</Filter>
 	</Files>
 	<Globals>
 		<Global
 			Name="DevPartner_IsInstrumented"
-			Value="0"
-		/>
+			Value="0"/>
 	</Globals>
 </VisualStudioProject>
