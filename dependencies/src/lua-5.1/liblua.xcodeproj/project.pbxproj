@@ -347,6 +347,7 @@
 		1DEB914F08733D8E0010E9CD /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CONFIGURATION_BUILD_DIR = "../../../emma/bin/$(CONFIGURATION)";
 				DSTROOT = "";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					MACOS,
@@ -366,6 +367,7 @@
 					i386,
 					ppc,
 				);
+				CONFIGURATION_BUILD_DIR = "../../../emma/bin/$(CONFIGURATION)";
 				DEPLOYMENT_LOCATION = NO;
 				DSTROOT = "";
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;

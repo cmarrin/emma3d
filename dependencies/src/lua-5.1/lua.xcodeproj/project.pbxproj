@@ -271,6 +271,7 @@
 		1DEB928A08733DD80010E9CD /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CONFIGURATION_BUILD_DIR = "../../../emma/bin/$(CONFIGURATION)";
 				DSTROOT = "";
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
@@ -282,6 +283,7 @@
 		1DEB928B08733DD80010E9CD /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CONFIGURATION_BUILD_DIR = "../../../emma/bin/$(CONFIGURATION)";
 				DEPLOYMENT_LOCATION = NO;
 				DSTROOT = "";
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
