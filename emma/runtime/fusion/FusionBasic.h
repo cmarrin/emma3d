@@ -30,6 +30,10 @@ http://www.gnu.org/copyleft/lesser.txt
 // This file should be included only by files that will use 
 // Fusion::Basic module's services
 
+extern "C" {
+extern size_t b64_pton(const char* src, unsigned char* target, size_t targsize);
+}
+
 namespace Fusion {
 	class FUSION_EXPORT Basic {
 	public:
@@ -40,21 +44,19 @@ namespace Fusion {
 
 		// some system interface functions
 		static void					setenv(const String& var, const String& str);
-		static String			getenv(const String& var);
+		static String				getenv(const String& var);
 		static bool					isenv(const String& var);
-		static String			getcwd();
+		static String				getcwd();
 		static bool					setcwd(const String& path);
 		static void					sleep(int ms); // allow 0 (short) to 4000 (4 sec)
 		static double				getTime();
 
-		static threadid_t			getCurrentThreadId();
+		static String				getUserPath();
+		static String				getSystemFontPath();
+		static String				getAppPath();
+		static String				getSharedLibrarySuffix();
 
-		static String			getUserPath();
-		static String			getSystemFontPath();
-		static String			getAppPath();
-		static String			getSharedLibrarySuffix();
-
-		static String			getHTTPProxy(const String& url);
+		static String				getHTTPProxy(const String& url);
 
 		static int32_t				searchDirectory(Vector<String> &files,
 											const String        &rootDirectory,
@@ -62,7 +64,12 @@ namespace Fusion {
 											bool                    searchSubdirectories = true);
 
 		// read a registry value
-		static String			getRegistryValue(const String& key, const String& name);
+		static String				getRegistryValue(const String& key, const String& name);
+		
+		static int32_t				decodeBase64(const char* s, uint8_t* buf, size_t bufsize)
+		{
+			return (int32_t) b64_pton(s, buf, bufsize);
+		}
 	};
 
 } // end namespace Emma

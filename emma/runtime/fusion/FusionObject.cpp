@@ -28,6 +28,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "FusionValue.h"
 #include "FusionString.h"
 #include "FusionEngine.h"
+#include "FusionArray.h"
 
 extern "C" {
 	#include "lua.h"
@@ -67,19 +68,66 @@ inline void setMTFunction(Args& args, const char* name, lua_CFunction func)
 	args.setTable(-3, true);	// this,t,mt
 }
 
+Object*
+Object::_createObject(Object* obj, Object* proto, int32_t nargs)
+{
+	obj->setPrototype(proto);
+	obj->initialize(nargs);
+	return obj;
+}
+
+Object*
+Object::_getClassObject(Object* (*objfunc)(), const char* name, Object* parent, void* id)
+{
+	// see if the proto exists, if not create it.
+	// Protos are kept in a __prototypes list in the engine
+	Args args(Engine::getEngine());
+	args.push(Engine::getEngine());				// engine
+	args.pushProperty("__prototypes",-1);		// engine,list
+	if (args.isNil(-1)) {
+		args.pop();								// engine
+		args.createTable();						// engine,list
+		args.dup(-1);							// engine,list,list
+		args.setProperty("__prototypes", -3);	// engine,list
+	}
+	
+	args.push(id);								// engine,list,id
+	args.pushTable(-2, true);					// engine,list,entry
+	if (args.isNil(-1)) {
+		// not found, create it
+		Object* obj = objfunc();
+		obj->myIsProto = true;
+		obj->setProperty("__name", name);
+		obj->setPrototype(parent);
+		args.pop();								// engine,list
+		args.push(obj);							// engine,list,entry
+		args.push(id);							// engine,list,entry,id
+		args.dup(-2);							// engine,list,entry,id,entry
+		args.setTable(-4, true);				// engine,list,entry
+		obj->initializeClass();
+	}
+	
+	Object* proto = args[-1].getObject();		// engine,list,entry
+	args.pop(3);
+	return proto;
+}
+
 Object::Object():
 	myIsProto(false),
 	myIsDeleted(false),
 	myRefCount(0),
 	myPrototype(0),
-	myRef(0)
+	myRef(0),
+	myParent(0),
+	myEventList(NULL)
 {
-	myEngine = dynamic_cast<Engine*>(IEngine::getIEngine());
-	assert(myEngine != NULL);
+	myEngine = dynamic_cast<Engine*>(Engine::getEngine());
+	if (myEngine)
+		myEngine->ref();
 
-	myEngine->ref();
-
-	Args args(myEngine);
+	lua_State* L = Engine::getStaticState();
+	assert(L != NULL);
+	Args args(L);
 
 	myUserData = (void**) args.createUserData(sizeof(Object*)+sizeof(void*));
 	OBJ_UD_SIG_PTR(myUserData) = (void*) OBJ_UD_SIG;
@@ -101,7 +149,7 @@ Object::Object():
 		setMTFunction(args, "__index", __index);
 		setMTFunction(args, "__newindex", __newindex);
 		setMTFunction(args, "__call", __call);
-		setMTFunction(args, "__gc", __gc);
+		setMTFunction(args, "__gc", __luagc);
 		setMTFunction(args, "__concat", __concat);
 		setMTFunction(args, "__tostring", __tostring);
 		setMTFunction(args, "__add", __add);
@@ -122,8 +170,16 @@ Object::Object():
 	// set the metatable on the userdata
 	args.setMetatable(-3);				// this,t
 
+	// make the __index metamethod of the table the global object so
+	// that when it is the fenv, we will resolve properties not
+	// in the table in globals
+	args.dup(-1);						// this,t,t
+	args.dup(LUA_GLOBALSINDEX);			// this,t,t,global
+	args.setProperty("__index", -2);	// this,t,t
+	args.setMetatable(-2);				// this,t
+	
 	// put the table into the fenv
-	args.setfenv(-2);
+	args.setfenv(-2);					// this
 
 	// make sure the object does not go away. This ref will be removed by
 	// the __call function when the pointer is safely back in the stack
@@ -131,14 +187,67 @@ Object::Object():
 	args.pop(1);
 }
 
+ResultType
+Object::initialize(int32_t nargs)
+{
+	// Stack: parent,attrs,child0,child1,...
+	Args args(getEngine());
+	if (nargs > 0)
+		setParent(args[-nargs].getObject());
+		
+	if (nargs > 1)
+		_addAttrs(args[-nargs+1]);
+		
+	for (int32_t i = 2; i < nargs; ++i)
+		_addChild(args[-nargs+i]);
+		
+	return OK;
+}
+
 Object::~Object()
 {
+	if (myEventList != NULL)
+		delete myEventList;
+		
 	Args args(getEngine());
 	if (myPrototype > 0) {
 		args.unref(myPrototype);
 	}
 
-	myEngine->unref();
+	getEngine()->unref();
+}
+
+int
+Object::__luagc(lua_State* l)
+{
+	// userdata is passed on the stack. Get the obj pointer from it
+	// and delete it.
+	Args args(l);
+	Value selfval = args[1];
+	Object* selfobj = selfval.getObject();
+	if (selfobj == NULL) {
+		args.clear();
+		return 0;
+	}
+
+	assert(!selfobj->myIsDeleted);
+	bool isProto = selfobj->hasOwnProperty("__isproto");
+	Value retval;
+
+	if (selfobj->myIsProto || isProto) {
+		if (selfval.isPropertyCallable("finalizeClass"))
+			selfval.callProperty("finalizeClass", retval);
+		selfobj->finalizeClass();
+	}
+	else {
+		if (selfval.isPropertyCallable("finalize"))
+			selfval.callProperty("finalize", retval);
+	}
+
+	selfobj->myIsDeleted = true;
+	OBJ_UD_OBJ_PTR(selfobj->myUserData) = NULL;
+	delete selfobj;
+	return 0;
 }
 
 ResultType
@@ -152,6 +261,14 @@ Object::initializeClass()
 	registerFunction("registerInterface", &Object::registerInterface);
 	registerFunction("queryInterface", &Object::queryInterface);
 	registerFunction("getPrototype", &Object::getPrototype);
+	registerFunction("find", &Object::_find);
+	registerFunction("addChild", &Object::_addChild);
+	registerFunction("addAttrs", &Object::_addAttrs);
+	registerFunction("setfenv", &Object::_setfenv);
+	registerFunction("getTable", &Object::_getTable);
+	registerFunction("addEventProperty", &Object::addEventProperty);
+	registerFunction("removeEventProperty", &Object::removeEventProperty);
+	registerFunction("getFileBase", &Object::getFileBase);
 	registerStaticFunction("getautofenv", &Object::pushautofenv);
 	return OK;
 }
@@ -160,59 +277,6 @@ ResultType
 Object::finalizeClass()
 {
 	return OK;
-}
-
-ResultType
-Object::initialize()
-{
-	return OK;
-}
-
-IObject*
-Object::create()
-{
-	Args args(getEngine());
-	return create(args, 0);
-}
-
-IObject*
-Object::create(const Value& val)
-{
-	Args args(getEngine());
-	args.push(val);
-	return create(args, 1);
-}
-
-IObject*
-Object::create(Args& args, int32_t nargs)
-{
-	Object* obj = newObject();
-	obj->setPrototype(this);
-
-	Value retval;
-
-	// call preInitialize
-	obj->preInitialize();
-	obj->callProperty("preInitialize", retval);
-
-	// call the __initialize method, passing the first param
-	Value initobj;
-	if (nargs == 1) {
-		initobj = args[-1];
-	}
-	if (NOTFOUND == obj->callProperty("__initialize", retval, initobj)) {
-		// init the properties of the new object, if needed
-		if (initobj.isTable()) {
-			args.push(obj);
-			args.push(initobj);
-			getEngine()->callProperty("initPropsFromTable", retval, args, 2);
-		}
-	}
-
-	// call initialize
-	obj->initialize();
-	obj->callProperty("initialize", retval, args, nargs);
-	return obj;
 }
 
 void
@@ -239,7 +303,7 @@ Object::registerInterface(const String& name, const Value& iface, const String& 
 		setProperty("__interfaces", interfaces);
 	}
 	else {
-		getProperty("__interfaces", interfaces);
+		interfaces = getProperty("__interfaces");
 	}
 
 	// add the entry
@@ -247,21 +311,20 @@ Object::registerInterface(const String& name, const Value& iface, const String& 
 
 	// now check the interface
 	// First see if the impl object implements this interface
-	IObject* implobj = this;
+	Object* implobj = this;
 	if (impl != "") {
-		Value val;
-		getProperty(impl, val);
+		Value val = getProperty(impl);
 		implobj = val.getObject();
 	}
 
 	if (implobj == NULL) {
-		IEngine::getIEngine()->log(L_ERROR,"engine","registerInterface: while registering '%s', impl. object '%s' does not exist", 
+		Engine::getEngine()->log(L_ERROR,"engine","registerInterface: while registering '%s', impl. object '%s' does not exist", 
 									name.getString(), impl.getString());
 		return;
 	}
 
 	if (implobj->queryInterface(name) == NULL) {
-		IEngine::getIEngine()->log(L_ERROR,"engine","registerInterface: while registering '%s', impl. object '%s' does not implement this interface", 
+		Engine::getEngine()->log(L_ERROR,"engine","registerInterface: while registering '%s', impl. object '%s' does not implement this interface", 
 									name.getString(), impl.getString());
 		return;
 	}
@@ -281,30 +344,27 @@ Object::registerInterface(const String& name, const Value& iface, const String& 
 	// TODO: CFM - for now only allow actual functions. Later we will also
 	// allow any object that has a __call function in its metatable
 	Args args(getEngine());
-	for (PropertyIter i(t); !i.isDone(); i.next() ) {
-		Value f;
-		implobj->getProperty(i.key().getString(), f);
+	for (Value::Iterator i(t); !i.isDone(); i.next() ) {
+		Value f = implobj->getProperty(i.key().getString());
 		if (!f.isFunction()) {
-			IEngine::getIEngine()->log(L_ERROR,"engine","registerInterface: while registering '%s', property '%s' is not a function", 
+			Engine::getEngine()->log(L_ERROR,"engine","registerInterface: while registering '%s', property '%s' is not a function", 
 									name.getString(), i.key().getString().getString());
 		}
 	}
 }
 
-IObject*
+Object*
 Object::queryInterface(const String& name)
 {
-	IObject* retObject = NULL;
-	IObject* retParentInterfaceObject = NULL;
+	Object* retObject = NULL;
+	Object* retParentInterfaceObject = NULL;
 
-	Value interfaces;
-	getProperty("__interfaces", interfaces);
-	if (interfaces.isNil()) {
+	Value interfaces = getProperty("__interfaces");
+	if (interfaces.isUndefined()) {
 		return NULL;
 	}
 
-	Value impl;
-	interfaces.getProperty(name, impl);
+	Value impl = interfaces.getProperty(name);
 	if (!impl.isString() && NULL!=getPrototype() ) {
 		retParentInterfaceObject = getPrototype()->queryInterface(name);
 	}
@@ -315,8 +375,7 @@ Object::queryInterface(const String& name)
 		}
 		else
 		{
-			Value val;
-			getProperty(impl, val);
+			Value val = getProperty(impl);
 			retObject = val.getObject();
 		}
 	}
@@ -339,23 +398,7 @@ Object::queryInterface(const String& name)
 }
 
 void
-Object::setPrototype(const char* name)
-{
-	if (name == NULL || name[0] == '\0')
-		return;
-
-	Value val;
-	myEngine->getProperty(name, val);
-	if (val.isObject()) {
-		setPrototype(val.getObject());
-	}
-	else {
-		IEngine::getIEngine()->log(L_ERROR,"engine","'%hs' is not a valid prototype", name);
-	}
-}
-
-void
-Object::setPrototype(IObject* obj)
+Object::setPrototype(Object* obj)
 {
 	if (obj == NULL) {
 		return;
@@ -379,43 +422,25 @@ Object::getPrototype() const
 	return obj;
 }
 
-ResultType
-Object::callProperty(const Id& id, Value& retval) const
+Value
+Object::callProperty(const Id& id) const
 {
 	Args args(getEngine());
-	return callProperty(id, retval, args, 0);
+	return callProperty(id, args, 0);
 }
 
-ResultType
-Object::callProperty(const Id& id, Value& retval, const Value& val) const
+Value
+Object::callProperty(const Id& id, const Value& val) const
 {
 	Args args(getEngine());
 	args.push(val);
-	return callProperty(id, retval, args, 1);
+	return callProperty(id, args, 1);
 }
 
-ResultType
-Object::callProperty(const Id& id, Value& retval, Args& args, int32_t nargs) const
+Value
+Object::callProperty(const Id& id, Args& args, int32_t nargs) const
 {
-	args.push(this);					// arg1...argn,self
-
-	if (!args.isUserData(-1)) {
-		IEngine::getIEngine()->log(L_ERROR,"engine","can't call property '%hs' of non-object\n", id.getBuffer());
-		args.pop(nargs+1);
-		return FAILED;
-	}
-
-	if (id.isString()) {
-		args.pushProperty(id.getBuffer(), -1);
-	}
-	else {
-		args.pushProperty(id.getInt(), -1);
-	}
-
-	// stack is now args,self,f. It needs to be f,self,args
-	args.insert(-(nargs+2));
-	args.insert(-(nargs+1));
-	return Engine::doCall(id, args, nargs+1, retval);
+	return Value(const_cast<Object*>(this)).callProperty(id, args, nargs);
 }
 
 ResultType
@@ -445,7 +470,7 @@ Object::valueOf() const
 }
 
 bool
-Object::isPrototypeOf(IObject* obj) const
+Object::isPrototypeOf(Object* obj) const
 {
 	Object* _obj = dynamic_cast<Object*>(obj);
 
@@ -488,8 +513,8 @@ Object::setProperty(const Id& id, const Value& val)
 	return OK;
 }
 
-ResultType
-Object::getProperty(const Id& id, Value& val) const
+Value
+Object::getProperty(const Id& id) const
 {
 	Args args(getEngine());
 
@@ -520,13 +545,12 @@ Object::getProperty(const Id& id, Value& val) const
 	}
 
 	if (r > 0) {
-		val = args[-1];
+		Value val = args[-1];
 		args.pop(r);
-		return val.isNil() ? NOTFOUND : OK;
+		return val;
 	}
 	else {
-		val.setValue();
-		return NOTFOUND;
+		return Value();
 	}
 }
 
@@ -547,6 +571,8 @@ bool
 Object::hasProperty(Args& args, bool& inProto)
 {
 	// stack: prop
+	String s = args[-1].getString();
+	
 	//
 	// default action is to try to get the value from this object and
 	// if it does not exist here, get the value from the prototype
@@ -606,7 +632,7 @@ Object::getIndex(lua_State* l)
 	// Stack: obj,key
 	// Return: value
 	Args args(l);
-
+	
 	bool inProto;
 	if (hasProperty(args, inProto)) {	// obj,key,t,val
 		args.replace(-4);				// val,key,t
@@ -614,7 +640,16 @@ Object::getIndex(lua_State* l)
 		return 1;
 	}
 	
-	args.pop();
+	// if the property is "children" and we have an __children
+	// property, use that
+	if (args[-1].getString() == "children") {
+		Value c = getProperty("__children");
+		if (!c.isUndefined()) {
+			args.push(c);
+			return 1;
+		}
+	}
+			
 	return 0;
 }
 
@@ -625,6 +660,16 @@ Object::setIndex(lua_State* l)
 
 	// default action is to place the value on TOS into the given key
 	Args args(l);
+
+	// see if we need to handle events
+	if (myEventList != NULL) {
+		int32_t i = myEventList->find(args[2].getString());
+		if (i >= 0) {
+			// we have something, execute it
+			Value func = (*myEventList)[i];
+			func.callValue(Value(this), args[3]);
+		}
+	}
 
 	// object is actually userdata, we need the table
 	args.pushfenv(-3);					// obj,key,value,t
@@ -640,18 +685,8 @@ Object::call(lua_State* l)
 	// Stack: proto,args
 	// Return: created object
 	Args args(l);
-
-	// if three params are passed and the last two are nil
-	// it probably means that an Emma object was passed to
-	// for...in. Assume that and generate a warning and
-	// return nil.
-	if (args.getNum() == 3 && args.isNil(-1) && args.isNil(-2)) {
-		getEngine()->log(L_ERROR,"engine","Cannot iterate directly on a Fusion Object, use pairs(obj) instead");
-		return 1;
-	}
-
-	Object* proto = args.getObject(1);
-	Object* obj = dynamic_cast<Object*>(proto->create(args, args.getNum()-1));
+	
+	Object* obj = _createObject(newObject(), args[1].getObject(), args.getNum()-1);
 	args.push(obj);
 
 	// now we can toss the ref on the new object since it is in the stack
@@ -663,7 +698,7 @@ Object::call(lua_State* l)
 }
 
 void
-Object::assimilate(IObject* obj)
+Object::assimilate(Object* obj)
 {
 	Object* _obj = dynamic_cast<Object*>(obj);
 	if (_obj == NULL) {
@@ -696,16 +731,15 @@ Object::_printObjError(Args& args)
 	args.pushWhere(1);
 	const char* s = args.getString(-1);
 	args.pop();
-	IEngine::getIEngine()->log(L_ERROR,"engine","member function expects object, use ':' rather than '.'%hs%hs",
+	Engine::getEngine()->log(L_ERROR,"engine","member function expects object, use ':' rather than '.'%hs%hs",
 		(s && s[0] != '\0') ? ":" : "", s);
 }
 
 String
 Object::getName() const
 {
-	Value val;
-	getProperty("__name", val);
-	return val.isNil() ? "***UNKNOWN***" : val.getString();
+	Value val = getProperty("__name");
+	return val.isUndefined() ? "***UNKNOWN***" : val.getString();
 }
 
 void*
@@ -715,11 +749,12 @@ Object::_getFuncUpvalue(lua_State* s)
 }
 
 int
-Object::push(IObject* obj, Args& args)
+Object::push(Object* obj, Args& args)
 {
-	Value val;
-	obj->getProperty("length", val);
+	Value val = obj->getProperty("length");
 	int32_t len = val.getInt32();
+	if (len < 0)
+		len = 0;
 	int32_t newlen = args.getNum() - 1 + len;
 	obj->setProperty("length", newlen);
 
@@ -735,15 +770,14 @@ Object::push(IObject* obj, Args& args)
 String
 Object::join(const String& sep) const
 {
-	Value val;
-	getProperty("length", val);
+	Value val = getProperty("length");
 	int32_t n = val.getInt32();
 	String s;
 
 	for (int32_t i = 0; i < n; ++i) {
 		if (i != 0)
 			s += sep;
-		getProperty(i, val);
+		val = getProperty(i);
 		if (val.isString()) {
 			s += "\"";
 		}
@@ -762,7 +796,7 @@ Object::splice(Args& args)
 	// remove deleteCount items starting at start, and
 	// then insert the passed items in the same place. If
 	// start is negative, set start to length-start.
-	Value src = getPrototype()->create();
+	Value src = create(0);
 	int32_t n = (int32_t) args.getNum() - 3;
 	if (n < 0) {
 		return 0;
@@ -790,13 +824,13 @@ Object::shuffle(const Value& src, int32_t srcStart, int32_t srcCount, int32_t sr
 	int32_t srcSize = src.getNum();
 	bool isArray = true;
 	if (srcSize == 1) {
-		src.getProperty(0, val);
-		if (val.isNil()) {
+		val = src.getProperty(0);
+		if (val.isUndefined()) {
 			isArray = false;
 		}
 	}
 
-	getProperty("length", val);
+	val = getProperty("length");
 	int32_t num = val.getInt32();
 
 	// if dstDeleteCount < 0, we will make it equal to the remainder of the array
@@ -822,7 +856,7 @@ Object::shuffle(const Value& src, int32_t srcStart, int32_t srcCount, int32_t sr
 		for (int32_t i = 0; i < repeatCount; ++i) {
 			for (int32_t j = 0; j < srcCount; ++j) {
 				if (isArray) {
-					src.getProperty(srcStart++, val);
+					val = src.getProperty(srcStart++);
 				}
 				else {
 					val = src;
@@ -840,14 +874,14 @@ Object::shuffle(const Value& src, int32_t srcStart, int32_t srcCount, int32_t sr
 	}
 	else {
 		// create a new array and copy it over
-		Value newvec = getPrototype()->create();
+		Value newvec = create(0);
 		newvec.setNum(size);
 		int32_t dsti = 0;
 
 		// copy the initial dst items
 		int32_t j;
 		for (j = 0; j < dstStart; ++j) {
-			getProperty(j, val);
+			val = getProperty(j);
 			newvec.setProperty(dsti++, val);
 		}
 
@@ -856,7 +890,7 @@ Object::shuffle(const Value& src, int32_t srcStart, int32_t srcCount, int32_t sr
 			for (j = 0; j < srcCount; ++j) {
 				// add the items from source
 				if (isArray) {
-					src.getProperty(srcStart++, val);
+					val = src.getProperty(srcStart++);
 				}
 				else {
 					val = src;
@@ -871,7 +905,7 @@ Object::shuffle(const Value& src, int32_t srcStart, int32_t srcCount, int32_t sr
 
 			// add the remaining items in this group from dst
 			for (j = 0; j < dstSkip; ++j) {
-				getProperty(dstStart++, val);
+				val = getProperty(dstStart++);
 				newvec.setProperty(dsti++, val);
 			}
 
@@ -882,7 +916,7 @@ Object::shuffle(const Value& src, int32_t srcStart, int32_t srcCount, int32_t sr
 
 		// copy any remaining items
 		while (dsti < size) {
-			getProperty(dstStart++, val);
+			val = getProperty(dstStart++);
 			newvec.setProperty(dsti++, val);
 		}
 
@@ -891,15 +925,153 @@ Object::shuffle(const Value& src, int32_t srcStart, int32_t srcCount, int32_t sr
 	}
 }
 
+Value
+Object::_find(const String& name, Object* lib)
+{
+	// look in this and then up the parent chain
+	Value val = getProperty(name);
+	if (val.isObject() || val.isFunction())
+		return val;
+		
+	for (Value parent = getParent(); parent.isObject(); parent = parent.getObject()->getParent()) {
+		val = parent.getProperty(name);
+		if (val.isObject() || val.isFunction())
+			return val;
+	}
+	
+	// not found, look in lib
+	if (lib) {
+		val = lib->getProperty(name);
+		if (val.isObject() || val.isFunction())
+			return val;
+	}
+	
+	// not found in the chain, look in global
+	val = getEngine()->getGlobal().getProperty(name);
+	
+	if (val.isObject() || val.isFunction())
+		return val;
+		
+	// construct a property object
+	val = new Object();
+	val.setProperty("__FusionPropertyName", name);
+	return val;
+}
+
+void
+Object::addChild(const Value& val)
+{
+	// default behavior is to add children to a hidden list. This
+	// can be overridden
+	Value c = getProperty("__children");
+	if (c.isUndefined()) {
+		c = getEngine()->createObject("Array");
+		setProperty("__children", c);
+	}
+	
+	c.callProperty("append", c, val);
+}
+
+uint32_t
+Object::getNumChildren() const
+{
+	return getProperty("__children").getNum();
+}
+
+Value
+Object::getChild(int32_t i)
+{
+	// default behavior is to get a child out of the __children list.
+	// This can be overridden
+	Value c = getProperty("__children");
+	if (c.isUndefined())
+		return Value();
+		
+	return c.getProperty(i);
+}
+
+void
+Object::_addChild(const Value& obj)
+{
+	// see if this is a property
+	Value prop = obj.getProperty("__FusionPropertyName");
+	if (prop.isUndefined())
+		addChild(obj);
+	else {
+		// it is a property object, add it as an attr
+		Value val = obj.getProperty("value");
+		if (val.isUndefined()) {
+			// We can also accept a single child
+			if (obj.isObject())
+				val = obj.getObject()->getChild(0);
+		}
+		
+		if (!val.isUndefined())
+			setProperty(prop, val);
+	}
+}
+
+void
+Object::_addAttrs(const Value& attrs)
+{
+	if (attrs.isObject() || attrs.isTable()) {
+		Value v;
+		for (Value::Iterator i(attrs); !i.isDone(); i.next()) {
+			String key = Value(i.key()).getString();
+			if (key == "id") {
+				// set the id in the parent
+				Value parent = getParent();
+				if (parent.isObject()) {
+					parent.setProperty(i.value().getString(), Value(this));
+				}
+				continue;
+			}
+			//if (!hasOwnProperty(key)) {
+			//	Engine::getEngine()->log(L_ERROR, "engine", "property '%s' does not exist for this object", key.getString());
+			//}
+			//else {
+				setProperty(key, i.value());
+			//}
+		}
+	}
+}
+
+void
+Object::_setfenv(const Value& f)
+{
+	// stack:func or index
+	Value t = _getTable();
+	getEngine()->getGlobal().callProperty("setfenv", f, t);
+}
+
+Value
+Object::_getTable()
+{
+	// stack:func or index
+	Args args(getEngine());
+	args.push(this);			// this
+	args.pushfenv(-1);			// this,t
+	Value t = args[-1];
+	args.pop(2);
+	return t;
+}
+
 void
 Object::ref()
 {
 	assert(myRefCount >= 0);
 	if (myRefCount++ == 0) {
-		Args args(myEngine);
-		args.push(this);
-		myRef = args.ref();
-	}
+		if (getEngine()) {
+			Args args(getEngine());
+			args.push(this);
+			myRef = args.ref();
+		}
+		else {
+			Args args(Engine::getStaticState());
+			args.push(this);
+			myRef = args.ref();
+		}
+ 	}
 }
 
 void
@@ -909,7 +1081,7 @@ Object::unref()
 	if (--myRefCount <= 0) {
 		assert(myRef != 0);
 		if (myRef != 0) {
-			Args args(myEngine);
+			Args args(getEngine());
 			args.unref(myRef);
 			myRef = 0;
 		}
@@ -964,15 +1136,17 @@ Object::eval(const String& s)
 	args.push(this);
 	if (args.call(1,1) != 0) {
 		Value err = args[-1];
-		IEngine::getIEngine()->log(L_ERROR,"engine","eval error:%s", err.getString().getString());
+		Engine::getEngine()->log(L_ERROR,"engine","eval error:%s", err.getString().getString());
 		String line = args.getWhere(1);
 		if (!line.isEmpty()) {
-			IEngine::getIEngine()->log(L_ERROR,"lua   ","    called from:%s", line.getString());
+			Engine::getEngine()->log(L_ERROR,"lua   ","    called from:%s", line.getString());
 		}
 		return 0;
 	}
-
-	return args[-1];
+	
+	val = args[-1];
+	args.pop();
+	return val;
 }
 
 int
@@ -1087,3 +1261,119 @@ Object::pushautofenv(Args& args)
 
 	return 1;
 }
+
+Value
+Object::createEventFunction(const String& func)
+{
+	// wrap the passed string as a function that can be used as
+	// an event function. The function created will have the
+	// arguments (self, value) and the resulting function
+	// will be given the parent's table as its fenv. If there
+	// is no parent, it will be given the object's table.
+	
+	// get rid of any '\n' sequences
+	Value f;
+	Fusion::String s = "return function(self, value)\n";
+	s += func;
+	s += "\nend";
+	f.setValue();
+	f = eval(s);
+	
+	// set the fenv to the parent object so we can access node names
+	if (f.isFunction()) {
+		Value parent = getParent();
+		if (!parent.isObject())
+			parent = this;
+		
+		if (parent.isObject()) {
+			Value t = parent.getObject()->_getTable();
+			
+			Args args(getEngine());
+			args.push(f);
+			args.push(t);
+			args.setfenv(-2);
+			args.pop();
+		}
+	}
+	
+	return f;
+}
+
+void
+Object::setParent(Value parent)
+{
+	Args args(getEngine());
+	args.push(parent);
+	myParent = args.weakref();
+}
+
+Value
+Object::getParent()
+{
+	Args args(getEngine());
+	args.pushWeakRef(myParent);
+	Value parent = args[-1];
+	args.pop();
+	return parent;
+}
+
+void
+Object::addEventProperty(Fusion::Value& container, const Fusion::String& prop, Fusion::Value& func)
+{
+	if (myEventList == NULL)
+		myEventList = new OrderedArray<Fusion::String, Fusion::Value>;
+	
+	// set the fenv of the function to the passed container
+	if (container.isObject()) {
+		Value t = container.getObject()->_getTable();
+		Args args(getEngine());
+		args.push(func);
+		args.push(t);
+		args.setfenv(-2);
+		args.pop();
+	}
+	
+	// Save the name so it doesn't get tossed
+	Fusion::String internalName = "__";
+	internalName += prop;
+	setProperty(internalName, func);
+	
+	myEventList->insert(prop, func);
+}
+
+void
+Object::removeEventProperty(const String& prop)
+{
+	if (myEventList == NULL)
+		return;
+		
+	int32_t i = myEventList->find(prop);
+	if (i < 0)
+		return;
+		
+	String internalName = "__";
+	internalName += prop;
+	setProperty(internalName, Value());
+	myEventList->removeIndex(i);
+}
+
+Value
+Object::getValue(HintType type) const
+{
+	return (type == HINT_STRING) ? Value(toString()) : Value();
+}
+
+String
+Object::getFileBase() const
+{
+	String s = getProperty("__fileBase").getString();
+	if (s.isEmpty()) {
+		if (getParent().isObject())
+			s = getParent().getObject()->getProperty("__fileBase").getString();
+		if (s.isEmpty())
+			s = getEngine()->getGlobal().getProperty("__fileBase").getString();
+	}
+	return s;
+}
+
+

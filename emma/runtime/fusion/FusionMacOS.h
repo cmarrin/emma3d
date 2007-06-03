@@ -31,6 +31,8 @@ http://www.gnu.org/copyleft/lesser.txt
 #error "Wrong include directives for this platform !!!"
 #endif
 
+#define _strdup strdup
+
 #define INT64(i) i##i64
 #define UINT64(i) i##Ui64
 
@@ -40,7 +42,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #  	define FUSION_EXPORT
 #endif
 
-#define FUSIONDIRECT_EXPORT
+#define FUSION_DIRECT_EXPORT
 
 #define FUSION_CW_EXPORT
 
@@ -54,13 +56,13 @@ namespace Fusion {
 	// define the thread ID type
 	typedef pthread_t threadid_t;
 
-	#define M_NAN	    (::nan(NULL))
-	#define M_INF	    (::__inf())
-	#define M_MINUS_INF	(-::__inf())
+	#define M_NAN	    (nan(NULL))
+	#define M_INF	    (__inf())
+	#define M_MINUS_INF	(-__inf())
 
-	#define IS_INF(n)   (::__isinfd(n))
+	#define IS_INF(n)   (isinf(n))
 
-	#define IS_NAN(n)	(::__isnand(n))
+	#define IS_NAN(n)	(isnan(n))
 					 
 	// these inlines define the mechanism for creating and accessing
 	// Thread Local Storage (TLS)

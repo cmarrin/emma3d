@@ -1,26 +1,36 @@
 /*-------------------------------------------------------------------------
 This source file is a part of Fusion
-(Javascript/Lua Object Model System)
 
 For the latest info, see http://www.emma3d.org/
 
-Copyright (c) 2005 Manyone Foundation http://www.manyone.net
-Also see acknowledgements in ***
+Copyright (c) 2006, Murat Aktihanoglu, Chris Marrin, Rob Myers
+All rights reserved.
 
-This library is free software; you can redistribute it and/or modify it
-under the terms of the GNU Lesser General Public License (LGPL) as 
-published by the Free Software Foundation; either version 2.1 of the 
-License, or (at your option) any later version.
+Redistribution and use in source and binary forms, with or without 
+modification, are permitted provided that the following conditions are met:
 
-This library is distributed in the hope that it will be useful, but 
-WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY 
-or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public 
-License for more details.
-
-You should have received a copy of the GNU Lesser General Public License 
-along with this library; if not, write to the Free Software Foundation, 
-Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA or go to
-http://www.gnu.org/copyleft/lesser.txt
+    - Redistributions of source code must retain the above copyright notice, 
+	  this list of conditions and the following disclaimer.
+	  
+    - Redistributions in binary form must reproduce the above copyright 
+	  notice, this list of conditions and the following disclaimer in the 
+	  documentation and/or other materials provided with the distribution.
+	  
+    - Neither the name of the <ORGANIZATION> nor the names of its 
+	  contributors may be used to endorse or promote products derived from 
+	  this software without specific prior written permission.
+	  
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE 
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE 
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE 
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR 
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF 
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS 
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN 
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) 
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE 
+POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 #pragma once
 
@@ -86,16 +96,16 @@ namespace Fusion {
 						NOTFOUND=1005, 
 						NOTENOUGHDATA=1006, 
 						FINISHED=1007, 
-						NOT_IMPLEMENTED_YET=1008,
-						NOT_IMPLEMENTED=1009,
-						NO_CHANGE=1010,
+						NOTIMPLEMENTEDYET=1008,
+						NOTIMPLEMENTED=1009,
+						NOCHANGE=1010,
 
 						// these are device related error codes returned by DataStream
 						BADDEV=1011,				// device string syntax is invalid
 						DEVNOTSUP=1012,				// mimetype for device not in list
 						PROTNOTSUP=1013,			// protocol not in list
-						NOWRITESTR=1014,			// write to openString not allowed
-						BADFILENAME=1015,			// invalid filename
+						BADFILENAME=1014,			// invalid filename
+						MUSTBEWRITESTRING=1015,		// tried to reopen a file that was not a write string
 
 						// these are standard errno error codes. They have the same error
 						// codes as in errno.h for simplicity. Therefore all the Fusion
@@ -160,13 +170,13 @@ namespace Fusion {
 					HINT_ROTATION,
 					HINT_COLOR3F,
 					HINT_COLOR4F,
+					HINT_MATRIX,
 					HINT_NONE };
 
 	enum SeekType { ST_SET, ST_END, ST_CUR };
 
 	// forward class declarations
 	// this reduces cross-dependencies a lot
-	class IObject;
 	class IEngine;
 	class ILogger;
 	class UString;

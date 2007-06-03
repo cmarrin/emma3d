@@ -29,6 +29,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "FusionVec2f.h"
 #include "FusionVec3f.h"
 #include "FusionVec4f.h"
+#include "FusionMatrix.h"
 #include "FusionRotation.h"
 #include "FusionColor3f.h"
 #include "FusionColor4f.h"
@@ -196,20 +197,24 @@ namespace Fusion {
 		friend class Args;
 
 	public:
+		// Note: T_FLOATARRAY and T_INT32ARRAY never appear in the type field. They
+		// always appears as a userdata. But this is used to determine if
+		// the userdata is a FloatArray or Int32Array so it can be converted to and 
+		// from a vector
 		enum ValueType { T_BOOLEAN, T_INT32, T_INT64, T_NUMBER, T_UTF8STRING, 
 						 T_OBJECT, T_TABLE, T_FUNCTION, T_ID_S, T_ID_I, 
-						 T_VEC2F, T_VEC3F, T_VEC4F, T_ROTATION, T_COLOR3F, T_COLOR4F,
-						 T_USERDATA, T_LIGHTUSERDATA, T_NIL };
+						 T_VEC2F, T_VEC3F, T_VEC4F, T_ROTATION, T_COLOR3F, T_COLOR4F, 
+						 T_MATRIX, T_USERDATA, T_LIGHTUSERDATA, 
+						 T_FLOATARRAY, T_INT32ARRAY, T_NIL, T_UNDEFINED };
 
 		Value()						 : myState(NULL), myType(T_INT32)	  { setValue(); }
 		Value(double v)				 : myState(NULL), myType(T_INT32)	  { setValue(v); }
 		Value(int32_t v)			 : myState(NULL), myType(T_INT32)	  { setValue(v); }
 		Value(int64_t v)			 : myState(NULL), myType(T_INT32)	  { setValue(v); }
 		Value(const Id& v)			 : myState(NULL), myType(T_INT32)	  { setValue(v); }
-		Value(const String& s)	 : myState(NULL), myType(T_INT32)	  { setValue(s); }
+		Value(const String& s)		 : myState(NULL), myType(T_INT32)	  { setValue(s); }
 		Value(const char* s)		 : myState(NULL), myType(T_INT32)	  { setValue(s); }
 		Value(bool v)				 : myState(NULL), myType(T_INT32)	  { setValue(v); }
-		Value(IObject* obj)			 : myState(NULL), myType(T_INT32)	  { setValue(obj); }
 		Value(Object* obj)			 : myState(NULL), myType(T_INT32)	  { setValue(obj); }
 		Value(void* v)				 : myState(NULL), myType(T_INT32)	  { setValue(v); }
 		Value(const Value& v)		 : myState(NULL), myType(T_INT32)	  { setValue(v); }
@@ -219,6 +224,7 @@ namespace Fusion {
 		Value(const Rotation& v)	 : myState(NULL), myType(T_INT32)	  { setValue(v); }
 		Value(const Color3f& v)		 : myState(NULL), myType(T_INT32)	  { setValue(v); }
 		Value(const Color4f& v)		 : myState(NULL), myType(T_INT32)	  { setValue(v); }
+		Value(const Matrix& v)		 : myState(NULL), myType(T_INT32)	  { setValue(v); }
 
 		virtual ~Value()	{ _clearValue(); }
 
@@ -253,6 +259,7 @@ namespace Fusion {
 		operator Rotation() const		{ Rotation v; getValue(v); return v; }
 		operator Color3f() const		{ Color3f v; getValue(v); return v; }
 		operator Color4f() const		{ Color4f v; getValue(v); return v; }
+		operator Matrix() const			{ Matrix m; getValue(m); return m; }
 
 		Value &		operator =(const Value& v)
 		{
@@ -261,6 +268,7 @@ namespace Fusion {
 		}
 
 		bool	isNil() const			{ return myType == T_NIL; }
+		bool	isUndefined() const		{ return myType == T_UNDEFINED; }
 		bool	isBoolean() const		{ return myType == T_BOOLEAN; }
 		bool	isInt32() const			{ return myType == T_INT32; }
 		bool	isInt64() const			{ return myType == T_INT64; }
@@ -278,20 +286,63 @@ namespace Fusion {
 		bool	isRotation() const		{ return getType() == T_ROTATION; }
 		bool	isColor3f() const		{ return getType() == T_COLOR3F; }
 		bool	isColor4f() const		{ return getType() == T_COLOR4F; }
+		bool	isMatrix() const		{ return getType() == T_MATRIX; }
 
 		FUSION_CW_EXPORT virtual uint32_t		getElementSize() const;
 		FUSION_CW_EXPORT virtual uint32_t		getNum() const;
 		FUSION_CW_EXPORT virtual void			setNum(uint32_t n);
-		FUSION_CW_EXPORT virtual ResultType		getProperty(const Id& id, Value& val) const;
+		FUSION_CW_EXPORT virtual Value			getProperty(const Id& id) const;
 		FUSION_CW_EXPORT virtual ResultType		setProperty(const Id&, const Value&);
-		FUSION_CW_EXPORT virtual ResultType		callProperty(const Id& id, Value& retval) const;
-		FUSION_CW_EXPORT virtual ResultType		callProperty(const Id& id, Value& retval, const Value& val) const;
-		FUSION_CW_EXPORT virtual ResultType		callProperty(const Id& id, Value& retval, Args& args, int32_t nargs) const;
-		FUSION_CW_EXPORT virtual ResultType		callValue(Value& retval) const;
-		FUSION_CW_EXPORT virtual ResultType		callValue(Value& retval, const Value& val) const;
-		FUSION_CW_EXPORT virtual ResultType		callValue(Value& retval, Args& args, int32_t nargs) const;
-
-		virtual void			setValue()						{ _clearValue(); myType = T_NIL; }
+		FUSION_CW_EXPORT virtual bool			hasProperty(const Id& id) const;
+		
+		FUSION_CW_EXPORT virtual bool			isCallable() const;
+		FUSION_CW_EXPORT virtual bool			isPropertyCallable(const Id& id) const
+		{
+			Value val = getProperty(id);
+			return val.isCallable();
+		}
+		
+		FUSION_CW_EXPORT bool					isPrototypeOf(Object* obj) const;
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id) const;
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, const Value& val1) const;
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, const Value& val1, const Value& val2) const;
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, const Value& val1, const Value& val2, const Value& val3) const;
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, const Value& val1, const Value& val2, const Value& val3, const Value& val4) const;
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+															const Value& val5) const;
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+															const Value& val5, const Value& val6) const;
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+															const Value& val5, const Value& val6, const Value& val7) const;
+		FUSION_CW_EXPORT virtual Value			callProperty(const Id& id, Args& args, int32_t nargs) const;
+		
+		FUSION_CW_EXPORT virtual Value			callValue() const;
+		FUSION_CW_EXPORT virtual Value			callValue(const Value& val1) const;
+		FUSION_CW_EXPORT virtual Value			callValue(const Value& val1, const Value& val2) const;
+		FUSION_CW_EXPORT virtual Value			callValue(const Value& val1, const Value& val2, const Value& val3) const;
+		FUSION_CW_EXPORT virtual Value			callValue(const Value& val1, const Value& val2, const Value& val3, const Value& val4) const;
+		FUSION_CW_EXPORT virtual Value			callValue(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+															const Value& val5) const;
+		FUSION_CW_EXPORT virtual Value			callValue(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+															const Value& val5, const Value& val6) const;
+		FUSION_CW_EXPORT virtual Value			callValue(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+															const Value& val5, const Value& val6, const Value& val7) const;
+		FUSION_CW_EXPORT virtual Value			callValue(Args& args, int32_t nargs) const;
+		
+		FUSION_CW_EXPORT virtual Object*		create() const;
+		FUSION_CW_EXPORT virtual Object*		create(const Value& val1) const;
+		FUSION_CW_EXPORT virtual Object*		create(const Value& val1, const Value& val2) const;
+		FUSION_CW_EXPORT virtual Object*		create(const Value& val1, const Value& val2, const Value& val3) const;
+		FUSION_CW_EXPORT virtual Object*		create(const Value& val1, const Value& val2, const Value& val3, const Value& val4) const;
+		FUSION_CW_EXPORT virtual Object*		create(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+														const Value& val5) const;
+		FUSION_CW_EXPORT virtual Object*		create(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+														const Value& val5, const Value& val6) const;
+		FUSION_CW_EXPORT virtual Object*		create(const Value& val1, const Value& val2, const Value& val3, const Value& val4, 
+														const Value& val5, const Value& val6, const Value& val7) const;
+		FUSION_CW_EXPORT virtual Object*		create(Args& args, int32_t nargs) const;
+		
+		virtual void			setValue()						{ _clearValue(); myType = T_UNDEFINED; }
 
 		virtual void	setValue(double v)
 		{
@@ -351,21 +402,9 @@ namespace Fusion {
 			myValue.i = v ? 1 : 0;
 		}
 
-		virtual void	setValue(const IObject* obj)	{ setValue(reinterpret_cast<Object*>(const_cast<IObject*>(obj))); }
-		virtual void	setValue(IObject* obj)			{ setValue(reinterpret_cast<Object*>(obj)); }
 		virtual void	setValue(const Object* obj)		{ setValue(reinterpret_cast<Object*>(const_cast<Object*>(obj))); }
-		virtual void	setValue(Object* obj)
-		{
-			_clearValue();
-			if (obj == NULL) {
-				setValue();
-			}
-			else {
-				myType = T_OBJECT;
-				myValue.obj = obj;
-			}
-		}
-
+		virtual void	setValue(Object* obj);
+		
 		virtual void	setValue(void* p)
 		{
 			_clearValue();
@@ -434,44 +473,29 @@ namespace Fusion {
 			myValue.vec[3] = v[3];
 		}
 
-		FUSION_CW_EXPORT virtual void	setValue(Args& args, int32_t i);
-
-		virtual void	setValue(const Value& v)
+		virtual void	setValue(const Matrix& m)
 		{
-			_clearValue();
-			myType = v.myType;
-			myState = v.myState;
-			switch(myType) {
-				case T_BOOLEAN:			myValue.i = v.myValue.i; break;
-				case T_INT32:
-				case T_ID_I:			myValue.i = v.myValue.i; break;
-				case T_INT64:			myValue.i64 = v.myValue.i64; break;
-				case T_ID_S:		
-				case T_UTF8STRING:		myType = T_INT32; setValue(v.myValue.us); myType = T_UTF8STRING; break;
-				case T_NUMBER:			myValue.d = v.myValue.d; break;
-				case T_OBJECT:			myValue.obj = v.myValue.obj; break;
-				case T_USERDATA:
-				case T_TABLE:
-				case T_FUNCTION:		myValue.i = _copyTable(v.myValue.i); break;
-				case T_LIGHTUSERDATA:	myValue.ptr = v.myValue.ptr; break;
-				case T_NIL:				break;
-				case T_VEC2F:			memcpy(myValue.vec, v.myValue.vec, sizeof(float)*2); break;
-				case T_VEC3F:			memcpy(myValue.vec, v.myValue.vec, sizeof(float)*3); break;
-				case T_VEC4F:			memcpy(myValue.vec, v.myValue.vec, sizeof(float)*4); break;
-				case T_ROTATION:		memcpy(myValue.vec, v.myValue.vec, sizeof(float)*4); break;
-				case T_COLOR3F:			memcpy(myValue.vec, v.myValue.vec, sizeof(float)*3); break;
-				case T_COLOR4F:			memcpy(myValue.vec, v.myValue.vec, sizeof(float)*4); break;
-				default:				setValue(v.getObject()); break;
+			// optimization
+			if (getType() == T_MATRIX) {
+				*(myValue.mat) = m;
+			}
+			else {
+				_clearValue();
+				setType(T_MATRIX);
+				myValue.mat = new Matrix(m);
 			}
 		}
-
+		
+		FUSION_CW_EXPORT virtual void			setValue(Args& args, int32_t i);
+		FUSION_CW_EXPORT virtual void			setValue(const Value& v);
+		
 		FUSION_CW_EXPORT virtual Id				getId() const;
 		FUSION_CW_EXPORT virtual bool			getBoolean() const;
 		FUSION_CW_EXPORT virtual double			getNumber() const;
 		FUSION_CW_EXPORT virtual int32_t		getInt32() const;
 		FUSION_CW_EXPORT virtual int64_t		getInt64() const;
 		FUSION_CW_EXPORT virtual bool			getString(String& s) const;
-		FUSION_CW_EXPORT virtual String		getString() const;
+		FUSION_CW_EXPORT virtual String			getString() const;
 		FUSION_CW_EXPORT virtual void			getString(const char*&);
 		FUSION_CW_EXPORT virtual Object*		getObject() const;
 		FUSION_CW_EXPORT virtual void*			getUserData() const;
@@ -491,7 +515,8 @@ namespace Fusion {
 		FUSION_CW_EXPORT virtual bool			getValue(Rotation& v) const;
 		FUSION_CW_EXPORT virtual bool			getValue(Color3f& v) const;
 		FUSION_CW_EXPORT virtual bool			getValue(Color4f& v) const;
-
+		FUSION_CW_EXPORT virtual bool			getValue(Matrix& m) const;
+		
 		ValueType				getType() const			{ return myType; }
 		void					setType(ValueType t)	{ myType = t; }
 
@@ -501,6 +526,28 @@ namespace Fusion {
 			return (myType == T_TABLE || myType == T_USERDATA || myType == T_FUNCTION) ? myValue.i : 0;
 		}
 
+		FUSION_CW_EXPORT	virtual ResultType		_callValue(Args& args, int32_t nargs, Value& retval) const;
+		static ResultType	doCall(const Id& id, Args& args, int32_t nargs, Value& retval);
+		
+		static Value		createTable();
+		
+		void				insert(int32_t i, const Value& val);
+		void				insert(const Value& val)				{ insert(-1, val); }
+		
+		Value				remove(int32_t i);
+		Value				remove()						{ return remove(-1); }
+		
+		void				copyArray(const Value& _val);
+		
+		Value				parse()
+		{
+			Value val;
+			_parseString(getString(), val);
+			return val;
+		}
+
+		class Iterator;
+
 	protected:
 		int32_t		_copyTable(int32_t t);
 		void		_clearTable(int32_t t);
@@ -509,12 +556,18 @@ namespace Fusion {
 
 		uint32_t	_getTableSize(int32_t t) const; 
 
-		Value		_makeVector() const;
+		Value		_makeVector(ValueType t) const;
+		bool		_setVectorProperty(int32_t i, double v);
+		float*		_getVectorFloatV();
 		static void	_parseString(const char* str, Value& val);
 
 		void _clearValue()
 		{
 			switch(myType) {
+				case T_MATRIX:
+					delete myValue.mat;
+					myValue.mat = NULL;
+					break;
 				case T_ID_S:
 				case T_UTF8STRING:
 					if (myValue.us != NULL) {
@@ -540,10 +593,35 @@ namespace Fusion {
 			Object*			obj;
 			void*			ptr;
 			char*			us;
+			Matrix*			mat;
 			float			vec[4];
 		} myValue;
 
 		lua_State* myState;
+	};
+	
+	/**
+	 * Property iterator class
+	 * Handy class for iterating over all of the properties of an object.
+	 * Example usage:
+	 *   for ( Object::Iterator i(this); !i.isDone(); i.next() ) {
+	 *       Value key = i.key();
+	 *       Value val = i.value();
+	 *       ... do something with key and val ...
+	 *   }
+	 */		
+	class Value::Iterator {
+	public:
+		Iterator(const Value& val);		~Iterator() { }
+		
+		bool isDone() { return myCurProp.isUndefined(); }
+		void next();
+		Value key() { return myCurProp; }
+		Value value() { return myCurVal; }
+			
+	private:
+		Value		myTable;
+		Value		myCurProp, myCurVal;
 	};
 
 } // end namespace Fusion

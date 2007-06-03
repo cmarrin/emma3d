@@ -79,6 +79,7 @@ File::initializeClass()
 	registerStaticFunction("rename", &File::_rename);
 	registerStaticFunction("execute", &File::_execute);
 	registerStaticFunction("getcwd", &File::getcwd);
+	registerStaticFunction("setenv", &File::setenv);
 
 	registerFunction("close", &File::close);
 	registerFunction("seek", &File::seek);
@@ -92,21 +93,21 @@ File::initializeClass()
 
 	// make File object wrappers for stdin, stdout and stderr
 	// also set the default input (index 1) and default output (index 2) props
-	File* f = dynamic_cast<File*>(create());
+	File* f = create(0);
 	if (f != NULL) {
-		f->myFile.open("device:@stdout");
+		f->myFile->open("device:@stdout");
 		setProperty("stdout", f);
 		setProperty(2, f);
 	}
-	f = dynamic_cast<File*>(create());
+	f = create(0);
 	if (f != NULL) {
-		f->myFile.open("device:@stdin");
+		f->myFile->open("device:@stdin");
 		setProperty("stdin", f);
 		setProperty(1, f);
 	}
-	f = dynamic_cast<File*>(create());
+	f = create(0);
 	if (f != NULL) {
-		f->myFile.open("device:@stderr");
+		f->myFile->open("device:@stderr");
 		setProperty("stderr", f);
 	}
 	return OK;
@@ -115,6 +116,13 @@ File::initializeClass()
 ResultType
 File::finalizeClass()
 {
+	return OK;
+}
+
+ResultType
+File::initialize(int32_t nargs)
+{
+	// do this later...
 	return OK;
 }
 
@@ -128,8 +136,7 @@ File::getIndex(lua_State* l)
 	// process the "extension" properties
 	// TODO: CFM - path is not really needed now that we are no longer doing filename resolution here
 	if (args.isEqual("extension", -1)) {
-		Value v;
-		getProperty("filename", v);
+		Value v = getProperty("filename");
 		String filename = v.getString();
 		int32_t i = filename.last('.');
 		args.pop(2);
@@ -138,6 +145,12 @@ File::getIndex(lua_State* l)
 	}
 	else
 		return Object::getIndex(l);
+}
+
+void
+File::setenv(const String& name, const String& value)
+{
+	Basic::setenv(name, value);
 }
 
 // open the passed file. args are filename, mode
@@ -172,9 +185,7 @@ File::_open(Args& args)
 	}
 
 	if (f == NULL) {
-		args.pushProperty("File");
-		Object* proto = args.getObject(-1);
-		f = dynamic_cast<File*>(proto->create());
+		f = create(0);
 	}
 
 	if (f == NULL) {
@@ -183,11 +194,15 @@ File::_open(Args& args)
 		args.push((double) FAILED);
 		return 3;
 	}
+	
+	// add in the filebase
+	String filebase = f->getFileBase();
+	if (filebase.isEmpty())
+		
 
 	if (!f->open(filename, mode)) {
 		args.push(Value());
-		Value err;
-		f->getProperty("error", err);
+		Value err = f->getProperty("error");
 		args.push(getErrorString((ResultType) (int32_t) err.getNumber()));
 		args.push((double) err.getNumber());
 		return 3;
@@ -217,7 +232,7 @@ File::open(const String& fileName, const String& mode)
 	else if (mode[0] == 'a')
 		aclmode = ACL_READ | ACL_WRITE;
 
-	if (!IEngine::getIEngine()->isACLAllowed(fileName, aclmode, path)) {
+	if (!Engine::getEngine()->isACLAllowed(fileName, aclmode, path)) {
 		setProperty("error", Value((double) PERM));
 		return false;
 	}
@@ -227,8 +242,8 @@ File::open(const String& fileName, const String& mode)
 	int32_t index = path.last('.');
 
 	if (index < 0 || path.getSubString(index+1) != "emx") {
-		ret = myFile.open(path, mode.isEmpty() ? "rb" : mode);
-		setProperty("error", Value((double) myFile.getErrorCode()));
+		ret = myFile->open(path, mode.isEmpty() ? "rb" : mode);
+		setProperty("error", Value((double) myFile->getErrorCode()));
 	}
 	else {
 		// if the filename ends in .emx, this is a native extension. 
@@ -257,7 +272,7 @@ File::open(const String& fileName, const String& mode)
 
 	}
 
-	setProperty("mimetype", Value(ret ? myFile.getMimeType() : String()));
+	setProperty("mimetype", Value(ret ? myFile->getMimeType() : String()));
 	myIsEOF = !ret;
 	return ret;
 }
@@ -273,7 +288,7 @@ File::close()
 		return true;
 	}
 
-	myFile.close();
+	myFile->close();
 	setProperty("error", Value(0.0));
 	return true;
 }
@@ -314,8 +329,7 @@ File::_read(Args& args)
 		args.pushProperty("File");
 		Object* proto = args.getObject(-1);
 		args.pop();
-		Value val;
-		proto->getProperty(1, val);
+		Value val = proto->getProperty(1);
 		f = dynamic_cast<File*>(val.getObject());
 	}
 
@@ -348,7 +362,7 @@ File::_readFile(Args& args, File* f, int32_t first)
 				}
 				else {
 					char* buf = new char[l];
-					int32_t size = f->myFile.read(buf, (uint32_t) l);
+					int32_t size = f->myFile->read(buf, (uint32_t) l);
 					success = size >= 0;
 					if (success) {
 						args.push(buf, size);
@@ -369,7 +383,7 @@ File::_readFile(Args& args, File* f, int32_t first)
 					case 'n':  /* number */
 						{
 							double v;
-							success = f->myFile.read(v);
+							success = f->myFile->read(v);
 							args.push(v);
 							break;
 						}
@@ -392,7 +406,7 @@ File::_readFile(Args& args, File* f, int32_t first)
 							size_t totsize = 0;
 
 							while(1) {
-								int32_t size = f->myFile.read(buf, BUFSIZ);
+								int32_t size = f->myFile->read(buf, BUFSIZ);
 								success = size >= 0;
 								if (success) {
 									char* tmp = totbuf;
@@ -458,8 +472,7 @@ File::_write(Args& args)
 		args.pushProperty("File");
 		Object* proto = args.getObject(-1);
 		args.pop();
-		Value val;
-		proto->getProperty(2, val);
+		Value val = proto->getProperty(2);
 		f = dynamic_cast<File*>(val.getObject());
 	}
 
@@ -471,8 +484,8 @@ File::_write(Args& args)
 	for (int32_t i = first; i <= args.getNum(); ++i) {
 		size_t size;
 		const char* s = args.getString(i, size);
-		size = f->myFile.write((void*) s, (uint32_t) size);
-		f->setProperty("error", Value((int32_t) f->myFile.getErrorCode()));
+		size = f->myFile->write((void*) s, (uint32_t) size);
+		f->setProperty("error", Value((int32_t) f->myFile->getErrorCode()));
 
 		if (size < 0) {
 			args.push(Value(false));
@@ -502,7 +515,7 @@ File::setvbuf(const String& mode, double size)
 	if (IS_NAN(size) || size <= 0)
 		size = BUFSIZ;
 
-	bool res = myFile.setvbuf(NULL, m, (size_t) size);
+	bool res = myFile->setvbuf(NULL, m, (size_t) size);
 	return res;
 }
 
@@ -514,7 +527,7 @@ File::seek(const String& mode, double offset)
 	}
 
 	if (myLoader != NULL) {
-		setProperty("error", Value((int32_t) NOT_IMPLEMENTED));
+		setProperty("error", Value((int32_t) NOTIMPLEMENTED));
 		return false;
 	}
 
@@ -530,8 +543,8 @@ File::seek(const String& mode, double offset)
 		return -1;
 	}
 
-	double ret = myFile.seek(offset, m);
-	setProperty("error", Value((int32_t) myFile.getErrorCode()));
+	double ret = myFile->seek(offset, m);
+	setProperty("error", Value((int32_t) myFile->getErrorCode()));
 	return ret;
 }
 
@@ -564,14 +577,13 @@ File::_lines(Args& args)
 
 		if (filename == "") {
 			// use input file
-			Value val;
-			proto->getProperty(1, val);
+			Value val = proto->getProperty(1);
 			f = dynamic_cast<File*>(val.getObject());
 		}
 		else {
-			f = dynamic_cast<File*>(proto->create());
+			f = create(0);
 			if (!f->open(filename, "r")) {
-				IEngine::getIEngine()->log(L_ERROR,"base  ","io.lines(): could not open '%s'", 
+				Engine::getEngine()->log(L_ERROR,"base  ","io.lines(): could not open '%s'", 
 																		filename.getString());
 				return 0;
 			}
@@ -581,7 +593,7 @@ File::_lines(Args& args)
 	}
 
 	if (f == NULL) {
-		IEngine::getIEngine()->log(L_ERROR,"base  ","io.lines: not a File object");
+		Engine::getEngine()->log(L_ERROR,"base  ","io.lines: not a File object");
 		return 0;
 	}
 
@@ -596,15 +608,15 @@ String
 File::readline()
 {
 	if (myLoader != NULL) {
-		setProperty("error", Value((int32_t) NOT_IMPLEMENTED));
+		setProperty("error", Value((int32_t) NOTIMPLEMENTED));
 		return "";
 	}
 
 	String s;
-	myFile.readline(s, BUFSIZ);
-	setProperty("error", Value((int32_t) myFile.getErrorCode()));
+	myFile->readline(s, BUFSIZ);
+	setProperty("error", Value((int32_t) myFile->getErrorCode()));
 
-	myIsEOF = myFile.getErrorCode() != OK || s.isEmpty();
+	myIsEOF = myFile->getErrorCode() != OK || s.isEmpty();
 
 	// strip CR and LF
 	// do this twice to get rid of both CR and LF in case there are both
@@ -629,9 +641,8 @@ File::openFileDialog(const Value& filter)
 {
 	const char** f = new const char*[filter.getNum()+1];
 	for (uint32_t i = 0; i < filter.getNum(); ++i) {
-		Value val;
-		filter.getProperty(i, val);
-		f[i] = strdup(val.getString());
+		Value val = filter.getProperty(i);
+		f[i] = _strdup(val.getString());
 	}
 	f[filter.getNum()] = "\0";
 
@@ -667,23 +678,22 @@ File::_setDefaultFile(Args& args, const char* name, int32_t i, const String& mod
 	Object* proto = args.getObject(-1);
 
 	if (proto == NULL) {
-		IEngine::getIEngine()->log(L_ERROR,"base  ","Internal error, failed to get 'File' prototype");
+		Engine::getEngine()->log(L_ERROR,"base  ","Internal error, failed to get 'File' prototype");
 		return 0;
 	}
 
 	if (args.getNum() == 0) {
-		Value val;
-		proto->getProperty(i, val);
+		Value val = proto->getProperty(i);
 		args.push(val);
 		return 1;
 	}
 
 	String filename = args[1].getString();
 	if (filename != "") {
-		File* f = dynamic_cast<File*>(proto->create());
+		File* f = create(0);
 		if (f != NULL) {
 			if (!f->open(filename, mode)) {
-				IEngine::getIEngine()->log(L_ERROR,"base  ","could not open '%s' as default %s file", 
+				Engine::getEngine()->log(L_ERROR,"base  ","could not open '%s' as default %s file", 
 																	filename.getString(), name);
 				return 0;
 			}
@@ -694,14 +704,14 @@ File::_setDefaultFile(Args& args, const char* name, int32_t i, const String& mod
 			return 1;
 		}
 		else {
-			IEngine::getIEngine()->log(L_ERROR,"base  ","Internal error, failed to create File instance");
+			Engine::getEngine()->log(L_ERROR,"base  ","Internal error, failed to create File instance");
 			return 0;
 		}
 	}
 	else {
 		File* f = dynamic_cast<File*>(args[1].getObject());
 		if (f == NULL) {
-			IEngine::getIEngine()->log(L_ERROR,"base  ","Invalid argument passed to io.%s()", name);
+			Engine::getEngine()->log(L_ERROR,"base  ","Invalid argument passed to io.%s()", name);
 			return 0;
 		}
 
@@ -715,15 +725,10 @@ File::_setDefaultFile(Args& args, const char* name, int32_t i, const String& mod
 Object*
 File::tmpfile()
 {
-	Value val;
-	IEngine::getIEngine()->getProperty("File", val);
-	Object* proto = val.getObject();
-	if (proto == NULL)
-		return NULL;
-	File* f = dynamic_cast<File*>(proto->create());
+	File* f = create(0);
 	if (f == NULL)
 		return NULL;
-	f->myFile.open("", "a");
+	f->myFile->open("", "a");
 	return f;
 }
 
@@ -733,7 +738,7 @@ File::type(Object* obj)
 	File* f = dynamic_cast<File*>(obj);
 	if (f == NULL)
 		return Value();
-	return f->myFile.isOpen() ? Value("file") : Value("closed file");
+	return f->myFile->isOpen() ? Value("file") : Value("closed file");
 }
 
 ResultType
@@ -741,7 +746,7 @@ File::remove(const String& filename)
 {
 	// do the ACL check
 	String path;
-	if (!IEngine::getIEngine()->isACLAllowed(filename, ACL_REMOVE, path)) {
+	if (!Engine::getEngine()->isACLAllowed(filename, ACL_REMOVE, path)) {
 		return PERM;
 	}
 
@@ -786,8 +791,8 @@ File::rename(const String& oldname, const String& newname)
 	// do the ACL check
 	String oldpath;
 	String newpath;
-	if (!IEngine::getIEngine()->isACLAllowed(oldname, ACL_RENAME, oldpath) || 
-								!IEngine::getIEngine()->isACLAllowed(newname, ACL_RENAME, newpath)) {
+	if (!Engine::getEngine()->isACLAllowed(oldname, ACL_RENAME, oldpath) || 
+								!Engine::getEngine()->isACLAllowed(newname, ACL_RENAME, newpath)) {
 		return PERM;
 	}
 
@@ -829,7 +834,7 @@ File::execute(const String& cmd)
 	// But the test will succeed if we have wide open permission and will fail
 	// if we have locked down permission. So for now it will work.
 	String dummy;
-	if (!IEngine::getIEngine()->isACLAllowed(cmd, ACL_EXEC, dummy)) {
+	if (!Engine::getEngine()->isACLAllowed(cmd, ACL_EXEC, dummy)) {
 		return PERM;
 	}
 

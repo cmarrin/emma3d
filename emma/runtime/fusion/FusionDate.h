@@ -49,14 +49,14 @@ namespace Fusion {
 
 	class Date : public Object {
 	protected:
+		Date() : myValue(0) { }
 		virtual ~Date() { }
 
 	public:
-		Date() : myValue(0) { }
-
 		DECLARE_CLASS(Date, Object);
 
-		virtual Fusion::ResultType	initialize();
+		virtual ResultType	initialize(int32_t nargs);
+		
 		virtual Fusion::ResultType	toString(Fusion::String& s) const	{ s = toLocaleString(); return OK; }
 
 		double	getDate() const;

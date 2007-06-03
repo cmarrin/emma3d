@@ -36,6 +36,7 @@ Array::initializeClass()
 	registerFunction("splice", &Object::splice);
 	registerFunction("shuffle", &Object::shuffle);
 	registerFunction("insert", &Object::insert);
+	registerFunction("pop", &Object::remove);
 	registerFunction("remove", &Object::remove);
 	return OK;
 }
@@ -47,32 +48,31 @@ Array::finalizeClass()
 }
 
 ResultType
-Array::initialize()
+Array::initialize(int32_t nargs)
 {
-	// stack: proto,arg0,...,argn
+	// stack: arg0,...,argn
 	// if there is only one arg and it
 	// is a number, set the Array length
 	// to this number
 	Args args(getEngine());
 
-	int32_t n = args.getNum()-1;
-	args.push(this);
-	args.pushfenv(-1);
-	args.remove(-2);
-	if (n == 1 && args.isNumber(2)) {
+	args.push(this);			// args,this
+	args.pushfenv(-1);			// args,fenv
+	if (nargs == 1 && args.isNumber(-2)) {
 		// passed in a size
-		myLength = (int32_t) args.getNumber(2);
+		myLength = (int32_t) args.getNumber(-2);
 	}
 	else {
-		myLength = n;
+		myLength = nargs;
 
-		for (int32_t i = 0; i < n; ++i) {
-			args.dup(i+2);
+		for (int32_t i = 0; i < nargs; ++i) {
+			args.dup(i-nargs-1);
 			args.setProperty(i, -2);
 		}
 	}
 
-	args.pop();
+	args.pop(nargs+1);
+	
 	return OK;
 }
 
@@ -103,7 +103,7 @@ Array::setValue(const Value& val)
 	setNum(n);
 	Value v;
 	for (uint32_t i = 0; i < n; ++i) {
-		val.getProperty(i, v);
+		v = val.getProperty(i);
 		setProperty(i, v);
 	}
 	return OK;

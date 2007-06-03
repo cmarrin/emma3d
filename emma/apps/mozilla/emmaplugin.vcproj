@@ -1,136 +1,184 @@
 <?xml version="1.0" encoding="Windows-1252"?>
 <VisualStudioProject
 	ProjectType="Visual C++"
-	Version="7.10"
+	Version="8.00"
 	Name="emmaplugin"
 	ProjectGUID="{15E64D27-3789-475F-81F2-77BD6C08D867}"
 	RootNamespace="emmaplugin"
-	Keyword="Win32Proj">
+	Keyword="Win32Proj"
+	>
 	<Platforms>
 		<Platform
-			Name="Win32"/>
+			Name="Win32"
+		/>
 	</Platforms>
+	<ToolFiles>
+	</ToolFiles>
 	<Configurations>
 		<Configuration
 			Name="Debug|Win32"
 			OutputDirectory="Debug"
 			IntermediateDirectory="Debug"
 			ConfigurationType="2"
-			CharacterSet="2">
+			InheritedPropertySheets="$(VCInstallDir)VCProjectDefaults\UpgradeFromVC71.vsprops"
+			CharacterSet="2"
+			>
+			<Tool
+				Name="VCPreBuildEventTool"
+			/>
+			<Tool
+				Name="VCCustomBuildTool"
+			/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"
+			/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"
+			/>
+			<Tool
+				Name="VCMIDLTool"
+			/>
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				AdditionalIncludeDirectories="..\..\runtime\emma;..\..\runtime\fusion;&quot;../../../dependencies/lib/win32/gecko-sdk-1.7.12/include&quot;;&quot;../../../dependencies/src/SDL-1.2.9/include&quot;"
 				PreprocessorDefinitions="XP_WIN, NPSCRIPTABLE_EXPORTS, _WINDOWS,  XP_WIN32,  MOZILLA_STRICT_API, XPCOM_GLUE, NPSIMPLE_EXPORTS, _X86_, WIN32;WINVER=0x0400;"
-				MinimalRebuild="TRUE"
+				MinimalRebuild="true"
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="3"
-				RuntimeTypeInfo="TRUE"
+				RuntimeTypeInfo="true"
 				UsePrecompiledHeader="0"
 				WarningLevel="3"
-				Detect64BitPortabilityProblems="FALSE"
-				DebugInformationFormat="3"/>
+				Detect64BitPortabilityProblems="false"
+				DebugInformationFormat="3"
+			/>
 			<Tool
-				Name="VCCustomBuildTool"/>
+				Name="VCManagedResourceCompilerTool"
+			/>
+			<Tool
+				Name="VCResourceCompilerTool"
+			/>
+			<Tool
+				Name="VCPreLinkEventTool"
+			/>
 			<Tool
 				Name="VCLinkerTool"
 				OutputFile="../../bin/$(ConfigurationName)/npemma.dll"
 				LinkIncremental="2"
 				AdditionalLibraryDirectories="../../lib/debug"
 				ModuleDefinitionFile="npscriptable.def"
-				GenerateDebugInformation="TRUE"
+				GenerateDebugInformation="true"
 				ProgramDatabaseFile="$(OutDir)/emmaplugin.pdb"
 				SubSystem="2"
 				ImportLibrary="$(ProjectDir)$(OutDir)/$(TargetName).lib"
-				TargetMachine="1"/>
+				TargetMachine="1"
+			/>
 			<Tool
-				Name="VCMIDLTool"/>
+				Name="VCALinkTool"
+			/>
+			<Tool
+				Name="VCManifestTool"
+			/>
+			<Tool
+				Name="VCXDCMakeTool"
+			/>
+			<Tool
+				Name="VCBscMakeTool"
+			/>
+			<Tool
+				Name="VCFxCopTool"
+			/>
+			<Tool
+				Name="VCAppVerifierTool"
+			/>
+			<Tool
+				Name="VCWebDeploymentTool"
+			/>
 			<Tool
 				Name="VCPostBuildEventTool"
-				CommandLine="IF &quot;%EMMA_BUILD_INSTALLS_PLUGINS%&quot;==&quot;1&quot; (
-echo ---
-IF EXIST &quot;c:\program files\mozilla firefox\plugins&quot; (
-echo Copying to Firefox plugins directory...
-copy /Y &quot;..\..\bin\$(OutDir)\npemma.dll&quot; &quot;c:\program files\mozilla firefox\plugins&quot;
-) ELSE (
-echo Firefox plugins directory not found
-)
-IF EXIST &quot;c:\program files\manyone\ApplicationFiles\plugins&quot; (
-echo Copying to ManyOne Browser plugins directory...
-copy /Y &quot;..\..\bin\$(OutDir)\npemma.dll&quot; &quot;c:\program files\manyone\ApplicationFiles\plugins&quot;
-) ELSE (
-echo ManyOne Browser plugins directory not found
-)
-echo ---
-)
-"/>
-			<Tool
-				Name="VCPreBuildEventTool"/>
-			<Tool
-				Name="VCPreLinkEventTool"/>
-			<Tool
-				Name="VCResourceCompilerTool"/>
-			<Tool
-				Name="VCWebServiceProxyGeneratorTool"/>
-			<Tool
-				Name="VCXMLDataGeneratorTool"/>
-			<Tool
-				Name="VCWebDeploymentTool"/>
-			<Tool
-				Name="VCManagedWrapperGeneratorTool"/>
-			<Tool
-				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+				CommandLine="IF &quot;%EMMA_BUILD_INSTALLS_PLUGINS%&quot;==&quot;1&quot; (&#x0D;&#x0A;echo ---&#x0D;&#x0A;IF EXIST &quot;c:\program files\mozilla firefox\plugins&quot; (&#x0D;&#x0A;echo Copying to Firefox plugins directory...&#x0D;&#x0A;copy /Y &quot;..\..\bin\$(OutDir)\npemma.dll&quot; &quot;c:\program files\mozilla firefox\plugins&quot;&#x0D;&#x0A;) ELSE (&#x0D;&#x0A;echo Firefox plugins directory not found&#x0D;&#x0A;)&#x0D;&#x0A;IF EXIST &quot;c:\program files\manyone\ApplicationFiles\plugins&quot; (&#x0D;&#x0A;echo Copying to ManyOne Browser plugins directory...&#x0D;&#x0A;copy /Y &quot;..\..\bin\$(OutDir)\npemma.dll&quot; &quot;c:\program files\manyone\ApplicationFiles\plugins&quot;&#x0D;&#x0A;) ELSE (&#x0D;&#x0A;echo ManyOne Browser plugins directory not found&#x0D;&#x0A;)&#x0D;&#x0A;echo ---&#x0D;&#x0A;)&#x0D;&#x0A;"
+			/>
 		</Configuration>
 		<Configuration
 			Name="Release|Win32"
 			OutputDirectory="Release"
 			IntermediateDirectory="Release"
 			ConfigurationType="2"
-			CharacterSet="2">
+			InheritedPropertySheets="$(VCInstallDir)VCProjectDefaults\UpgradeFromVC71.vsprops"
+			CharacterSet="2"
+			>
+			<Tool
+				Name="VCPreBuildEventTool"
+			/>
+			<Tool
+				Name="VCCustomBuildTool"
+			/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"
+			/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"
+			/>
+			<Tool
+				Name="VCMIDLTool"
+			/>
 			<Tool
 				Name="VCCLCompilerTool"
 				AdditionalIncludeDirectories="..\..\runtime\emma;..\..\runtime\fusion;&quot;../../../dependencies/lib/win32/gecko-sdk-1.7.12/include&quot;;&quot;../../../dependencies/src/SDL-1.2.9/include&quot;"
 				PreprocessorDefinitions="NDEBUG, XP_WIN, NPSCRIPTABLE_EXPORTS, _WINDOWS,  XP_WIN32,  MOZILLA_STRICT_API, XPCOM_GLUE, NPSIMPLE_EXPORTS, _X86_, WIN32;WINVER=0x0400;"
 				RuntimeLibrary="0"
-				RuntimeTypeInfo="TRUE"
+				RuntimeTypeInfo="true"
 				UsePrecompiledHeader="0"
 				WarningLevel="3"
-				Detect64BitPortabilityProblems="FALSE"
-				DebugInformationFormat="3"/>
+				Detect64BitPortabilityProblems="false"
+				DebugInformationFormat="3"
+			/>
 			<Tool
-				Name="VCCustomBuildTool"/>
+				Name="VCManagedResourceCompilerTool"
+			/>
+			<Tool
+				Name="VCResourceCompilerTool"
+			/>
+			<Tool
+				Name="VCPreLinkEventTool"
+			/>
 			<Tool
 				Name="VCLinkerTool"
 				OutputFile="../../bin/$(ConfigurationName)/npemma.dll"
 				LinkIncremental="1"
 				AdditionalLibraryDirectories="../../lib/release"
 				ModuleDefinitionFile="npscriptable.def"
-				GenerateDebugInformation="TRUE"
+				GenerateDebugInformation="true"
 				SubSystem="2"
 				OptimizeReferences="2"
 				EnableCOMDATFolding="2"
 				ImportLibrary="$(ProjectDir)$(OutDir)/$(TargetName).lib"
-				TargetMachine="1"/>
+				TargetMachine="1"
+			/>
 			<Tool
-				Name="VCMIDLTool"/>
+				Name="VCALinkTool"
+			/>
 			<Tool
-				Name="VCPostBuildEventTool"/>
+				Name="VCManifestTool"
+			/>
 			<Tool
-				Name="VCPreBuildEventTool"/>
+				Name="VCXDCMakeTool"
+			/>
 			<Tool
-				Name="VCPreLinkEventTool"/>
+				Name="VCBscMakeTool"
+			/>
 			<Tool
-				Name="VCResourceCompilerTool"/>
+				Name="VCFxCopTool"
+			/>
 			<Tool
-				Name="VCWebServiceProxyGeneratorTool"/>
+				Name="VCAppVerifierTool"
+			/>
 			<Tool
-				Name="VCXMLDataGeneratorTool"/>
+				Name="VCWebDeploymentTool"
+			/>
 			<Tool
-				Name="VCWebDeploymentTool"/>
-			<Tool
-				Name="VCManagedWrapperGeneratorTool"/>
-			<Tool
-				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+				Name="VCPostBuildEventTool"
+			/>
 		</Configuration>
 	</Configurations>
 	<References>
@@ -139,55 +187,70 @@ echo ---
 		<Filter
 			Name="Source Files"
 			Filter="cpp;c;cxx;def;odl;idl;hpj;bat;asm;asmx"
-			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}">
+			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}"
+			>
 			<File
-				RelativePath=".\EmmaAppHttp.cpp">
+				RelativePath=".\EmmaAppHttp.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\np_entry.cpp">
+				RelativePath=".\np_entry.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\npn_gate.cpp">
+				RelativePath=".\npn_gate.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\npp_gate.cpp">
+				RelativePath=".\npp_gate.cpp"
+				>
 			</File>
 			<File
-				RelativePath=".\npscriptable.def">
+				RelativePath=".\npscriptable.def"
+				>
 			</File>
 			<File
-				RelativePath=".\plugin.cpp">
+				RelativePath=".\plugin.cpp"
+				>
 			</File>
 		</Filter>
 		<Filter
 			Name="Header Files"
 			Filter="h;hpp;hxx;hm;inl;inc;xsd"
-			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}">
+			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}"
+			>
 			<File
-				RelativePath=".\EmmaAppHttp.h">
+				RelativePath=".\EmmaAppHttp.h"
+				>
 			</File>
 			<File
-				RelativePath=".\IAppHttpCallback.h">
+				RelativePath=".\IAppHttpCallback.h"
+				>
 			</File>
 			<File
-				RelativePath=".\plugin.h">
+				RelativePath=".\plugin.h"
+				>
 			</File>
 			<File
-				RelativePath=".\resource.h">
+				RelativePath=".\resource.h"
+				>
 			</File>
 		</Filter>
 		<Filter
 			Name="Resource Files"
 			Filter="rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx"
-			UniqueIdentifier="{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}">
+			UniqueIdentifier="{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}"
+			>
 			<File
-				RelativePath=".\npscriptable.rc">
+				RelativePath=".\npscriptable.rc"
+				>
 			</File>
 		</Filter>
 	</Files>
 	<Globals>
 		<Global
 			Name="DevPartner_IsInstrumented"
-			Value="1"/>
+			Value="1"
+		/>
 	</Globals>
 </VisualStudioProject>

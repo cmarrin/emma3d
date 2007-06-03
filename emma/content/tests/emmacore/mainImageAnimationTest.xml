@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fusion SYSTEM "Fusion-1.0.dtd">
+
+<!--
+/*########################################################################
+#
+#   Description:
+#   Test of emmacore
+#
+#   Author(s) : Rob Myers, after Chris Marrin
+#
+##########################################################################*/
+-->
+
+<fusion xmlns="http://www.emma3d.org/Emma/1.0" version="1.0"
+		xmlns:emmacore="http://www.emma3d.org/emmacore/1.0"
+		profile="emmacore">
+	<script><![CDATA[ 
+		print()
+		print()
+		print()
+		print("Test of emmacore.")
+		print()		
+		print("You should see an image and text animating on the screen.")
+		print()		
+	]]>
+	</script>
+
+	<emmacore:Window backgroundColor="1 1 1 1">
+		<emmacore:Image id="myImage" src="../assets/Sky_Water3.jpg" translation="0 0 0"/>
+		<emmacore:Timer interval="5" onFraction="myImageInterpolator.fraction = value; myImage.rotation = { 0,1,0,6.28*value}"/>
+		<emmacore:Interpolator id="myImageInterpolator"
+			key="0 0.5 1" keyValue="0 0 0, 0 1 0, 0 0 0" onValue="myImage.translation = value"/>
+		<emmacore:Text id="myText" color="#000000" fontFamily="Times New Roman" fontStyle="BoldItalic" fontSize="80" translation="-5 -1 0">
+			Hello World
+		</emmacore:Text>
+		<emmacore:Timer interval="7" onFraction="myTextInterpolator.fraction = value"/>
+		<emmacore:Interpolator id="myTextInterpolator"
+			key="0 0.5 1" keyValue="-5 -1 0, -2 -1 0, -5 -1 0" onValue="myText.translation = value"/>
+	</emmacore:Window>
+</fusion>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE layer SYSTEM "emma3d.dtd">
+
+<!--
+/*########################################################################
+#
+#   Description:
+#   Simple Test
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################*/
+-->
+
+<fusion xmlns="http://www.emma3d.org/Emma/1.0" version="1.0">
+	<script><![CDATA[
+		print()
+		print()
+		print()
+		print("Simple test")
+		print()
+		local a = Array()
+		print("OBJ.param1=", OBJ.param1) 
+		print("OBJ.param2=", OBJ.param2) 
+		print("OBJ.param3=", OBJ.param3)
+		print("OBJ.children[0].subparam1=", OBJ.children[0].subparam1) 
+	]]></script>
+	
+	<expose id="Object"/>
+	
+	<Object id="OBJ" param1="Hello" param2="123">
+		<param3 value="Another param"/>
+		<Object id="OBJ2" subparam1="Goodbye"/>
+	</Object>
+</fusion>

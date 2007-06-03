@@ -28,6 +28,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #error "Wrong include directives for this platform !!!"
 #endif
 
+#include <math.h>
 #include <cfloat>
 
 // force Emma to compile using an earlier version of Platform SDK header files
@@ -115,7 +116,7 @@ typedef char				int8_t;
 
 
 
-#define FUSIONDIRECT_EXPORT _FUSION_EXPORT
+#define FUSION_DIRECT_EXPORT _FUSION_EXPORT
 
 namespace Fusion {
 	// define a value that no thread can have on this platform

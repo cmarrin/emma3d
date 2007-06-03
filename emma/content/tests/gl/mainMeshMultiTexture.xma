@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE emma SYSTEM "Emma-1.0.dtd">
+
+<!--
+/*########################################################################
+#
+#   Description:
+#   Scene test with handmade mesh plus multitexturing
+#
+#   Author(s) : Murat Aktihanoglu Chris Marrin
+#
+##########################################################################*/
+-->
+
+<emma xmlns="http://www.emma3d.org/Emma/1.0" version="1.0"
+		xmlns:emmacore="http://www.emma3d.org/emmacore/1.0"
+		profile="emmacore">
+
+	<meta name="description" content="Multitexture Mesh test"/>
+	<meta name="author" content="Chris Marrin"/>
+
+	function initialize ( ) {
+		print();
+		print();
+		print();
+		print("Scene test with handmade mesh plus multitexturing");
+		print();
+		print("You should see a square mesh with rock wall texturing, plus the number 10");
+		print();
+	}
+
+	<!-- <emmacore:PointLight 
+		location="0 0 10"
+		color="1 1 1"
+		specularColor="1 1 1"
+		attenuation="1 0 0"
+		radius="1000"/> -->
+		
+	<emmacore:Mesh id="MESH"
+		vertex="
+			-2, 2, 0,  0.0, 0.0,
+			  2, 2, 0,  1.0, 0.0,
+			-2,-2, 0,  0.0, 1.0,
+			  2,-2, 0,  1.0, 1.0"
+		index="
+			0, 3, 1,
+			0, 2, 3"
+		type="TRIANGLES"
+		format="V3F T2F">
+		<emmacore:Material ambient="1 1 1 1"/>
+		<emmacore:Image src="../assets/wall_stone.jpg"/>
+		<emmacore:Image src="../assets/10points.JPG"/>
+	</emmacore:Mesh>
+
+	<emmacore:Timer interval="30" loop="true">
+		<onFraction>
+			MESH.rotation = { 0,1,0,value*math.pi*2 }
+			--local a = MESH.vertex
+			--a[1] = -6.0
+			--MESH.vertex = a
+		</onFraction>
+	</emmacore:Timer>
+</emma>

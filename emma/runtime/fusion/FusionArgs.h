@@ -61,8 +61,6 @@ namespace Fusion {
 		FUSION_CW_EXPORT void	push(const Value& val);
 		FUSION_CW_EXPORT void	push(Object* obj);
 		void					push(const Object* obj)		{ push(const_cast<Object*>(obj)); }
-		void					push(IObject* obj)			{ push((Object*) obj); }
-		void					push(const IObject* obj)	{ push((Object*) const_cast<IObject*>(obj)); }
 
 		FUSION_CW_EXPORT void	push(lua_CFunction f, int32_t nupvalues = 0);
 		FUSION_CW_EXPORT void	pushProperty(const char* s);
@@ -139,8 +137,11 @@ namespace Fusion {
 
 		FUSION_CW_EXPORT int32_t ref();
 		FUSION_CW_EXPORT void unref(int32_t r);
-
 		FUSION_CW_EXPORT void pushRef(int32_t r);
+
+		FUSION_CW_EXPORT int32_t weakref();
+		FUSION_CW_EXPORT void weakunref(int32_t r);
+		FUSION_CW_EXPORT void pushWeakRef(int32_t r);
 
 		lua_State*	getState() const		{ return myState; }
 
@@ -164,7 +165,7 @@ namespace Fusion {
 
 	private:
 		void		_initialize(Engine* e);
-
+		
 		lua_State*	myState;
 	};
 

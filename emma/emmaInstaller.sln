@@ -1,65 +1,51 @@
-Microsoft Visual Studio Solution File, Format Version 8.00
+Microsoft Visual Studio Solution File, Format Version 9.00
+# Visual C++ Express 2005
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "EmmaInstaller", "emmaInstaller.vdproj", "{32366453-B371-4069-A6F6-0F6408B94328}"
-	ProjectSection(ProjectDependencies) = postProject
-	EndProjectSection
 EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "EmmaContent", "installer\EmmaContent\EmmaContent.vdproj", "{48092BB0-CD64-4160-900F-712A525F4FCA}"
-	ProjectSection(ProjectDependencies) = postProject
-	EndProjectSection
 EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "EmmaCommon", "installer\EmmaCommon\EmmaCommon.vdproj", "{0A96945E-164C-40D7-9D39-0165D097B9DC}"
-	ProjectSection(ProjectDependencies) = postProject
-	EndProjectSection
 EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "EmmaDocs", "installer\EmmaDocs\EmmaDocs.vdproj", "{A0053B1A-EAB6-4299-8473-F08C7CA4954B}"
-	ProjectSection(ProjectDependencies) = postProject
-	EndProjectSection
 EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "EmmaExecDebug", "installer\EmmaExecDebug\EmmaExecDebug.vdproj", "{BFFEF562-7C1F-4C8F-94CD-C2095F3CF376}"
-	ProjectSection(ProjectDependencies) = postProject
-	EndProjectSection
 EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "EmmaExecRelease", "installer\EmmaExecRelease\EmmaExecRelease.vdproj", "{1D086BBD-1E28-4154-80C0-51ED3652F1C1}"
-	ProjectSection(ProjectDependencies) = postProject
-	EndProjectSection
 EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "EmmaInstallerDebug", "emmaInstallerDebug.vdproj", "{EC47F7E6-40FF-4706-9B30-BF5985CF6759}"
-	ProjectSection(ProjectDependencies) = postProject
-	EndProjectSection
 EndProject
 Global
-	GlobalSection(SolutionConfiguration) = preSolution
-		Debug = Debug
-		Release = Release
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Default = Debug|Default
+		Release|Default = Release|Default
 	EndGlobalSection
-	GlobalSection(ProjectConfiguration) = postSolution
-		{32366453-B371-4069-A6F6-0F6408B94328}.Debug.ActiveCfg = Debug
-		{32366453-B371-4069-A6F6-0F6408B94328}.Release.ActiveCfg = Release
-		{32366453-B371-4069-A6F6-0F6408B94328}.Release.Build.0 = Release
-		{48092BB0-CD64-4160-900F-712A525F4FCA}.Debug.ActiveCfg = Debug
-		{48092BB0-CD64-4160-900F-712A525F4FCA}.Debug.Build.0 = Debug
-		{48092BB0-CD64-4160-900F-712A525F4FCA}.Release.ActiveCfg = Release
-		{48092BB0-CD64-4160-900F-712A525F4FCA}.Release.Build.0 = Release
-		{0A96945E-164C-40D7-9D39-0165D097B9DC}.Debug.ActiveCfg = Debug
-		{0A96945E-164C-40D7-9D39-0165D097B9DC}.Debug.Build.0 = Debug
-		{0A96945E-164C-40D7-9D39-0165D097B9DC}.Release.ActiveCfg = Release
-		{0A96945E-164C-40D7-9D39-0165D097B9DC}.Release.Build.0 = Release
-		{A0053B1A-EAB6-4299-8473-F08C7CA4954B}.Debug.ActiveCfg = Debug
-		{A0053B1A-EAB6-4299-8473-F08C7CA4954B}.Debug.Build.0 = Debug
-		{A0053B1A-EAB6-4299-8473-F08C7CA4954B}.Release.ActiveCfg = Release
-		{A0053B1A-EAB6-4299-8473-F08C7CA4954B}.Release.Build.0 = Release
-		{BFFEF562-7C1F-4C8F-94CD-C2095F3CF376}.Debug.ActiveCfg = Debug
-		{BFFEF562-7C1F-4C8F-94CD-C2095F3CF376}.Debug.Build.0 = Debug
-		{BFFEF562-7C1F-4C8F-94CD-C2095F3CF376}.Release.ActiveCfg = Release
-		{1D086BBD-1E28-4154-80C0-51ED3652F1C1}.Debug.ActiveCfg = Debug
-		{1D086BBD-1E28-4154-80C0-51ED3652F1C1}.Release.ActiveCfg = Release
-		{1D086BBD-1E28-4154-80C0-51ED3652F1C1}.Release.Build.0 = Release
-		{EC47F7E6-40FF-4706-9B30-BF5985CF6759}.Debug.ActiveCfg = Debug
-		{EC47F7E6-40FF-4706-9B30-BF5985CF6759}.Debug.Build.0 = Debug
-		{EC47F7E6-40FF-4706-9B30-BF5985CF6759}.Release.ActiveCfg = Release
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{32366453-B371-4069-A6F6-0F6408B94328}.Debug|Default.ActiveCfg = Debug
+		{32366453-B371-4069-A6F6-0F6408B94328}.Release|Default.ActiveCfg = Release
+		{32366453-B371-4069-A6F6-0F6408B94328}.Release|Default.Build.0 = Release
+		{48092BB0-CD64-4160-900F-712A525F4FCA}.Debug|Default.ActiveCfg = Debug
+		{48092BB0-CD64-4160-900F-712A525F4FCA}.Debug|Default.Build.0 = Debug
+		{48092BB0-CD64-4160-900F-712A525F4FCA}.Release|Default.ActiveCfg = Release
+		{48092BB0-CD64-4160-900F-712A525F4FCA}.Release|Default.Build.0 = Release
+		{0A96945E-164C-40D7-9D39-0165D097B9DC}.Debug|Default.ActiveCfg = Debug
+		{0A96945E-164C-40D7-9D39-0165D097B9DC}.Debug|Default.Build.0 = Debug
+		{0A96945E-164C-40D7-9D39-0165D097B9DC}.Release|Default.ActiveCfg = Release
+		{0A96945E-164C-40D7-9D39-0165D097B9DC}.Release|Default.Build.0 = Release
+		{A0053B1A-EAB6-4299-8473-F08C7CA4954B}.Debug|Default.ActiveCfg = Debug
+		{A0053B1A-EAB6-4299-8473-F08C7CA4954B}.Debug|Default.Build.0 = Debug
+		{A0053B1A-EAB6-4299-8473-F08C7CA4954B}.Release|Default.ActiveCfg = Release
+		{A0053B1A-EAB6-4299-8473-F08C7CA4954B}.Release|Default.Build.0 = Release
+		{BFFEF562-7C1F-4C8F-94CD-C2095F3CF376}.Debug|Default.ActiveCfg = Debug
+		{BFFEF562-7C1F-4C8F-94CD-C2095F3CF376}.Debug|Default.Build.0 = Debug
+		{BFFEF562-7C1F-4C8F-94CD-C2095F3CF376}.Release|Default.ActiveCfg = Release
+		{1D086BBD-1E28-4154-80C0-51ED3652F1C1}.Debug|Default.ActiveCfg = Debug
+		{1D086BBD-1E28-4154-80C0-51ED3652F1C1}.Release|Default.ActiveCfg = Release
+		{1D086BBD-1E28-4154-80C0-51ED3652F1C1}.Release|Default.Build.0 = Release
+		{EC47F7E6-40FF-4706-9B30-BF5985CF6759}.Debug|Default.ActiveCfg = Debug
+		{EC47F7E6-40FF-4706-9B30-BF5985CF6759}.Debug|Default.Build.0 = Debug
+		{EC47F7E6-40FF-4706-9B30-BF5985CF6759}.Release|Default.ActiveCfg = Release
 	EndGlobalSection
-	GlobalSection(ExtensibilityGlobals) = postSolution
-	EndGlobalSection
-	GlobalSection(ExtensibilityAddIns) = postSolution
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
 	EndGlobalSection
 EndGlobal

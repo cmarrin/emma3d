@@ -1,0 +1,5 @@
+//
+// Prefix header for all source files of the 'emmacore' target in the 'emmacore' project.
+//
+
+#include <Carbon/Carbon.h>

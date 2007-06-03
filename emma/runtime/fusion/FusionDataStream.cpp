@@ -23,6 +23,7 @@ Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA or go to
 http://www.gnu.org/copyleft/lesser.txt
 -------------------------------------------------------------------------*/
 
+#include "FusionBasic.h"
 #include "FusionDataStream.h"
 #include "FusionIDataStreamHandler.h"
 
@@ -119,6 +120,43 @@ DataStream::open(const String& fileName, const char* mode)
 		return mimetype != NULL;
 	}
 
+	// check data: protocol
+	if (path.getSubString(0, 4) == "data:") {
+		// get the mimetype
+		int32_t i = path.first(';');
+		if (i >= 0) {
+			setMimeType(path.getSubString(5,i-1));
+			i++;
+		}
+		else
+			i = 5;
+			
+		int32_t j = path.first(',');
+		int32_t k;
+		if (j < 0)
+			j = k = i;
+		else {
+			k = j+1;
+			j--;
+		}
+			
+		// between i and j is the data type, right now we only accept base64
+		if (path.getSubString(i, j) != "base64") {
+			myErrorCode = PROTNOTSUP;
+			return false;
+		}
+		
+		// now decode
+		uint8_t* buf = new uint8_t[path.length()];
+		int32_t size = Basic::decodeBase64(path.getString()+k, buf, path.length());
+		if (size < 0) {
+			myErrorCode = FAILED;
+			return false;
+		}
+		
+		return openBuffer(buf, size);
+	}
+	
 	// check for protocols
 	int32_t prot = path.first(':');
 	if (prot >= 0) {
@@ -146,6 +184,7 @@ DataStream::open(const String& fileName, const char* mode)
 		}
 	}
 
+	errno = 0;
 	if (getFileName().isEmpty()) {
 		myFile = tmpfile();
 	}
@@ -154,7 +193,6 @@ DataStream::open(const String& fileName, const char* mode)
 	}
 
 	myErrorCode = (ResultType) errno;
-	errno = 0;
 
 	if (myFile != NULL) {
 		int32_t ext = fileName.last('.');
@@ -167,21 +205,27 @@ DataStream::open(const String& fileName, const char* mode)
 }
 
 bool
-DataStream::openString(const String& s)
+DataStream::openBuffer(const uint8_t* buf, size_t size)
 {
 	close();
-	myStringSize = s.getLength();
-	myString = new char[myStringSize+1];
-	strcpy(myString, String(s).getString());
-	myStringPtr = myString;
+	myBufferSize = (uint32_t) size;
+	myBuffer = new uint8_t[myBufferSize+1];
+	myBufferAlloc = myBufferSize;
+	memcpy(myBuffer, buf, size);
+	myBufferPtr = myBuffer;
 	return true;
 }
 
 bool
-DataStream::openWriteString(String& s)
+DataStream::openString()
 {
 	close();
-	myWriteString = &s;
+	
+	// start with a reasonable buffer
+	myBufferAlloc = STRING_WRITE_SIZE;
+	myBuffer = new uint8_t[myBufferAlloc+1];
+	myBufferSize = 0;
+	myBufferPtr = myBuffer;
 	return true;
 }
 
@@ -192,8 +236,7 @@ DataStream::close()
 
 	if (myHandler != NULL) {
 		assert(myFile == NULL);
-		assert(myString == NULL);
-		assert(myWriteString == NULL);
+		assert(myBuffer == NULL);
 
 		myHandler->close();
 		if ( myIsHandlerAllocated && 
@@ -207,8 +250,7 @@ DataStream::close()
 	}
 
 	if (myFile != NULL) {
-		assert(myString == NULL);
-		assert(myWriteString == NULL);
+		assert(myBuffer == NULL);
 		assert(!myIsDevice);
 
 		if (myFile != stdin && myFile != stdout && myFile != stderr) {
@@ -217,15 +259,13 @@ DataStream::close()
 		myFile = NULL;
 	}
 
-	if (myString != NULL) {
-		assert(myWriteString == NULL);
+	if (myBuffer != NULL) {
 		assert(!myIsDevice);
 
-		delete [] myString;
-		myString = NULL;
+		delete [] myBuffer;
+		myBuffer = NULL;
 	}
 
-	myWriteString = NULL;
 	myExt = "";
 	myMimeType = "";
 	myFileName = "";
@@ -340,8 +380,8 @@ DataStream::readline(String& s, int32_t n)
 		return ( totalRead > 0 );
 	}
 
-	if (myString != NULL) {
-		myErrorCode = NOT_IMPLEMENTED_YET;
+	if (myBuffer != NULL) {
+		myErrorCode = NOTIMPLEMENTEDYET;
 		return false;
 	}
 
@@ -386,19 +426,19 @@ DataStream::read(void* buf, uint32_t size)
 	if (myHandler != NULL) {
 		size = myHandler->read(buf, size);
 	}
-	else if (myString != NULL) {
-		uint32_t remain = myStringSize-(myStringPtr-myString);
+	else if (myBuffer != NULL) {
+		uint32_t remain = myBufferSize-(myBufferPtr-myBuffer);
 		if (size > remain)
 			size = remain;
 		if (size > 0) {
-			memcpy(buf, myStringPtr, size);
-			myStringPtr += size;
+			memcpy(buf, myBufferPtr, size);
+			myBufferPtr += size;
 		}
 	}
 	else if (myFile != NULL) {
+		errno = 0;
 		size = (int32_t) fread(buf, 1, size, myFile);
 		myErrorCode = (ResultType) errno;
-		errno = 0;
 		if (myErrorCode != 0) {
 			return -1;
 		}
@@ -424,14 +464,31 @@ DataStream::write(const void* buf, uint32_t size)
 	if (myHandler != NULL)
 		return myHandler->write(buf, size);
 
-	if (myString != NULL) {
-		myErrorCode = NOWRITESTR;
-		return -1;
-	}
-
-	if (myWriteString != NULL) {
-		// TODO: CFM - For now we always append
-		(*myWriteString) += String((char*) buf, size);
+	if (myBuffer != NULL) {
+		// for now we can only append to the string
+		size_t curlen = myBufferPtr - myBuffer;
+		uint32_t remain = myBufferAlloc - curlen;
+		if (size > remain) {
+			// alloc some more
+			uint32_t needed = STRING_WRITE_SIZE;
+			if (size > remain+needed)
+				needed = size-remain;
+			
+			myBufferAlloc += needed;
+			uint8_t* newstr = new uint8_t[myBufferAlloc+1];
+			memcpy(newstr, myBuffer, curlen);
+			myBufferSize = (uint32_t) curlen;
+			delete [ ] myBuffer;
+			myBuffer = newstr;
+			myBufferPtr = myBuffer + curlen;
+		}
+		
+		memcpy(myBufferPtr, (char*) buf, size);
+		myBufferPtr += size;
+		*myBufferPtr = '\0';
+		myBufferSize += size;
+		myErrorCode = (ResultType) OK;
+		return size;
 	}
 
 	if (myFile == NULL) {
@@ -439,9 +496,9 @@ DataStream::write(const void* buf, uint32_t size)
 		return -1;
 	}
 
+	errno = 0;
 	int32_t r = (int32_t) fwrite(buf, 1, size, myFile);
 	myErrorCode = (ResultType) errno;
-	errno = 0;
 	return (myErrorCode != 0) ? -1 : r;
 }
 
@@ -473,33 +530,33 @@ DataStream::seek(double n, SeekType t)
 	if (myHandler != NULL)
 		return myHandler->seek(n, t);
 
-	if (myString != NULL) {
+	if (myBuffer != NULL) {
 		switch(t) {
 			case ST_SET:
-				if (n > (int32_t) myStringSize)
-					n = myStringSize;
-				myStringPtr = myString + (int32_t) n;
+				if (n > (int32_t) myBufferSize)
+					n = myBufferSize;
+				myBufferPtr = myBuffer + (int32_t) n;
 				break;
 			case ST_END:
-				if ((int32_t) n > (int32_t) myStringSize)
-					n = (double) myStringSize;
-				myStringPtr = myString + (myStringSize - (int32_t) n);
+				if ((int32_t) n > (int32_t) myBufferSize)
+					n = (double) myBufferSize;
+				myBufferPtr = myBuffer + (myBufferSize - (int32_t) n);
 				break;
 			case ST_CUR:
 				{
-					uint32_t remain = myStringSize-(myStringPtr-myString);
+					uint32_t remain = myBufferSize-(myBufferPtr-myBuffer);
 					if ((int32_t) n > (int32_t) remain)
 						n = (double) remain;
-					myStringPtr += (int32_t) n;
+					myBufferPtr += (int32_t) n;
 				}
 				break;
 		}
-		return true;
+		return (double) (myBufferPtr-myBuffer);
 	}
 
 	if (myFile == NULL) {
 		myErrorCode = BADF;
-		return false;
+		return -1;
 	}
 
 	int origin = SEEK_CUR;
@@ -508,9 +565,10 @@ DataStream::seek(double n, SeekType t)
 		case ST_END: origin = SEEK_END; break;
 		case ST_CUR: origin = SEEK_CUR; break;
 	}
+	
+	errno = 0;
 	bool r = fseek(myFile, (long) n, origin) == 0;
 	myErrorCode = (ResultType) (r ? 0 : errno);
-	errno = 0;
 	long pos = ftell(myFile);
 	return (myErrorCode != 0) ? -1 : (double) pos;
 }
@@ -533,14 +591,14 @@ DataStream::getErrorString(ResultType code)
 		case NOTFOUND:				return "not found";
 		case NOTENOUGHDATA:			return "not enough data";
 		case FINISHED:				return "finished";
-		case NOT_IMPLEMENTED_YET:	return "not implemented yet";
-		case NOT_IMPLEMENTED:		return "not implemented";
-		case NO_CHANGE:				return "no change";
+		case NOTIMPLEMENTEDYET:		return "not implemented yet";
+		case NOTIMPLEMENTED:		return "not implemented";
+		case NOCHANGE:				return "no change";
 		case BADDEV:				return "device string syntax is invalid";
 		case DEVNOTSUP:				return "mimetype for device not in list";
 		case PROTNOTSUP:			return "protocol not in list";
-		case NOWRITESTR:			return "write to openString not allowed";
 		case BADFILENAME:			return "invalid filename";
+		case MUSTBEWRITESTRING:		return "file must be a write string";
 	}
 
 	String s("unknown error code(");

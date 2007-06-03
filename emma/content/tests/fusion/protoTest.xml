@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE layer SYSTEM "Fusion-1.0.dtd">
+
+<!--
+/*########################################################################
+#
+#   Description:
+#   Proto Test
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################*/
+-->
+
+<fusion xmlns="http://www.emma3d.org/Emma/1.0" version="1.0">
+	<script><![CDATA[ 
+		print()
+		print()
+		print()
+		print("Proto test")
+		print()		
+	]]>
+	</script>
+
+	<proto id="MyObject">
+		<expose id="Object"/>
+		<property id="color" do="print('color was set to ', value)"/>
+	</proto>
+	
+	<MyObject id="O" color="1 0 0 1"/>
+</fusion>
