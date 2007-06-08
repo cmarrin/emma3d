@@ -630,7 +630,7 @@
 				GCC_PREFIX_HEADER = fusion_Prefix.pch;
 				INFOPLIST_FILE = Info.plist;
 				INSTALL_PATH = "$(HOME)/Library/Frameworks";
-				PRODUCT_NAME = fusion;
+				PRODUCT_NAME = luafusion;
 				WRAPPER_EXTENSION = framework;
 			};
 			name = Release;

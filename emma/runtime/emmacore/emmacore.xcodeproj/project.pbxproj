@@ -84,7 +84,7 @@
 		4931F8390BB022AB00166616 /* Group.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Group.h; sourceTree = "<group>"; };
 		494E9CD00B4A10AC0032DC20 /* emmacore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = emmacore.h; sourceTree = "<group>"; };
 		494E9CD10B4A10AC0032DC20 /* emmacore.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = emmacore.cpp; sourceTree = "<group>"; };
-		494E9D0F0B4A12EF0032DC20 /* luafusion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = luafusion.framework; path = ../fusion/build/Debug/luafusion.framework; sourceTree = SOURCE_ROOT; };
+		494E9D0F0B4A12EF0032DC20 /* luafusion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = luafusion.framework; path = ../../bin/debug/luafusion.framework; sourceTree = SOURCE_ROOT; };
 		494E9D570B4A18520032DC20 /* Window.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Window.cpp; sourceTree = "<group>"; };
 		494E9D580B4A18520032DC20 /* Window.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Window.h; sourceTree = "<group>"; };
 		497486190BD7AEC500FB8C0C /* PlatformImage.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = PlatformImage.cpp; sourceTree = "<group>"; };
@@ -404,11 +404,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = i386;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(FRAMEWORK_SEARCH_PATHS_QUOTED_1)",
-					"$(FRAMEWORK_SEARCH_PATHS_QUOTED_2)",
-				);
+				CONFIGURATION_BUILD_DIR = ../../bin/release;
+				FRAMEWORK_SEARCH_PATHS = "";
 				FRAMEWORK_SEARCH_PATHS_QUOTED_1 = "\"$(SRCROOT)/../../../../../Library/Frameworks\"";
 				FRAMEWORK_SEARCH_PATHS_QUOTED_2 = "\"$(SRCROOT)/../fusion/build/Debug\"";
 				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
@@ -426,7 +423,7 @@
 		4FADC23808B4156C00ABE55E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CONFIGURATION_BUILD_DIR = "../../bin/$(CONFIGURATION)";
+				CONFIGURATION_BUILD_DIR = ../../bin/debug;
 				FRAMEWORK_SEARCH_PATHS = "";
 				GCC_PREPROCESSOR_DEFINITIONS = MACOS;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
@@ -434,19 +431,19 @@
 				HEADER_SEARCH_PATHS = (
 					"../../../dependencies/src/agg-2.5/include",
 					"../../../dependencies/src/agg-2.5/font_freetype",
-					/usr/local/include,
-					/usr/local/include/freetype2,
+					"../../../dependencies/lib/osx/freetype-2.3.0/include",
 					../fusion,
 				);
 				LIBRARY_SEARCH_PATHS = (
 					"../../../dependencies/src/agg-2.5/build/${CONFIGURATION}/",
 					"../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/",
-					/usr/local/lib,
+					"../../../dependencies/lib/osx/freetype-2.3.0/lib",
 				);
 				OTHER_LDFLAGS = (
 					"-llua",
 					"-lagg",
 					"-lfreetype",
+					"-lz",
 				);
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
@@ -460,7 +457,7 @@
 					i386,
 					ppc,
 				);
-				CONFIGURATION_BUILD_DIR = "../../bin/$(CONFIGURATION)";
+				CONFIGURATION_BUILD_DIR = ../../bin/release;
 				FRAMEWORK_SEARCH_PATHS = "";
 				GCC_PREPROCESSOR_DEFINITIONS = MACOS;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
@@ -468,19 +465,19 @@
 				HEADER_SEARCH_PATHS = (
 					"../../../dependencies/src/agg-2.5/include",
 					"../../../dependencies/src/agg-2.5/font_freetype",
-					/usr/local/include,
-					/usr/local/include/freetype2,
+					"../../../dependencies/lib/osx/freetype-2.3.0/include",
 					../fusion,
 				);
 				LIBRARY_SEARCH_PATHS = (
 					"../../../dependencies/src/agg-2.5/build/${CONFIGURATION}/",
 					"../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/",
-					/usr/local/lib,
+					"../../../dependencies/lib/osx/freetype-2.3.0/lib",
 				);
 				OTHER_LDFLAGS = (
 					"-llua",
 					"-lagg",
 					"-lfreetype",
+					"-lz",
 				);
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
