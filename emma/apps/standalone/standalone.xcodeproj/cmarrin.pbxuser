@@ -1,0 +1,315 @@
+// !$*UTF8*$!
+{
+	20286C28FDCF999611CA2CEA /* Project object */ = {
+		activeBuildConfigurationName = Debug;
+		activeExecutable = 493F096E0C1C5C2000D2D4D0 /* Emma */;
+		activeTarget = 8D0C4E890486CD37000505A6 /* Emma */;
+		addToTargets = (
+			8D0C4E890486CD37000505A6 /* Emma */,
+		);
+		breakpoints = (
+		);
+		breakpointsGroup = 49E9731A0C1C621400016468 /* XCBreakpointsBucket */;
+		codeSenseManager = 493F097C0C1C5C3F00D2D4D0 /* Code sense */;
+		executables = (
+			493F096E0C1C5C2000D2D4D0 /* Emma */,
+		);
+		perUserDictionary = {
+			PBXConfiguration.PBXFileTableDataSource3.PBXExecutablesDataSource = {
+				PBXFileTableDataSourceColumnSortingDirectionKey = "-1";
+				PBXFileTableDataSourceColumnSortingKey = PBXExecutablesDataSource_NameID;
+				PBXFileTableDataSourceColumnWidthsKey = (
+					22,
+					300,
+					528.5835,
+				);
+				PBXFileTableDataSourceColumnsKey = (
+					PBXExecutablesDataSource_ActiveFlagID,
+					PBXExecutablesDataSource_NameID,
+					PBXExecutablesDataSource_CommentsID,
+				);
+			};
+			PBXConfiguration.PBXFileTableDataSource3.PBXFileTableDataSource = {
+				PBXFileTableDataSourceColumnSortingDirectionKey = "-1";
+				PBXFileTableDataSourceColumnSortingKey = PBXFileDataSource_Filename_ColumnID;
+				PBXFileTableDataSourceColumnWidthsKey = (
+					20,
+					641,
+					20,
+					48,
+					43,
+					43,
+					20,
+				);
+				PBXFileTableDataSourceColumnsKey = (
+					PBXFileDataSource_FiletypeID,
+					PBXFileDataSource_Filename_ColumnID,
+					PBXFileDataSource_Built_ColumnID,
+					PBXFileDataSource_ObjectSize_ColumnID,
+					PBXFileDataSource_Errors_ColumnID,
+					PBXFileDataSource_Warnings_ColumnID,
+					PBXFileDataSource_Target_ColumnID,
+				);
+			};
+			PBXConfiguration.PBXTargetDataSource.PBXTargetDataSource = {
+				PBXFileTableDataSourceColumnSortingDirectionKey = "-1";
+				PBXFileTableDataSourceColumnSortingKey = PBXFileDataSource_Filename_ColumnID;
+				PBXFileTableDataSourceColumnWidthsKey = (
+					20,
+					200,
+					461,
+					20,
+					48,
+					43,
+					43,
+				);
+				PBXFileTableDataSourceColumnsKey = (
+					PBXFileDataSource_FiletypeID,
+					PBXFileDataSource_Filename_ColumnID,
+					PBXTargetDataSource_PrimaryAttribute,
+					PBXFileDataSource_Built_ColumnID,
+					PBXFileDataSource_ObjectSize_ColumnID,
+					PBXFileDataSource_Errors_ColumnID,
+					PBXFileDataSource_Warnings_ColumnID,
+				);
+			};
+			PBXPerProjectTemplateStateSaveDate = 203186491;
+			PBXWorkspaceStateSaveDate = 203186491;
+		};
+		perUserProjectItems = {
+			4959EB970C1C60AA00D6B2E6 /* PBXTextBookmark */ = 4959EB970C1C60AA00D6B2E6 /* PBXTextBookmark */;
+			49E973230C1C633500016468 /* PBXTextBookmark */ = 49E973230C1C633500016468 /* PBXTextBookmark */;
+			49E973240C1C633500016468 /* PBXTextBookmark */ = 49E973240C1C633500016468 /* PBXTextBookmark */;
+			49E973250C1C633500016468 /* PBXTextBookmark */ = 49E973250C1C633500016468 /* PBXTextBookmark */;
+			49E9732B0C1C636E00016468 /* PBXTextBookmark */ = 49E9732B0C1C636E00016468 /* PBXTextBookmark */;
+			49E973300C1C636E00016468 /* PBXTextBookmark */ = 49E973300C1C636E00016468 /* PBXTextBookmark */;
+			49E9734D0C1C64E000016468 /* PBXTextBookmark */ = 49E9734D0C1C64E000016468 /* PBXTextBookmark */;
+			49E973780C1C66FA00016468 /* PBXTextBookmark */ = 49E973780C1C66FA00016468 /* PBXTextBookmark */;
+			49E973830C1C676200016468 /* PBXTextBookmark */ = 49E973830C1C676200016468 /* PBXTextBookmark */;
+			49E973840C1C676200016468 /* PBXTextBookmark */ = 49E973840C1C676200016468 /* PBXTextBookmark */;
+			49E973850C1C676200016468 /* PBXTextBookmark */ = 49E973850C1C676200016468 /* PBXTextBookmark */;
+			49E973870C1C676200016468 /* PBXTextBookmark */ = 49E973870C1C676200016468 /* PBXTextBookmark */;
+		};
+		sourceControlManager = 493F097B0C1C5C3F00D2D4D0 /* Source Control */;
+		userBuildSettings = {
+		};
+	};
+	493F096E0C1C5C2000D2D4D0 /* Emma */ = {
+		isa = PBXExecutable;
+		activeArgIndex = 2147483647;
+		activeArgIndices = (
+		);
+		argumentStrings = (
+		);
+		autoAttachOnCrash = 1;
+		configStateDict = {
+		};
+		customDataFormattersEnabled = 1;
+		debuggerPlugin = GDBDebugging;
+		disassemblyDisplayState = 0;
+		dylibVariantSuffix = "";
+		enableDebugStr = 1;
+		environmentEntries = (
+		);
+		executableSystemSymbolLevel = 0;
+		executableUserSymbolLevel = 0;
+		libgmallocEnabled = 0;
+		name = Emma;
+		savedGlobals = {
+		};
+		sourceDirectories = (
+		);
+		variableFormatDictionary = {
+		};
+	};
+	493F097B0C1C5C3F00D2D4D0 /* Source Control */ = {
+		isa = PBXSourceControlManager;
+		fallbackIsa = XCSourceControlManager;
+		isSCMEnabled = 0;
+		scmConfiguration = {
+		};
+		scmType = "";
+	};
+	493F097C0C1C5C3F00D2D4D0 /* Code sense */ = {
+		isa = PBXCodeSenseManager;
+		indexTemplatePath = "";
+	};
+	4959EB7E0C1C5FCD00D6B2E6 /* mainMac.c */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {800, 1484}}";
+			sepNavSelRange = "{2812, 0}";
+			sepNavVisRect = "{{0, 808}, {641, 555}}";
+		};
+	};
+	4959EB970C1C60AA00D6B2E6 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 4959EB7E0C1C5FCD00D6B2E6 /* mainMac.c */;
+		name = "mainMac.c: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 1655;
+		vrLoc = 0;
+	};
+	49E9731A0C1C621400016468 /* XCBreakpointsBucket */ = {
+		isa = XCBreakpointsBucket;
+		name = "Project Breakpoints";
+		objects = (
+		);
+	};
+	49E973230C1C633500016468 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 8D0C4E960486CD37000505A6 /* Info.plist */;
+		name = "Info.plist: 13";
+		rLen = 0;
+		rLoc = 453;
+		rType = 0;
+		vrLen = 766;
+		vrLoc = 0;
+	};
+	49E973240C1C633500016468 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 4959EB7E0C1C5FCD00D6B2E6 /* mainMac.c */;
+		name = "mainMac.c: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 1655;
+		vrLoc = 0;
+	};
+	49E973250C1C633500016468 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 8D0C4E960486CD37000505A6 /* Info.plist */;
+		name = "Info.plist: 13";
+		rLen = 0;
+		rLoc = 453;
+		rType = 0;
+		vrLen = 766;
+		vrLoc = 0;
+	};
+	49E9732B0C1C636E00016468 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 8D0C4E960486CD37000505A6 /* Info.plist */;
+		name = "Info.plist: 13";
+		rLen = 0;
+		rLoc = 453;
+		rType = 0;
+		vrLen = 757;
+		vrLoc = 0;
+	};
+	49E973300C1C636E00016468 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 49E973310C1C636E00016468 /* MacTypes.h */;
+		rLen = 1;
+		rLoc = 257;
+		rType = 1;
+	};
+	49E973310C1C636E00016468 /* MacTypes.h */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.c.h;
+		name = MacTypes.h;
+		path = /Developer/SDKs/MacOSX10.4u.sdk/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/Headers/MacTypes.h;
+		sourceTree = "<absolute>";
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {800, 10584}}";
+			sepNavSelRange = "{12095, 5}";
+			sepNavVisRect = "{{0, 4137}, {721, 617}}";
+			sepNavWindowFrame = "{{15, 427}, {766, 746}}";
+		};
+	};
+	49E9734D0C1C64E000016468 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 49E9734E0C1C64E000016468 /* CarbonEvents.h */;
+		rLen = 1;
+		rLoc = 9339;
+		rType = 1;
+	};
+	49E9734E0C1C64E000016468 /* CarbonEvents.h */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.c.h;
+		name = CarbonEvents.h;
+		path = /Developer/SDKs/MacOSX10.4u.sdk/System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/Headers/CarbonEvents.h;
+		sourceTree = "<absolute>";
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {884, 204260}}";
+			sepNavSelRange = "{353862, 42}";
+			sepNavVisRect = "{{0, 129055}, {721, 617}}";
+			sepNavWindowFrame = "{{38, 406}, {766, 746}}";
+		};
+	};
+	49E973780C1C66FA00016468 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 4959EB7E0C1C5FCD00D6B2E6 /* mainMac.c */;
+		name = "mainMac.c: 78";
+		rLen = 0;
+		rLoc = 2812;
+		rType = 0;
+		vrLen = 1255;
+		vrLoc = 2056;
+	};
+	49E973830C1C676200016468 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 4959EB7E0C1C5FCD00D6B2E6 /* mainMac.c */;
+		name = "mainMac.c: 106";
+		rLen = 0;
+		rLoc = 3438;
+		rType = 0;
+		vrLen = 1352;
+		vrLoc = 1782;
+	};
+	49E973840C1C676200016468 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 4959EB7E0C1C5FCD00D6B2E6 /* mainMac.c */;
+		name = "mainMac.c: 78";
+		rLen = 0;
+		rLoc = 2812;
+		rType = 0;
+		vrLen = 1255;
+		vrLoc = 2056;
+	};
+	49E973850C1C676200016468 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 49E973860C1C676200016468 /* CarbonEvents.h */;
+		name = "kHICommandNew                 = 'new ',";
+		rLen = 42;
+		rLoc = 353862;
+		rType = 0;
+		vrLen = 1632;
+		vrLoc = 349045;
+	};
+	49E973860C1C676200016468 /* CarbonEvents.h */ = {
+		isa = PBXFileReference;
+		name = CarbonEvents.h;
+		path = /Developer/SDKs/MacOSX10.4u.sdk/System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/Headers/CarbonEvents.h;
+		sourceTree = "<absolute>";
+	};
+	49E973870C1C676200016468 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 49E973880C1C676200016468 /* MacTypes.h */;
+		name = noErr;
+		rLen = 5;
+		rLoc = 12095;
+		rType = 0;
+		vrLen = 1729;
+		vrLoc = 11314;
+	};
+	49E973880C1C676200016468 /* MacTypes.h */ = {
+		isa = PBXFileReference;
+		name = MacTypes.h;
+		path = /Developer/SDKs/MacOSX10.4u.sdk/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/Headers/MacTypes.h;
+		sourceTree = "<absolute>";
+	};
+	8D0C4E890486CD37000505A6 /* Emma */ = {
+		activeExec = 0;
+		executables = (
+			493F096E0C1C5C2000D2D4D0 /* Emma */,
+		);
+	};
+	8D0C4E960486CD37000505A6 /* Info.plist */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {833, 571}}";
+			sepNavSelRange = "{453, 0}";
+			sepNavVisRect = "{{0, 0}, {833, 571}}";
+		};
+	};
+}
