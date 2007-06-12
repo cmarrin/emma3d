@@ -8,6 +8,51 @@
 
 #include <Carbon/Carbon.h>
 
+#define MACOS
+#include "luafusion/FusionThread.h"
+extern "C" {
+	#include "lua.h"
+	#include "lualib.h"
+	#include "lauxlib.h"
+}
+
+class MyThread : public Fusion::Thread {
+public:
+	MyThread() : myState(NULL)	{ }
+	
+	virtual Fusion::ResultType execute()
+	{
+		myState = lua_open();
+		
+		// init the std libs
+		lua_gc(myState, LUA_GCSTOP, 0);  /* stop collector during initialization */
+		luaL_openlibs(myState);  /* open libraries */
+		lua_gc(myState, LUA_GCRESTART, 0);
+			
+		CFBundleRef bundle = CFBundleGetBundleWithIdentifier(CFSTR("org.emma3d.emma"));
+		CFURLRef url = CFBundleCopyResourceURL(bundle, CFSTR("standalone"), CFSTR("lua"), NULL);
+		CFStringRef filepath = CFURLCopyFileSystemPath(url, kCFURLPOSIXPathStyle);
+		char filename[PATH_MAX+1];
+		CFStringGetCString(filepath, filename, PATH_MAX, kCFStringEncodingUTF8);		
+        CFRelease(url);
+        CFRelease(filepath);
+
+		int status = luaL_loadfile(myState, filename);
+		if (status == 0)
+			status = lua_pcall(myState, 0, 0, 0);
+		else
+			printf("LOAD FAILED: %d\n", status);
+
+		lua_close(myState);
+		return Fusion::OK;
+	}
+	
+private:
+	lua_State *myState;
+};
+
+static Fusion::Vector<MyThread> mygThreads;
+
 static OSStatus        AppEventHandler( EventHandlerCallRef inCaller, EventRef inEvent, void* inRefcon );
 static OSStatus        HandleNew();
 static OSStatus        WindowEventHandler( EventHandlerCallRef inCaller, EventRef inEvent, void* inRefcon );
@@ -100,6 +145,7 @@ static OSStatus
 HandleNew()
 {
 	// launch standalone.lua here...
-	printf("***** LAUNCHING A NEW WINDOW!!!\n");
+	MyThread& t = mygThreads.append();
+	t.start();
 	return noErr;
 }

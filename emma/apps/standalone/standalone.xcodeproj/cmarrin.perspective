@@ -185,88 +185,7 @@
 	<key>Notifications</key>
 	<array/>
 	<key>OpenEditors</key>
-	<array>
-		<dict>
-			<key>Content</key>
-			<dict>
-				<key>PBXProjectModuleGUID</key>
-				<string>49E9734B0C1C64E000016468</string>
-				<key>PBXProjectModuleLabel</key>
-				<string>CarbonEvents.h</string>
-				<key>PBXSplitModuleInNavigatorKey</key>
-				<dict>
-					<key>Split0</key>
-					<dict>
-						<key>PBXProjectModuleGUID</key>
-						<string>49E9734C0C1C64E000016468</string>
-						<key>PBXProjectModuleLabel</key>
-						<string>CarbonEvents.h</string>
-						<key>_historyCapacity</key>
-						<integer>40</integer>
-						<key>bookmark</key>
-						<string>49E973850C1C676200016468</string>
-						<key>history</key>
-						<array>
-							<string>49E9734D0C1C64E000016468</string>
-						</array>
-					</dict>
-					<key>SplitCount</key>
-					<string>1</string>
-				</dict>
-				<key>StatusBarVisibility</key>
-				<true/>
-			</dict>
-			<key>Geometry</key>
-			<dict>
-				<key>Frame</key>
-				<string>{{0, 20}, {766, 649}}</string>
-				<key>PBXModuleWindowStatusBarHidden2</key>
-				<false/>
-				<key>RubberWindowFrame</key>
-				<string>38 462 766 690 0 0 1920 1178 </string>
-			</dict>
-		</dict>
-		<dict>
-			<key>Content</key>
-			<dict>
-				<key>PBXProjectModuleGUID</key>
-				<string>49E9732E0C1C636E00016468</string>
-				<key>PBXProjectModuleLabel</key>
-				<string>MacTypes.h</string>
-				<key>PBXSplitModuleInNavigatorKey</key>
-				<dict>
-					<key>Split0</key>
-					<dict>
-						<key>PBXProjectModuleGUID</key>
-						<string>49E9732F0C1C636E00016468</string>
-						<key>PBXProjectModuleLabel</key>
-						<string>MacTypes.h</string>
-						<key>_historyCapacity</key>
-						<integer>40</integer>
-						<key>bookmark</key>
-						<string>49E973870C1C676200016468</string>
-						<key>history</key>
-						<array>
-							<string>49E973300C1C636E00016468</string>
-						</array>
-					</dict>
-					<key>SplitCount</key>
-					<string>1</string>
-				</dict>
-				<key>StatusBarVisibility</key>
-				<true/>
-			</dict>
-			<key>Geometry</key>
-			<dict>
-				<key>Frame</key>
-				<string>{{0, 20}, {766, 649}}</string>
-				<key>PBXModuleWindowStatusBarHidden2</key>
-				<false/>
-				<key>RubberWindowFrame</key>
-				<string>15 483 766 690 0 0 1920 1178 </string>
-			</dict>
-		</dict>
-	</array>
+	<array/>
 	<key>PerspectiveWidths</key>
 	<array>
 		<integer>1087</integer>
@@ -343,6 +262,7 @@
 								<string>20286C2AFDCF999611CA2CEA</string>
 								<string>20286C2CFDCF999611CA2CEA</string>
 								<string>1C37FBAC04509CD000000102</string>
+								<string>4900B9180C1D92B40052A16A</string>
 								<string>1C37FAAC04509CD000000102</string>
 							</array>
 							<key>PBXSmartGroupTreeModuleOutlineStateSelectionKey</key>
@@ -385,7 +305,7 @@
 								<key>PBXProjectModuleGUID</key>
 								<string>493F097D0C1C5CF300D2D4D0</string>
 								<key>PBXProjectModuleLabel</key>
-								<string>mainMac.c</string>
+								<string>mainMac.cpp</string>
 								<key>PBXSplitModuleInNavigatorKey</key>
 								<dict>
 									<key>Split0</key>
@@ -393,20 +313,23 @@
 										<key>PBXProjectModuleGUID</key>
 										<string>493F097E0C1C5CF300D2D4D0</string>
 										<key>PBXProjectModuleLabel</key>
-										<string>mainMac.c</string>
+										<string>mainMac.cpp</string>
 										<key>_historyCapacity</key>
 										<integer>40</integer>
 										<key>bookmark</key>
-										<string>49E973830C1C676200016468</string>
+										<string>4900B96E0C1F04FD0052A16A</string>
 										<key>history</key>
 										<array>
-											<string>49E973230C1C633500016468</string>
-											<string>49E973240C1C633500016468</string>
+											<string>4900B6EB0C1D11650052A16A</string>
+											<string>4900B6ED0C1D11650052A16A</string>
+											<string>4900B90F0C1D92A80052A16A</string>
+											<string>4900B9100C1D92A80052A16A</string>
 										</array>
 										<key>prevStack</key>
 										<array>
-											<string>4959EB970C1C60AA00D6B2E6</string>
 											<string>49E973250C1C633500016468</string>
+											<string>4900B9110C1D92A80052A16A</string>
+											<string>4900B9120C1D92A80052A16A</string>
 										</array>
 									</dict>
 									<key>SplitCount</key>
@@ -502,11 +425,11 @@
 			</array>
 			<key>TableOfContents</key>
 			<array>
-				<string>49E9730E0C1C614400016468</string>
+				<string>4900B91A0C1D92B40052A16A</string>
 				<string>1CA23ED40692098700951B8B</string>
-				<string>49E9730F0C1C614400016468</string>
+				<string>4900B91B0C1D92B40052A16A</string>
 				<string>493F097D0C1C5CF300D2D4D0</string>
-				<string>49E973100C1C614400016468</string>
+				<string>4900B91C0C1D92B40052A16A</string>
 				<string>1CA23EDF0692099D00951B8B</string>
 				<string>1CA23EE00692099D00951B8B</string>
 				<string>1CA23EE10692099D00951B8B</string>
@@ -554,7 +477,7 @@
 						<dict>
 							<key>PBXSmartGroupTreeModuleColumnWidthsKey</key>
 							<array>
-								<real>184</real>
+								<real>218</real>
 							</array>
 							<key>PBXSmartGroupTreeModuleColumnsKey_v4</key>
 							<array>
@@ -566,18 +489,22 @@
 							<key>PBXSmartGroupTreeModuleOutlineStateExpansionKey</key>
 							<array>
 								<string>20286C29FDCF999611CA2CEA</string>
+								<string>20286C2AFDCF999611CA2CEA</string>
 								<string>20286C2CFDCF999611CA2CEA</string>
+								<string>20286C32FDCF999611CA2CEA</string>
+								<string>4900B61A0C1D0BD20052A16A</string>
+								<string>4900B6C20C1D0E6B0052A16A</string>
 							</array>
 							<key>PBXSmartGroupTreeModuleOutlineStateSelectionKey</key>
 							<array>
 								<array>
 									<integer>5</integer>
-									<integer>2</integer>
+									<integer>4</integer>
 									<integer>0</integer>
 								</array>
 							</array>
 							<key>PBXSmartGroupTreeModuleOutlineStateVisibleRectKey</key>
-							<string>{{0, 0}, {184, 790}}</string>
+							<string>{{0, 0}, {218, 790}}</string>
 						</dict>
 						<key>PBXTopSmartGroupGIDs</key>
 						<array/>
@@ -587,17 +514,17 @@
 					<key>GeometryConfiguration</key>
 					<dict>
 						<key>Frame</key>
-						<string>{{0, 0}, {201, 808}}</string>
+						<string>{{0, 0}, {235, 808}}</string>
 						<key>GroupTreeTableConfiguration</key>
 						<array>
 							<string>MainColumn</string>
-							<real>184</real>
+							<real>218</real>
 						</array>
 					</dict>
 					<key>Module</key>
 					<string>PBXSmartGroupTreeModule</string>
 					<key>Proportion</key>
-					<string>201pt</string>
+					<string>235pt</string>
 				</dict>
 				<dict>
 					<key>Dock</key>
@@ -608,7 +535,7 @@
 								<key>PBXProjectModuleGUID</key>
 								<string>493F097D0C1C5CF300D2D4D0</string>
 								<key>PBXProjectModuleLabel</key>
-								<string>mainMac.c</string>
+								<string>standalone.lua</string>
 								<key>PBXSplitModuleInNavigatorKey</key>
 								<dict>
 									<key>Split0</key>
@@ -616,20 +543,31 @@
 										<key>PBXProjectModuleGUID</key>
 										<string>493F097E0C1C5CF300D2D4D0</string>
 										<key>PBXProjectModuleLabel</key>
-										<string>mainMac.c</string>
+										<string>standalone.lua</string>
 										<key>_historyCapacity</key>
 										<integer>40</integer>
 										<key>bookmark</key>
-										<string>49E973840C1C676200016468</string>
+										<string>4900B96F0C1F04FD0052A16A</string>
 										<key>history</key>
 										<array>
-											<string>49E9732B0C1C636E00016468</string>
-											<string>49E973780C1C66FA00016468</string>
+											<string>4900B6EB0C1D11650052A16A</string>
+											<string>4900B6ED0C1D11650052A16A</string>
+											<string>4900B92A0C1D93BE0052A16A</string>
+											<string>4900B9440C1D94470052A16A</string>
+											<string>4900B9460C1D94470052A16A</string>
+											<string>4900B95B0C1D946B0052A16A</string>
+											<string>4900B95C0C1D946B0052A16A</string>
+											<string>4900B95D0C1D946B0052A16A</string>
 										</array>
 										<key>prevStack</key>
 										<array>
-											<string>4959EB970C1C60AA00D6B2E6</string>
 											<string>49E973250C1C633500016468</string>
+											<string>4900B9110C1D92A80052A16A</string>
+											<string>4900B92C0C1D93BE0052A16A</string>
+											<string>4900B94A0C1D94470052A16A</string>
+											<string>4900B94C0C1D94470052A16A</string>
+											<string>4900B95E0C1D946B0052A16A</string>
+											<string>4900B95F0C1D946B0052A16A</string>
 										</array>
 									</dict>
 									<key>SplitCount</key>
@@ -643,16 +581,16 @@
 							<key>GeometryConfiguration</key>
 							<dict>
 								<key>Frame</key>
-								<string>{{0, 0}, {881, 598}}</string>
+								<string>{{0, 0}, {847, 601}}</string>
 							</dict>
 							<key>Module</key>
 							<string>PBXNavigatorGroup</string>
 							<key>Proportion</key>
-							<string>598pt</string>
+							<string>601pt</string>
 						</dict>
 						<dict>
 							<key>Proportion</key>
-							<string>205pt</string>
+							<string>202pt</string>
 							<key>Tabs</key>
 							<array>
 								<dict>
@@ -670,7 +608,7 @@
 									<key>GeometryConfiguration</key>
 									<dict>
 										<key>Frame</key>
-										<string>{{10, 27}, {881, 416}}</string>
+										<string>{{10, 27}, {847, 175}}</string>
 									</dict>
 									<key>Module</key>
 									<string>PBXBuildResultsModule</string>
@@ -732,7 +670,7 @@
 						</dict>
 					</array>
 					<key>Proportion</key>
-					<string>881pt</string>
+					<string>847pt</string>
 				</dict>
 			</array>
 			<key>Name</key>
@@ -750,14 +688,14 @@
 			</array>
 			<key>TableOfContents</key>
 			<array>
-				<string>49E973120C1C614400016468</string>
+				<string>4900B6F30C1D11650052A16A</string>
 				<string>1CA23EE50692099D00951B8B</string>
-				<string>49E973130C1C614400016468</string>
+				<string>4900B6F40C1D11650052A16A</string>
 				<string>493F097D0C1C5CF300D2D4D0</string>
-				<string>49E973140C1C614400016468</string>
+				<string>4900B6F50C1D11650052A16A</string>
 				<string>XCMainBuildResultsModuleGUID</string>
 				<string>1CA23EE80692099D00951B8B</string>
-				<string>49E973150C1C614400016468</string>
+				<string>4900B6F60C1D11650052A16A</string>
 			</array>
 			<key>ToolbarConfiguration</key>
 			<string>xcode.toolbar.config.buildAndRun</string>
@@ -803,7 +741,7 @@
 						<key>Frame</key>
 						<string>{{0, 0}, {1087, 216}}</string>
 						<key>RubberWindowFrame</key>
-						<string>766 281 1087 849 0 0 1920 1178 </string>
+						<string>715 173 1087 849 0 0 1920 1178 </string>
 					</dict>
 					<key>Module</key>
 					<string>PBXDebugCLIModule</string>
@@ -827,8 +765,8 @@
 								<string>yes</string>
 								<key>sizes</key>
 								<array>
-									<string>{{0, 0}, {399, 289}}</string>
-									<string>{{0, 289}, {399, 298}}</string>
+									<string>{{0, 0}, {397, 285}}</string>
+									<string>{{0, 285}, {397, 302}}</string>
 								</array>
 							</dict>
 							<key>VerticalSplitView</key>
@@ -843,8 +781,8 @@
 								<string>yes</string>
 								<key>sizes</key>
 								<array>
-									<string>{{0, 0}, {399, 587}}</string>
-									<string>{{399, 0}, {688, 587}}</string>
+									<string>{{0, 0}, {397, 587}}</string>
+									<string>{{397, 0}, {690, 587}}</string>
 								</array>
 							</dict>
 						</dict>
@@ -868,7 +806,7 @@
 						<key>Frame</key>
 						<string>{{0, 221}, {1087, 587}}</string>
 						<key>RubberWindowFrame</key>
-						<string>766 281 1087 849 0 0 1920 1178 </string>
+						<string>715 173 1087 849 0 0 1920 1178 </string>
 					</dict>
 					<key>Module</key>
 					<string>PBXDebugSessionModule</string>
@@ -892,15 +830,15 @@
 			</array>
 			<key>TableOfContents</key>
 			<array>
-				<string>49E9733B0C1C63CA00016468</string>
+				<string>4900B8E40C1D13790052A16A</string>
 				<string>1CCC7628064C1048000F2A68</string>
 				<string>1CCC7629064C1048000F2A68</string>
-				<string>49E9733C0C1C63CA00016468</string>
-				<string>49E9733D0C1C63CA00016468</string>
-				<string>49E9733E0C1C63CA00016468</string>
-				<string>49E9733F0C1C63CA00016468</string>
+				<string>4900B8E50C1D13790052A16A</string>
+				<string>4900B8E60C1D13790052A16A</string>
+				<string>4900B8E70C1D13790052A16A</string>
+				<string>4900B8E80C1D13790052A16A</string>
 				<string>493F097D0C1C5CF300D2D4D0</string>
-				<string>49E973400C1C63CA00016468</string>
+				<string>4900B8E90C1D13790052A16A</string>
 			</array>
 			<key>ToolbarConfiguration</key>
 			<string>xcode.toolbar.config.debug</string>
@@ -930,15 +868,12 @@
 	<integer>5</integer>
 	<key>WindowOrderList</key>
 	<array>
-		<string>49E973420C1C63CA00016468</string>
-		<string>49E973430C1C63CA00016468</string>
-		<string>49E973400C1C63CA00016468</string>
-		<string>49E9732E0C1C636E00016468</string>
-		<string>49E9734B0C1C64E000016468</string>
-		<string>/Users/cmarrin/emma3d/mainline/emma/apps/standalone/standalone.xcodeproj</string>
+		<string>4900B8EA0C1D13790052A16A</string>
+		<string>4900B8EB0C1D13790052A16A</string>
+		<string>4900B8E90C1D13790052A16A</string>
 	</array>
 	<key>WindowString</key>
-	<string>766 281 1087 849 0 0 1920 1178 </string>
+	<string>715 173 1087 849 0 0 1920 1178 </string>
 	<key>WindowTools</key>
 	<array>
 		<dict>

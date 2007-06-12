@@ -32,6 +32,7 @@ local filename = arg[nextarg];
 local oldfilename
 
 while true do
+	print("****** running standalone");
 	if (filename == nil) then
 		filename = File:openFileDialog {
 					"Emma Files (.lua,.luc,.ema,.xma)",
