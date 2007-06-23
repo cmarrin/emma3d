@@ -10,6 +10,7 @@
 
 #define MACOS
 #include "luafusion/FusionThread.h"
+#include "luafusion/FusionEngine.h"
 extern "C" {
 	#include "lua.h"
 	#include "lualib.h"
@@ -18,17 +19,13 @@ extern "C" {
 
 class MyThread : public Fusion::Thread {
 public:
-	MyThread() : myState(NULL)	{ }
+	MyThread() : myEngine(NULL)	{ }
 	
 	virtual Fusion::ResultType execute()
 	{
-		myState = lua_open();
+		myEngine = Fusion::Engine::createEngine();
+		myEngine->ref();
 		
-		// init the std libs
-		lua_gc(myState, LUA_GCSTOP, 0);  /* stop collector during initialization */
-		luaL_openlibs(myState);  /* open libraries */
-		lua_gc(myState, LUA_GCRESTART, 0);
-			
 		CFBundleRef bundle = CFBundleGetBundleWithIdentifier(CFSTR("org.emma3d.emma"));
 		CFURLRef url = CFBundleCopyResourceURL(bundle, CFSTR("standalone"), CFSTR("lua"), NULL);
 		CFStringRef filepath = CFURLCopyFileSystemPath(url, kCFURLPOSIXPathStyle);
@@ -37,18 +34,16 @@ public:
         CFRelease(url);
         CFRelease(filepath);
 
-		int status = luaL_loadfile(myState, filename);
-		if (status == 0)
-			status = lua_pcall(myState, 0, 0, 0);
-		else
-			printf("LOAD FAILED: %d\n", status);
+		Fusion::Value retval;
+		myEngine->load(filename, retval, Fusion::Value(), "standalone.lua");
 
-		lua_close(myState);
+		printf("Return value='%s'\n", retval.getString().getString());
+		myEngine->unref();
 		return Fusion::OK;
 	}
 	
 private:
-	lua_State *myState;
+	Fusion::Engine *myEngine;
 };
 
 static Fusion::Vector<MyThread> mygThreads;
@@ -58,6 +53,8 @@ static OSStatus        HandleNew();
 static OSStatus        WindowEventHandler( EventHandlerCallRef inCaller, EventRef inEvent, void* inRefcon );
 
 static IBNibRef        sNibRef;
+
+static Fusion::Engine*	mygEngine = NULL;
 
 //--------------------------------------------------------------------------------------------
 int main(int argc, char* argv[])
@@ -141,11 +138,80 @@ AppEventHandler( EventHandlerCallRef inCaller, EventRef inEvent, void* inRefcon 
 }
 
 //--------------------------------------------------------------------------------------------
+static int
+handleEvent(lua_State* L)
+{
+	/*
+	if not event.pressed then
+		if (event.command and event.char == "r") or event.char == "\18" then
+			return 1
+		elseif (event.command and event.char == "o") or event.char == "\15" then
+			return 2
+		elseif (event.command and event.char == "q") or event.char == "\17" then
+			return -1
+		end
+	end
+	return 0
+	*/
+	return 0;
+}
+
 static OSStatus
 HandleNew()
 {
-	// launch standalone.lua here...
-	MyThread& t = mygThreads.append();
-	t.start();
-	return noErr;
+	// toss any old instances of the engine
+	if (mygEngine != NULL)
+		mygEngine->unref();
+	mygEngine = NULL;
+	
+	// get the requested filename
+	Fusion::String filename;
+	const char* types[] =	{
+								"Emma Files (.lua,.luc,.ema,.xma)",
+								"*.lua;*.luc;*.ema;*.xma",
+								"All Files (*.*)",
+								";*.*"
+							};
+							
+	if (!Fusion::Basic::openFileDialog(filename, types))
+		return noErr;
+	
+	// create the engine
+	mygEngine = Fusion::Engine::createEngine();
+	mygEngine->ref();
+	
+	// load the file
+	Fusion::Value retval;
+	mygEngine->load(filename, retval, Fusion::Value(), filename);
+
+	// if the return value is a file, execute it
+	if (retval.isCallable()) {
+		Fusion::Value root = retval.callValue();
+
+		Fusion::Value system = mygEngine->getGlobal().getProperty("System");
+		if (!system.isUndefined()) {
+			system.callProperty("registerEventHandler", system, Fusion::String("BUTTON"), Fusion::Value(handleEvent));
+			Fusion::Value rc = system.callProperty("run", system, root);
+			
+			/*
+			if (rc == -1 or rc == nil) then
+				break
+			elseif (rc == 2) then
+				filename = nil
+			elseif (rc ~= 1) then
+				log("ERROR", "sa    ", "Unexpected return code '", rc, "'")
+				break
+			end
+			*/
+
+			printf("Return value='%d'\n", rc.getInt32());
+		}
+		else
+			printf("No System object found\n");
+	}
+	else
+		printf("Loaded object not callable\n");
+		
+	mygEngine->unref();
+	return Fusion::OK;
 }

@@ -188,9 +188,9 @@
 	<array/>
 	<key>PerspectiveWidths</key>
 	<array>
-		<integer>1087</integer>
-		<integer>1087</integer>
-		<integer>1087</integer>
+		<integer>1274</integer>
+		<integer>1274</integer>
+		<integer>1274</integer>
 	</array>
 	<key>Perspectives</key>
 	<array>
@@ -489,11 +489,11 @@
 							<key>PBXSmartGroupTreeModuleOutlineStateExpansionKey</key>
 							<array>
 								<string>20286C29FDCF999611CA2CEA</string>
+								<string>4958F68D0C202C1B000F2549</string>
 								<string>20286C2AFDCF999611CA2CEA</string>
 								<string>20286C2CFDCF999611CA2CEA</string>
 								<string>20286C32FDCF999611CA2CEA</string>
 								<string>4900B61A0C1D0BD20052A16A</string>
-								<string>4900B6C20C1D0E6B0052A16A</string>
 							</array>
 							<key>PBXSmartGroupTreeModuleOutlineStateSelectionKey</key>
 							<array>
@@ -504,7 +504,7 @@
 								</array>
 							</array>
 							<key>PBXSmartGroupTreeModuleOutlineStateVisibleRectKey</key>
-							<string>{{0, 0}, {218, 790}}</string>
+							<string>{{0, 0}, {218, 951}}</string>
 						</dict>
 						<key>PBXTopSmartGroupGIDs</key>
 						<array/>
@@ -514,7 +514,7 @@
 					<key>GeometryConfiguration</key>
 					<dict>
 						<key>Frame</key>
-						<string>{{0, 0}, {235, 808}}</string>
+						<string>{{0, 0}, {235, 969}}</string>
 						<key>GroupTreeTableConfiguration</key>
 						<array>
 							<string>MainColumn</string>
@@ -535,7 +535,7 @@
 								<key>PBXProjectModuleGUID</key>
 								<string>493F097D0C1C5CF300D2D4D0</string>
 								<key>PBXProjectModuleLabel</key>
-								<string>standalone.lua</string>
+								<string>FusionValue.cpp</string>
 								<key>PBXSplitModuleInNavigatorKey</key>
 								<dict>
 									<key>Split0</key>
@@ -543,31 +543,53 @@
 										<key>PBXProjectModuleGUID</key>
 										<string>493F097E0C1C5CF300D2D4D0</string>
 										<key>PBXProjectModuleLabel</key>
-										<string>standalone.lua</string>
+										<string>FusionValue.cpp</string>
 										<key>_historyCapacity</key>
 										<integer>40</integer>
 										<key>bookmark</key>
-										<string>4900B96F0C1F04FD0052A16A</string>
+										<string>492B37FE0C2DC7E500CE9AAB</string>
 										<key>history</key>
 										<array>
 											<string>4900B6EB0C1D11650052A16A</string>
 											<string>4900B6ED0C1D11650052A16A</string>
-											<string>4900B92A0C1D93BE0052A16A</string>
 											<string>4900B9440C1D94470052A16A</string>
 											<string>4900B9460C1D94470052A16A</string>
 											<string>4900B95B0C1D946B0052A16A</string>
 											<string>4900B95C0C1D946B0052A16A</string>
-											<string>4900B95D0C1D946B0052A16A</string>
+											<string>4958F89C0C202ED6000F2549</string>
+											<string>4958F89F0C202ED6000F2549</string>
+											<string>4958F8A10C202ED6000F2549</string>
+											<string>4958F8A30C202ED6000F2549</string>
+											<string>492B351D0C2DBD2C00CE9AAB</string>
+											<string>492B351F0C2DBD2C00CE9AAB</string>
+											<string>492B37960C2DC3DB00CE9AAB</string>
+											<string>492B37C10C2DC63300CE9AAB</string>
+											<string>492B37C40C2DC63300CE9AAB</string>
+											<string>492B37C70C2DC63300CE9AAB</string>
+											<string>492B37E70C2DC65F00CE9AAB</string>
+											<string>492B37DE0C2DC63300CE9AAB</string>
+										</array>
+										<key>nextStack</key>
+										<array>
+											<string>492B37980C2DC3DB00CE9AAB</string>
+											<string>492B37DC0C2DC63300CE9AAB</string>
 										</array>
 										<key>prevStack</key>
 										<array>
 											<string>49E973250C1C633500016468</string>
-											<string>4900B9110C1D92A80052A16A</string>
-											<string>4900B92C0C1D93BE0052A16A</string>
 											<string>4900B94A0C1D94470052A16A</string>
 											<string>4900B94C0C1D94470052A16A</string>
 											<string>4900B95E0C1D946B0052A16A</string>
-											<string>4900B95F0C1D946B0052A16A</string>
+											<string>4958F8A60C202ED6000F2549</string>
+											<string>4958F8A90C202ED6000F2549</string>
+											<string>4958F8B10C202ED6000F2549</string>
+											<string>4958F8B30C202ED6000F2549</string>
+											<string>492B35210C2DBD2C00CE9AAB</string>
+											<string>492B35220C2DBD2C00CE9AAB</string>
+											<string>492B37CB0C2DC63300CE9AAB</string>
+											<string>492B37CE0C2DC63300CE9AAB</string>
+											<string>492B37D20C2DC63300CE9AAB</string>
+											<string>492B37D70C2DC63300CE9AAB</string>
 										</array>
 									</dict>
 									<key>SplitCount</key>
@@ -581,12 +603,12 @@
 							<key>GeometryConfiguration</key>
 							<dict>
 								<key>Frame</key>
-								<string>{{0, 0}, {847, 601}}</string>
+								<string>{{0, 0}, {1034, 762}}</string>
 							</dict>
 							<key>Module</key>
 							<string>PBXNavigatorGroup</string>
 							<key>Proportion</key>
-							<string>601pt</string>
+							<string>762pt</string>
 						</dict>
 						<dict>
 							<key>Proportion</key>
@@ -608,7 +630,7 @@
 									<key>GeometryConfiguration</key>
 									<dict>
 										<key>Frame</key>
-										<string>{{10, 27}, {847, 175}}</string>
+										<string>{{10, 27}, {1034, 175}}</string>
 									</dict>
 									<key>Module</key>
 									<string>PBXBuildResultsModule</string>
@@ -670,7 +692,7 @@
 						</dict>
 					</array>
 					<key>Proportion</key>
-					<string>847pt</string>
+					<string>1034pt</string>
 				</dict>
 			</array>
 			<key>Name</key>
@@ -688,14 +710,14 @@
 			</array>
 			<key>TableOfContents</key>
 			<array>
-				<string>4900B6F30C1D11650052A16A</string>
+				<string>492B35260C2DBD3100CE9AAB</string>
 				<string>1CA23EE50692099D00951B8B</string>
-				<string>4900B6F40C1D11650052A16A</string>
+				<string>492B35270C2DBD3100CE9AAB</string>
 				<string>493F097D0C1C5CF300D2D4D0</string>
-				<string>4900B6F50C1D11650052A16A</string>
+				<string>492B35280C2DBD3100CE9AAB</string>
 				<string>XCMainBuildResultsModuleGUID</string>
 				<string>1CA23EE80692099D00951B8B</string>
-				<string>4900B6F60C1D11650052A16A</string>
+				<string>492B35290C2DBD3100CE9AAB</string>
 			</array>
 			<key>ToolbarConfiguration</key>
 			<string>xcode.toolbar.config.buildAndRun</string>
@@ -739,14 +761,14 @@
 					<key>GeometryConfiguration</key>
 					<dict>
 						<key>Frame</key>
-						<string>{{0, 0}, {1087, 216}}</string>
+						<string>{{0, 0}, {1274, 377}}</string>
 						<key>RubberWindowFrame</key>
-						<string>715 173 1087 849 0 0 1920 1178 </string>
+						<string>509 125 1274 1010 0 0 1920 1178 </string>
 					</dict>
 					<key>Module</key>
 					<string>PBXDebugCLIModule</string>
 					<key>Proportion</key>
-					<string>216pt</string>
+					<string>377pt</string>
 				</dict>
 				<dict>
 					<key>ContentConfiguration</key>
@@ -765,8 +787,8 @@
 								<string>yes</string>
 								<key>sizes</key>
 								<array>
-									<string>{{0, 0}, {397, 285}}</string>
-									<string>{{0, 285}, {397, 302}}</string>
+									<string>{{0, 0}, {456, 279}}</string>
+									<string>{{0, 279}, {456, 308}}</string>
 								</array>
 							</dict>
 							<key>VerticalSplitView</key>
@@ -781,8 +803,8 @@
 								<string>yes</string>
 								<key>sizes</key>
 								<array>
-									<string>{{0, 0}, {397, 587}}</string>
-									<string>{{397, 0}, {690, 587}}</string>
+									<string>{{0, 0}, {456, 587}}</string>
+									<string>{{456, 0}, {818, 587}}</string>
 								</array>
 							</dict>
 						</dict>
@@ -804,9 +826,9 @@
 						<key>DebugSTDIOWindowFrame</key>
 						<string>{{200, 200}, {500, 300}}</string>
 						<key>Frame</key>
-						<string>{{0, 221}, {1087, 587}}</string>
+						<string>{{0, 382}, {1274, 587}}</string>
 						<key>RubberWindowFrame</key>
-						<string>715 173 1087 849 0 0 1920 1178 </string>
+						<string>509 125 1274 1010 0 0 1920 1178 </string>
 					</dict>
 					<key>Module</key>
 					<string>PBXDebugSessionModule</string>
@@ -830,15 +852,15 @@
 			</array>
 			<key>TableOfContents</key>
 			<array>
-				<string>4900B8E40C1D13790052A16A</string>
+				<string>492B352A0C2DBD3100CE9AAB</string>
 				<string>1CCC7628064C1048000F2A68</string>
 				<string>1CCC7629064C1048000F2A68</string>
-				<string>4900B8E50C1D13790052A16A</string>
-				<string>4900B8E60C1D13790052A16A</string>
-				<string>4900B8E70C1D13790052A16A</string>
-				<string>4900B8E80C1D13790052A16A</string>
-				<string>493F097D0C1C5CF300D2D4D0</string>
-				<string>4900B8E90C1D13790052A16A</string>
+				<string>492B352B0C2DBD3100CE9AAB</string>
+				<string>492B352C0C2DBD3100CE9AAB</string>
+				<string>492B352D0C2DBD3100CE9AAB</string>
+				<string>492B352E0C2DBD3100CE9AAB</string>
+				<string>492B35020C2DBAC600CE9AAB</string>
+				<string>492B352F0C2DBD3100CE9AAB</string>
 			</array>
 			<key>ToolbarConfiguration</key>
 			<string>xcode.toolbar.config.debug</string>
@@ -868,12 +890,13 @@
 	<integer>5</integer>
 	<key>WindowOrderList</key>
 	<array>
-		<string>4900B8EA0C1D13790052A16A</string>
-		<string>4900B8EB0C1D13790052A16A</string>
-		<string>4900B8E90C1D13790052A16A</string>
+		<string>492B35300C2DBD3100CE9AAB</string>
+		<string>492B35310C2DBD3100CE9AAB</string>
+		<string>492B352F0C2DBD3100CE9AAB</string>
+		<string>/Users/cmarrin/emma3d/mainline/emma/apps/standalone/standalone.xcodeproj</string>
 	</array>
 	<key>WindowString</key>
-	<string>715 173 1087 849 0 0 1920 1178 </string>
+	<string>509 125 1274 1010 0 0 1920 1178 </string>
 	<key>WindowTools</key>
 	<array>
 		<dict>

@@ -111,7 +111,7 @@ err = SetFrontProcess( &psn );
 		return	false;
 	
 	///dialogOptions.optionFlags = kNavNoTypePopup + kNavSupportPackages + kNavAllowOpenPackages;
-	dialogOptions.modality = kWindowModalityAppModal;
+	dialogOptions.modality = kWindowModalityWindowModal;
 
 	bool outOK = false;
 

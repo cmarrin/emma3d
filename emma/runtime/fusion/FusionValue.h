@@ -35,6 +35,7 @@ http://www.gnu.org/copyleft/lesser.txt
 #include "FusionColor4f.h"
 
 struct lua_State;
+typedef int (*lua_CFunction) (lua_State *L);
 
 namespace Fusion {
 
@@ -225,6 +226,7 @@ namespace Fusion {
 		Value(const Color3f& v)		 : myState(NULL), myType(T_INT32)	  { setValue(v); }
 		Value(const Color4f& v)		 : myState(NULL), myType(T_INT32)	  { setValue(v); }
 		Value(const Matrix& v)		 : myState(NULL), myType(T_INT32)	  { setValue(v); }
+		Value(lua_CFunction f)		 : myState(NULL), myType(T_INT32)	  { setValue(f); }
 
 		virtual ~Value()	{ _clearValue(); }
 
@@ -404,6 +406,7 @@ namespace Fusion {
 
 		virtual void	setValue(const Object* obj)		{ setValue(reinterpret_cast<Object*>(const_cast<Object*>(obj))); }
 		virtual void	setValue(Object* obj);
+		virtual void	setValue(lua_CFunction f);
 		
 		virtual void	setValue(void* p)
 		{
@@ -416,7 +419,7 @@ namespace Fusion {
 				myValue.ptr = p;
 			}
 		}
-
+		
 		virtual void	setValue(const Vec2f& v)
 		{
 			_clearValue();

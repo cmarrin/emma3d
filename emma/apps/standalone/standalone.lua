@@ -28,11 +28,16 @@ fusion = require "fusion"
 -- TODO: CFM - handle options here (e.g., -c for filterMode)
 local nextarg = 1
 
-local filename = arg[nextarg];
+local filename
+if arg ~= nil then
+	filename = arg[nextarg]
+else
+	filename = nil
+end
+
 local oldfilename
 
 while true do
-	print("****** running standalone");
 	if (filename == nil) then
 		filename = File:openFileDialog {
 					"Emma Files (.lua,.luc,.ema,.xma)",

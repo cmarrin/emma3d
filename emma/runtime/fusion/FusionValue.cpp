@@ -336,6 +336,16 @@ Value::setValue(Object* obj)
 	}
 }
 
+void
+Value::setValue(lua_CFunction f)
+{
+	_clearValue();
+	myState = Engine::getEngine()->getState();
+	myType = T_FUNCTION;
+	Args args(myState);
+	args.push(f);
+	myValue.i = args.ref();
+}
 
 void
 Value::setValue(Args& args, int32_t i)
@@ -1088,7 +1098,7 @@ Value::isCallable() const
 		return false;
 		
 	Args args(myState);
-	args.push(const_cast<Value*>(this));
+	args.push(*this);
 	bool f = args.isCallable(-1);
 	args.pop();
 	return f;
