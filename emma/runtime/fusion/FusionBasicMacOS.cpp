@@ -151,6 +151,25 @@ err = SetFrontProcess( &psn );
 	return outOK;
 }
 
+String
+Basic::getResourcePath(const String& key, const String& name)
+{
+	CFStringRef keyRef = CFStringCreateWithCString(kCFAllocatorDefault, key.getString(), kCFStringEncodingUTF8);
+	CFStringRef nameRef = CFStringCreateWithCString(kCFAllocatorDefault, name.getString(), kCFStringEncodingUTF8);
+
+	CFBundleRef bundle = CFBundleGetBundleWithIdentifier(keyRef);
+	CFURLRef url = CFBundleCopyResourceURL(bundle, nameRef, NULL, NULL);
+	CFStringRef filepath = CFURLCopyFileSystemPath(url, kCFURLPOSIXPathStyle);
+	char filename[PATH_MAX+1];
+	CFStringGetCString(filepath, filename, PATH_MAX, kCFStringEncodingUTF8);		
+	CFRelease(url);
+	CFRelease(filepath);
+	CFRelease(keyRef);
+	CFRelease(nameRef);
+	
+	return filename;
+}
+
 void
 Basic::setenv(const String& var, const String& str)
 {

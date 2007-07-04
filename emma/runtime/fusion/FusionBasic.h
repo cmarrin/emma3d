@@ -55,6 +55,8 @@ namespace Fusion {
 		static String				getSystemFontPath();
 		static String				getAppPath();
 		static String				getSharedLibrarySuffix();
+		
+		static String				getResourcePath(const String& key, const String& name);
 
 		static String				getHTTPProxy(const String& url);
 

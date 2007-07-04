@@ -7,19 +7,14 @@
 //
 
 #include "luafusion/FusionEngine.h"
+#include "luafusion/FusionBasic.h"
 
 int main(int argc, char* argv[])
 {
 	Fusion::Engine *engine = Fusion::Engine::createEngine();
 	engine->ref();
 	
-	CFBundleRef bundle = CFBundleGetBundleWithIdentifier(CFSTR("org.emma3d.emma"));
-	CFURLRef url = CFBundleCopyResourceURL(bundle, CFSTR("standalone"), CFSTR("lua"), NULL);
-	CFStringRef filepath = CFURLCopyFileSystemPath(url, kCFURLPOSIXPathStyle);
-	char filename[PATH_MAX+1];
-	CFStringGetCString(filepath, filename, PATH_MAX, kCFStringEncodingUTF8);		
-	CFRelease(url);
-	CFRelease(filepath);
+	Fusion::String filename = Fusion::Basic::getResourcePath("org.emma3d.emma", "standalone.lua");
 
 	Fusion::Value retval;
 	engine->load(filename, retval, Fusion::Value(), "standalone.lua");
