@@ -35,6 +35,27 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		493AF5E80D5B79340032A010 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 493AF5E30D5B79340032A010 /* fusion.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 8DC2EF5B0486A6940098B216;
+			remoteInfo = luafusion;
+		};
+		493AF5EA0D5B79340032A010 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 493AF5E30D5B79340032A010 /* fusion.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 4945D2AB0B319DE0001D3FC9;
+			remoteInfo = fusion;
+		};
+		493AF5F10D5B79C60032A010 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 493AF5E30D5B79340032A010 /* fusion.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = 8DC2EF4F0486A6940098B216;
+			remoteInfo = luafusion;
+		};
 		49BB521E0B7F669400117287 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 49BB520F0B7F669400117287 /* agg.xcodeproj */;
@@ -82,6 +103,7 @@
 		4912AA900C04846900D13BEB /* Material.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Material.h; sourceTree = "<group>"; };
 		4931F8380BB022AB00166616 /* Group.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Group.cpp; sourceTree = "<group>"; };
 		4931F8390BB022AB00166616 /* Group.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Group.h; sourceTree = "<group>"; };
+		493AF5E30D5B79340032A010 /* fusion.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = fusion.xcodeproj; path = ../fusion/fusion.xcodeproj; sourceTree = SOURCE_ROOT; };
 		494E9CD00B4A10AC0032DC20 /* emmacore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = emmacore.h; sourceTree = "<group>"; };
 		494E9CD10B4A10AC0032DC20 /* emmacore.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = emmacore.cpp; sourceTree = "<group>"; };
 		494E9D0F0B4A12EF0032DC20 /* luafusion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = luafusion.framework; path = ../../bin/debug/luafusion.framework; sourceTree = SOURCE_ROOT; };
@@ -144,6 +166,7 @@
 		089C166AFE841209C02AAC07 /* emmacore */ = {
 			isa = PBXGroup;
 			children = (
+				493AF5E30D5B79340032A010 /* fusion.xcodeproj */,
 				49BB520F0B7F669400117287 /* agg.xcodeproj */,
 				08FB77ADFE841716C02AAC07 /* Source */,
 				089C167CFE841241C02AAC07 /* Resources */,
@@ -231,6 +254,15 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		493AF5E40D5B79340032A010 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				493AF5E90D5B79340032A010 /* luafusion.framework */,
+				493AF5EB0D5B79340032A010 /* fusion.bundle */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		49BB52100B7F669400117287 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -256,6 +288,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				493AF5F20D5B79C60032A010 /* PBXTargetDependency */,
 				49BB52290B7F66C000117287 /* PBXTargetDependency */,
 			);
 			name = emmacore;
@@ -270,6 +303,7 @@
 		089C1669FE841209C02AAC07 /* Project object */ = {
 			isa = PBXProject;
 			buildConfigurationList = 4FADC23708B4156C00ABE55E /* Build configuration list for PBXProject "emmacore" */;
+			compatibilityVersion = "Xcode 2.4";
 			hasScannedForEncodings = 1;
 			mainGroup = 089C166AFE841209C02AAC07 /* emmacore */;
 			projectDirPath = "";
@@ -278,7 +312,12 @@
 					ProductGroup = 49BB52100B7F669400117287 /* Products */;
 					ProjectRef = 49BB520F0B7F669400117287 /* agg.xcodeproj */;
 				},
+				{
+					ProductGroup = 493AF5E40D5B79340032A010 /* Products */;
+					ProjectRef = 493AF5E30D5B79340032A010 /* fusion.xcodeproj */;
+				},
 			);
+			projectRoot = "";
 			targets = (
 				8D01CCC60486CAD60068D4B7 /* emmacore */,
 			);
@@ -286,6 +325,20 @@
 /* End PBXProject section */
 
 /* Begin PBXReferenceProxy section */
+		493AF5E90D5B79340032A010 /* luafusion.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = luafusion.framework;
+			remoteRef = 493AF5E80D5B79340032A010 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		493AF5EB0D5B79340032A010 /* fusion.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = fusion.bundle;
+			remoteRef = 493AF5EA0D5B79340032A010 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
 		49BB521F0B7F669400117287 /* libagg.a */ = {
 			isa = PBXReferenceProxy;
 			fileType = archive.ar;
@@ -358,6 +411,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		493AF5F20D5B79C60032A010 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = luafusion;
+			targetProxy = 493AF5F10D5B79C60032A010 /* PBXContainerItemProxy */;
+		};
 		49BB52290B7F66C000117287 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = agg;

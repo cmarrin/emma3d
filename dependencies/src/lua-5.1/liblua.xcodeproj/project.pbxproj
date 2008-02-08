@@ -7,61 +7,39 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		C3663E1B0A22768600F8A2A7 /* lapi.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DE70A22768600F8A2A7 /* lapi.c */; };
-		C3663E1C0A22768600F8A2A7 /* lapi.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663DE80A22768600F8A2A7 /* lapi.h */; };
-		C3663E1D0A22768600F8A2A7 /* lauxlib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DE90A22768600F8A2A7 /* lauxlib.c */; };
-		C3663E1E0A22768600F8A2A7 /* lauxlib.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663DEA0A22768600F8A2A7 /* lauxlib.h */; };
-		C3663E1F0A22768600F8A2A7 /* lbaselib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DEB0A22768600F8A2A7 /* lbaselib.c */; };
-		C3663E200A22768600F8A2A7 /* lcode.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DEC0A22768600F8A2A7 /* lcode.c */; };
-		C3663E210A22768600F8A2A7 /* lcode.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663DED0A22768600F8A2A7 /* lcode.h */; };
-		C3663E220A22768600F8A2A7 /* ldblib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DEE0A22768600F8A2A7 /* ldblib.c */; };
-		C3663E230A22768600F8A2A7 /* ldebug.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DEF0A22768600F8A2A7 /* ldebug.c */; };
-		C3663E240A22768600F8A2A7 /* ldebug.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663DF00A22768600F8A2A7 /* ldebug.h */; };
-		C3663E250A22768600F8A2A7 /* ldo.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DF10A22768600F8A2A7 /* ldo.c */; };
-		C3663E260A22768600F8A2A7 /* ldo.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663DF20A22768600F8A2A7 /* ldo.h */; };
-		C3663E270A22768600F8A2A7 /* ldump.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DF30A22768600F8A2A7 /* ldump.c */; };
-		C3663E280A22768600F8A2A7 /* lfunc.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DF40A22768600F8A2A7 /* lfunc.c */; };
-		C3663E290A22768600F8A2A7 /* lfunc.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663DF50A22768600F8A2A7 /* lfunc.h */; };
-		C3663E2A0A22768600F8A2A7 /* lgc.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DF60A22768600F8A2A7 /* lgc.c */; };
-		C3663E2B0A22768600F8A2A7 /* lgc.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663DF70A22768600F8A2A7 /* lgc.h */; };
-		C3663E2C0A22768600F8A2A7 /* linit.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DF80A22768600F8A2A7 /* linit.c */; };
-		C3663E2D0A22768600F8A2A7 /* liolib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DF90A22768600F8A2A7 /* liolib.c */; };
-		C3663E2E0A22768600F8A2A7 /* llex.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DFA0A22768600F8A2A7 /* llex.c */; };
-		C3663E2F0A22768600F8A2A7 /* llex.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663DFB0A22768600F8A2A7 /* llex.h */; };
-		C3663E300A22768600F8A2A7 /* llimits.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663DFC0A22768600F8A2A7 /* llimits.h */; };
-		C3663E310A22768600F8A2A7 /* lmathlib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DFD0A22768600F8A2A7 /* lmathlib.c */; };
-		C3663E320A22768600F8A2A7 /* lmem.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DFE0A22768600F8A2A7 /* lmem.c */; };
-		C3663E330A22768600F8A2A7 /* lmem.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663DFF0A22768600F8A2A7 /* lmem.h */; };
-		C3663E340A22768600F8A2A7 /* loadlib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E000A22768600F8A2A7 /* loadlib.c */; };
-		C3663E350A22768600F8A2A7 /* lobject.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E010A22768600F8A2A7 /* lobject.c */; };
-		C3663E360A22768600F8A2A7 /* lobject.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663E020A22768600F8A2A7 /* lobject.h */; };
-		C3663E370A22768600F8A2A7 /* lopcodes.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E030A22768600F8A2A7 /* lopcodes.c */; };
-		C3663E380A22768600F8A2A7 /* lopcodes.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663E040A22768600F8A2A7 /* lopcodes.h */; };
-		C3663E390A22768600F8A2A7 /* loslib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E050A22768600F8A2A7 /* loslib.c */; };
-		C3663E3A0A22768600F8A2A7 /* lparser.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E060A22768600F8A2A7 /* lparser.c */; };
-		C3663E3B0A22768600F8A2A7 /* lparser.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663E070A22768600F8A2A7 /* lparser.h */; };
-		C3663E3C0A22768600F8A2A7 /* lstate.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E080A22768600F8A2A7 /* lstate.c */; };
-		C3663E3D0A22768600F8A2A7 /* lstate.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663E090A22768600F8A2A7 /* lstate.h */; };
-		C3663E3E0A22768600F8A2A7 /* lstring.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E0A0A22768600F8A2A7 /* lstring.c */; };
-		C3663E3F0A22768600F8A2A7 /* lstring.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663E0B0A22768600F8A2A7 /* lstring.h */; };
-		C3663E400A22768600F8A2A7 /* lstrlib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E0C0A22768600F8A2A7 /* lstrlib.c */; };
-		C3663E410A22768600F8A2A7 /* ltable.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E0D0A22768600F8A2A7 /* ltable.c */; };
-		C3663E420A22768600F8A2A7 /* ltable.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663E0E0A22768600F8A2A7 /* ltable.h */; };
-		C3663E430A22768600F8A2A7 /* ltablib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E0F0A22768600F8A2A7 /* ltablib.c */; };
-		C3663E440A22768600F8A2A7 /* ltm.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E100A22768600F8A2A7 /* ltm.c */; };
-		C3663E450A22768600F8A2A7 /* ltm.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663E110A22768600F8A2A7 /* ltm.h */; };
-		C3663E460A22768600F8A2A7 /* lua.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663E120A22768600F8A2A7 /* lua.h */; };
-		C3663E470A22768600F8A2A7 /* luaconf.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663E130A22768600F8A2A7 /* luaconf.h */; };
-		C3663E480A22768600F8A2A7 /* lualib.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663E140A22768600F8A2A7 /* lualib.h */; };
-		C3663E490A22768600F8A2A7 /* lundump.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E150A22768600F8A2A7 /* lundump.c */; };
-		C3663E4A0A22768600F8A2A7 /* lundump.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663E160A22768600F8A2A7 /* lundump.h */; };
-		C3663E4B0A22768600F8A2A7 /* lvm.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E170A22768600F8A2A7 /* lvm.c */; };
-		C3663E4C0A22768600F8A2A7 /* lvm.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663E180A22768600F8A2A7 /* lvm.h */; };
-		C3663E4D0A22768600F8A2A7 /* lzio.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E190A22768600F8A2A7 /* lzio.c */; };
-		C3663E4E0A22768600F8A2A7 /* lzio.h in Headers */ = {isa = PBXBuildFile; fileRef = C3663E1A0A22768600F8A2A7 /* lzio.h */; };
+		4991DC010D5B81D300E13B9E /* lapi.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DE70A22768600F8A2A7 /* lapi.c */; };
+		4991DC020D5B81D300E13B9E /* lauxlib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DE90A22768600F8A2A7 /* lauxlib.c */; };
+		4991DC030D5B81D300E13B9E /* lbaselib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DEB0A22768600F8A2A7 /* lbaselib.c */; };
+		4991DC040D5B81D300E13B9E /* lcode.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DEC0A22768600F8A2A7 /* lcode.c */; };
+		4991DC050D5B81D300E13B9E /* ldblib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DEE0A22768600F8A2A7 /* ldblib.c */; };
+		4991DC060D5B81D300E13B9E /* ldebug.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DEF0A22768600F8A2A7 /* ldebug.c */; };
+		4991DC070D5B81D300E13B9E /* ldo.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DF10A22768600F8A2A7 /* ldo.c */; };
+		4991DC080D5B81D300E13B9E /* ldump.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DF30A22768600F8A2A7 /* ldump.c */; };
+		4991DC090D5B81D300E13B9E /* lfunc.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DF40A22768600F8A2A7 /* lfunc.c */; };
+		4991DC0A0D5B81D300E13B9E /* lgc.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DF60A22768600F8A2A7 /* lgc.c */; };
+		4991DC0B0D5B81D300E13B9E /* linit.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DF80A22768600F8A2A7 /* linit.c */; };
+		4991DC0C0D5B81D300E13B9E /* liolib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DF90A22768600F8A2A7 /* liolib.c */; };
+		4991DC0D0D5B81D300E13B9E /* llex.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DFA0A22768600F8A2A7 /* llex.c */; };
+		4991DC0E0D5B81D300E13B9E /* lmathlib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DFD0A22768600F8A2A7 /* lmathlib.c */; };
+		4991DC0F0D5B81D300E13B9E /* lmem.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663DFE0A22768600F8A2A7 /* lmem.c */; };
+		4991DC100D5B81D300E13B9E /* loadlib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E000A22768600F8A2A7 /* loadlib.c */; };
+		4991DC110D5B81D300E13B9E /* lobject.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E010A22768600F8A2A7 /* lobject.c */; };
+		4991DC120D5B81D300E13B9E /* lopcodes.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E030A22768600F8A2A7 /* lopcodes.c */; };
+		4991DC130D5B81D300E13B9E /* loslib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E050A22768600F8A2A7 /* loslib.c */; };
+		4991DC140D5B81D300E13B9E /* lparser.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E060A22768600F8A2A7 /* lparser.c */; };
+		4991DC150D5B81D300E13B9E /* lstate.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E080A22768600F8A2A7 /* lstate.c */; };
+		4991DC160D5B81D300E13B9E /* lstring.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E0A0A22768600F8A2A7 /* lstring.c */; };
+		4991DC170D5B81D300E13B9E /* lstrlib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E0C0A22768600F8A2A7 /* lstrlib.c */; };
+		4991DC180D5B81D300E13B9E /* ltable.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E0D0A22768600F8A2A7 /* ltable.c */; };
+		4991DC190D5B81D300E13B9E /* ltablib.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E0F0A22768600F8A2A7 /* ltablib.c */; };
+		4991DC1A0D5B81D300E13B9E /* ltm.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E100A22768600F8A2A7 /* ltm.c */; };
+		4991DC1B0D5B81D300E13B9E /* lundump.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E150A22768600F8A2A7 /* lundump.c */; };
+		4991DC1C0D5B81D300E13B9E /* lvm.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E170A22768600F8A2A7 /* lvm.c */; };
+		4991DC1D0D5B81D300E13B9E /* lzio.c in Sources */ = {isa = PBXBuildFile; fileRef = C3663E190A22768600F8A2A7 /* lzio.c */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		4991DBFB0D5B817300E13B9E /* liblua.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = liblua.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		C3663DE70A22768600F8A2A7 /* lapi.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; name = lapi.c; path = src/lapi.c; sourceTree = "<group>"; };
 		C3663DE80A22768600F8A2A7 /* lapi.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = lapi.h; path = src/lapi.h; sourceTree = "<group>"; };
 		C3663DE90A22768600F8A2A7 /* lauxlib.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; name = lauxlib.c; path = src/lauxlib.c; sourceTree = "<group>"; };
@@ -114,11 +92,10 @@
 		C3663E180A22768600F8A2A7 /* lvm.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = lvm.h; path = src/lvm.h; sourceTree = "<group>"; };
 		C3663E190A22768600F8A2A7 /* lzio.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; name = lzio.c; path = src/lzio.c; sourceTree = "<group>"; };
 		C3663E1A0A22768600F8A2A7 /* lzio.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = lzio.h; path = src/lzio.h; sourceTree = "<group>"; };
-		D2AAC0630554660B00DB518D /* liblua.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = liblua.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		D289988505E68E00004EDB86 /* Frameworks */ = {
+		4991DBF90D5B817300E13B9E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -141,56 +118,56 @@
 			isa = PBXGroup;
 			children = (
 				C3663DE70A22768600F8A2A7 /* lapi.c */,
-				C3663DE80A22768600F8A2A7 /* lapi.h */,
 				C3663DE90A22768600F8A2A7 /* lauxlib.c */,
-				C3663DEA0A22768600F8A2A7 /* lauxlib.h */,
 				C3663DEB0A22768600F8A2A7 /* lbaselib.c */,
 				C3663DEC0A22768600F8A2A7 /* lcode.c */,
-				C3663DED0A22768600F8A2A7 /* lcode.h */,
 				C3663DEE0A22768600F8A2A7 /* ldblib.c */,
 				C3663DEF0A22768600F8A2A7 /* ldebug.c */,
-				C3663DF00A22768600F8A2A7 /* ldebug.h */,
 				C3663DF10A22768600F8A2A7 /* ldo.c */,
-				C3663DF20A22768600F8A2A7 /* ldo.h */,
 				C3663DF30A22768600F8A2A7 /* ldump.c */,
 				C3663DF40A22768600F8A2A7 /* lfunc.c */,
-				C3663DF50A22768600F8A2A7 /* lfunc.h */,
 				C3663DF60A22768600F8A2A7 /* lgc.c */,
-				C3663DF70A22768600F8A2A7 /* lgc.h */,
 				C3663DF80A22768600F8A2A7 /* linit.c */,
 				C3663DF90A22768600F8A2A7 /* liolib.c */,
 				C3663DFA0A22768600F8A2A7 /* llex.c */,
-				C3663DFB0A22768600F8A2A7 /* llex.h */,
-				C3663DFC0A22768600F8A2A7 /* llimits.h */,
 				C3663DFD0A22768600F8A2A7 /* lmathlib.c */,
 				C3663DFE0A22768600F8A2A7 /* lmem.c */,
-				C3663DFF0A22768600F8A2A7 /* lmem.h */,
 				C3663E000A22768600F8A2A7 /* loadlib.c */,
 				C3663E010A22768600F8A2A7 /* lobject.c */,
-				C3663E020A22768600F8A2A7 /* lobject.h */,
 				C3663E030A22768600F8A2A7 /* lopcodes.c */,
-				C3663E040A22768600F8A2A7 /* lopcodes.h */,
 				C3663E050A22768600F8A2A7 /* loslib.c */,
 				C3663E060A22768600F8A2A7 /* lparser.c */,
-				C3663E070A22768600F8A2A7 /* lparser.h */,
 				C3663E080A22768600F8A2A7 /* lstate.c */,
-				C3663E090A22768600F8A2A7 /* lstate.h */,
 				C3663E0A0A22768600F8A2A7 /* lstring.c */,
-				C3663E0B0A22768600F8A2A7 /* lstring.h */,
 				C3663E0C0A22768600F8A2A7 /* lstrlib.c */,
 				C3663E0D0A22768600F8A2A7 /* ltable.c */,
-				C3663E0E0A22768600F8A2A7 /* ltable.h */,
 				C3663E0F0A22768600F8A2A7 /* ltablib.c */,
 				C3663E100A22768600F8A2A7 /* ltm.c */,
+				C3663E150A22768600F8A2A7 /* lundump.c */,
+				C3663E170A22768600F8A2A7 /* lvm.c */,
+				C3663E190A22768600F8A2A7 /* lzio.c */,
+				C3663DE80A22768600F8A2A7 /* lapi.h */,
+				C3663DEA0A22768600F8A2A7 /* lauxlib.h */,
+				C3663DED0A22768600F8A2A7 /* lcode.h */,
+				C3663DF00A22768600F8A2A7 /* ldebug.h */,
+				C3663DF20A22768600F8A2A7 /* ldo.h */,
+				C3663DF50A22768600F8A2A7 /* lfunc.h */,
+				C3663DF70A22768600F8A2A7 /* lgc.h */,
+				C3663DFB0A22768600F8A2A7 /* llex.h */,
+				C3663DFC0A22768600F8A2A7 /* llimits.h */,
+				C3663DFF0A22768600F8A2A7 /* lmem.h */,
+				C3663E020A22768600F8A2A7 /* lobject.h */,
+				C3663E040A22768600F8A2A7 /* lopcodes.h */,
+				C3663E070A22768600F8A2A7 /* lparser.h */,
+				C3663E090A22768600F8A2A7 /* lstate.h */,
+				C3663E0B0A22768600F8A2A7 /* lstring.h */,
+				C3663E0E0A22768600F8A2A7 /* ltable.h */,
 				C3663E110A22768600F8A2A7 /* ltm.h */,
 				C3663E120A22768600F8A2A7 /* lua.h */,
 				C3663E130A22768600F8A2A7 /* luaconf.h */,
 				C3663E140A22768600F8A2A7 /* lualib.h */,
-				C3663E150A22768600F8A2A7 /* lundump.c */,
 				C3663E160A22768600F8A2A7 /* lundump.h */,
-				C3663E170A22768600F8A2A7 /* lvm.c */,
 				C3663E180A22768600F8A2A7 /* lvm.h */,
-				C3663E190A22768600F8A2A7 /* lzio.c */,
 				C3663E1A0A22768600F8A2A7 /* lzio.h */,
 			);
 			name = Source;
@@ -199,7 +176,7 @@
 		1AB674ADFE9D54B511CA2CBB /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				D2AAC0630554660B00DB518D /* liblua.dylib */,
+				4991DBFB0D5B817300E13B9E /* liblua.a */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -207,46 +184,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
-		D2AAC0600554660B00DB518D /* Headers */ = {
+		4991DBF70D5B817300E13B9E /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C3663E1C0A22768600F8A2A7 /* lapi.h in Headers */,
-				C3663E1E0A22768600F8A2A7 /* lauxlib.h in Headers */,
-				C3663E210A22768600F8A2A7 /* lcode.h in Headers */,
-				C3663E240A22768600F8A2A7 /* ldebug.h in Headers */,
-				C3663E260A22768600F8A2A7 /* ldo.h in Headers */,
-				C3663E290A22768600F8A2A7 /* lfunc.h in Headers */,
-				C3663E2B0A22768600F8A2A7 /* lgc.h in Headers */,
-				C3663E2F0A22768600F8A2A7 /* llex.h in Headers */,
-				C3663E300A22768600F8A2A7 /* llimits.h in Headers */,
-				C3663E330A22768600F8A2A7 /* lmem.h in Headers */,
-				C3663E360A22768600F8A2A7 /* lobject.h in Headers */,
-				C3663E380A22768600F8A2A7 /* lopcodes.h in Headers */,
-				C3663E3B0A22768600F8A2A7 /* lparser.h in Headers */,
-				C3663E3D0A22768600F8A2A7 /* lstate.h in Headers */,
-				C3663E3F0A22768600F8A2A7 /* lstring.h in Headers */,
-				C3663E420A22768600F8A2A7 /* ltable.h in Headers */,
-				C3663E450A22768600F8A2A7 /* ltm.h in Headers */,
-				C3663E460A22768600F8A2A7 /* lua.h in Headers */,
-				C3663E470A22768600F8A2A7 /* luaconf.h in Headers */,
-				C3663E480A22768600F8A2A7 /* lualib.h in Headers */,
-				C3663E4A0A22768600F8A2A7 /* lundump.h in Headers */,
-				C3663E4C0A22768600F8A2A7 /* lvm.h in Headers */,
-				C3663E4E0A22768600F8A2A7 /* lzio.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXHeadersBuildPhase section */
 
 /* Begin PBXNativeTarget section */
-		D2AAC0620554660B00DB518D /* lua */ = {
+		4991DBFA0D5B817300E13B9E /* lua */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 1DEB914A08733D8E0010E9CD /* Build configuration list for PBXNativeTarget "lua" */;
+			buildConfigurationList = 4991DC260D5B81FC00E13B9E /* Build configuration list for PBXNativeTarget "lua" */;
 			buildPhases = (
-				D2AAC0600554660B00DB518D /* Headers */,
-				D2AAC0610554660B00DB518D /* Sources */,
-				D289988505E68E00004EDB86 /* Frameworks */,
+				4991DBF70D5B817300E13B9E /* Headers */,
+				4991DBF80D5B817300E13B9E /* Sources */,
+				4991DBF90D5B817300E13B9E /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -254,8 +208,8 @@
 			);
 			name = lua;
 			productName = lua;
-			productReference = D2AAC0630554660B00DB518D /* liblua.dylib */;
-			productType = "com.apple.product-type.library.dynamic";
+			productReference = 4991DBFB0D5B817300E13B9E /* liblua.a */;
+			productType = "com.apple.product-type.library.static";
 		};
 /* End PBXNativeTarget section */
 
@@ -263,87 +217,57 @@
 		08FB7793FE84155DC02AAC07 /* Project object */ = {
 			isa = PBXProject;
 			buildConfigurationList = 1DEB914E08733D8E0010E9CD /* Build configuration list for PBXProject "liblua" */;
+			compatibilityVersion = "Xcode 2.4";
 			hasScannedForEncodings = 1;
 			mainGroup = 08FB7794FE84155DC02AAC07 /* lua */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				D2AAC0620554660B00DB518D /* lua */,
+				4991DBFA0D5B817300E13B9E /* lua */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXSourcesBuildPhase section */
-		D2AAC0610554660B00DB518D /* Sources */ = {
+		4991DBF80D5B817300E13B9E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C3663E1B0A22768600F8A2A7 /* lapi.c in Sources */,
-				C3663E1D0A22768600F8A2A7 /* lauxlib.c in Sources */,
-				C3663E1F0A22768600F8A2A7 /* lbaselib.c in Sources */,
-				C3663E200A22768600F8A2A7 /* lcode.c in Sources */,
-				C3663E220A22768600F8A2A7 /* ldblib.c in Sources */,
-				C3663E230A22768600F8A2A7 /* ldebug.c in Sources */,
-				C3663E250A22768600F8A2A7 /* ldo.c in Sources */,
-				C3663E270A22768600F8A2A7 /* ldump.c in Sources */,
-				C3663E280A22768600F8A2A7 /* lfunc.c in Sources */,
-				C3663E2A0A22768600F8A2A7 /* lgc.c in Sources */,
-				C3663E2C0A22768600F8A2A7 /* linit.c in Sources */,
-				C3663E2D0A22768600F8A2A7 /* liolib.c in Sources */,
-				C3663E2E0A22768600F8A2A7 /* llex.c in Sources */,
-				C3663E310A22768600F8A2A7 /* lmathlib.c in Sources */,
-				C3663E320A22768600F8A2A7 /* lmem.c in Sources */,
-				C3663E340A22768600F8A2A7 /* loadlib.c in Sources */,
-				C3663E350A22768600F8A2A7 /* lobject.c in Sources */,
-				C3663E370A22768600F8A2A7 /* lopcodes.c in Sources */,
-				C3663E390A22768600F8A2A7 /* loslib.c in Sources */,
-				C3663E3A0A22768600F8A2A7 /* lparser.c in Sources */,
-				C3663E3C0A22768600F8A2A7 /* lstate.c in Sources */,
-				C3663E3E0A22768600F8A2A7 /* lstring.c in Sources */,
-				C3663E400A22768600F8A2A7 /* lstrlib.c in Sources */,
-				C3663E410A22768600F8A2A7 /* ltable.c in Sources */,
-				C3663E430A22768600F8A2A7 /* ltablib.c in Sources */,
-				C3663E440A22768600F8A2A7 /* ltm.c in Sources */,
-				C3663E490A22768600F8A2A7 /* lundump.c in Sources */,
-				C3663E4B0A22768600F8A2A7 /* lvm.c in Sources */,
-				C3663E4D0A22768600F8A2A7 /* lzio.c in Sources */,
+				4991DC010D5B81D300E13B9E /* lapi.c in Sources */,
+				4991DC020D5B81D300E13B9E /* lauxlib.c in Sources */,
+				4991DC030D5B81D300E13B9E /* lbaselib.c in Sources */,
+				4991DC040D5B81D300E13B9E /* lcode.c in Sources */,
+				4991DC050D5B81D300E13B9E /* ldblib.c in Sources */,
+				4991DC060D5B81D300E13B9E /* ldebug.c in Sources */,
+				4991DC070D5B81D300E13B9E /* ldo.c in Sources */,
+				4991DC080D5B81D300E13B9E /* ldump.c in Sources */,
+				4991DC090D5B81D300E13B9E /* lfunc.c in Sources */,
+				4991DC0A0D5B81D300E13B9E /* lgc.c in Sources */,
+				4991DC0B0D5B81D300E13B9E /* linit.c in Sources */,
+				4991DC0C0D5B81D300E13B9E /* liolib.c in Sources */,
+				4991DC0D0D5B81D300E13B9E /* llex.c in Sources */,
+				4991DC0E0D5B81D300E13B9E /* lmathlib.c in Sources */,
+				4991DC0F0D5B81D300E13B9E /* lmem.c in Sources */,
+				4991DC100D5B81D300E13B9E /* loadlib.c in Sources */,
+				4991DC110D5B81D300E13B9E /* lobject.c in Sources */,
+				4991DC120D5B81D300E13B9E /* lopcodes.c in Sources */,
+				4991DC130D5B81D300E13B9E /* loslib.c in Sources */,
+				4991DC140D5B81D300E13B9E /* lparser.c in Sources */,
+				4991DC150D5B81D300E13B9E /* lstate.c in Sources */,
+				4991DC160D5B81D300E13B9E /* lstring.c in Sources */,
+				4991DC170D5B81D300E13B9E /* lstrlib.c in Sources */,
+				4991DC180D5B81D300E13B9E /* ltable.c in Sources */,
+				4991DC190D5B81D300E13B9E /* ltablib.c in Sources */,
+				4991DC1A0D5B81D300E13B9E /* ltm.c in Sources */,
+				4991DC1B0D5B81D300E13B9E /* lundump.c in Sources */,
+				4991DC1C0D5B81D300E13B9E /* lvm.c in Sources */,
+				4991DC1D0D5B81D300E13B9E /* lzio.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		1DEB914B08733D8E0010E9CD /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ARCHS = i386;
-				COPY_PHASE_STRIP = NO;
-				EXECUTABLE_PREFIX = lib;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_ENABLE_FIX_AND_CONTINUE = YES;
-				GCC_MODEL_TUNING = G5;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				INSTALL_PATH = "";
-				PRODUCT_NAME = lua;
-				ZERO_LINK = YES;
-			};
-			name = Debug;
-		};
-		1DEB914C08733D8E0010E9CD /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ARCHS = (
-					i386,
-					ppc,
-				);
-				EXECUTABLE_PREFIX = lib;
-				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
-				GCC_MODEL_TUNING = G5;
-				INSTALL_PATH = "";
-				PRODUCT_NAME = lua;
-			};
-			name = Release;
-		};
 		1DEB914F08733D8E0010E9CD /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -378,23 +302,54 @@
 			};
 			name = Release;
 		};
+		4991DBFC0D5B817300E13B9E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CONFIGURATION_BUILD_DIR = "$(PROJECT_TEMP_DIR)/$(CONFIGURATION)";
+				COPY_PHASE_STRIP = NO;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_MODEL_TUNING = G5;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				INSTALL_PATH = /usr/local/lib;
+				PREBINDING = NO;
+				PRODUCT_NAME = lua;
+				ZERO_LINK = YES;
+			};
+			name = Debug;
+		};
+		4991DBFD0D5B817300E13B9E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CONFIGURATION_BUILD_DIR = "$(PROJECT_TEMP_DIR)/$(CONFIGURATION)";
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+				GCC_MODEL_TUNING = G5;
+				INSTALL_PATH = /usr/local/lib;
+				PREBINDING = NO;
+				PRODUCT_NAME = lua;
+				ZERO_LINK = NO;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		1DEB914A08733D8E0010E9CD /* Build configuration list for PBXNativeTarget "lua" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				1DEB914B08733D8E0010E9CD /* Debug */,
-				1DEB914C08733D8E0010E9CD /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		1DEB914E08733D8E0010E9CD /* Build configuration list for PBXProject "liblua" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1DEB914F08733D8E0010E9CD /* Debug */,
 				1DEB915008733D8E0010E9CD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4991DC260D5B81FC00E13B9E /* Build configuration list for PBXNativeTarget "lua" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4991DBFC0D5B817300E13B9E /* Debug */,
+				4991DBFD0D5B817300E13B9E /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

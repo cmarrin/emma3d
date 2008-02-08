@@ -93,30 +93,16 @@
 			outputFiles = (
 				"${PROJECT_DIR}/thunks.h",
 			);
-			script = "\"../../../dependencies/src/lua-5.1/build/${CONFIGURATION}\"/lua \"${INPUT_FILE_PATH}\" > \"${PROJECT_DIR}/thunks.h\"";
+			script = "\"../../bin/${CONFIGURATION}\"/lua \"${INPUT_FILE_PATH}\" > \"${PROJECT_DIR}/thunks.h\"";
 		};
 /* End PBXBuildRule section */
 
 /* Begin PBXContainerItemProxy section */
-		49370B590B3196C600F0868B /* PBXContainerItemProxy */ = {
+		493AF67F0D5B7D4E0032A010 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 49370B520B3196C600F0868B /* liblua.xcodeproj */;
 			proxyType = 2;
-			remoteGlobalIDString = D2AAC0630554660B00DB518D;
-			remoteInfo = lua;
-		};
-		49370B750B31987100F0868B /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 49370B520B3196C600F0868B /* liblua.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = D2AAC0620554660B00DB518D;
-			remoteInfo = lua;
-		};
-		4945D2DD0B319E22001D3FC9 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 49370B520B3196C600F0868B /* liblua.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = D2AAC0620554660B00DB518D;
+			remoteGlobalIDString = 493AF6780D5B7D300032A010;
 			remoteInfo = lua;
 		};
 		4945D2DF0B319E26001D3FC9 /* PBXContainerItemProxy */ = {
@@ -369,7 +355,7 @@
 		49370B530B3196C600F0868B /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				49370B5A0B3196C600F0868B /* liblua.dylib */,
+				493AF6800D5B7D4E0032A010 /* liblua.a */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -429,7 +415,6 @@
 			buildRules = (
 			);
 			dependencies = (
-				4945D2DE0B319E22001D3FC9 /* PBXTargetDependency */,
 				4945D2E00B319E26001D3FC9 /* PBXTargetDependency */,
 			);
 			name = fusion;
@@ -452,7 +437,6 @@
 				83D726AB0A476A0A0095C711 /* PBXBuildRule */,
 			);
 			dependencies = (
-				49370B760B31987100F0868B /* PBXTargetDependency */,
 			);
 			name = luafusion;
 			productInstallPath = "$(HOME)/Library/Frameworks";
@@ -466,6 +450,7 @@
 		0867D690FE84028FC02AAC07 /* Project object */ = {
 			isa = PBXProject;
 			buildConfigurationList = 1DEB91B108733DA50010E9CD /* Build configuration list for PBXProject "fusion" */;
+			compatibilityVersion = "Xcode 2.4";
 			hasScannedForEncodings = 1;
 			mainGroup = 0867D691FE84028FC02AAC07 /* fusion */;
 			productRefGroup = 034768DFFF38A50411DB9C8B /* Products */;
@@ -485,11 +470,11 @@
 /* End PBXProject section */
 
 /* Begin PBXReferenceProxy section */
-		49370B5A0B3196C600F0868B /* liblua.dylib */ = {
+		493AF6800D5B7D4E0032A010 /* liblua.a */ = {
 			isa = PBXReferenceProxy;
-			fileType = "compiled.mach-o.dylib";
-			path = liblua.dylib;
-			remoteRef = 49370B590B3196C600F0868B /* PBXContainerItemProxy */;
+			fileType = archive.ar;
+			path = liblua.a;
+			remoteRef = 493AF67F0D5B7D4E0032A010 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 /* End PBXReferenceProxy section */
@@ -559,16 +544,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		49370B760B31987100F0868B /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = lua;
-			targetProxy = 49370B750B31987100F0868B /* PBXContainerItemProxy */;
-		};
-		4945D2DE0B319E22001D3FC9 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = lua;
-			targetProxy = 4945D2DD0B319E22001D3FC9 /* PBXContainerItemProxy */;
-		};
 		4945D2E00B319E26001D3FC9 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 8DC2EF4F0486A6940098B216 /* luafusion */;
