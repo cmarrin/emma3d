@@ -21,13 +21,6 @@
 			remoteGlobalIDString = 8DC2EF5B0486A6940098B216;
 			remoteInfo = luafusion;
 		};
-		4958F69C0C202C1B000F2549 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 4958F68D0C202C1B000F2549 /* fusion.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 4945D2AB0B319DE0001D3FC9;
-			remoteInfo = fusion;
-		};
 		498DE29D0D5CD92F0036C3A7 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 4958F68D0C202C1B000F2549 /* fusion.xcodeproj */;
@@ -107,7 +100,6 @@
 			isa = PBXGroup;
 			children = (
 				4958F69B0C202C1B000F2549 /* luafusion.framework */,
-				4958F69D0C202C1B000F2549 /* fusion.bundle */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -163,13 +155,6 @@
 			fileType = wrapper.framework;
 			path = luafusion.framework;
 			remoteRef = 4958F69A0C202C1B000F2549 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		4958F69D0C202C1B000F2549 /* fusion.bundle */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = fusion.bundle;
-			remoteRef = 4958F69C0C202C1B000F2549 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 /* End PBXReferenceProxy section */

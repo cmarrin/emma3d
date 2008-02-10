@@ -19,7 +19,7 @@
 			isa = PBXContainerItemProxy;
 			containerPortal = 4991DC270D5B820400E13B9E /* liblua.xcodeproj */;
 			proxyType = 2;
-			remoteGlobalIDString = 4991DBFB0D5B817300E13B9E /* liblua.a */;
+			remoteGlobalIDString = 4991DBFB0D5B817300E13B9E;
 			remoteInfo = lua;
 		};
 /* End PBXContainerItemProxy section */
@@ -204,7 +204,7 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		1DEB928608733DD80010E9CD /* Debug */ = {
+		1DEB928608733DD80010E9CD /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = NO;
@@ -217,9 +217,9 @@
 				PRODUCT_NAME = lua;
 				ZERO_LINK = YES;
 			};
-			name = Debug;
+			name = debug;
 		};
-		1DEB928708733DD80010E9CD /* Release */ = {
+		1DEB928708733DD80010E9CD /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = i386;
@@ -234,9 +234,9 @@
 				);
 				PRODUCT_NAME = lua;
 			};
-			name = Release;
+			name = release;
 		};
-		1DEB928A08733DD80010E9CD /* Debug */ = {
+		1DEB928A08733DD80010E9CD /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CONFIGURATION_BUILD_DIR = "../../../emma/bin/$(CONFIGURATION)";
@@ -246,9 +246,9 @@
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
 			};
-			name = Debug;
+			name = debug;
 		};
-		1DEB928B08733DD80010E9CD /* Release */ = {
+		1DEB928B08733DD80010E9CD /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CONFIGURATION_BUILD_DIR = "../../../emma/bin/$(CONFIGURATION)";
@@ -261,9 +261,9 @@
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
 			};
-			name = Release;
+			name = release;
 		};
-		C37728460A2287D800216098 /* Debug */ = {
+		C37728460A2287D800216098 /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = NO;
@@ -277,9 +277,9 @@
 				PRODUCT_NAME = luac;
 				ZERO_LINK = YES;
 			};
-			name = Debug;
+			name = debug;
 		};
-		C37728470A2287D800216098 /* Release */ = {
+		C37728470A2287D800216098 /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = YES;
@@ -291,7 +291,7 @@
 				PRODUCT_NAME = luac;
 				ZERO_LINK = NO;
 			};
-			name = Release;
+			name = release;
 		};
 /* End XCBuildConfiguration section */
 
@@ -299,29 +299,29 @@
 		1DEB928508733DD80010E9CD /* Build configuration list for PBXNativeTarget "lua" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				1DEB928608733DD80010E9CD /* Debug */,
-				1DEB928708733DD80010E9CD /* Release */,
+				1DEB928608733DD80010E9CD /* debug */,
+				1DEB928708733DD80010E9CD /* release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = release;
 		};
 		1DEB928908733DD80010E9CD /* Build configuration list for PBXProject "lua" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				1DEB928A08733DD80010E9CD /* Debug */,
-				1DEB928B08733DD80010E9CD /* Release */,
+				1DEB928A08733DD80010E9CD /* debug */,
+				1DEB928B08733DD80010E9CD /* release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = release;
 		};
 		C37728450A2287D800216098 /* Build configuration list for PBXNativeTarget "luac" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				C37728460A2287D800216098 /* Debug */,
-				C37728470A2287D800216098 /* Release */,
+				C37728460A2287D800216098 /* debug */,
+				C37728470A2287D800216098 /* release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = release;
 		};
 /* End XCConfigurationList section */
 	};
