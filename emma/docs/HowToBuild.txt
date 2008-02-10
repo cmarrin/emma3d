@@ -1,4 +1,17 @@
 -------------------------------------------------------------
+EMMA MACOS - XCode
+
+1 ) Get the emma tree (emma/mainline)
+
+2) Go into the mainline/dependencies/src/freetype-2.3.0 folder.
+
+3) Build freetype (./configure; make; sudo make install)
+
+4) Open the main XCode project (mainline/emma/emma.xcodeproj)
+
+5) Build and run.
+
+-------------------------------------------------------------
 EMMA WIN32 - Microsoft Visual Studio .NET 2003 ( 7.1 ) :
 
 1) Get the emma tree ( emma/mainline )
@@ -90,12 +103,6 @@ EMMA WIN32 - CodeBlocks :
 for example PATH= ... ;C:\cygwin\bin;
 
 2 ) Open emma/mainline/emma/emma.workspace and build.
-
-
--------------------------------------------------------------
-EMMA MACOS - AUTOMAKE
-
-1 )
 
 -------------------------------------------------------------
 EMMA LINUX - AUTOMAKE
