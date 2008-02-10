@@ -24,6 +24,8 @@
 		499D05190B4FFCFA00D50379 /* OpenGL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 499D05180B4FFCFA00D50379 /* OpenGL.framework */; };
 		49B061070B67321C00DF39D1 /* PlatformMac.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49B061060B67321C00DF39D1 /* PlatformMac.cpp */; };
 		49B061990B6CEFAD00DF39D1 /* Text.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49B061970B6CEFAD00DF39D1 /* Text.cpp */; };
+		49E124770D5F49C60071091B /* liblua.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 49E124720D5F49A00071091B /* liblua.a */; };
+		49E1247B0D5F49F70071091B /* libagg.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 49BB521F0B7F669400117287 /* libagg.a */; };
 		49F07CA70BBF1C4F00069A3A /* Event.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49F07CA50BBF1C4F00069A3A /* Event.cpp */; };
 		49F9AE660BC533D000DA071B /* Gradient.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49F9AE640BC533D000DA071B /* Gradient.cpp */; };
 		49FC56DF0BA11E8B00851F01 /* TSpan.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49FC56DD0BA11E8B00851F01 /* TSpan.cpp */; };
@@ -91,6 +93,20 @@
 			remoteGlobalIDString = D2AAC045055464E500DB518D;
 			remoteInfo = agg;
 		};
+		49E124710D5F49A00071091B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 49E1246D0D5F49A00071091B /* liblua.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 4991DBFB0D5B817300E13B9E /* liblua.a */;
+			remoteInfo = lua;
+		};
+		49E124750D5F49B70071091B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 49E1246D0D5F49A00071091B /* liblua.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = 4991DBFA0D5B817300E13B9E /* lua */;
+			remoteInfo = lua;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
@@ -132,6 +148,7 @@
 		49B061970B6CEFAD00DF39D1 /* Text.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Text.cpp; sourceTree = "<group>"; };
 		49B061980B6CEFAD00DF39D1 /* Text.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Text.h; sourceTree = "<group>"; };
 		49BB520F0B7F669400117287 /* agg.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = agg.xcodeproj; path = "../../../dependencies/src/agg-2.5/agg.xcodeproj"; sourceTree = SOURCE_ROOT; };
+		49E1246D0D5F49A00071091B /* liblua.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = liblua.xcodeproj; path = "../../../dependencies/src/lua-5.1/liblua.xcodeproj"; sourceTree = SOURCE_ROOT; };
 		49F07CA50BBF1C4F00069A3A /* Event.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Event.cpp; sourceTree = "<group>"; };
 		49F07CA60BBF1C4F00069A3A /* Event.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Event.h; sourceTree = "<group>"; };
 		49F9AE640BC533D000DA071B /* Gradient.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Gradient.cpp; sourceTree = "<group>"; };
@@ -153,6 +170,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				49E124770D5F49C60071091B /* liblua.a in Frameworks */,
+				49E1247B0D5F49F70071091B /* libagg.a in Frameworks */,
 				8D01CCCE0486CAD60068D4B7 /* Carbon.framework in Frameworks */,
 				494E9D100B4A12EF0032DC20 /* luafusion.framework in Frameworks */,
 				499D05160B4FFCE500D50379 /* AGL.framework in Frameworks */,
@@ -166,6 +185,7 @@
 		089C166AFE841209C02AAC07 /* emmacore */ = {
 			isa = PBXGroup;
 			children = (
+				49E1246D0D5F49A00071091B /* liblua.xcodeproj */,
 				493AF5E30D5B79340032A010 /* fusion.xcodeproj */,
 				49BB520F0B7F669400117287 /* agg.xcodeproj */,
 				08FB77ADFE841716C02AAC07 /* Source */,
@@ -274,6 +294,14 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		49E1246E0D5F49A00071091B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				49E124720D5F49A00071091B /* liblua.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -290,6 +318,7 @@
 			dependencies = (
 				493AF5F20D5B79C60032A010 /* PBXTargetDependency */,
 				49BB52290B7F66C000117287 /* PBXTargetDependency */,
+				49E124760D5F49B70071091B /* PBXTargetDependency */,
 			);
 			name = emmacore;
 			productInstallPath = "$(HOME)/Library/Bundles";
@@ -315,6 +344,10 @@
 				{
 					ProductGroup = 493AF5E40D5B79340032A010 /* Products */;
 					ProjectRef = 493AF5E30D5B79340032A010 /* fusion.xcodeproj */;
+				},
+				{
+					ProductGroup = 49E1246E0D5F49A00071091B /* Products */;
+					ProjectRef = 49E1246D0D5F49A00071091B /* liblua.xcodeproj */;
 				},
 			);
 			projectRoot = "";
@@ -365,6 +398,13 @@
 			fileType = wrapper.application;
 			path = trans_curve2_ft.app;
 			remoteRef = 49BB52240B7F669400117287 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		49E124720D5F49A00071091B /* liblua.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = liblua.a;
+			remoteRef = 49E124710D5F49A00071091B /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 /* End PBXReferenceProxy section */
@@ -421,6 +461,11 @@
 			name = agg;
 			targetProxy = 49BB52280B7F66C000117287 /* PBXContainerItemProxy */;
 		};
+		49E124760D5F49B70071091B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = lua;
+			targetProxy = 49E124750D5F49B70071091B /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
@@ -435,7 +480,7 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
-		4FADC23408B4156C00ABE55E /* Debug */ = {
+		4FADC23408B4156C00ABE55E /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = i386;
@@ -456,9 +501,9 @@
 				WRAPPER_EXTENSION = bundle;
 				ZERO_LINK = YES;
 			};
-			name = Debug;
+			name = debug;
 		};
-		4FADC23508B4156C00ABE55E /* Release */ = {
+		4FADC23508B4156C00ABE55E /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = i386;
@@ -476,9 +521,9 @@
 				PRODUCT_NAME = emmacore;
 				WRAPPER_EXTENSION = bundle;
 			};
-			name = Release;
+			name = release;
 		};
-		4FADC23808B4156C00ABE55E /* Debug */ = {
+		4FADC23808B4156C00ABE55E /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CONFIGURATION_BUILD_DIR = ../../bin/debug;
@@ -498,17 +543,15 @@
 					"../../../dependencies/lib/osx/freetype-2.3.0/lib",
 				);
 				OTHER_LDFLAGS = (
-					"-llua",
-					"-lagg",
 					"-lfreetype",
 					"-lz",
 				);
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
 			};
-			name = Debug;
+			name = debug;
 		};
-		4FADC23908B4156C00ABE55E /* Release */ = {
+		4FADC23908B4156C00ABE55E /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = (
@@ -532,15 +575,13 @@
 					"../../../dependencies/lib/osx/freetype-2.3.0/lib",
 				);
 				OTHER_LDFLAGS = (
-					"-llua",
-					"-lagg",
 					"-lfreetype",
 					"-lz",
 				);
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
 			};
-			name = Release;
+			name = release;
 		};
 /* End XCBuildConfiguration section */
 
@@ -548,20 +589,20 @@
 		4FADC23308B4156C00ABE55E /* Build configuration list for PBXNativeTarget "emmacore" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				4FADC23408B4156C00ABE55E /* Debug */,
-				4FADC23508B4156C00ABE55E /* Release */,
+				4FADC23408B4156C00ABE55E /* debug */,
+				4FADC23508B4156C00ABE55E /* release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = release;
 		};
 		4FADC23708B4156C00ABE55E /* Build configuration list for PBXProject "emmacore" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				4FADC23808B4156C00ABE55E /* Debug */,
-				4FADC23908B4156C00ABE55E /* Release */,
+				4FADC23808B4156C00ABE55E /* debug */,
+				4FADC23908B4156C00ABE55E /* release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = release;
 		};
 /* End XCConfigurationList section */
 	};

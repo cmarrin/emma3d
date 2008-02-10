@@ -18,6 +18,7 @@
 		4996C8510B755792000C317F /* FusionFloatArray.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4996C84F0B755792000C317F /* FusionFloatArray.cpp */; };
 		4996C8520B755792000C317F /* FusionFloatArray.h in Headers */ = {isa = PBXBuildFile; fileRef = 4996C8500B755792000C317F /* FusionFloatArray.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		49CA33380B3DAAD1007D1CD0 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 49CA33370B3DAAD1007D1CD0 /* Carbon.framework */; };
+		49E123840D5E2CE00071091B /* liblua.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 493AF6800D5B7D4E0032A010 /* liblua.a */; };
 		49F0755C0BB421E500069A3A /* base64.c in Sources */ = {isa = PBXBuildFile; fileRef = 49F0755B0BB421E500069A3A /* base64.c */; };
 		49F079580BBBFE0E00069A3A /* FusionPosixThread.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49F079570BBBFE0E00069A3A /* FusionPosixThread.cpp */; };
 		8328DF1F0A9B678C002396BF /* thunks.h in Headers */ = {isa = PBXBuildFile; fileRef = 8328DF1E0A9B678C002396BF /* thunks.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -112,6 +113,34 @@
 			remoteGlobalIDString = 8DC2EF4F0486A6940098B216;
 			remoteInfo = luafusion;
 		};
+		49E1235D0D5E1FDC0071091B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 49E123520D5E1FDC0071091B /* lua.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 8DD76FB20486AB0100D96B5E /* lua */;
+			remoteInfo = lua;
+		};
+		49E1235F0D5E1FDC0071091B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 49E123520D5E1FDC0071091B /* lua.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = C37728420A22879E00216098 /* luac */;
+			remoteInfo = luac;
+		};
+		49E123630D5E1FF60071091B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 49370B520B3196C600F0868B /* liblua.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = 4991DBFA0D5B817300E13B9E /* lua */;
+			remoteInfo = lua;
+		};
+		49E123650D5E20020071091B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 49E123520D5E1FDC0071091B /* lua.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = 8DD76FA90486AB0100D96B5E /* lua */;
+			remoteInfo = lua;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -143,6 +172,7 @@
 		4996C84F0B755792000C317F /* FusionFloatArray.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = FusionFloatArray.cpp; sourceTree = "<group>"; };
 		4996C8500B755792000C317F /* FusionFloatArray.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = FusionFloatArray.h; sourceTree = "<group>"; };
 		49CA33370B3DAAD1007D1CD0 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = /System/Library/Frameworks/Carbon.framework; sourceTree = "<absolute>"; };
+		49E123520D5E1FDC0071091B /* lua.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = lua.xcodeproj; path = "../../../dependencies/src/lua-5.1/lua.xcodeproj"; sourceTree = SOURCE_ROOT; };
 		49F0755B0BB421E500069A3A /* base64.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = base64.c; sourceTree = "<group>"; };
 		49F079570BBBFE0E00069A3A /* FusionPosixThread.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = FusionPosixThread.cpp; sourceTree = "<group>"; };
 		8328DF1E0A9B678C002396BF /* thunks.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = thunks.h; sourceTree = "<group>"; };
@@ -212,6 +242,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				49E123840D5E2CE00071091B /* liblua.a in Frameworks */,
 				49CA33380B3DAAD1007D1CD0 /* Carbon.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -231,6 +262,7 @@
 		0867D691FE84028FC02AAC07 /* fusion */ = {
 			isa = PBXGroup;
 			children = (
+				49E123520D5E1FDC0071091B /* lua.xcodeproj */,
 				49370B520B3196C600F0868B /* liblua.xcodeproj */,
 				08FB77AEFE84172EC02AAC07 /* fusion source */,
 				32C88DFF0371C24200C91783 /* Other Sources */,
@@ -360,6 +392,15 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		49E123530D5E1FDC0071091B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				49E1235E0D5E1FDC0071091B /* lua */,
+				49E123600D5E1FDC0071091B /* luac */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
@@ -437,6 +478,8 @@
 				83D726AB0A476A0A0095C711 /* PBXBuildRule */,
 			);
 			dependencies = (
+				49E123640D5E1FF60071091B /* PBXTargetDependency */,
+				49E123660D5E20020071091B /* PBXTargetDependency */,
 			);
 			name = luafusion;
 			productInstallPath = "$(HOME)/Library/Frameworks";
@@ -460,6 +503,10 @@
 					ProductGroup = 49370B530B3196C600F0868B /* Products */;
 					ProjectRef = 49370B520B3196C600F0868B /* liblua.xcodeproj */;
 				},
+				{
+					ProductGroup = 49E123530D5E1FDC0071091B /* Products */;
+					ProjectRef = 49E123520D5E1FDC0071091B /* lua.xcodeproj */;
+				},
 			);
 			projectRoot = "";
 			targets = (
@@ -475,6 +522,20 @@
 			fileType = archive.ar;
 			path = liblua.a;
 			remoteRef = 493AF67F0D5B7D4E0032A010 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		49E1235E0D5E1FDC0071091B /* lua */ = {
+			isa = PBXReferenceProxy;
+			fileType = "compiled.mach-o.executable";
+			path = lua;
+			remoteRef = 49E1235D0D5E1FDC0071091B /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		49E123600D5E1FDC0071091B /* luac */ = {
+			isa = PBXReferenceProxy;
+			fileType = "compiled.mach-o.executable";
+			path = luac;
+			remoteRef = 49E1235F0D5E1FDC0071091B /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 /* End PBXReferenceProxy section */
@@ -549,6 +610,16 @@
 			target = 8DC2EF4F0486A6940098B216 /* luafusion */;
 			targetProxy = 4945D2DF0B319E26001D3FC9 /* PBXContainerItemProxy */;
 		};
+		49E123640D5E1FF60071091B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = lua;
+			targetProxy = 49E123630D5E1FF60071091B /* PBXContainerItemProxy */;
+		};
+		49E123660D5E20020071091B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = lua;
+			targetProxy = 49E123650D5E20020071091B /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
@@ -563,7 +634,7 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
-		1DEB91AE08733DA50010E9CD /* Debug */ = {
+		1DEB91AE08733DA50010E9CD /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = NO;
@@ -582,9 +653,9 @@
 				WRAPPER_EXTENSION = framework;
 				ZERO_LINK = YES;
 			};
-			name = Debug;
+			name = debug;
 		};
-		1DEB91AF08733DA50010E9CD /* Release */ = {
+		1DEB91AF08733DA50010E9CD /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = i386;
@@ -600,9 +671,9 @@
 				PRODUCT_NAME = luafusion;
 				WRAPPER_EXTENSION = framework;
 			};
-			name = Release;
+			name = release;
 		};
-		1DEB91B208733DA50010E9CD /* Debug */ = {
+		1DEB91B208733DA50010E9CD /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = i386;
@@ -618,19 +689,15 @@
 					"../../../dependencies/lib/osx/expat-2.0.0",
 					"../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/",
 				);
-				OTHER_LDFLAGS = (
-					"-L../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/",
-					"-llua",
-					"-lexpat",
-				);
+				OTHER_LDFLAGS = "-lexpat";
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
 				STANDARD_C_PLUS_PLUS_LIBRARY_TYPE = dynamic;
 				USER_HEADER_SEARCH_PATHS = "$(USER_HEADER_SEARCH_PATHS) . ../../../dependencies/src/lua-5.1/src ../../../dependencies/lib/osx/expat-2.0.0";
 			};
-			name = Debug;
+			name = debug;
 		};
-		1DEB91B308733DA50010E9CD /* Release */ = {
+		1DEB91B308733DA50010E9CD /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = i386;
@@ -646,18 +713,14 @@
 					"../../../dependencies/lib/osx/expat-2.0.0",
 					"../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/",
 				);
-				OTHER_LDFLAGS = (
-					"-L../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/",
-					"-llua",
-					"-lexpat",
-				);
+				OTHER_LDFLAGS = "-lexpat";
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
 				USER_HEADER_SEARCH_PATHS = "$(USER_HEADER_SEARCH_PATHS) . ../../../dependencies/src/lua-5.1/src ../../../dependencies/lib/osx/expat-2.0.0";
 			};
-			name = Release;
+			name = release;
 		};
-		4945D2AE0B319DE0001D3FC9 /* Debug */ = {
+		4945D2AE0B319DE0001D3FC9 /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = NO;
@@ -679,9 +742,9 @@
 				WRAPPER_EXTENSION = bundle;
 				ZERO_LINK = YES;
 			};
-			name = Debug;
+			name = debug;
 		};
-		4945D2AF0B319DE0001D3FC9 /* Release */ = {
+		4945D2AF0B319DE0001D3FC9 /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = YES;
@@ -701,7 +764,7 @@
 				WRAPPER_EXTENSION = bundle;
 				ZERO_LINK = NO;
 			};
-			name = Release;
+			name = release;
 		};
 /* End XCBuildConfiguration section */
 
@@ -709,29 +772,29 @@
 		1DEB91AD08733DA50010E9CD /* Build configuration list for PBXNativeTarget "luafusion" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				1DEB91AE08733DA50010E9CD /* Debug */,
-				1DEB91AF08733DA50010E9CD /* Release */,
+				1DEB91AE08733DA50010E9CD /* debug */,
+				1DEB91AF08733DA50010E9CD /* release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = release;
 		};
 		1DEB91B108733DA50010E9CD /* Build configuration list for PBXProject "fusion" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				1DEB91B208733DA50010E9CD /* Debug */,
-				1DEB91B308733DA50010E9CD /* Release */,
+				1DEB91B208733DA50010E9CD /* debug */,
+				1DEB91B308733DA50010E9CD /* release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = release;
 		};
 		4945D2AD0B319DE0001D3FC9 /* Build configuration list for PBXNativeTarget "fusion" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				4945D2AE0B319DE0001D3FC9 /* Debug */,
-				4945D2AF0B319DE0001D3FC9 /* Release */,
+				4945D2AE0B319DE0001D3FC9 /* debug */,
+				4945D2AF0B319DE0001D3FC9 /* release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = release;
 		};
 /* End XCConfigurationList section */
 	};

@@ -32,7 +32,7 @@
 			isa = PBXContainerItemProxy;
 			containerPortal = 4958F68D0C202C1B000F2549 /* fusion.xcodeproj */;
 			proxyType = 1;
-			remoteGlobalIDString = 8DC2EF4F0486A6940098B216 /* luafusion */;
+			remoteGlobalIDString = 8DC2EF4F0486A6940098B216;
 			remoteInfo = luafusion;
 		};
 /* End PBXContainerItemProxy section */

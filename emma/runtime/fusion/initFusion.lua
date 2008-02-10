@@ -130,6 +130,8 @@ function getStreamHandler(mimetype, ext)
 end
 
 -- add some things from the engine to the global namespace
+package.loaded["fusion"] = __engine
+
 Object = __engine.Object
 Array = __engine.Array
 Math = __engine.Math

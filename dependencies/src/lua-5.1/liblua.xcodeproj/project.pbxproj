@@ -268,7 +268,7 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		1DEB914F08733D8E0010E9CD /* Debug */ = {
+		1DEB914F08733D8E0010E9CD /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CONFIGURATION_BUILD_DIR = "../../../emma/bin/$(CONFIGURATION)";
@@ -282,9 +282,9 @@
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
 			};
-			name = Debug;
+			name = debug;
 		};
-		1DEB915008733D8E0010E9CD /* Release */ = {
+		1DEB915008733D8E0010E9CD /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = (
@@ -300,9 +300,9 @@
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
 			};
-			name = Release;
+			name = release;
 		};
-		4991DBFC0D5B817300E13B9E /* Debug */ = {
+		4991DBFC0D5B817300E13B9E /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CONFIGURATION_BUILD_DIR = "$(PROJECT_TEMP_DIR)/$(CONFIGURATION)";
@@ -316,9 +316,9 @@
 				PRODUCT_NAME = lua;
 				ZERO_LINK = YES;
 			};
-			name = Debug;
+			name = debug;
 		};
-		4991DBFD0D5B817300E13B9E /* Release */ = {
+		4991DBFD0D5B817300E13B9E /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CONFIGURATION_BUILD_DIR = "$(PROJECT_TEMP_DIR)/$(CONFIGURATION)";
@@ -331,7 +331,7 @@
 				PRODUCT_NAME = lua;
 				ZERO_LINK = NO;
 			};
-			name = Release;
+			name = release;
 		};
 /* End XCBuildConfiguration section */
 
@@ -339,20 +339,20 @@
 		1DEB914E08733D8E0010E9CD /* Build configuration list for PBXProject "liblua" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				1DEB914F08733D8E0010E9CD /* Debug */,
-				1DEB915008733D8E0010E9CD /* Release */,
+				1DEB914F08733D8E0010E9CD /* debug */,
+				1DEB915008733D8E0010E9CD /* release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = release;
 		};
 		4991DC260D5B81FC00E13B9E /* Build configuration list for PBXNativeTarget "lua" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				4991DBFC0D5B817300E13B9E /* Debug */,
-				4991DBFD0D5B817300E13B9E /* Release */,
+				4991DBFC0D5B817300E13B9E /* debug */,
+				4991DBFD0D5B817300E13B9E /* release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = release;
 		};
 /* End XCConfigurationList section */
 	};

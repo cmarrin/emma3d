@@ -257,7 +257,7 @@
 		492B2E4C0B59EAF90046CD30 /* agg_color_conv_rgb16.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = agg_color_conv_rgb16.h; path = include/util/agg_color_conv_rgb16.h; sourceTree = "<group>"; };
 		492B2E4D0B59EAF90046CD30 /* agg_color_conv.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = agg_color_conv.h; path = include/util/agg_color_conv.h; sourceTree = "<group>"; };
 		492B2E4E0B59EAF90046CD30 /* agg_color_conv_rgb8.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = agg_color_conv_rgb8.h; path = include/util/agg_color_conv_rgb8.h; sourceTree = "<group>"; };
-		492B2E7F0B59EF530046CD30 /* truetype_test.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = truetype_test.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		492B2E7F0B59EF530046CD30 /* truetype_test.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = truetype_test.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		492B2E810B59EF530046CD30 /* truetype_test-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "truetype_test-Info.plist"; sourceTree = "<group>"; };
 		495CE90E0B5AC32E00CABF4C /* agg_font_freetype.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = agg_font_freetype.h; path = font_freetype/agg_font_freetype.h; sourceTree = "<group>"; };
 		495CE9100B5AC33D00CABF4C /* agg_font_freetype.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; name = agg_font_freetype.cpp; path = font_freetype/agg_font_freetype.cpp; sourceTree = "<group>"; };
@@ -671,6 +671,7 @@
 		08FB7793FE84155DC02AAC07 /* Project object */ = {
 			isa = PBXProject;
 			buildConfigurationList = 1DEB91EF08733DB70010E9CD /* Build configuration list for PBXProject "agg" */;
+			compatibilityVersion = "Xcode 2.4";
 			hasScannedForEncodings = 1;
 			mainGroup = 08FB7794FE84155DC02AAC07 /* agg */;
 			projectDirPath = "";
@@ -804,21 +805,22 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		1DEB91EC08733DB70010E9CD /* Debug */ = {
+		1DEB91EC08733DB70010E9CD /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = NO;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = YES;
 				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				INSTALL_PATH = /usr/local/lib;
 				PRODUCT_NAME = agg;
 				ZERO_LINK = YES;
 			};
-			name = Debug;
+			name = debug;
 		};
-		1DEB91ED08733DB70010E9CD /* Release */ = {
+		1DEB91ED08733DB70010E9CD /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = (
@@ -826,13 +828,14 @@
 					i386,
 				);
 				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = YES;
 				GCC_MODEL_TUNING = G5;
 				INSTALL_PATH = /usr/local/lib;
 				PRODUCT_NAME = agg;
 			};
-			name = Release;
+			name = release;
 		};
-		1DEB91F008733DB70010E9CD /* Debug */ = {
+		1DEB91F008733DB70010E9CD /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
@@ -846,9 +849,9 @@
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
 			};
-			name = Debug;
+			name = debug;
 		};
-		1DEB91F108733DB70010E9CD /* Release */ = {
+		1DEB91F108733DB70010E9CD /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
@@ -863,9 +866,9 @@
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
 			};
-			name = Release;
+			name = release;
 		};
-		492B2E830B59EF540046CD30 /* Debug */ = {
+		492B2E830B59EF540046CD30 /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = NO;
@@ -890,9 +893,9 @@
 				WRAPPER_EXTENSION = app;
 				ZERO_LINK = NO;
 			};
-			name = Debug;
+			name = debug;
 		};
-		492B2E840B59EF540046CD30 /* Release */ = {
+		492B2E840B59EF540046CD30 /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = YES;
@@ -915,9 +918,9 @@
 				WRAPPER_EXTENSION = app;
 				ZERO_LINK = NO;
 			};
-			name = Release;
+			name = release;
 		};
-		495CE9B10B5D295300CABF4C /* Debug */ = {
+		495CE9B10B5D295300CABF4C /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = NO;
@@ -942,9 +945,9 @@
 				WRAPPER_EXTENSION = app;
 				ZERO_LINK = NO;
 			};
-			name = Debug;
+			name = debug;
 		};
-		495CE9B20B5D295300CABF4C /* Release */ = {
+		495CE9B20B5D295300CABF4C /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = YES;
@@ -967,9 +970,9 @@
 				WRAPPER_EXTENSION = app;
 				ZERO_LINK = NO;
 			};
-			name = Release;
+			name = release;
 		};
-		495CEB050B5F32A600CABF4C /* Debug */ = {
+		495CEB050B5F32A600CABF4C /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = NO;
@@ -994,9 +997,9 @@
 				WRAPPER_EXTENSION = app;
 				ZERO_LINK = NO;
 			};
-			name = Debug;
+			name = debug;
 		};
-		495CEB060B5F32A600CABF4C /* Release */ = {
+		495CEB060B5F32A600CABF4C /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = YES;
@@ -1019,7 +1022,7 @@
 				WRAPPER_EXTENSION = app;
 				ZERO_LINK = NO;
 			};
-			name = Release;
+			name = release;
 		};
 /* End XCBuildConfiguration section */
 
@@ -1027,47 +1030,47 @@
 		1DEB91EB08733DB70010E9CD /* Build configuration list for PBXNativeTarget "agg" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				1DEB91EC08733DB70010E9CD /* Debug */,
-				1DEB91ED08733DB70010E9CD /* Release */,
+				1DEB91EC08733DB70010E9CD /* debug */,
+				1DEB91ED08733DB70010E9CD /* release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = release;
 		};
 		1DEB91EF08733DB70010E9CD /* Build configuration list for PBXProject "agg" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				1DEB91F008733DB70010E9CD /* Debug */,
-				1DEB91F108733DB70010E9CD /* Release */,
+				1DEB91F008733DB70010E9CD /* debug */,
+				1DEB91F108733DB70010E9CD /* release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = release;
 		};
 		492B2E820B59EF540046CD30 /* Build configuration list for PBXNativeTarget "freetype_test" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				492B2E830B59EF540046CD30 /* Debug */,
-				492B2E840B59EF540046CD30 /* Release */,
+				492B2E830B59EF540046CD30 /* debug */,
+				492B2E840B59EF540046CD30 /* release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = release;
 		};
 		495CE9B00B5D295300CABF4C /* Build configuration list for PBXNativeTarget "trans_curve1_ft" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				495CE9B10B5D295300CABF4C /* Debug */,
-				495CE9B20B5D295300CABF4C /* Release */,
+				495CE9B10B5D295300CABF4C /* debug */,
+				495CE9B20B5D295300CABF4C /* release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = release;
 		};
 		495CEB040B5F32A600CABF4C /* Build configuration list for PBXNativeTarget "trans_curve2_ft" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				495CEB050B5F32A600CABF4C /* Debug */,
-				495CEB060B5F32A600CABF4C /* Release */,
+				495CEB050B5F32A600CABF4C /* debug */,
+				495CEB060B5F32A600CABF4C /* release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = release;
 		};
 /* End XCConfigurationList section */
 	};
