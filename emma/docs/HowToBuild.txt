@@ -1,5 +1,5 @@
 -------------------------------------------------------------
-EMMA MACOS - XCode
+EMMA MACOSX - XCode
 
 1 ) Get the emma tree (emma/mainline)
 
@@ -111,15 +111,38 @@ EMMA LINUX - AUTOMAKE
 
 
 -------------------------------------------------------------
-EMMA DOCUMENTATION :
+EMMA DOCUMENTATION - MACOSX:
+
+
+1 ) Download the latest doxygen for Mac:
+
+     http://www.stack.nl/~dimitri/doxygen/
+	 
+2 ) Copy Doxygen.app into /Applications
+
+3 ) Go into the mainline/emma/docs/doxygen folder
+
+3 ) Run 	cd CDK;/Applications/Doxygen.app/Contents/Resources/doxygen EmmaCDKGuide.dox 
+    and 	cd SDK;/Applications/Doxygen.app/Contents/Resources/doxygen EmmaSDKGuide.dox
+
+3 ) Open these:
+
+	CDK/output/html/index.html
+	
+	SDK/output/html/index.html
+
+   for Emma CDK and SDK documentation.
+
+-------------------------------------------------------------
+EMMA DOCUMENTATION - WIN32:
 
 
 1 ) Download and install the latest doxygen :
 
      http://www.stack.nl/~dimitri/doxygen/
 
-2 ) Run 	emma\mainline\docs\doxygen\CDK\doxygen.bat 
-    and 	emma\mainline\docs\doxygen\SDK\doxygen.bat
+2 ) Run 	mainline/emma/docs/doxygen/CDK/doxygen_win32.bat 
+    and 	mainline/emma/docs/doxygen/SDK/doxygen_win32.bat
 
 3 )Open these:
 
