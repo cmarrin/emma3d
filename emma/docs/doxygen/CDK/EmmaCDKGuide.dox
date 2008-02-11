@@ -5,7 +5,7 @@
 #---------------------------------------------------------------------------
 PROJECT_NAME           = "Emma Content Development Kit"
 PROJECT_NUMBER         = 0.6
-OUTPUT_DIRECTORY       = .\output
+OUTPUT_DIRECTORY       = ./output
 CREATE_SUBDIRS         = NO
 OUTPUT_LANGUAGE        = English
 USE_WINDOWS_ENCODING   = YES
