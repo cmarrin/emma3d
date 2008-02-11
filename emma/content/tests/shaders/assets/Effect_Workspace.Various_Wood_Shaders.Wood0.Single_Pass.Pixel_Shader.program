@@ -1,7 +1,0 @@
-//DirectX 9.0 HLSL Pixel Shader ps_2_0
-fragment_program Effect_Workspace.Various_Wood_Shaders.Wood0.Single_Pass.Pixel_Shader hlsl
-{
-	source Effect_Workspace.Various_Wood_Shaders.Wood0.Single_Pass.Pixel_Shader.program.source
-	target ps_2_0
-	entry_point main
-}
