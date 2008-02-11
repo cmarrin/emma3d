@@ -14,6 +14,41 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		498DE57A0D60F1EB0036C3A7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4958F68D0C202C1B000F2549 /* fusion.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = 8DC2EF4F0486A6940098B216 /* luafusion */;
+			remoteInfo = luafusion;
+		};
+		498DE58F0D60F25B0036C3A7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 498DE57F0D60F25B0036C3A7 /* emmacore.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 8D01CCD20486CAD60068D4B7 /* emmacore.bundle */;
+			remoteInfo = emmacore;
+		};
+		498DE5980D60F26D0036C3A7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 498DE5910D60F26D0036C3A7 /* svg.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 8D01CCD20486CAD60068D4B7 /* svg.bundle */;
+			remoteInfo = svg;
+		};
+		498DE59D0D60F2830036C3A7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 498DE57F0D60F25B0036C3A7 /* emmacore.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = 8D01CCC60486CAD60068D4B7 /* emmacore */;
+			remoteInfo = emmacore;
+		};
+		498DE59F0D60F2870036C3A7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 498DE5910D60F26D0036C3A7 /* svg.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = 8D01CCC60486CAD60068D4B7 /* svg */;
+			remoteInfo = svg;
+		};
 		49D40D5C0D5F8B7C00912CB0 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 4958F68D0C202C1B000F2549 /* fusion.xcodeproj */;
@@ -28,6 +63,8 @@
 		4900B90D0C1D8F050052A16A /* standalone.lua */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = text; name = standalone.lua; path = apps/standalone/standalone.lua; sourceTree = "<group>"; };
 		4958F68D0C202C1B000F2549 /* fusion.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = fusion.xcodeproj; path = runtime/fusion/fusion.xcodeproj; sourceTree = "<group>"; };
 		4984FB2C0C3BF57B00553F9D /* main.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; name = main.cpp; path = apps/standalone/main.cpp; sourceTree = "<group>"; };
+		498DE57F0D60F25B0036C3A7 /* emmacore.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = emmacore.xcodeproj; path = runtime/emmacore/emmacore.xcodeproj; sourceTree = "<group>"; };
+		498DE5910D60F26D0036C3A7 /* svg.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = svg.xcodeproj; path = runtime/svg/svg.xcodeproj; sourceTree = "<group>"; };
 		8D0C4E960486CD37000505A6 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = apps/standalone/Info.plist; sourceTree = SOURCE_ROOT; };
 		8D0C4E970486CD37000505A6 /* Emma.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Emma.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -55,6 +92,8 @@
 		20286C29FDCF999611CA2CEA /* standalone */ = {
 			isa = PBXGroup;
 			children = (
+				498DE5910D60F26D0036C3A7 /* svg.xcodeproj */,
+				498DE57F0D60F25B0036C3A7 /* emmacore.xcodeproj */,
 				4958F68D0C202C1B000F2549 /* fusion.xcodeproj */,
 				20286C2AFDCF999611CA2CEA /* Sources */,
 				20286C2CFDCF999611CA2CEA /* Resources */,
@@ -89,6 +128,22 @@
 			name = "External Frameworks and Libraries";
 			sourceTree = "<group>";
 		};
+		498DE5800D60F25B0036C3A7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				498DE5900D60F25B0036C3A7 /* emmacore.bundle */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		498DE5920D60F26D0036C3A7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				498DE5990D60F26D0036C3A7 /* svg.bundle */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		49D40D590D5F8B7C00912CB0 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -111,6 +166,9 @@
 			buildRules = (
 			);
 			dependencies = (
+				498DE57B0D60F1EB0036C3A7 /* PBXTargetDependency */,
+				498DE59E0D60F2830036C3A7 /* PBXTargetDependency */,
+				498DE5A00D60F2870036C3A7 /* PBXTargetDependency */,
 			);
 			name = Emma;
 			productInstallPath = "$(HOME)/Applications";
@@ -130,8 +188,16 @@
 			projectDirPath = "";
 			projectReferences = (
 				{
+					ProductGroup = 498DE5800D60F25B0036C3A7 /* Products */;
+					ProjectRef = 498DE57F0D60F25B0036C3A7 /* emmacore.xcodeproj */;
+				},
+				{
 					ProductGroup = 49D40D590D5F8B7C00912CB0 /* Products */;
 					ProjectRef = 4958F68D0C202C1B000F2549 /* fusion.xcodeproj */;
+				},
+				{
+					ProductGroup = 498DE5920D60F26D0036C3A7 /* Products */;
+					ProjectRef = 498DE5910D60F26D0036C3A7 /* svg.xcodeproj */;
 				},
 			);
 			projectRoot = "";
@@ -142,6 +208,20 @@
 /* End PBXProject section */
 
 /* Begin PBXReferenceProxy section */
+		498DE5900D60F25B0036C3A7 /* emmacore.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = emmacore.bundle;
+			remoteRef = 498DE58F0D60F25B0036C3A7 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		498DE5990D60F26D0036C3A7 /* svg.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = svg.bundle;
+			remoteRef = 498DE5980D60F26D0036C3A7 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
 		49D40D5D0D5F8B7C00912CB0 /* luafusion.framework */ = {
 			isa = PBXReferenceProxy;
 			fileType = wrapper.framework;
@@ -173,6 +253,24 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		498DE57B0D60F1EB0036C3A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = luafusion;
+			targetProxy = 498DE57A0D60F1EB0036C3A7 /* PBXContainerItemProxy */;
+		};
+		498DE59E0D60F2830036C3A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = emmacore;
+			targetProxy = 498DE59D0D60F2830036C3A7 /* PBXContainerItemProxy */;
+		};
+		498DE5A00D60F2870036C3A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = svg;
+			targetProxy = 498DE59F0D60F2870036C3A7 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		0867D6AAFE840B52C02AAC07 /* InfoPlist.strings */ = {
