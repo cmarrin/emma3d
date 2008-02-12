@@ -134,12 +134,20 @@ emmacore::run(Fusion::Args& args)
 		if (!isSVG.isUndefined() && isSVG.getBoolean())
 			win->setProperty("backgroundColor", "1,1,1,1");
 		
-		// now add all the children of the root node to the window
+		// If the root node is renderable, just add that.
+		// Otherwise add all the children of the root node
+		// This deals with "unaware" files like SVG, which just
+		// have an object as the root and all the children are
+		// renderable.
 		Fusion::Value root = args[2];
 		if (root.isObject()) {
-			uint32_t n = root.getObject()->getNumChildren();
-			for (uint32_t j = 0; j < n; ++j) {
-				win->addChild(root.getObject()->getChild(j));
+			RenderableNode* node = dynamic_cast<RenderableNode*>(root.getObject());
+			if (node)
+				win->addChild(root);
+			else {
+				uint32_t n = root.getObject()->getNumChildren();
+				for (uint32_t j = 0; j < n; ++j)
+					win->addChild(root.getObject()->getChild(j));
 			}
 		}
 	}
