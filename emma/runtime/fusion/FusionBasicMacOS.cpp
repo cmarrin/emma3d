@@ -256,9 +256,28 @@ Basic::getSystemFontPath()
 }
 
 String 
-Basic::getAppPath()
+Basic::getAppResourcesPath()
 {
-	return getenv("PWD");
+	CFStringRef keyRef = CFStringCreateWithCString(kCFAllocatorDefault, "org.emma3d.emma", kCFStringEncodingUTF8);
+	CFBundleRef bundle = CFBundleGetBundleWithIdentifier(keyRef);
+	CFURLRef url = CFBundleCopyBundleURL(bundle);
+	CFStringRef filepath = CFURLCopyFileSystemPath(url, kCFURLPOSIXPathStyle);
+	char filename[PATH_MAX+1];
+	CFStringGetCString(filepath, filename, PATH_MAX, kCFStringEncodingUTF8);
+	CFRelease(url);
+	CFRelease(filepath);
+	
+	String s = filename;
+	s += "/";
+
+	url = CFBundleCopyResourcesDirectoryURL(bundle);
+	filepath = CFURLCopyFileSystemPath(url, kCFURLPOSIXPathStyle);
+	CFStringGetCString(filepath, filename, PATH_MAX, kCFStringEncodingUTF8);
+	CFRelease(url);
+	CFRelease(filepath);
+	
+	s += filename;
+	return s;
 }
 
 String

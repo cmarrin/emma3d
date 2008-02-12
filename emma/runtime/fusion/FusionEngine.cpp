@@ -475,6 +475,19 @@ Engine::Engine() :
 	// make sure we have a good random seed
 	srand((unsigned int)time(NULL));
 	
+	// add the resource path to the path variables
+	String resourcePath = Basic::getAppResourcesPath();
+	resourcePath += "/?";
+	Value pkg = getGlobal().getProperty("package");
+	String path = pkg.getProperty("path").getString();
+	path += ";";
+	path += resourcePath;
+	pkg.setProperty("path", path);
+	path = pkg.getProperty("cpath").getString();
+	path += ";";
+	path += resourcePath;
+	pkg.setProperty("cpath", path);
+	
 	// replace the pairs and ipairs global functions
 	lua_pushcfunction(myState, _next);
 	lua_pushcclosure(myState, pairs, 1);

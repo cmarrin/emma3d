@@ -63,7 +63,7 @@ namespace Fusion {
 
 		static String				getUserPath();
 		static String				getSystemFontPath();
-		static String				getAppPath();
+		static String				getAppResourcesPath();
 		static String				getSharedLibrarySuffix();
 		
 		static String				getResourcePath(const String& key, const String& name);

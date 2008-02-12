@@ -250,7 +250,7 @@
 		4FADC23808B4156C00ABE55E /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CONFIGURATION_BUILD_DIR = "build/$(CONFIGURATION)";
+				CONFIGURATION_BUILD_DIR = "../../bin/$(CONFIGURATION)";
 				FRAMEWORK_SEARCH_PATHS = (
 					"../fusion/build/${CONFIGURATION}",
 					"$(inherited)",
@@ -272,7 +272,7 @@
 		4FADC23908B4156C00ABE55E /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CONFIGURATION_BUILD_DIR = "build/$(CONFIGURATION)";
+				CONFIGURATION_BUILD_DIR = "../../bin/$(CONFIGURATION)";
 				FRAMEWORK_SEARCH_PATHS = (
 					"../fusion/build/${CONFIGURATION}",
 					"$(inherited)",

@@ -9,10 +9,10 @@
 /* Begin PBXBuildFile section */
 		4900B90E0C1D8F050052A16A /* standalone.lua in Resources */ = {isa = PBXBuildFile; fileRef = 4900B90D0C1D8F050052A16A /* standalone.lua */; };
 		4984FB2D0C3BF57B00553F9D /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4984FB2C0C3BF57B00553F9D /* main.cpp */; };
-		49BB0A7B0D612EDF0081210A /* luafusion.framework in Resources */ = {isa = PBXBuildFile; fileRef = 49BB0A560D612EA30081210A /* luafusion.framework */; };
-		49BB0A7C0D612EE30081210A /* emmacore.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 49BB0A680D612EB00081210A /* emmacore.bundle */; };
-		49BB0A7D0D612EE90081210A /* svg.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 49BB0A720D612EC00081210A /* svg.bundle */; };
 		49F449C90D612F890044B674 /* luafusion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 49BB0A560D612EA30081210A /* luafusion.framework */; };
+		49F44B1A0D6206E90044B674 /* luafusion.framework in CopyFiles */ = {isa = PBXBuildFile; fileRef = 49BB0A560D612EA30081210A /* luafusion.framework */; };
+		49F44B1B0D6206EF0044B674 /* emmacore.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 49BB0A680D612EB00081210A /* emmacore.bundle */; };
+		49F44B1C0D6206F20044B674 /* svg.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 49BB0A720D612EC00081210A /* svg.bundle */; };
 		8D0C4E8D0486CD37000505A6 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 0867D6AAFE840B52C02AAC07 /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
 
@@ -60,6 +60,19 @@
 			remoteInfo = svg;
 		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		49F44B1F0D6207170044B674 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				49F44B1A0D6206E90044B674 /* luafusion.framework in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0867D6ABFE840B52C02AAC07 /* InfoPlist.strings */ = {isa = PBXFileReference; fileEncoding = 10; lastKnownFileType = text.plist.strings; name = InfoPlist.strings; path = apps/standalone/English.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -163,6 +176,7 @@
 			buildConfigurationList = C0E91AC508A95435008D54AB /* Build configuration list for PBXNativeTarget "Emma" */;
 			buildPhases = (
 				8D0C4E8C0486CD37000505A6 /* Resources */,
+				49F44B1F0D6207170044B674 /* CopyFiles */,
 				8D0C4E8F0486CD37000505A6 /* Sources */,
 				8D0C4E910486CD37000505A6 /* Frameworks */,
 			);
@@ -239,9 +253,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				49BB0A7B0D612EDF0081210A /* luafusion.framework in Resources */,
-				49BB0A7C0D612EE30081210A /* emmacore.bundle in Resources */,
-				49BB0A7D0D612EE90081210A /* svg.bundle in Resources */,
+				49F44B1B0D6206EF0044B674 /* emmacore.bundle in Resources */,
+				49F44B1C0D6206F20044B674 /* svg.bundle in Resources */,
 				8D0C4E8D0486CD37000505A6 /* InfoPlist.strings in Resources */,
 				4900B90E0C1D8F050052A16A /* standalone.lua in Resources */,
 			);
