@@ -409,7 +409,7 @@ XML::_emitNode(const Value& node, int indent)
 						String sline = _stripwhite(array[i].getString());
 						if (i != 0)
 							myOStream.write("\\n");
-						myOStream.write(sline.getString());
+						myOStream.write(_singleQuoteString(sline).getString());
 					}
 					myOStream.write("\"");
 				}
