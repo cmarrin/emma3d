@@ -11,7 +11,6 @@
 		4912AA910C04846900D13BEB /* Material.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4912AA8F0C04846900D13BEB /* Material.cpp */; };
 		4931F83A0BB022AB00166616 /* Group.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4931F8380BB022AB00166616 /* Group.cpp */; };
 		494E9CD20B4A10AC0032DC20 /* emmacore.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 494E9CD10B4A10AC0032DC20 /* emmacore.cpp */; };
-		494E9D100B4A12EF0032DC20 /* luafusion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 494E9D0F0B4A12EF0032DC20 /* luafusion.framework */; };
 		494E9D5A0B4A18520032DC20 /* Window.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 494E9D570B4A18520032DC20 /* Window.cpp */; };
 		4974861A0BD7AEC500FB8C0C /* PlatformImage.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 497486190BD7AEC500FB8C0C /* PlatformImage.cpp */; };
 		4996C7EC0B74E200000C317F /* Interpolator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4996C7E80B74E200000C317F /* Interpolator.cpp */; };
@@ -24,6 +23,7 @@
 		499D05190B4FFCFA00D50379 /* OpenGL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 499D05180B4FFCFA00D50379 /* OpenGL.framework */; };
 		49B061070B67321C00DF39D1 /* PlatformMac.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49B061060B67321C00DF39D1 /* PlatformMac.cpp */; };
 		49B061990B6CEFAD00DF39D1 /* Text.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49B061970B6CEFAD00DF39D1 /* Text.cpp */; };
+		49B810080D612A3600041412 /* luafusion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 498DE7210D6129A60036C3A7 /* luafusion.framework */; };
 		49E124770D5F49C60071091B /* liblua.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 49E124720D5F49A00071091B /* liblua.a */; };
 		49E1247B0D5F49F70071091B /* libagg.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 49BB521F0B7F669400117287 /* libagg.a */; };
 		49F07CA70BBF1C4F00069A3A /* Event.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49F07CA50BBF1C4F00069A3A /* Event.cpp */; };
@@ -37,16 +37,16 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		493AF5E80D5B79340032A010 /* PBXContainerItemProxy */ = {
+		498DE7200D6129A60036C3A7 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 493AF5E30D5B79340032A010 /* fusion.xcodeproj */;
+			containerPortal = 498DE71C0D6129A60036C3A7 /* fusion.xcodeproj */;
 			proxyType = 2;
 			remoteGlobalIDString = 8DC2EF5B0486A6940098B216;
 			remoteInfo = luafusion;
 		};
-		493AF5F10D5B79C60032A010 /* PBXContainerItemProxy */ = {
+		498DE7240D6129B00036C3A7 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 493AF5E30D5B79340032A010 /* fusion.xcodeproj */;
+			containerPortal = 498DE71C0D6129A60036C3A7 /* fusion.xcodeproj */;
 			proxyType = 1;
 			remoteGlobalIDString = 8DC2EF4F0486A6940098B216;
 			remoteInfo = luafusion;
@@ -112,13 +112,13 @@
 		4912AA900C04846900D13BEB /* Material.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Material.h; sourceTree = "<group>"; };
 		4931F8380BB022AB00166616 /* Group.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Group.cpp; sourceTree = "<group>"; };
 		4931F8390BB022AB00166616 /* Group.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Group.h; sourceTree = "<group>"; };
-		493AF5E30D5B79340032A010 /* fusion.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = fusion.xcodeproj; path = ../fusion/fusion.xcodeproj; sourceTree = SOURCE_ROOT; };
 		494E9CD00B4A10AC0032DC20 /* emmacore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = emmacore.h; sourceTree = "<group>"; };
 		494E9CD10B4A10AC0032DC20 /* emmacore.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = emmacore.cpp; sourceTree = "<group>"; };
 		494E9D0F0B4A12EF0032DC20 /* luafusion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = luafusion.framework; path = ../../bin/debug/luafusion.framework; sourceTree = SOURCE_ROOT; };
 		494E9D570B4A18520032DC20 /* Window.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Window.cpp; sourceTree = "<group>"; };
 		494E9D580B4A18520032DC20 /* Window.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Window.h; sourceTree = "<group>"; };
 		497486190BD7AEC500FB8C0C /* PlatformImage.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = PlatformImage.cpp; sourceTree = "<group>"; };
+		498DE71C0D6129A60036C3A7 /* fusion.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = fusion.xcodeproj; path = ../fusion/fusion.xcodeproj; sourceTree = SOURCE_ROOT; };
 		4996C7E80B74E200000C317F /* Interpolator.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Interpolator.cpp; sourceTree = "<group>"; };
 		4996C7E90B74E200000C317F /* Interpolator.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Interpolator.h; sourceTree = "<group>"; };
 		4996C7EA0B74E200000C317F /* Timer.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = Timer.cpp; sourceTree = "<group>"; };
@@ -163,10 +163,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				49B810080D612A3600041412 /* luafusion.framework in Frameworks */,
 				49E124770D5F49C60071091B /* liblua.a in Frameworks */,
 				49E1247B0D5F49F70071091B /* libagg.a in Frameworks */,
 				8D01CCCE0486CAD60068D4B7 /* Carbon.framework in Frameworks */,
-				494E9D100B4A12EF0032DC20 /* luafusion.framework in Frameworks */,
 				499D05160B4FFCE500D50379 /* AGL.framework in Frameworks */,
 				499D05190B4FFCFA00D50379 /* OpenGL.framework in Frameworks */,
 			);
@@ -178,8 +178,8 @@
 		089C166AFE841209C02AAC07 /* emmacore */ = {
 			isa = PBXGroup;
 			children = (
+				498DE71C0D6129A60036C3A7 /* fusion.xcodeproj */,
 				49E1246D0D5F49A00071091B /* liblua.xcodeproj */,
-				493AF5E30D5B79340032A010 /* fusion.xcodeproj */,
 				49BB520F0B7F669400117287 /* agg.xcodeproj */,
 				08FB77ADFE841716C02AAC07 /* Source */,
 				089C167CFE841241C02AAC07 /* Resources */,
@@ -267,10 +267,10 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		493AF5E40D5B79340032A010 /* Products */ = {
+		498DE71D0D6129A60036C3A7 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				493AF5E90D5B79340032A010 /* luafusion.framework */,
+				498DE7210D6129A60036C3A7 /* luafusion.framework */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -308,9 +308,9 @@
 			buildRules = (
 			);
 			dependencies = (
-				493AF5F20D5B79C60032A010 /* PBXTargetDependency */,
 				49BB52290B7F66C000117287 /* PBXTargetDependency */,
 				49E124760D5F49B70071091B /* PBXTargetDependency */,
+				498DE7250D6129B00036C3A7 /* PBXTargetDependency */,
 			);
 			name = emmacore;
 			productInstallPath = "$(HOME)/Library/Bundles";
@@ -334,8 +334,8 @@
 					ProjectRef = 49BB520F0B7F669400117287 /* agg.xcodeproj */;
 				},
 				{
-					ProductGroup = 493AF5E40D5B79340032A010 /* Products */;
-					ProjectRef = 493AF5E30D5B79340032A010 /* fusion.xcodeproj */;
+					ProductGroup = 498DE71D0D6129A60036C3A7 /* Products */;
+					ProjectRef = 498DE71C0D6129A60036C3A7 /* fusion.xcodeproj */;
 				},
 				{
 					ProductGroup = 49E1246E0D5F49A00071091B /* Products */;
@@ -350,11 +350,11 @@
 /* End PBXProject section */
 
 /* Begin PBXReferenceProxy section */
-		493AF5E90D5B79340032A010 /* luafusion.framework */ = {
+		498DE7210D6129A60036C3A7 /* luafusion.framework */ = {
 			isa = PBXReferenceProxy;
 			fileType = wrapper.framework;
 			path = luafusion.framework;
-			remoteRef = 493AF5E80D5B79340032A010 /* PBXContainerItemProxy */;
+			remoteRef = 498DE7200D6129A60036C3A7 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		49BB521F0B7F669400117287 /* libagg.a */ = {
@@ -436,10 +436,10 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		493AF5F20D5B79C60032A010 /* PBXTargetDependency */ = {
+		498DE7250D6129B00036C3A7 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = luafusion;
-			targetProxy = 493AF5F10D5B79C60032A010 /* PBXContainerItemProxy */;
+			targetProxy = 498DE7240D6129B00036C3A7 /* PBXContainerItemProxy */;
 		};
 		49BB52290B7F66C000117287 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -469,6 +469,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = i386;
+				CONFIGURATION_BUILD_DIR = "../../bin/$(CONFIGURATION)";
 				COPY_PHASE_STRIP = NO;
 				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
 				FRAMEWORK_SEARCH_PATHS_QUOTED_1 = "\"$(SRCROOT)/../../../../../Library/Frameworks\"";
@@ -492,7 +493,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = i386;
-				CONFIGURATION_BUILD_DIR = ../../bin/release;
+				CONFIGURATION_BUILD_DIR = "../../bin/$(CONFIGURATION)";
 				FRAMEWORK_SEARCH_PATHS = "";
 				FRAMEWORK_SEARCH_PATHS_QUOTED_1 = "\"$(SRCROOT)/../../../../../Library/Frameworks\"";
 				FRAMEWORK_SEARCH_PATHS_QUOTED_2 = "\"$(SRCROOT)/../fusion/build/Debug\"";
@@ -511,7 +512,7 @@
 		4FADC23808B4156C00ABE55E /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CONFIGURATION_BUILD_DIR = ../../bin/debug;
+				CONFIGURATION_BUILD_DIR = "build/$(CONFIGURATION)";
 				FRAMEWORK_SEARCH_PATHS = "";
 				GCC_PREPROCESSOR_DEFINITIONS = MACOS;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
@@ -543,7 +544,7 @@
 					i386,
 					ppc,
 				);
-				CONFIGURATION_BUILD_DIR = ../../bin/release;
+				CONFIGURATION_BUILD_DIR = "build/$(CONFIGURATION)";
 				FRAMEWORK_SEARCH_PATHS = "";
 				GCC_PREPROCESSOR_DEFINITIONS = MACOS;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;

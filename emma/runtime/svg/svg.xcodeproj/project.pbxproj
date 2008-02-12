@@ -18,7 +18,14 @@
 			isa = PBXContainerItemProxy;
 			containerPortal = 498DE5B00D60F3180036C3A7 /* fusion.xcodeproj */;
 			proxyType = 2;
-			remoteGlobalIDString = 8DC2EF5B0486A6940098B216 /* luafusion.framework */;
+			remoteGlobalIDString = 8DC2EF5B0486A6940098B216;
+			remoteInfo = luafusion;
+		};
+		498DE6DD0D6127E40036C3A7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 498DE5B00D60F3180036C3A7 /* fusion.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = 8DC2EF4F0486A6940098B216;
 			remoteInfo = luafusion;
 		};
 /* End PBXContainerItemProxy section */
@@ -116,6 +123,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				498DE6DE0D6127E40036C3A7 /* PBXTargetDependency */,
 			);
 			name = svg;
 			productInstallPath = "$(HOME)/Library/Bundles";
@@ -178,6 +186,14 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		498DE6DE0D6127E40036C3A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = luafusion;
+			targetProxy = 498DE6DD0D6127E40036C3A7 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin PBXVariantGroup section */
 		089C167DFE841241C02AAC07 /* InfoPlist.strings */ = {
 			isa = PBXVariantGroup;
@@ -213,10 +229,8 @@
 		4FADC23508B4156C00ABE55E /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = (
-					ppc,
-					i386,
-				);
+				ARCHS = i386;
+				CONFIGURATION_BUILD_DIR = "../../bin/$(CONFIGURATION)";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(FRAMEWORK_SEARCH_PATHS_QUOTED_1)",
@@ -236,7 +250,7 @@
 		4FADC23808B4156C00ABE55E /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CONFIGURATION_BUILD_DIR = "../../bin/$(CONFIGURATION)";
+				CONFIGURATION_BUILD_DIR = "build/$(CONFIGURATION)";
 				FRAMEWORK_SEARCH_PATHS = (
 					"../fusion/build/${CONFIGURATION}",
 					"$(inherited)",
@@ -258,7 +272,7 @@
 		4FADC23908B4156C00ABE55E /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CONFIGURATION_BUILD_DIR = "../../bin/$(CONFIGURATION)";
+				CONFIGURATION_BUILD_DIR = "build/$(CONFIGURATION)";
 				FRAMEWORK_SEARCH_PATHS = (
 					"../fusion/build/${CONFIGURATION}",
 					"$(inherited)",

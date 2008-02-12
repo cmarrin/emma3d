@@ -67,8 +67,6 @@
 		83D726910A4768310095C711 /* FusionVec4f.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 83D726620A4768310095C711 /* FusionVec4f.cpp */; };
 		83D726920A4768310095C711 /* FusionVec4f.h in Headers */ = {isa = PBXBuildFile; fileRef = 83D726630A4768310095C711 /* FusionVec4f.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		83D726930A4768310095C711 /* FusionVector.h in Headers */ = {isa = PBXBuildFile; fileRef = 83D726640A4768310095C711 /* FusionVector.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		83D726970A4768500095C711 /* genthunks.lua in Resources */ = {isa = PBXBuildFile; fileRef = 83D726940A4768500095C711 /* genthunks.lua */; };
-		83D726980A4768500095C711 /* initFusion.lua in Resources */ = {isa = PBXBuildFile; fileRef = 83D726950A4768500095C711 /* initFusion.lua */; };
 		83D726AD0A476A630095C711 /* genthunks.lua in Sources */ = {isa = PBXBuildFile; fileRef = 83D726940A4768500095C711 /* genthunks.lua */; };
 		8DC2EF530486A6940098B216 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 089C1666FE841158C02AAC07 /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
@@ -515,8 +513,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				8DC2EF530486A6940098B216 /* InfoPlist.strings in Resources */,
-				83D726970A4768500095C711 /* genthunks.lua in Resources */,
-				83D726980A4768500095C711 /* initFusion.lua in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -587,6 +583,7 @@
 		1DEB91AE08733DA50010E9CD /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CONFIGURATION_BUILD_DIR = "../../bin/$(CONFIGURATION)";
 				COPY_PHASE_STRIP = NO;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
@@ -609,6 +606,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = i386;
+				CONFIGURATION_BUILD_DIR = "../../bin/$(CONFIGURATION)";
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				FRAMEWORK_VERSION = A;
@@ -627,7 +625,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = i386;
-				CONFIGURATION_BUILD_DIR = "../../bin/$(CONFIGURATION)";
+				CONFIGURATION_BUILD_DIR = "build/$(CONFIGURATION)";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					MACOS,
 					LUA_USE_MACOSX,
@@ -651,7 +649,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = i386;
-				CONFIGURATION_BUILD_DIR = "../../bin/$(CONFIGURATION)";
+				CONFIGURATION_BUILD_DIR = "build/$(CONFIGURATION)";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					MACOS,
 					LUA_USE_MACOSX,
