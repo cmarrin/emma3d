@@ -146,10 +146,11 @@ Mesh::setIndex(lua_State* l)
 			}
 		}
 		else if (args.isEqual("format", -2)) {
-			Fusion::String s = args[-1].getString();
-			Fusion::Vector<Fusion::String>	array;
-			s.split(" ", array);
-			
+			Fusion::Value v = args[-1];
+			// Get the value as an array of strings
+			Fusion::Value array = Fusion::Value::createTable();
+			array.copyArray(v);
+
 			// Now build the vertex entry table
 			myVertexEntries.setNum(0);
 			myHaveVertex = false; myHaveNormal = false; myHaveColor = false;
@@ -160,17 +161,17 @@ Mesh::setIndex(lua_State* l)
 			for (uint32_t i = 0; i < array.getNum(); ++i) {
 				GLint size;
 				VertexEntry entry;
-				if (array[i] == "V2F")			{ entry.type = VT_V2F;  size = 2; }
-				else if (array[i] == "V3F")		{ entry.type = VT_V3F;  size = 3; }
-				else if (array[i] == "V4F")		{ entry.type = VT_V4F;  size = 4; }
-				else if (array[i] == "N3F")		{ entry.type = VT_N3F;  size = 3; }
-				else if (array[i] == "T2F")		{ entry.type = VT_T2F;  size = 2; }
-				else if (array[i] == "T4F")		{ entry.type = VT_T4F;  size = 4; }
-				else if (array[i] == "C3F")		{ entry.type = VT_C3F;  size = 3; }
-				else if (array[i] == "C4F")		{ entry.type = VT_C4F;  size = 4; }
-				else if (array[i] == "C4UB")	{ entry.type = VT_C4UB; size = 4; }
+				if (array.getProperty(i).getString() == "V2F")	{ entry.type = VT_V2F;  size = 2; }
+				else if (array.getProperty(i).getString() == "V3F")		{ entry.type = VT_V3F;  size = 3; }
+				else if (array.getProperty(i).getString() == "V4F")		{ entry.type = VT_V4F;  size = 4; }
+				else if (array.getProperty(i).getString() == "N3F")		{ entry.type = VT_N3F;  size = 3; }
+				else if (array.getProperty(i).getString() == "T2F")		{ entry.type = VT_T2F;  size = 2; }
+				else if (array.getProperty(i).getString() == "T4F")		{ entry.type = VT_T4F;  size = 4; }
+				else if (array.getProperty(i).getString() == "C3F")		{ entry.type = VT_C3F;  size = 3; }
+				else if (array.getProperty(i).getString() == "C4F")		{ entry.type = VT_C4F;  size = 4; }
+				else if (array.getProperty(i).getString() == "C4UB")	{ entry.type = VT_C4UB; size = 4; }
 				else {
-					getEngine()->log(Fusion::L_ERROR,"emcore ", "Mesh format entry '%s' not recognized", array[i].getString());
+					getEngine()->log(Fusion::L_ERROR,"emcore ", "Mesh format entry '%s' not recognized", array.getProperty(i).getString().getString());
 					continue;
 				}
 				

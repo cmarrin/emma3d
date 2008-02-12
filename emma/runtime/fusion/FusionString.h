@@ -188,6 +188,9 @@ public:
 	{
 		std::basic_string<char>::replace(startChar, endChar, "");
 	}
+	
+	// replace the char at the given location with the passed char
+	void replace(int i, uint8_t c) { std::basic_string<char>::replace(i, 1, (const char*) &c, 1); }
 
 	// replace all occurances of 'from' to 'to' within given range
 	FUSION_EXPORT String	replace(const String& from, const String& to, int32_t first = -1, int32_t last = -1);

@@ -305,6 +305,26 @@ _stripwhite(const char* s)
 	return String(s).getSubString(start, end);
 }
 
+static String
+_singleQuoteString(const String& string)
+{
+	String s = string;
+	bool isEscaped = false;
+	for (uint32_t i = 0; i < s.getLength(); ++i) {
+		if (isEscaped) {
+			isEscaped = false;
+			continue;
+		}
+		if (s[i] == '\\') {
+			isEscaped = true;
+			continue;
+		}
+		if (s[i] == '"')
+			s.replace(i, '\'');
+	}
+	return s;
+}
+
 void
 XML::_emitNode(const Value& node, int indent)
 {
@@ -357,7 +377,7 @@ XML::_emitNode(const Value& node, int indent)
 		myOStream.write("['");
 		myOStream.write(it.key().getString().getString());
 		myOStream.write("']=\"");
-		myOStream.write(it.value().getString().getString());
+		myOStream.write(_singleQuoteString(it.value().getString()).getString());
 		myOStream.write("\"");
 		needComma = true;
 	}
@@ -491,6 +511,7 @@ XML::_emitProto(const Value& node, int indent)
 		myOStream.write("\")()\n");
 	}
 	else {
+		myOStream.write("local obj = ");
 		myOStream.write(exposens.getString());
 		myOStream.write(".");
 		myOStream.write(exposeName.getString());
@@ -508,7 +529,7 @@ XML::_emitProto(const Value& node, int indent)
 			myOStream.write("obj[\"");
 			myOStream.write(it.key().getString().getString());
 			myOStream.write("\"] = \"");
-			myOStream.write(it.value().getString().getString());
+			myOStream.write(_singleQuoteString(it.value().getString()).getString());
 			myOStream.write("\"\n");
 		}
 	}
@@ -550,9 +571,9 @@ XML::_emitProto(const Value& node, int indent)
 			_indent(myOStream, indent+1, ++myLine, propline);
 			myOStream.write("obj.");
 			myOStream.write(propid.getString());
-			myOStream.write(" = ");
-			myOStream.write(valuestr.getString());
-			myOStream.write("\n");
+			myOStream.write(" = \"");
+			myOStream.write(_singleQuoteString(valuestr).getString());
+			myOStream.write("\"\n");
 		}
 		
 		if (!dostr.isEmpty()) {
@@ -585,7 +606,7 @@ XML::_emitProto(const Value& node, int indent)
 			myOStream.write("obj.");
 			myOStream.write(it.key().getString().getString());
 			myOStream.write(" = \"");
-			myOStream.write(it.value().getString().getString());
+			myOStream.write(_singleQuoteString(it.value().getString()).getString());
 			myOStream.write("\"\n");
 		}
 	
