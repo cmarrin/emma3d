@@ -271,7 +271,7 @@ XML::toLua(const Value& root)
 	myOStream.write("return proto\n");
 	
 #if 1
-	printf("=================== XML => JS =========================\n\n");
+	printf("=================== XML => Lua =========================\n\n");
 	printf((const char*) myOStream.getBuffer());
 	printf("=======================================================\n\n");
 #endif
@@ -442,12 +442,38 @@ XML::_emitProto(const Value& node, int indent)
 	
 	bool isRoot = tag == myDoctypeName;
 	
-	// get the name
 	Value attr = node.getProperty("attr");
+	
+	// get the name
 	String protoName = attr.getProperty("id").getString();
+	
+	// see if this is an external proto
+	String src = attr.getProperty("src").getString();
+	if (!src.isEmpty()) {
+		// a proto with a src attr, must have no contents
+		if (node.getNum() > 0) {
+			getEngine()->log(L_ERROR, "fusion", "proto with a 'src' property can have no contents");
+			return;
+		}
+		
+		if (protoName.isEmpty()) {
+			getEngine()->log(L_ERROR, "fusion", "proto with a 'src' property must have an 'id' property");
+			return;
+		}
+
+		// emit the extern proto
+		_indent(myOStream, indent, ++myLine, line);
+		myOStream.write("obj.");
+		myOStream.write(protoName.getString());
+		myOStream.write(" = fusion:load(\"");
+		myOStream.write(src.getString());
+		myOStream.write("\")\n");
+		return;
+	}
+	
 	if (protoName.isEmpty())
 		protoName = "__unnamed";
-	
+		
 	// find the expose entry
 	String exposeName = "Object";
 	
