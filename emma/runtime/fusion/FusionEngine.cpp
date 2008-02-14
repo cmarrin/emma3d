@@ -478,14 +478,22 @@ Engine::Engine() :
 	// add the resource path to the path variables
 	String resourcePath = Basic::getAppResourcesPath();
 	resourcePath += "/?";
+	String resourcePath2 = resourcePath;
+	resourcePath2 += ".bundle/Contents/MacOS/?";
+	
 	Value pkg = getGlobal().getProperty("package");
 	String path = pkg.getProperty("path").getString();
 	path += ";";
 	path += resourcePath;
+	path += ";";
+	path += resourcePath2;
 	pkg.setProperty("path", path);
+	
 	path = pkg.getProperty("cpath").getString();
 	path += ";";
 	path += resourcePath;
+	path += ";";
+	path += resourcePath2;
 	pkg.setProperty("cpath", path);
 	
 	// replace the pairs and ipairs global functions

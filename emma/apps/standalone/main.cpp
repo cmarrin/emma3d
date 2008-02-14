@@ -33,8 +33,8 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 
-#include "luafusion/FusionEngine.h"
-#include "luafusion/FusionBasic.h"
+#include "fusion/FusionEngine.h"
+#include "fusion/FusionBasic.h"
 
 int main(int argc, char* argv[])
 {
