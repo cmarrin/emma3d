@@ -200,63 +200,63 @@
 			isa = PBXContainerItemProxy;
 			containerPortal = 20286C28FDCF999611CA2CEA /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 496879800D63406F0000C7F2 /* fusion */;
+			remoteGlobalIDString = 496879800D63406F0000C7F2;
 			remoteInfo = fusion;
 		};
 		49CDC3BA0D64AEEE00F587B3 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 20286C28FDCF999611CA2CEA /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 49CDC35E0D64AACC00F587B3 /* agg */;
+			remoteGlobalIDString = 49CDC35E0D64AACC00F587B3;
 			remoteInfo = agg;
 		};
 		49CDC3BC0D64AF0700F587B3 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 20286C28FDCF999611CA2CEA /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 49687A0E0D6341FE0000C7F2 /* liblua */;
+			remoteGlobalIDString = 49687A0E0D6341FE0000C7F2;
 			remoteInfo = liblua;
 		};
 		49CDC3BE0D64AF4B00F587B3 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 20286C28FDCF999611CA2CEA /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 49687A0E0D6341FE0000C7F2 /* liblua */;
+			remoteGlobalIDString = 49687A0E0D6341FE0000C7F2;
 			remoteInfo = liblua;
 		};
 		49CDC3C30D64AF8A00F587B3 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 20286C28FDCF999611CA2CEA /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 496879800D63406F0000C7F2 /* fusion */;
+			remoteGlobalIDString = 496879800D63406F0000C7F2;
 			remoteInfo = fusion;
 		};
 		49CDC3C60D64AFB100F587B3 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 20286C28FDCF999611CA2CEA /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 49687A1F0D6342830000C7F2 /* lua */;
+			remoteGlobalIDString = 49687A1F0D6342830000C7F2;
 			remoteInfo = lua;
 		};
 		49CDC4060D64B22700F587B3 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 20286C28FDCF999611CA2CEA /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 4968792A0D633EC60000C7F2 /* svg */;
+			remoteGlobalIDString = 4968792A0D633EC60000C7F2;
 			remoteInfo = svg;
 		};
 		49CDC40A0D64B22C00F587B3 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 20286C28FDCF999611CA2CEA /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 496879C40D63413D0000C7F2 /*  emmacore */;
+			remoteGlobalIDString = 496879C40D63413D0000C7F2;
 			remoteInfo = " emmacore";
 		};
 		49CDC4410D64B2C400F587B3 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 20286C28FDCF999611CA2CEA /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 496879800D63406F0000C7F2 /* fusion */;
+			remoteGlobalIDString = 496879800D63406F0000C7F2;
 			remoteInfo = fusion;
 		};
 /* End PBXContainerItemProxy section */
@@ -1783,9 +1783,12 @@
 			buildSettings = {
 				CONFIGURATION_BUILD_DIR = "runtime/svg/build/$(CONFIGURATION)";
 				CONFIGURATION_TEMP_DIR = "runtime/svg/build/svg.build/$(CONFIGURATION)";
+				COPY_PHASE_STRIP = NO;
 				FRAMEWORK_SEARCH_PATHS = "runtime/fusion/build/$(CONFIGURATION)";
-				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_DEBUGGING_SYMBOLS = full;
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
 				GCC_MODEL_TUNING = G5;
+				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/Carbon.framework/Headers/Carbon.h";
 				INFOPLIST_FILE = runtime/svg/Info.plist;
@@ -1797,7 +1800,7 @@
 				PREBINDING = NO;
 				PRODUCT_NAME = svg;
 				WRAPPER_EXTENSION = bundle;
-				ZERO_LINK = YES;
+				ZERO_LINK = NO;
 			};
 			name = debug;
 		};
@@ -1829,11 +1832,14 @@
 			buildSettings = {
 				CONFIGURATION_BUILD_DIR = "runtime/fusion/build/$(CONFIGURATION)";
 				CONFIGURATION_TEMP_DIR = "runtime/fusion/build/fusion.build/$(CONFIGURATION)";
+				COPY_PHASE_STRIP = NO;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				FRAMEWORK_VERSION = A;
-				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_DEBUGGING_SYMBOLS = full;
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
 				GCC_MODEL_TUNING = G5;
+				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/Carbon.framework/Headers/Carbon.h";
 				INFOPLIST_FILE = runtime/fusion/Info.plist;
@@ -1846,7 +1852,7 @@
 				PREBINDING = NO;
 				PRODUCT_NAME = fusion;
 				USER_HEADER_SEARCH_PATHS = "../dependencies/lib/osx/expat-2.0.0";
-				ZERO_LINK = YES;
+				ZERO_LINK = NO;
 			};
 			name = debug;
 		};
@@ -1881,11 +1887,14 @@
 			buildSettings = {
 				CONFIGURATION_BUILD_DIR = "runtime/emmacore/build/$(CONFIGURATION)";
 				CONFIGURATION_TEMP_DIR = "runtime/emmacore/build/emmacore.build/$(CONFIGURATION)";
+				COPY_PHASE_STRIP = NO;
 				FRAMEWORK_SEARCH_PATHS = "runtime/fusion/build/$(CONFIGURATION)";
-				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_DEBUGGING_SYMBOLS = full;
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
 				GCC_MODEL_TUNING = G5;
+				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/Carbon.framework/Headers/Carbon.h";
+				GCC_PREFIX_HEADER = runtime/emmacore/emmacore_Prefix.pch;
 				HEADER_SEARCH_PATHS = (
 					"../dependencies/src/lua-5.1/src",
 					"../dependencies/lib/osx/freetype-2.3.0/include",
@@ -1897,15 +1906,11 @@
 					"../dependencies/src/lua-5.1/build/${CONFIGURATION}",
 					"../dependencies/src/agg-2.5/build/${CONFIGURATION}",
 				);
-				OTHER_LDFLAGS = (
-					"-lfreetype",
-					"-framework",
-					Carbon,
-				);
+				OTHER_LDFLAGS = "-lfreetype";
 				PREBINDING = NO;
 				PRODUCT_NAME = emmacore;
 				WRAPPER_EXTENSION = bundle;
-				ZERO_LINK = YES;
+				ZERO_LINK = NO;
 			};
 			name = debug;
 		};
@@ -1915,10 +1920,11 @@
 				CONFIGURATION_BUILD_DIR = "runtime/emmacore/build/$(CONFIGURATION)";
 				CONFIGURATION_TEMP_DIR = "runtime/emmacore/build/emmacore.build/$(CONFIGURATION)";
 				FRAMEWORK_SEARCH_PATHS = "runtime/fusion/build/$(CONFIGURATION)";
-				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
 				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/Carbon.framework/Headers/Carbon.h";
+				GCC_PREFIX_HEADER = runtime/emmacore/emmacore_Prefix.pch;
 				HEADER_SEARCH_PATHS = (
 					"../dependencies/src/lua-5.1/src",
 					"../dependencies/lib/osx/freetype-2.3.0/include",
@@ -1930,15 +1936,11 @@
 					"../dependencies/src/lua-5.1/build/${CONFIGURATION}",
 					"../dependencies/src/agg-2.5/build/${CONFIGURATION}",
 				);
-				OTHER_LDFLAGS = (
-					"-lfreetype",
-					"-framework",
-					Carbon,
-				);
+				OTHER_LDFLAGS = "-lfreetype";
 				PREBINDING = NO;
 				PRODUCT_NAME = emmacore;
 				WRAPPER_EXTENSION = bundle;
-				ZERO_LINK = YES;
+				ZERO_LINK = NO;
 			};
 			name = release;
 		};
@@ -1947,12 +1949,15 @@
 			buildSettings = {
 				CONFIGURATION_BUILD_DIR = "../dependencies/src/lua-5.1/build/${CONFIGURATION}/";
 				CONFIGURATION_TEMP_DIR = "../dependencies/src/lua-5.1/build/liblua.build/${CONFIGURATION}/";
-				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				COPY_PHASE_STRIP = NO;
+				GCC_DEBUGGING_SYMBOLS = full;
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
 				GCC_MODEL_TUNING = G5;
+				GCC_OPTIMIZATION_LEVEL = 0;
 				INSTALL_PATH = /usr/local/lib;
 				PREBINDING = NO;
 				PRODUCT_NAME = lua;
-				ZERO_LINK = YES;
+				ZERO_LINK = NO;
 			};
 			name = debug;
 		};
@@ -2000,8 +2005,11 @@
 			buildSettings = {
 				CONFIGURATION_BUILD_DIR = "../dependencies/src/agg-2.5/build/$(CONFIGURATION)";
 				CONFIGURATION_TEMP_DIR = "../dependencies/src/agg-2.5/build/agg.build/$(CONFIGURATION)";
-				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				COPY_PHASE_STRIP = NO;
+				GCC_DEBUGGING_SYMBOLS = full;
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
 				GCC_MODEL_TUNING = G5;
+				GCC_OPTIMIZATION_LEVEL = 0;
 				HEADER_SEARCH_PATHS = (
 					"../dependencies/src/lua-5.1/src",
 					"../dependencies/src/agg-2.5/include",
@@ -2016,7 +2024,7 @@
 				);
 				PREBINDING = NO;
 				PRODUCT_NAME = agg;
-				ZERO_LINK = YES;
+				ZERO_LINK = NO;
 			};
 			name = debug;
 		};
