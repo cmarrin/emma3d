@@ -48,7 +48,11 @@ namespace Fusion {
 	class FUSION_EXPORT Basic {
 	public:
 		static void					finalize();
-		static bool					openFileDialog(String& name, const char** filter);
+		static bool					showFileDialog(String& name, const char** filter);
+		static int					showMessageDialog(bool alert, const String& title, const String& message);
+		
+		static String				getLuaPath();
+		static String				getLuaNativePath();
 
 		static void print(const char* str);
 

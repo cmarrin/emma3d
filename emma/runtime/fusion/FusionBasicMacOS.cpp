@@ -106,7 +106,7 @@ static Handle NewOpenHandle(OSType applicationSignature, short numTypes, OSType 
 }
 
 bool
-Basic::openFileDialog(String& name, const char** filter)
+Basic::showFileDialog(String& name, const char** filter)
 {
 	OSStatus err;
 	
@@ -159,6 +159,36 @@ err = SetFrontProcess( &psn );
 	}
 
 	return outOK;
+}
+
+int
+Basic::showMessageDialog(bool alert, const String& title, const String& message)
+{
+	DialogRef dialog;
+	CFStringRef titleRef = CFStringCreateWithCString(kCFAllocatorDefault, title.getString(), kCFStringEncodingUTF8);
+	CFStringRef messageRef = CFStringCreateWithCString(kCFAllocatorDefault, message.getString(), kCFStringEncodingUTF8);
+
+	CreateStandardAlert(alert ? kAlertCautionAlert : kAlertNoteAlert, titleRef, messageRef, NULL, &dialog);
+	
+	DialogItemIndex item;
+	RunStandardAlert(dialog, NULL, &item);
+	return (int) item;
+}
+
+String
+Basic::getLuaPath()
+{
+	String luaPath = Basic::getAppResourcesPath();
+	luaPath += "/lua/?";
+	return luaPath;
+}
+
+String
+Basic::getLuaNativePath()
+{
+	String nativePath = Basic::getAppResourcesPath();
+	nativePath += "/plugins/?.bundle/Contents/MacOS/?";
+	return nativePath;
 }
 
 String

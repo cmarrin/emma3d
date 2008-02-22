@@ -476,26 +476,20 @@ Engine::Engine() :
 	srand((unsigned int)time(NULL));
 	
 	// add the resource path to the path variables
-	String resourcePath = Basic::getAppResourcesPath();
-	resourcePath += "/?";
-	String resourcePath2 = resourcePath;
-	resourcePath2 += ".bundle/Contents/MacOS/?";
+	String luaPath = Basic::getLuaPath();
+	String nativePath = Basic::getLuaNativePath();
 	
 	Value pkg = getGlobal().getProperty("package");
 	String path = pkg.getProperty("path").getString();
 	path += ";";
-	path += resourcePath;
-	path += ";";
-	path += resourcePath2;
+	path += luaPath;
 	pkg.setProperty("path", path);
 	
 	path = pkg.getProperty("cpath").getString();
 	path += ";";
-	path += resourcePath;
-	path += ";";
-	path += resourcePath2;
+	path += nativePath;
 	pkg.setProperty("cpath", path);
-	
+
 	// replace the pairs and ipairs global functions
 	lua_pushcfunction(myState, _next);
 	lua_pushcclosure(myState, pairs, 1);

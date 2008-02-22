@@ -452,6 +452,7 @@
 		49687A1B0D6342560000C7F2 /* lua.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = lua.c; path = "../dependencies/src/lua-5.1/src/lua.c"; sourceTree = SOURCE_ROOT; };
 		49687A200D6342830000C7F2 /* lua */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = lua; sourceTree = BUILT_PRODUCTS_DIR; };
 		4984FB2C0C3BF57B00553F9D /* main.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; name = main.cpp; path = apps/standalone/main.cpp; sourceTree = "<group>"; };
+		49978ABE0D6F15B800330D55 /* foo-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "foo-Info.plist"; sourceTree = "<group>"; };
 		49CDC0800D64A5E800F587B3 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = /System/Library/Frameworks/Carbon.framework; sourceTree = "<absolute>"; };
 		49CDC2590D64A9E000F587B3 /* AGL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AGL.framework; path = /System/Library/Frameworks/AGL.framework; sourceTree = "<absolute>"; };
 		49CDC25C0D64A9EB00F587B3 /* OpenGL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGL.framework; path = /System/Library/Frameworks/OpenGL.framework; sourceTree = "<absolute>"; };
@@ -709,15 +710,16 @@
 		20286C29FDCF999611CA2CEA /* standalone */ = {
 			isa = PBXGroup;
 			children = (
+				496879D40D6341750000C7F2 /* emma */,
 				49CDC2800D64AA1A00F587B3 /* agg */,
 				49687A120D63420D0000C7F2 /* lua */,
 				496879D50D6341BE0000C7F2 /* liblua */,
-				496879D40D6341750000C7F2 /* emma */,
 				496879330D633F1C0000C7F2 /* fusion */,
 				4968790E0D633DBB0000C7F2 /* svg */,
 				496879870D63409E0000C7F2 /* emmacore */,
 				195DF8CFFE9D517E11CA2CBB /* Products */,
 				49CDC07F0D64A5B400F587B3 /* External Frameworks */,
+				49978ABE0D6F15B800330D55 /* foo-Info.plist */,
 			);
 			name = standalone;
 			sourceTree = "<group>";
@@ -792,59 +794,59 @@
 			children = (
 				4968793A0D633FCC0000C7F2 /* base64.c */,
 				4968793B0D633FCC0000C7F2 /* format.cpp */,
-				4968793D0D633FCC0000C7F2 /* FusionArgs.cpp */,
-				4968793F0D633FCC0000C7F2 /* FusionArray.cpp */,
-				496879420D633FCC0000C7F2 /* FusionBasicMacOS.cpp */,
-				496879430D633FCC0000C7F2 /* FusionColor.cpp */,
-				496879450D633FCC0000C7F2 /* FusionColor3f.cpp */,
-				496879470D633FCC0000C7F2 /* FusionColor4f.cpp */,
-				496879490D633FCC0000C7F2 /* FusionDataStream.cpp */,
-				4968794B0D633FCC0000C7F2 /* FusionDate.cpp */,
-				4968794D0D633FCC0000C7F2 /* FusionEngine.cpp */,
-				4968794F0D633FCC0000C7F2 /* FusionFile.cpp */,
-				496879510D633FCC0000C7F2 /* FusionFloatArray.cpp */,
-				496879540D633FCC0000C7F2 /* FusionInt32Array.cpp */,
-				496879580D633FCC0000C7F2 /* FusionMacOSLoader.cpp */,
-				496879590D633FCC0000C7F2 /* FusionMath.cpp */,
-				4968795B0D633FCC0000C7F2 /* FusionMatrix.cpp */,
-				4968795D0D633FCC0000C7F2 /* FusionObject.cpp */,
-				496879600D633FCC0000C7F2 /* FusionPosixThread.cpp */,
-				496879620D633FCC0000C7F2 /* FusionRotation.cpp */,
-				496879640D633FCC0000C7F2 /* FusionString.cpp */,
-				496879670D633FCC0000C7F2 /* FusionValue.cpp */,
-				496879690D633FCC0000C7F2 /* FusionVec2f.cpp */,
-				4968796B0D633FCC0000C7F2 /* FusionVec3f.cpp */,
-				4968796D0D633FCC0000C7F2 /* FusionVec4f.cpp */,
-				496879700D633FCC0000C7F2 /* FusionXML.cpp */,
 				4968793C0D633FCC0000C7F2 /* Fusion.h */,
+				4968793D0D633FCC0000C7F2 /* FusionArgs.cpp */,
 				4968793E0D633FCC0000C7F2 /* FusionArgs.h */,
+				4968793F0D633FCC0000C7F2 /* FusionArray.cpp */,
 				496879400D633FCC0000C7F2 /* FusionArray.h */,
 				496879410D633FCC0000C7F2 /* FusionBasic.h */,
+				496879420D633FCC0000C7F2 /* FusionBasicMacOS.cpp */,
+				496879430D633FCC0000C7F2 /* FusionColor.cpp */,
 				496879440D633FCC0000C7F2 /* FusionColor.h */,
+				496879450D633FCC0000C7F2 /* FusionColor3f.cpp */,
 				496879460D633FCC0000C7F2 /* FusionColor3f.h */,
+				496879470D633FCC0000C7F2 /* FusionColor4f.cpp */,
 				496879480D633FCC0000C7F2 /* FusionColor4f.h */,
+				496879490D633FCC0000C7F2 /* FusionDataStream.cpp */,
 				4968794A0D633FCC0000C7F2 /* FusionDataStream.h */,
+				4968794B0D633FCC0000C7F2 /* FusionDate.cpp */,
 				4968794C0D633FCC0000C7F2 /* FusionDate.h */,
+				4968794D0D633FCC0000C7F2 /* FusionEngine.cpp */,
 				4968794E0D633FCC0000C7F2 /* FusionEngine.h */,
+				4968794F0D633FCC0000C7F2 /* FusionFile.cpp */,
 				496879500D633FCC0000C7F2 /* FusionFile.h */,
+				496879510D633FCC0000C7F2 /* FusionFloatArray.cpp */,
 				496879520D633FCC0000C7F2 /* FusionFloatArray.h */,
 				496879530D633FCC0000C7F2 /* FusionIDataStreamHandler.h */,
+				496879540D633FCC0000C7F2 /* FusionInt32Array.cpp */,
 				496879550D633FCC0000C7F2 /* FusionInt32Array.h */,
 				496879560D633FCC0000C7F2 /* FusionLoader.h */,
 				496879570D633FCC0000C7F2 /* FusionMacOS.h */,
+				496879580D633FCC0000C7F2 /* FusionMacOSLoader.cpp */,
+				496879590D633FCC0000C7F2 /* FusionMath.cpp */,
 				4968795A0D633FCC0000C7F2 /* FusionMath.h */,
+				4968795B0D633FCC0000C7F2 /* FusionMatrix.cpp */,
 				4968795C0D633FCC0000C7F2 /* FusionMatrix.h */,
+				4968795D0D633FCC0000C7F2 /* FusionObject.cpp */,
 				4968795E0D633FCC0000C7F2 /* FusionObject.h */,
 				4968795F0D633FCC0000C7F2 /* FusionOrderedArray.h */,
+				496879600D633FCC0000C7F2 /* FusionPosixThread.cpp */,
 				496879610D633FCC0000C7F2 /* FusionQueue.h */,
+				496879620D633FCC0000C7F2 /* FusionRotation.cpp */,
 				496879630D633FCC0000C7F2 /* FusionRotation.h */,
+				496879640D633FCC0000C7F2 /* FusionString.cpp */,
 				496879650D633FCC0000C7F2 /* FusionString.h */,
 				496879660D633FCC0000C7F2 /* FusionThread.h */,
+				496879670D633FCC0000C7F2 /* FusionValue.cpp */,
 				496879680D633FCC0000C7F2 /* FusionValue.h */,
+				496879690D633FCC0000C7F2 /* FusionVec2f.cpp */,
 				4968796A0D633FCC0000C7F2 /* FusionVec2f.h */,
+				4968796B0D633FCC0000C7F2 /* FusionVec3f.cpp */,
 				4968796C0D633FCC0000C7F2 /* FusionVec3f.h */,
+				4968796D0D633FCC0000C7F2 /* FusionVec4f.cpp */,
 				4968796E0D633FCC0000C7F2 /* FusionVec4f.h */,
 				4968796F0D633FCC0000C7F2 /* FusionVector.h */,
+				496879700D633FCC0000C7F2 /* FusionXML.cpp */,
 				496879710D633FCC0000C7F2 /* FusionXML.h */,
 			);
 			name = Sources;
@@ -1435,7 +1437,7 @@
 			buildConfigurationList = C0E91AC508A95435008D54AB /* Build configuration list for PBXNativeTarget "Emma" */;
 			buildPhases = (
 				8D0C4E8C0486CD37000505A6 /* Resources */,
-				49CDC4C80D64B78A00F587B3 /* ShellScript */,
+				49CDC4C80D64B78A00F587B3 /* Copy Bundles */,
 				4935ADC40D629F9B00850899 /* Copy Protos */,
 				8D0C4E8F0486CD37000505A6 /* Sources */,
 				8D0C4E910486CD37000505A6 /* Frameworks */,
@@ -1513,18 +1515,19 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		49CDC4C80D64B78A00F587B3 /* ShellScript */ = {
+		49CDC4C80D64B78A00F587B3 /* Copy Bundles */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputPaths = (
 			);
+			name = "Copy Bundles";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "/bin/mkdir bin/$CONFIGURATION/Emma.app/Contents/Frameworks\n/bin/cp -rf runtime/fusion/build/$CONFIGURATION/fusion.framework bin/$CONFIGURATION/Emma.app/Contents/Frameworks\n/bin/cp -rf runtime/emmacore/build/$CONFIGURATION/emmacore.bundle bin/$CONFIGURATION/Emma.app/Contents/Resources\n/bin/cp -rf runtime/svg/build/$CONFIGURATION/svg.bundle bin/$CONFIGURATION/Emma.app/Contents/Resources\n";
+			shellScript = "/usr/bin/ditto runtime/fusion/build/$CONFIGURATION/fusion.framework bin/$CONFIGURATION/Emma.app/Contents/Frameworks/fusion.framework\n/usr/bin/ditto runtime/emmacore/build/$CONFIGURATION/emmacore.bundle bin/$CONFIGURATION/Emma.app/Contents/Resources/emmacore.bundle\n/usr/bin/ditto runtime/svg/build/$CONFIGURATION/svg.bundle bin/$CONFIGURATION/Emma.app/Contents/Resources/svg.bundle\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -1781,8 +1784,8 @@
 		4968792D0D633EC70000C7F2 /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CONFIGURATION_BUILD_DIR = "runtime/svg/build/$(CONFIGURATION)";
-				CONFIGURATION_TEMP_DIR = "runtime/svg/build/svg.build/$(CONFIGURATION)";
+				CONFIGURATION_BUILD_DIR = "bin/$(CONFIGURATION)";
+				CONFIGURATION_TEMP_DIR = "$(PROJECT_TEMP_DIR)/$(CONFIGURATION)";
 				COPY_PHASE_STRIP = NO;
 				FRAMEWORK_SEARCH_PATHS = "runtime/fusion/build/$(CONFIGURATION)";
 				GCC_DEBUGGING_SYMBOLS = full;
@@ -1807,8 +1810,8 @@
 		4968792E0D633EC70000C7F2 /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CONFIGURATION_BUILD_DIR = "runtime/svg/build/$(CONFIGURATION)";
-				CONFIGURATION_TEMP_DIR = "runtime/svg/build/svg.build/$(CONFIGURATION)";
+				CONFIGURATION_BUILD_DIR = "bin/$(CONFIGURATION)";
+				CONFIGURATION_TEMP_DIR = "$(PROJECT_TEMP_DIR)/$(CONFIGURATION)";
 				FRAMEWORK_SEARCH_PATHS = "runtime/fusion/build/$(CONFIGURATION)";
 				GCC_ENABLE_FIX_AND_CONTINUE = YES;
 				GCC_MODEL_TUNING = G5;
@@ -1830,8 +1833,8 @@
 		496879830D63406F0000C7F2 /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CONFIGURATION_BUILD_DIR = "runtime/fusion/build/$(CONFIGURATION)";
-				CONFIGURATION_TEMP_DIR = "runtime/fusion/build/fusion.build/$(CONFIGURATION)";
+				CONFIGURATION_BUILD_DIR = "bin/$(CONFIGURATION)";
+				CONFIGURATION_TEMP_DIR = "$(PROJECT_TEMP_DIR)/$(CONFIGURATION)";
 				COPY_PHASE_STRIP = NO;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
@@ -1859,12 +1862,13 @@
 		496879840D63406F0000C7F2 /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CONFIGURATION_BUILD_DIR = "runtime/fusion/build/$(CONFIGURATION)";
-				CONFIGURATION_TEMP_DIR = "runtime/fusion/build/fusion.build/$(CONFIGURATION)";
+				CONFIGURATION_BUILD_DIR = "bin/$(CONFIGURATION)";
+				CONFIGURATION_TEMP_DIR = "$(PROJECT_TEMP_DIR)/$(CONFIGURATION)";
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				FRAMEWORK_VERSION = A;
-				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
 				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/Carbon.framework/Headers/Carbon.h";
@@ -1878,15 +1882,15 @@
 				PREBINDING = NO;
 				PRODUCT_NAME = fusion;
 				USER_HEADER_SEARCH_PATHS = "../dependencies/lib/osx/expat-2.0.0";
-				ZERO_LINK = YES;
+				ZERO_LINK = NO;
 			};
 			name = release;
 		};
 		496879C70D63413D0000C7F2 /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CONFIGURATION_BUILD_DIR = "runtime/emmacore/build/$(CONFIGURATION)";
-				CONFIGURATION_TEMP_DIR = "runtime/emmacore/build/emmacore.build/$(CONFIGURATION)";
+				CONFIGURATION_BUILD_DIR = "bin/$(CONFIGURATION)";
+				CONFIGURATION_TEMP_DIR = "$(PROJECT_TEMP_DIR)/$(CONFIGURATION)";
 				COPY_PHASE_STRIP = NO;
 				FRAMEWORK_SEARCH_PATHS = "runtime/fusion/build/$(CONFIGURATION)";
 				GCC_DEBUGGING_SYMBOLS = full;
@@ -1895,12 +1899,13 @@
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = runtime/emmacore/emmacore_Prefix.pch;
+				GENERATE_MASTER_OBJECT_FILE = NO;
 				HEADER_SEARCH_PATHS = (
 					"../dependencies/src/lua-5.1/src",
 					"../dependencies/lib/osx/freetype-2.3.0/include",
 				);
 				INFOPLIST_FILE = runtime/emmacore/Info.plist;
-				INSTALL_PATH = "$(HOME)/Library/Bundles";
+				INSTALL_PATH = "@executable_path/../Resources/plugins";
 				LIBRARY_SEARCH_PATHS = (
 					/usr/local/lib,
 					"../dependencies/src/lua-5.1/build/${CONFIGURATION}",
@@ -1917,20 +1922,21 @@
 		496879C80D63413D0000C7F2 /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CONFIGURATION_BUILD_DIR = "runtime/emmacore/build/$(CONFIGURATION)";
-				CONFIGURATION_TEMP_DIR = "runtime/emmacore/build/emmacore.build/$(CONFIGURATION)";
+				CONFIGURATION_BUILD_DIR = "bin/$(CONFIGURATION)";
+				CONFIGURATION_TEMP_DIR = "$(PROJECT_TEMP_DIR)/$(CONFIGURATION)";
 				FRAMEWORK_SEARCH_PATHS = "runtime/fusion/build/$(CONFIGURATION)";
 				GCC_ENABLE_FIX_AND_CONTINUE = NO;
 				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
 				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = runtime/emmacore/emmacore_Prefix.pch;
+				GENERATE_MASTER_OBJECT_FILE = NO;
 				HEADER_SEARCH_PATHS = (
 					"../dependencies/src/lua-5.1/src",
 					"../dependencies/lib/osx/freetype-2.3.0/include",
 				);
 				INFOPLIST_FILE = runtime/emmacore/Info.plist;
-				INSTALL_PATH = "$(HOME)/Library/Bundles";
+				INSTALL_PATH = "@executable_path/../Resources/plugins";
 				LIBRARY_SEARCH_PATHS = (
 					/usr/local/lib,
 					"../dependencies/src/lua-5.1/build/${CONFIGURATION}",
@@ -1947,13 +1953,18 @@
 		49687A100D6341FE0000C7F2 /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CONFIGURATION_BUILD_DIR = "../dependencies/src/lua-5.1/build/${CONFIGURATION}/";
-				CONFIGURATION_TEMP_DIR = "../dependencies/src/lua-5.1/build/liblua.build/${CONFIGURATION}/";
+				CONFIGURATION_BUILD_DIR = "bin/${CONFIGURATION}/";
+				CONFIGURATION_TEMP_DIR = "$(PROJECT_TEMP_DIR)/$(CONFIGURATION)";
 				COPY_PHASE_STRIP = NO;
 				GCC_DEBUGGING_SYMBOLS = full;
 				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = YES;
 				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					MACOS,
+					LUA_USE_MACOSX,
+				);
 				INSTALL_PATH = /usr/local/lib;
 				PREBINDING = NO;
 				PRODUCT_NAME = lua;
@@ -1964,10 +1975,15 @@
 		49687A110D6341FE0000C7F2 /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CONFIGURATION_BUILD_DIR = "../dependencies/src/lua-5.1/build/${CONFIGURATION}/";
-				CONFIGURATION_TEMP_DIR = "../dependencies/src/lua-5.1/build/liblua.build/${CONFIGURATION}/";
+				CONFIGURATION_BUILD_DIR = "bin/${CONFIGURATION}/";
+				CONFIGURATION_TEMP_DIR = "$(PROJECT_TEMP_DIR)/$(CONFIGURATION)";
 				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = YES;
 				GCC_MODEL_TUNING = G5;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					MACOS,
+					LUA_USE_MACOSX,
+				);
 				INSTALL_PATH = /usr/local/lib;
 				PREBINDING = NO;
 				PRODUCT_NAME = lua;
@@ -1978,7 +1994,7 @@
 		49687A220D6342840000C7F2 /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CONFIGURATION_TEMP_DIR = "../dependencies/src/lua-5.1/build/lua.build/${CONFIGURATION}/";
+				CONFIGURATION_TEMP_DIR = "$(PROJECT_TEMP_DIR)/$(CONFIGURATION)";
 				GCC_ENABLE_FIX_AND_CONTINUE = YES;
 				GCC_MODEL_TUNING = G5;
 				INSTALL_PATH = /usr/local/bin;
@@ -1991,6 +2007,7 @@
 		49687A230D6342840000C7F2 /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CONFIGURATION_TEMP_DIR = "$(PROJECT_TEMP_DIR)/$(CONFIGURATION)";
 				GCC_ENABLE_FIX_AND_CONTINUE = YES;
 				GCC_MODEL_TUNING = G5;
 				INSTALL_PATH = /usr/local/bin;
@@ -2003,11 +2020,12 @@
 		49CDC3600D64AACC00F587B3 /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CONFIGURATION_BUILD_DIR = "../dependencies/src/agg-2.5/build/$(CONFIGURATION)";
-				CONFIGURATION_TEMP_DIR = "../dependencies/src/agg-2.5/build/agg.build/$(CONFIGURATION)";
+				CONFIGURATION_BUILD_DIR = "bin/$(CONFIGURATION)";
+				CONFIGURATION_TEMP_DIR = "$(PROJECT_TEMP_DIR)/$(CONFIGURATION)";
 				COPY_PHASE_STRIP = NO;
 				GCC_DEBUGGING_SYMBOLS = full;
 				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = YES;
 				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				HEADER_SEARCH_PATHS = (
@@ -2031,9 +2049,10 @@
 		49CDC3610D64AACC00F587B3 /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CONFIGURATION_BUILD_DIR = "../dependencies/src/agg-2.5/build/$(CONFIGURATION)";
-				CONFIGURATION_TEMP_DIR = "../dependencies/src/agg-2.5/build/agg.build/$(CONFIGURATION)";
+				CONFIGURATION_BUILD_DIR = "bin/$(CONFIGURATION)";
+				CONFIGURATION_TEMP_DIR = "$(PROJECT_TEMP_DIR)/$(CONFIGURATION)";
 				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = YES;
 				GCC_MODEL_TUNING = G5;
 				HEADER_SEARCH_PATHS = (
 					"../dependencies/src/lua-5.1/src",
@@ -2099,7 +2118,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CONFIGURATION_BUILD_DIR = "bin/$(CONFIGURATION)";
-				GCC_PREPROCESSOR_DEFINITIONS = MACOS;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					MACOS,
+					LUA_USE_MACOSX,
+				);
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = "../dependencies/src/lua-5.1/src";
@@ -2115,7 +2137,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CONFIGURATION_BUILD_DIR = "bin/$(CONFIGURATION)";
-				GCC_PREPROCESSOR_DEFINITIONS = MACOS;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					MACOS,
+					LUA_USE_MACOSX,
+				);
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = "../dependencies/src/lua-5.1/src";

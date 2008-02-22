@@ -657,7 +657,7 @@ File::openFileDialog(const Value& filter)
 	f[filter.getNum()] = "\0";
 
 	String filename;
-	Basic::openFileDialog(filename, f);
+	Basic::showFileDialog(filename, f);
 	for (uint32_t i = 0; i < filter.getNum(); ++i) {
 		free((void*) f[i]);
 	}
