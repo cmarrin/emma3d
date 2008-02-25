@@ -78,7 +78,6 @@
 		49CDC0580D64A51B00F587B3 /* FusionXML.h in Headers */ = {isa = PBXBuildFile; fileRef = 496879710D633FCC0000C7F2 /* FusionXML.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		49CDC0590D64A52E00F587B3 /* thunks.h in Headers */ = {isa = PBXBuildFile; fileRef = 496879760D633FF00000C7F2 /* thunks.h */; };
 		49CDC05B0D64A55900F587B3 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 496879790D6340360000C7F2 /* InfoPlist.strings */; };
-		49CDC0630D64A57200F587B3 /* genthunks.lua in Sources */ = {isa = PBXBuildFile; fileRef = 496879770D633FF00000C7F2 /* genthunks.lua */; };
 		49CDC0640D64A58D00F587B3 /* base64.c in Sources */ = {isa = PBXBuildFile; fileRef = 4968793A0D633FCC0000C7F2 /* base64.c */; };
 		49CDC0650D64A58D00F587B3 /* format.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4968793B0D633FCC0000C7F2 /* format.cpp */; };
 		49CDC0660D64A58D00F587B3 /* FusionArgs.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4968793D0D633FCC0000C7F2 /* FusionArgs.cpp */; };
@@ -172,31 +171,6 @@
 		49CDC41E0D64B2A700F587B3 /* fusion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 496879810D63406F0000C7F2 /* fusion.framework */; };
 		8D0C4E8D0486CD37000505A6 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 0867D6AAFE840B52C02AAC07 /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
-
-/* Begin PBXBuildRule section */
-		49CDC1F80D64A6A100F587B3 /* PBXBuildRule */ = {
-			isa = PBXBuildRule;
-			compilerSpec = com.apple.compilers.proxy.script;
-			filePatterns = "*initFusion.lua";
-			fileType = pattern.proxy;
-			isEditable = 1;
-			outputFiles = (
-				runtime/fusion/initFusion.h,
-			);
-			script = "\"runtime/makec\" initFusion \"${INPUT_FILE_PATH}\" -o \"runtime/fusion/initFusion.h\"";
-		};
-		49CDC2080D64A7D500F587B3 /* PBXBuildRule */ = {
-			isa = PBXBuildRule;
-			compilerSpec = com.apple.compilers.proxy.script;
-			filePatterns = "*genthunks.lua";
-			fileType = pattern.proxy;
-			isEditable = 1;
-			outputFiles = (
-				runtime/fusion/thunks.h,
-			);
-			script = "\"bin/${CONFIGURATION}\"/lua \"${INPUT_FILE_PATH}\" > \"runtime/fusion/thunks.h\"";
-		};
-/* End PBXBuildRule section */
 
 /* Begin PBXContainerItemProxy section */
 		49CDC3B70D64AEE800F587B3 /* PBXContainerItemProxy */ = {
@@ -478,7 +452,6 @@
 		49687A1B0D6342560000C7F2 /* lua.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = lua.c; path = "../dependencies/src/lua-5.1/src/lua.c"; sourceTree = SOURCE_ROOT; };
 		49687A200D6342830000C7F2 /* lua */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = lua; sourceTree = BUILT_PRODUCTS_DIR; };
 		4984FB2C0C3BF57B00553F9D /* main.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; name = main.cpp; path = apps/standalone/main.cpp; sourceTree = "<group>"; };
-		49978ABE0D6F15B800330D55 /* foo-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "foo-Info.plist"; sourceTree = "<group>"; };
 		49CDC0800D64A5E800F587B3 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = /System/Library/Frameworks/Carbon.framework; sourceTree = "<absolute>"; };
 		49CDC2590D64A9E000F587B3 /* AGL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AGL.framework; path = /System/Library/Frameworks/AGL.framework; sourceTree = "<absolute>"; };
 		49CDC25C0D64A9EB00F587B3 /* OpenGL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGL.framework; path = /System/Library/Frameworks/OpenGL.framework; sourceTree = "<absolute>"; };
@@ -745,7 +718,6 @@
 				496879870D63409E0000C7F2 /* emmacore */,
 				195DF8CFFE9D517E11CA2CBB /* Products */,
 				49CDC07F0D64A5B400F587B3 /* External Frameworks */,
-				49978ABE0D6F15B800330D55 /* foo-Info.plist */,
 			);
 			name = standalone;
 			sourceTree = "<group>";
@@ -1374,14 +1346,14 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 496879850D63406F0000C7F2 /* Build configuration list for PBXNativeTarget "fusion" */;
 			buildPhases = (
+				49DC4A4A0D732F31006D103A /* Generate thunks.h */,
+				49DC4A4C0D733007006D103A /* Generate initFusion.h */,
 				4968797C0D63406F0000C7F2 /* Headers */,
 				4968797D0D63406F0000C7F2 /* Resources */,
 				4968797E0D63406F0000C7F2 /* Sources */,
 				4968797F0D63406F0000C7F2 /* Frameworks */,
 			);
 			buildRules = (
-				49CDC2080D64A7D500F587B3 /* PBXBuildRule */,
-				49CDC1F80D64A6A100F587B3 /* PBXBuildRule */,
 			);
 			dependencies = (
 				49CDC3BF0D64AF4B00F587B3 /* PBXTargetDependency */,
@@ -1541,6 +1513,41 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		49DC4A4A0D732F31006D103A /* Generate thunks.h */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				runtime/fusion/genthunks.lua,
+			);
+			name = "Generate thunks.h";
+			outputPaths = (
+				runtime/fusion/thunks.h,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "bin/$CONFIGURATION/lua runtime/fusion/genthunks.lua > runtime/fusion/thunks.h";
+		};
+		49DC4A4C0D733007006D103A /* Generate initFusion.h */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				runtime/fusion/initFusion.lua,
+			);
+			name = "Generate initFusion.h";
+			outputPaths = (
+				runtime/fusion/initFusion.h,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh runtime/makec initFusion runtime/fusion/initFusion.lua -o runtime/fusion/initFusion.h";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		496879280D633EC60000C7F2 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -1554,7 +1561,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				49CDC0630D64A57200F587B3 /* genthunks.lua in Sources */,
 				49CDC0640D64A58D00F587B3 /* base64.c in Sources */,
 				49CDC0650D64A58D00F587B3 /* format.cpp in Sources */,
 				49CDC0660D64A58D00F587B3 /* FusionArgs.cpp in Sources */,
