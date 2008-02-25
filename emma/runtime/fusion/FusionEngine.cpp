@@ -672,11 +672,11 @@ _eval(lua_State* L, lua_Chunkreader reader, void* data, Value& val, const Value&
 		args.get(-1, v);
 		args.pop();
 		if (showError) {
-			Engine::getEngine()->log(L_ERROR,"lua   ","parse error:%s", v.getString().getString());
 			String line = args.getWhere(1);
-			if (!line.isEmpty()) {
-				Engine::getEngine()->log(L_ERROR,"lua   ","    called from:%s", line.getString());
-			}
+			if (line.isEmpty())
+				Engine::getEngine()->log(L_ERROR,"lua   ","parse error:%s", v.getString().getString());
+			else
+				Engine::getEngine()->log(L_ERROR,"lua   ","parse error:%s\ncalled from:%s", v.getString().getString(), line.getString());
 		}
 		return FAILED;
 	}
@@ -694,11 +694,11 @@ _eval(lua_State* L, lua_Chunkreader reader, void* data, Value& val, const Value&
 		Value v;
 		args.get(-1, v);
 		args.pop();
-		Engine::getEngine()->log(L_ERROR,"engine","eval error:%s", v.getString().getString());
 		String line = args.getWhere(1);
-		if (!line.isEmpty()) {
-			Engine::getEngine()->log(L_ERROR,"lua   ","    called from:%s", line.getString());
-		}
+		if (line.isEmpty())
+			Engine::getEngine()->log(L_ERROR,"lua   ","eval error:%s", v.getString().getString());
+		else
+			Engine::getEngine()->log(L_ERROR,"lua   ","eval error:%s\ncalled from:%s", v.getString().getString(), line.getString());
 		return OK;
 	}
 
@@ -789,14 +789,34 @@ Engine::log(LogLevelType level, const char* module, const char* fmt, ... )
 				strModule[i] = module[i];
 			}
 		}
+		
+		// format the incoming string
+		String str = String::vformat(fmt, arglist);
+		String prefix = String::format("%s:%s: ", strLevel.getString(), strModule);
+		
+		// split the string into lines
+		Vector<String> a;
+		str.split("\n", a);
 
-		// now format the string
-		String str = String::format("%s:%s: ", strLevel.getString(), strModule);
-		str += String::vformat(fmt, arglist);
-
-		Basic::print(str.getString());
-		if ( str[str.getLength()-1] != '\n' ) {
+		// output the string to the console
+		for (uint32_t i = 0; i < a.getNum(); ++i) {
+			if (i == 0)
+				Basic::print(prefix.getString());
+			else {
+				for (uint32_t j = 0; j < prefix.getLength(); ++j)
+					Basic::print(" ");
+				Basic::print("    ");
+			}
+			Basic::print(a[i].getString());
 			Basic::print("\n");
+		}
+		
+		// if this is an error, open a message dialog
+		if (level == L_ERROR) {
+			String title = a[0];
+			a.removeIndex(0);
+			String message = String::join(a, "\n");
+			Basic::showMessageDialog(true, title, message);
 		}
 	}
 	else {

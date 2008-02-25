@@ -41,6 +41,9 @@
 		496879300D633EE90000C7F2 /* svg.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 496879160D633DE80000C7F2 /* svg.cpp */; };
 		496879370D633F760000C7F2 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 496879350D633F760000C7F2 /* InfoPlist.strings */; };
 		4984FB2D0C3BF57B00553F9D /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4984FB2C0C3BF57B00553F9D /* main.cpp */; };
+		49991C230D7076D0004C5058 /* svg.bundle in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 4968792B0D633EC60000C7F2 /* svg.bundle */; };
+		49991C2E0D7076DB004C5058 /* emmacore.bundle in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 496879C50D63413D0000C7F2 /* emmacore.bundle */; };
+		49991C3B0D707703004C5058 /* fusion.framework in Copy Embedded Frameworks */ = {isa = PBXBuildFile; fileRef = 496879810D63406F0000C7F2 /* fusion.framework */; };
 		49CDC0200D64A38600F587B3 /* lua.c in Sources */ = {isa = PBXBuildFile; fileRef = 49687A1B0D6342560000C7F2 /* lua.c */; };
 		49CDC0210D64A38A00F587B3 /* liblua.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 49687A0F0D6341FE0000C7F2 /* liblua.a */; };
 		49CDC03B0D64A51B00F587B3 /* Fusion.h in Headers */ = {isa = PBXBuildFile; fileRef = 4968793C0D633FCC0000C7F2 /* Fusion.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -271,6 +274,29 @@
 				4935ADC00D629F9500850899 /* Box.xml in Copy Protos */,
 			);
 			name = "Copy Protos";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		49991C120D7076C0004C5058 /* Copy Plugins */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = plugins;
+			dstSubfolderSpec = 7;
+			files = (
+				49991C2E0D7076DB004C5058 /* emmacore.bundle in Copy Plugins */,
+				49991C230D7076D0004C5058 /* svg.bundle in Copy Plugins */,
+			);
+			name = "Copy Plugins";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		49991C5E0D707721004C5058 /* Copy Embedded Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				49991C3B0D707703004C5058 /* fusion.framework in Copy Embedded Frameworks */,
+			);
+			name = "Copy Embedded Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -895,49 +921,49 @@
 		496879890D6340D10000C7F2 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
-				496879940D6341110000C7F2 /* emmacore.cpp */,
-				496879970D6341110000C7F2 /* Event.cpp */,
-				496879990D6341110000C7F2 /* Gradient.cpp */,
-				4968799B0D6341110000C7F2 /* Group.cpp */,
-				4968799D0D6341110000C7F2 /* Image.cpp */,
-				4968799F0D6341110000C7F2 /* Interpolator.cpp */,
-				496879A10D6341110000C7F2 /* Material.cpp */,
-				496879A30D6341110000C7F2 /* Mesh.cpp */,
-				496879A50D6341110000C7F2 /* Path.cpp */,
-				496879A80D6341110000C7F2 /* PlatformImage.cpp */,
-				496879AA0D6341110000C7F2 /* PlatformImageMac.cpp */,
-				496879AC0D6341110000C7F2 /* PlatformMac.cpp */,
-				496879AE0D6341110000C7F2 /* PlatformWindowMac.cpp */,
-				496879B00D6341110000C7F2 /* RenderableNode.cpp */,
-				496879B20D6341110000C7F2 /* Renderer2D.cpp */,
-				496879B40D6341110000C7F2 /* StateNode.cpp */,
-				496879B60D6341110000C7F2 /* Text.cpp */,
-				496879B80D6341110000C7F2 /* Timer.cpp */,
-				496879BA0D6341110000C7F2 /* TSpan.cpp */,
-				496879BC0D6341110000C7F2 /* Window.cpp */,
 				496879930D6341110000C7F2 /* DataStreamMac.h */,
+				496879940D6341110000C7F2 /* emmacore.cpp */,
 				496879950D6341110000C7F2 /* emmacore.h */,
+				496879960D6341110000C7F2 /* emmacore_Prefix.pch */,
+				496879970D6341110000C7F2 /* Event.cpp */,
 				496879980D6341110000C7F2 /* Event.h */,
+				496879990D6341110000C7F2 /* Gradient.cpp */,
 				4968799A0D6341110000C7F2 /* Gradient.h */,
+				4968799B0D6341110000C7F2 /* Group.cpp */,
 				4968799C0D6341110000C7F2 /* Group.h */,
+				4968799D0D6341110000C7F2 /* Image.cpp */,
 				4968799E0D6341110000C7F2 /* Image.h */,
+				4968799F0D6341110000C7F2 /* Interpolator.cpp */,
 				496879A00D6341110000C7F2 /* Interpolator.h */,
+				496879A10D6341110000C7F2 /* Material.cpp */,
 				496879A20D6341110000C7F2 /* Material.h */,
+				496879A30D6341110000C7F2 /* Mesh.cpp */,
 				496879A40D6341110000C7F2 /* Mesh.h */,
+				496879A50D6341110000C7F2 /* Path.cpp */,
 				496879A60D6341110000C7F2 /* Path.h */,
 				496879A70D6341110000C7F2 /* Platform.h */,
+				496879A80D6341110000C7F2 /* PlatformImage.cpp */,
 				496879A90D6341110000C7F2 /* PlatformImage.h */,
+				496879AA0D6341110000C7F2 /* PlatformImageMac.cpp */,
 				496879AB0D6341110000C7F2 /* PlatformImageMac.h */,
+				496879AC0D6341110000C7F2 /* PlatformMac.cpp */,
 				496879AD0D6341110000C7F2 /* PlatformWindow.h */,
+				496879AE0D6341110000C7F2 /* PlatformWindowMac.cpp */,
 				496879AF0D6341110000C7F2 /* PlatformWindowMac.h */,
+				496879B00D6341110000C7F2 /* RenderableNode.cpp */,
 				496879B10D6341110000C7F2 /* RenderableNode.h */,
+				496879B20D6341110000C7F2 /* Renderer2D.cpp */,
 				496879B30D6341110000C7F2 /* Renderer2D.h */,
+				496879B40D6341110000C7F2 /* StateNode.cpp */,
 				496879B50D6341110000C7F2 /* StateNode.h */,
+				496879B60D6341110000C7F2 /* Text.cpp */,
 				496879B70D6341110000C7F2 /* Text.h */,
+				496879B80D6341110000C7F2 /* Timer.cpp */,
 				496879B90D6341110000C7F2 /* Timer.h */,
+				496879BA0D6341110000C7F2 /* TSpan.cpp */,
 				496879BB0D6341110000C7F2 /* TSpan.h */,
+				496879BC0D6341110000C7F2 /* Window.cpp */,
 				496879BD0D6341110000C7F2 /* Window.h */,
-				496879960D6341110000C7F2 /* emmacore_Prefix.pch */,
 			);
 			name = Sources;
 			sourceTree = "<group>";
@@ -1436,8 +1462,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = C0E91AC508A95435008D54AB /* Build configuration list for PBXNativeTarget "Emma" */;
 			buildPhases = (
+				49991C5E0D707721004C5058 /* Copy Embedded Frameworks */,
+				49991C120D7076C0004C5058 /* Copy Plugins */,
 				8D0C4E8C0486CD37000505A6 /* Resources */,
-				49CDC4C80D64B78A00F587B3 /* Copy Bundles */,
 				4935ADC40D629F9B00850899 /* Copy Protos */,
 				8D0C4E8F0486CD37000505A6 /* Sources */,
 				8D0C4E910486CD37000505A6 /* Frameworks */,
@@ -1513,23 +1540,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		49CDC4C80D64B78A00F587B3 /* Copy Bundles */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			name = "Copy Bundles";
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "/usr/bin/ditto runtime/fusion/build/$CONFIGURATION/fusion.framework bin/$CONFIGURATION/Emma.app/Contents/Frameworks/fusion.framework\n/usr/bin/ditto runtime/emmacore/build/$CONFIGURATION/emmacore.bundle bin/$CONFIGURATION/Emma.app/Contents/Resources/emmacore.bundle\n/usr/bin/ditto runtime/svg/build/$CONFIGURATION/svg.bundle bin/$CONFIGURATION/Emma.app/Contents/Resources/svg.bundle\n";
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		496879280D633EC60000C7F2 /* Sources */ = {
