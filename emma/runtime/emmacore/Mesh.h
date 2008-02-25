@@ -76,12 +76,6 @@ POSSIBILITY OF SUCH DAMAGE.
 /// 	and 1 per triangle after that</td></tr>
 /// <tr VALIGN=TOP><td>"TRIANGLE_FAN"</td><td>A fan of triangles, 3 vertices for the first triangle,
 /// 	and 1 per triangle after that</td></tr>
-/// <tr VALIGN=TOP><td>"QUADS"</td><td>A list of quads, 4 vertices per quad.
-/// 	An index buffer specifies the indices of each triangle, every 3 coordIndices adds an independent face</td></tr>
-/// <tr VALIGN=TOP><td>"QUAD_STRIP"</td><td>A strip of quads, 4 vertices for the first quad,
-/// 	and 2 per quad after that</td></tr>
-/// <tr VALIGN=TOP><td>"POLYGON"</td><td>A single polygon, each vertex after the first forming a new edge, and
-/// the last point connected to the first. Currently the polygon must be convex or results are undefined.</td></tr>
 /// <tr VALIGN=TOP><td>"POINTS"</td><td>A list of points, 1 vertex per point</td></tr>
 /// <tr VALIGN=TOP><td>"LINES"</td><td>A list of lines, 2 vertices per line</td></tr>
 /// <tr VALIGN=TOP><td>"LINE_STRIP"</td><td>A strip of connected lines, 1 vertex per line plus 1 start vertex

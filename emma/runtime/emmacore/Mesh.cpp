@@ -134,12 +134,6 @@ Mesh::setIndex(lua_State* l)
 				myMode = GL_TRIANGLE_FAN;
 			else if (s == "TRIANGLES")
 				myMode = GL_TRIANGLES;
-			else if (s == "QUAD_STRIP")
-				myMode = GL_QUAD_STRIP;
-			else if (s == "QUADS")
-				myMode = GL_QUADS;
-			else if (s == "POLYGON")
-				myMode = GL_POLYGON;
 			else {
 				getEngine()->log(Fusion::L_ERROR,"emcore ", "Mesh type '%s' not recognized", s.getString());
 				myMode = GL_TRIANGLES;
