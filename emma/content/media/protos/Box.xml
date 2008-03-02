@@ -21,7 +21,6 @@
 	
 	<property id="size" value="2 2 2">
 		<do>
-			print("$$$$$$$$$$ setting size to ", size)
 			-- front face
 			M.vertex[  0] = -size.x/2; M.vertex[  1] = -size.y/2; M.vertex[  2] =  size.z/2; 
 			M.vertex[  8] =  size.x/2; M.vertex[  9] = -size.y/2; M.vertex[ 10] =  size.z/2; 

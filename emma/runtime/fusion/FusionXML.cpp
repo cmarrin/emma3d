@@ -672,7 +672,7 @@ XML::_emitProto(const Value& node, int indent)
 	_indent(myOStream, indent+1, ++myLine, line);
 	myOStream.write("obj:addAttrs(attr)\n");
 	_indent(myOStream, indent+1, ++myLine, line);
-	myOStream.write("for i = 2, #{...}, 1 do\n");
+	myOStream.write("for i = 1, #{...}, 1 do\n");
 	_indent(myOStream, indent+2, ++myLine, line);
 	myOStream.write("obj:addChild(({...})[i])\n");
 	_indent(myOStream, indent+1, ++myLine, line);
