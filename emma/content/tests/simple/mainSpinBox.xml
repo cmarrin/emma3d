@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fusion SYSTEM "Fusion-1.0.dtd">
+
+<!--
+/*########################################################################
+#
+#   Description:
+#   Spinning box
+#
+#   Author(s) : Chris Marrin
+#
+##########################################################################*/
+-->
+
+<fusion xmlns="http://www.emma3d.org/Emma/1.0" version="1.0"
+		xmlns:emmacore="http://www.emma3d.org/emmacore/1.0"
+		profile="emmacore">
+	<script><![CDATA[ 
+		print()
+		print()
+		print()
+		print("Spinning box.")
+		print()		
+		print("You should see a spinning box on the screen.")
+		print()		
+	]]>
+	</script>
+	
+	<proto id="Box" src="Box"/>
+
+	<emmacore:Group rotation="0.707 0.707 0 0.5">
+		<Box id="B">
+			<emmacore:Material diffuse="plum"/>
+		</Box>
+	</emmacore:Group>
+	<emmacore:Timer interval="5" onFraction="B.rotation = { 0,1,0,6.28*value}"/>
+</fusion>
