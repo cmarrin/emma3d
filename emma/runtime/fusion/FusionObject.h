@@ -283,9 +283,9 @@ public:
 		// These methods are called when the corresponding metamethods are called.
 		// They use the Lua signature and pass values in and out on the Lua stack for
 		// efficiency.
-		FUSION_EXPORT virtual int		getIndex(lua_State* l);
-		FUSION_EXPORT virtual int		setIndex(lua_State* l);
-		FUSION_EXPORT virtual int		call(lua_State* l);
+		FUSION_EXPORT virtual int		getIndex(lua_State* L);
+		FUSION_EXPORT virtual int		setIndex(lua_State* L);
+		FUSION_EXPORT virtual int		call(lua_State* L);
 		FUSION_EXPORT virtual bool		hasProperty(Args& args, bool& inProto);
 		FUSION_EXPORT virtual bool		hasOwnProperty(const String& prop);
 
@@ -446,13 +446,13 @@ public:
 		//				or
 		//		int Callee::func(Args& args) const
 		template<typename Callee>
-		static int thunk(lua_State* s)
+		static int thunk(lua_State* L)
 		{
 			typedef int (Callee::*F)(Args& args);
 			union { F f; void* p; } u;
 			u.f = NULL;
-			u.p = _getFuncUpvalue(s);
-			Args args(s);
+			u.p = _getFuncUpvalue(L);
+			Args args(L);
 			Callee *obj = _getCallee<Callee>(args, 1);
 			if (!_checkObj(obj,args)) {
 				args.clear();
@@ -462,11 +462,11 @@ public:
 		}
 		
 		template<typename Callee>
-		static int constthunk(lua_State* s)
+		static int constthunk(lua_State* L)
 		{
 			typedef int (Callee::*F)(Args& args) const;
 			union { F f; void* p; } u;
-			Args args(s);
+			Args args(L);
 			u.f = NULL;
 			u.p = args.getUserData(Args::getUpValueIndex(1));
 			Callee *obj = _getCallee<Callee>(args, 1);
@@ -477,7 +477,7 @@ public:
 			return (obj->*(u.f))(&args);
 		}
 
-		static int staticargsthunk(lua_State* s);
+		static int staticargsthunk(lua_State* L);
 
 	private:
 		typedef void (Object::*BaseFunc)();
@@ -516,7 +516,7 @@ public:
 			return c;
 		}
 
-		FUSION_EXPORT static void* _getFuncUpvalue(lua_State* s);
+		FUSION_EXPORT static void* _getFuncUpvalue(lua_State* L);
 
 		// include the remainder of the registration functions and thunks
 #include "thunks.h"
@@ -529,48 +529,48 @@ public:
 		FUSION_EXPORT static int push(Object* obj, Args& args);
 
 		// Lua metamethods
-		FUSION_EXPORT static int __index(lua_State* l)
+		FUSION_EXPORT static int __index(lua_State* L)
 		{
-			Args args(l);
+			Args args(L);
 			Object* self = dynamic_cast<Object*>(args.getObject(1));
 			if (self == NULL) {
 				args.clear();
 				return 0;
 			}
-			return self->getIndex(l);
+			return self->getIndex(L);
 		}
 
-		FUSION_EXPORT static int __newindex(lua_State* l)
+		FUSION_EXPORT static int __newindex(lua_State* L)
 		{
-			Args args(l);
+			Args args(L);
 			
 			Object* self = dynamic_cast<Object*>(args.getObject(1));
 			if (self == NULL) {
 				args.clear();
 				return 0;
 			}
-			return self->setIndex(l);
+			return self->setIndex(L);
 		}
 
-		FUSION_EXPORT static int __call(lua_State* l)
+		FUSION_EXPORT static int __call(lua_State* L)
 		{
-			Args args(l);
+			Args args(L);
 			Object* self = dynamic_cast<Object*>(args.getObject(1));
 			if (self == NULL) {
 				args.clear();
 				return 0;
 			}
-			return self->call(l);
+			return self->call(L);
 		}
 
-		FUSION_EXPORT static int __luagc(lua_State* l);
+		FUSION_EXPORT static int __luagc(lua_State* L);
 		
-		FUSION_EXPORT static int __tostring(lua_State* l)
+		FUSION_EXPORT static int __tostring(lua_State* L)
 		{
-			Args args(l);
+			Args args(L);
 			Object* self = dynamic_cast<Object*>(args.getObject(1));
 			if (self == NULL) {
-				self = dynamic_cast<Object*>(args.getObject(2));;
+				self = dynamic_cast<Object*>(args.getObject(2));
 				if (self == NULL) {
 					args.clear();
 					return 0;
@@ -584,14 +584,14 @@ public:
 			return 1;
 		}
 
-		FUSION_EXPORT static int __concat(lua_State* l)
+		FUSION_EXPORT static int __concat(lua_State* L)
 		{
-			Args args(l);
+			Args args(L);
 			bool isop1 = true;
 			Object* self = dynamic_cast<Object*>(args.getObject(1));
 			if (self == NULL) {
 				isop1 = false;
-				self = dynamic_cast<Object*>(args.getObject(2));;
+				self = dynamic_cast<Object*>(args.getObject(2));
 				if (self == NULL) {
 					args.clear();
 					return 0;
@@ -605,14 +605,14 @@ public:
 			return 1;
 		}
 
-		FUSION_EXPORT static int __add(lua_State* l)
+		FUSION_EXPORT static int __add(lua_State* L)
 		{
-			Args args(l);
+			Args args(L);
 			bool isop1 = true;
 			Object* self = dynamic_cast<Object*>(args.getObject(1));
 			if (self == NULL) {
 				isop1 = false;
-				self = dynamic_cast<Object*>(args.getObject(2));;
+				self = dynamic_cast<Object*>(args.getObject(2));
 				if (self == NULL) {
 					args.clear();
 					return 0;
@@ -625,14 +625,14 @@ public:
 			return 1;
 		}
 
-		FUSION_EXPORT static int __sub(lua_State* l)
+		FUSION_EXPORT static int __sub(lua_State* L)
 		{
-			Args args(l);
+			Args args(L);
 			bool isop1 = true;
 			Object* self = dynamic_cast<Object*>(args.getObject(1));
 			if (self == NULL) {
 				isop1 = false;
-				self = dynamic_cast<Object*>(args.getObject(2));;
+				self = dynamic_cast<Object*>(args.getObject(2));
 				if (self == NULL) {
 					args.clear();
 					return 0;
@@ -645,14 +645,14 @@ public:
 			return 1;
 		}
 
-		FUSION_EXPORT static int __mul(lua_State* l)
+		FUSION_EXPORT static int __mul(lua_State* L)
 		{
-			Args args(l);
+			Args args(L);
 			bool isop1 = true;
 			Object* self = dynamic_cast<Object*>(args.getObject(1));
 			if (self == NULL) {
 				isop1 = false;
-				self = dynamic_cast<Object*>(args.getObject(2));;
+				self = dynamic_cast<Object*>(args.getObject(2));
 				if (self == NULL) {
 					args.clear();
 					return 0;
@@ -665,14 +665,14 @@ public:
 			return 1;
 		}
 
-		FUSION_EXPORT static int __div(lua_State* l)
+		FUSION_EXPORT static int __div(lua_State* L)
 		{
-			Args args(l);
+			Args args(L);
 			bool isop1 = true;
 			Object* self = dynamic_cast<Object*>(args.getObject(1));
 			if (self == NULL) {
 				isop1 = false;
-				self = dynamic_cast<Object*>(args.getObject(2));;
+				self = dynamic_cast<Object*>(args.getObject(2));
 				if (self == NULL) {
 					args.clear();
 					return 0;
@@ -685,14 +685,14 @@ public:
 			return 1;
 		}
 
-		FUSION_EXPORT static int __pow(lua_State* l)
+		FUSION_EXPORT static int __pow(lua_State* L)
 		{
-			Args args(l);
+			Args args(L);
 			bool isop1 = true;
 			Object* self = dynamic_cast<Object*>(args.getObject(1));
 			if (self == NULL) {
 				isop1 = false;
-				self = dynamic_cast<Object*>(args.getObject(2));;
+				self = dynamic_cast<Object*>(args.getObject(2));
 				if (self == NULL) {
 					args.clear();
 					return 0;
@@ -705,9 +705,9 @@ public:
 			return 1;
 		}
 
-		FUSION_EXPORT static int __unm(lua_State* l)
+		FUSION_EXPORT static int __unm(lua_State* L)
 		{
-			Args args(l);
+			Args args(L);
 			Object* self = dynamic_cast<Object*>(args.getObject(1));
 			if (self == NULL) {
 				args.clear();
@@ -720,14 +720,14 @@ public:
 			return 1;
 		}
 
-		FUSION_EXPORT static int __eq(lua_State* l)
+		FUSION_EXPORT static int __eq(lua_State* L)
 		{
-			Args args(l);
+			Args args(L);
 			bool isop1 = true;
 			Object* self = dynamic_cast<Object*>(args.getObject(1));
 			if (self == NULL) {
 				isop1 = false;
-				self = dynamic_cast<Object*>(args.getObject(2));;
+				self = dynamic_cast<Object*>(args.getObject(2));
 				if (self == NULL) {
 					args.clear();
 					return 0;
@@ -738,14 +738,14 @@ public:
 			return 1;
 		}
 
-		FUSION_EXPORT static int __lt(lua_State* l)
+		FUSION_EXPORT static int __lt(lua_State* L)
 		{
-			Args args(l);
+			Args args(L);
 			bool isop1 = true;
 			Object* self = dynamic_cast<Object*>(args.getObject(1));
 			if (self == NULL) {
 				isop1 = false;
-				self = dynamic_cast<Object*>(args.getObject(2));;
+				self = dynamic_cast<Object*>(args.getObject(2));
 				if (self == NULL) {
 					args.clear();
 					return 0;
@@ -755,14 +755,14 @@ public:
 			return 1;
 		}
 
-		FUSION_EXPORT static int __le(lua_State* l)
+		FUSION_EXPORT static int __le(lua_State* L)
 		{
-			Args args(l);
+			Args args(L);
 			bool isop1 = true;
 			Object* self = dynamic_cast<Object*>(args.getObject(1));
 			if (self == NULL) {
 				isop1 = false;
-				self = dynamic_cast<Object*>(args.getObject(2));;
+				self = dynamic_cast<Object*>(args.getObject(2));
 				if (self == NULL) {
 					args.clear();
 					return 0;

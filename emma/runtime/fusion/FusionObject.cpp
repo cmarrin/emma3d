@@ -62,12 +62,12 @@ Object::registerStaticFunction(const char* name, int (*func)(Args& args))
 }
 
 int
-Object::staticargsthunk(lua_State* s)
+Object::staticargsthunk(lua_State* L)
 {
 	typedef int (*F)(Args& args);
 	union { F f; void* p; } u;
-	u.p = lua_touserdata(s, lua_upvalueindex(1));
-	Args args(s);
+	u.p = lua_touserdata(L, lua_upvalueindex(1));
+	Args args(L);
 	return (*(u.f))(args);
 }
 
@@ -228,11 +228,11 @@ Object::~Object()
 }
 
 int
-Object::__luagc(lua_State* l)
+Object::__luagc(lua_State* L)
 {
 	// userdata is passed on the stack. Get the obj pointer from it
 	// and delete it.
-	Args args(l);
+	Args args(L);
 	Value selfval = args[1];
 	Object* selfobj = selfval.getObject();
 	if (selfobj == NULL) {
@@ -637,11 +637,11 @@ Object::hasProperty(Args& args, bool& inProto)
 }
 
 int
-Object::getIndex(lua_State* l)
+Object::getIndex(lua_State* L)
 {
 	// Stack: obj,key
 	// Return: value
-	Args args(l);
+	Args args(L);
 	
 	bool inProto;
 	if (hasProperty(args, inProto)) {	// obj,key,t,val
@@ -664,12 +664,12 @@ Object::getIndex(lua_State* l)
 }
 
 int
-Object::setIndex(lua_State* l)
+Object::setIndex(lua_State* L)
 {
 	// Stack: obj,key,value
 
 	// default action is to place the value on TOS into the given key
-	Args args(l);
+	Args args(L);
 
 	// see if we need to handle events
 	if (myEventList != NULL) {
@@ -690,11 +690,11 @@ Object::setIndex(lua_State* l)
 }
 
 int
-Object::call(lua_State* l)
+Object::call(lua_State* L)
 {
 	// Stack: proto,args
 	// Return: created object
-	Args args(l);
+	Args args(L);
 	
 	Object* obj = _createObject(newObject(), args[1].getObject(), args.getNum()-1);
 	args.push(obj);
@@ -753,9 +753,9 @@ Object::getName() const
 }
 
 void*
-Object::_getFuncUpvalue(lua_State* s)
+Object::_getFuncUpvalue(lua_State* L)
 {
-	return lua_touserdata(s, lua_upvalueindex(1));
+	return lua_touserdata(L, lua_upvalueindex(1));
 }
 
 int
