@@ -161,11 +161,9 @@ Mesh::setIndex(lua_State* l)
 			myStride = 0;
 			GLint offset = 0;
 			
-			printf("*** Mesh array num=%d\n", array.getNum());
 			for (uint32_t i = 1; i <= array.getNum(); ++i) {
 				GLint size;
 				VertexEntry entry;
-				printf("**** Mesh array entry %d = '%s'\n", i, array.getProperty(i).getString().getString());
 				if (array.getProperty(i).getString() == "V2F")	{ entry.type = VT_V2F;  size = 2; }
 				else if (array.getProperty(i).getString() == "V3F")		{ entry.type = VT_V3F;  size = 3; }
 				else if (array.getProperty(i).getString() == "V4F")		{ entry.type = VT_V4F;  size = 4; }
@@ -246,8 +244,6 @@ Mesh::setIndex(lua_State* l)
 void
 Mesh::render(Window* window)
 {
-	printf("**** render: myIndexSize=%d\n", myIndexSize);
-	
 	if (!myHaveVertex || myVertex == NULL || myIndex == NULL || myIndexSize == 0)
 		return;
 	

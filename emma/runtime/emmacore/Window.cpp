@@ -183,6 +183,10 @@ Window::renderTimerFired()
 	param = 1;
 	glLightModeliv(GL_LIGHT_MODEL_TWO_SIDE, &param);
 	
+	// setup z
+	glEnable(GL_DEPTH_TEST);
+	glHint(GL_PERSPECTIVE_CORRECTION_HINT, GL_NICEST);	
+
 	// clear to the background color
 	glClearColor(myBackgroundColor[0], myBackgroundColor[1], myBackgroundColor[2], myBackgroundColor[3]);
 	glClear (GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
