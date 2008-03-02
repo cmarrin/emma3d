@@ -723,10 +723,8 @@ Args::parseString(const String& text)
 				uint32_t next;
 				double d = str.toDouble(next);
 				if (str[next] != '\0') {
-					// just store this as an expression
-					createTable();
+					// just store this as a string
 					push(str);
-					setProperty("expr", -2);
 					setProperty(i++, -2);
 				}
 				else {

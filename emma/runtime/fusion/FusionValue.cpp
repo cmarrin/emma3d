@@ -35,6 +35,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #include <cstdarg>
 
+#include "FusionColor.h"
 #include "FusionValue.h"
 #include "FusionEngine.h"
 #include "FusionObject.h"
@@ -1591,8 +1592,18 @@ Value::getValue(Color4f& v) const
 	switch(getType()) {
 	case T_UTF8STRING:
 		{
+			// TODO: CFM - need to deal with alpha in Color object
 			Value val;
 			_parseString(myValue.us, val);
+			
+			// see if the
+			if (val.isString()) {
+				// might be a color
+				Engine* engine = dynamic_cast<Engine*>(Engine::getEngine());
+				if (engine == NULL)
+					return false;
+				val = engine->getProperty("Color").getProperty(val.getString().tolower());
+			}
 			return val.getValue(v);
 		}
 	case T_COLOR3F:
@@ -1610,8 +1621,21 @@ Value::getValue(Color4f& v) const
 		}
 	case T_TABLE:
 		{
-			// get 4 numeric elements
 			Value val;
+			
+			// might be a color
+			if (_getTableSize(getRef()) == 1) {
+				_getTableProperty(getRef(), 1, val);
+				if (val.isString()) {
+					Engine* engine = dynamic_cast<Engine*>(Engine::getEngine());
+					if (engine == NULL)
+						return false;
+					val = engine->getProperty("Color").getProperty(val.getString().tolower());
+					return val.getValue(v);
+				}
+			}
+
+			// get 4 numeric elements
 			_getTableProperty(getRef(), 1, val);
 			v[0] = (float) val.getNumber();
 			_getTableProperty(getRef(), 2, val);

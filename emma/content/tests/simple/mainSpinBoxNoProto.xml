@@ -28,7 +28,7 @@
 	
 	<emmacore:Group rotation="0.707 0.707 0 0.5">
 		<emmacore:Mesh id="B">
-			<emmacore:Material diffuse="1 0 0"/>
+			<emmacore:Material diffuse="red"/>
 			<vertex>
 				<!-- front face -->
 				-1 -1  1, 0  0  1, 0  0,

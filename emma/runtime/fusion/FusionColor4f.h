@@ -36,6 +36,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
 #include "Fusion.h"
+#include "FusionColor3f.h"
 #include "FusionVec4f.h"
 
 namespace Fusion {
@@ -84,7 +85,8 @@ namespace Fusion {
 		// Returns an array of 3 hsv components plus alpha
 		void	getHSVAValue(float hsva[4]) const
  				{ getHSVAValue(hsva[0], hsva[1], hsva[2], hsva[3]); }
-
+				
+		Color4f &		operator =(const Color3f c) { setValue(c[0], c[1], c[2], 1); return *this; }
 	};
 
 }
