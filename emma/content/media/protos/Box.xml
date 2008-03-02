@@ -60,7 +60,7 @@
 			M.vertex = M.vertex
 		</do>
 	</property>
-	<expose id="emmacore:Mesh" rotation="0.707 0.707 0 0.5">
+	<expose id="emmacore:Mesh">
 		<vertex>
 			<!-- front face -->
 			-1 -1  1, 0  0  1, 0  0,
