@@ -1031,9 +1031,10 @@ Object::_addAttrs(const Value& attrs)
 			if (key == "id") {
 				// set the id in the parent
 				Value parent = getParent();
-				if (parent.isObject()) {
+				if (parent.isObject())
 					parent.setProperty(i.value().getString(), Value(this));
-				}
+				else
+					getEngine()->log(L_WARNING,"fusion","Can't set id of '%s' on object: no parent", i.value().getString().getString());
 				continue;
 			}
 			//if (!hasOwnProperty(key)) {

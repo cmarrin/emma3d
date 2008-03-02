@@ -541,7 +541,7 @@ XML::_emitProto(const Value& node, int indent)
 		myOStream.write(exposens.getString());
 		myOStream.write(".");
 		myOStream.write(exposeName.getString());
-		myOStream.write("()\n");
+		myOStream.write("(container)\n");
 	}
 	
 	// set the fenv to this object
