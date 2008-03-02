@@ -66,8 +66,6 @@ namespace Fusion {
 
 		void	clear() { pop(getNum()); }
 
-		FUSION_CW_EXPORT static int32_t upvalueindex(int32_t i);
-
 		FUSION_CW_EXPORT void	push(const Value& val);
 		FUSION_CW_EXPORT void	push(Object* obj);
 		void					push(const Object* obj)		{ push(const_cast<Object*>(obj)); }

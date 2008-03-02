@@ -446,6 +446,86 @@ _primitiveIndex(lua_State* L)
 	return 0;
 }
 
+// lifted from Lua to support xmlLoader
+static const char *pushnexttemplate (lua_State *L, const char *path)
+{
+	// skip separators
+	while (*path == *LUA_PATHSEP)
+		path++;
+	
+	// no more templates
+	if (*path == '\0')
+		return NULL;
+
+	// find next separator
+	const char* l = strchr(path, *LUA_PATHSEP);
+	if (l == NULL)
+		l = path + strlen(path);
+	lua_pushlstring(L, path, l - path);  /* template */
+	return l;
+}
+
+// the function returned by xmlLoader
+static int _xmlLoadFunc(lua_State* L)
+{
+	// function has an upvalue storing the actual object to be returned
+	Args args(L);
+	args.push(args[Args::getUpValueIndex(1)]);
+	return 1;
+}
+
+// searcher for xml files (used by require)
+static int _xmlLoader(lua_State *L)
+{
+	Engine* engine = Engine::getEngine();
+	
+	// get the path
+	String xmlpath = engine->getGlobal().getProperty("package").getProperty("xmlpath").getString();
+	if (xmlpath.isEmpty())
+		luaL_error(L, "package.xmlpath must be a nonempty string");
+
+	const char *filename = NULL;
+	const char *name = luaL_checkstring(L, 1);
+
+	// find the file to load
+	name = luaL_gsub(L, name, ".", LUA_DIRSEP);
+		
+	// error accumulator
+	lua_pushstring(L, "");
+	const char* path = xmlpath.getString();
+	while ((path = pushnexttemplate(L, path)) != NULL) {
+		// return if no more templates
+		if (!path)
+			return 1;
+			
+		filename = luaL_gsub(L, lua_tostring(L, -1), LUA_PATH_MARK, name);
+		
+		// if file exists and is readable, use it
+		FILE *f = fopen(filename, "r");
+		fclose(f);
+		if (f)
+			break;
+		
+		// remove path template and file name
+		lua_pop(L, 2);
+		lua_pushfstring(L, "\n\tno file " LUA_QS, filename);
+		lua_concat(L, 2);
+	}
+	
+	// use the found filename
+	Value retval;
+	if (!engine->load(filename, retval, Value(), NULL))
+		luaL_error(L, "error loading module " LUA_QS " from file " LUA_QS "(see previous error)",
+								lua_tostring(L, 1), filename);
+	
+	// library loaded successfully, now we need to return a function that will return
+	// the retval, because require is going to run the returned function
+	Args args(L);
+	args.push(retval);
+	args.push(_xmlLoadFunc, 1);
+	return 1;
+}
+
 Engine*
 Engine::createEngine(lua_State* L)
 {
@@ -478,6 +558,8 @@ Engine::Engine() :
 	// add the resource path to the path variables
 	String luaPath = Basic::getLuaPath();
 	String nativePath = Basic::getLuaNativePath();
+	String xmlpath = Basic::getAppResourcesPath();
+	xmlpath += "/protos/?.xml";
 	
 	Value pkg = getGlobal().getProperty("package");
 	String path = pkg.getProperty("path").getString();
@@ -489,6 +571,13 @@ Engine::Engine() :
 	path += ";";
 	path += nativePath;
 	pkg.setProperty("cpath", path);
+
+	pkg.setProperty("xmlpath", xmlpath);
+	
+	// add the xmlLoader to packages.loader
+	Value pkgloaders = pkg.getProperty("loaders");
+	uint32_t nloaders = pkgloaders.getNum();
+	pkgloaders.setProperty(nloaders+1, _xmlLoader);
 
 	// replace the pairs and ipairs global functions
 	lua_pushcfunction(myState, _next);
@@ -723,6 +812,11 @@ Engine::load(const String& filename, Value& val, const Value& env, const char* n
 	String f = filename.resolveFileName(myFileBase);
 	DataStream ds;
 	ds.open(f);
+	if (ds.getErrorCode() != OK) {
+		Engine::getEngine()->log(L_ERROR,"lua   ","Unable to load %s: %s", 
+								f.getString(), DataStream::getErrorString(ds.getErrorCode()).getString());
+		return false;
+	}
 	return load(&ds, val, env, name);
 }
 
@@ -750,7 +844,7 @@ Engine::load(DataStream* ds, Value& val, const Value& env, const char* name)
 	lds->ds = ds;
 
 	if (name == NULL || name[0] == '\0') {
-		String fn = String(L"@");
+		String fn = "@";
 		fn += ds->getFileName();
 		_eval(myState, luaChunkreaderDataStream, lds, val, env, Value(), String(fn).getString(), true);
 	}

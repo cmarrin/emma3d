@@ -45,7 +45,7 @@ using namespace Fusion;
 static int io_readline (lua_State *L)
 {
 	Args args(L);
-	File* f = dynamic_cast<File*>(args[Args::upvalueindex(1)].getObject());
+	File* f = dynamic_cast<File*>(args[Args::getUpValueIndex(1)].getObject());
 
 	if (f == NULL) { /* file is already closed? */
 		args.push("file is already closed");
@@ -64,7 +64,7 @@ static int io_readline (lua_State *L)
 		return 1;
 	}
 	else {  /* EOF */
-		if (args[Args::upvalueindex(2)].getBoolean()) { /* generator created file? */
+		if (args[Args::getUpValueIndex(2)].getBoolean()) { /* generator created file? */
 			f->close();
 		}
 	}

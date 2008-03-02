@@ -465,7 +465,7 @@ XML::_emitProto(const Value& node, int indent)
 		_indent(myOStream, indent, ++myLine, line);
 		myOStream.write("obj.");
 		myOStream.write(protoName.getString());
-		myOStream.write(" = fusion:load(\"");
+		myOStream.write(" = require(\"");
 		myOStream.write(src.getString());
 		myOStream.write("\")\n");
 		return;

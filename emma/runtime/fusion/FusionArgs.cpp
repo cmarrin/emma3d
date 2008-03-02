@@ -68,12 +68,6 @@ Args::close()
 		lua_close(myState);
 }
 
-int32_t
-Args::upvalueindex(int32_t i)
-{
-	return lua_upvalueindex(i);
-}
-
 void
 Args::push(const Fusion::Value& v)
 {

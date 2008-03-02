@@ -65,6 +65,15 @@ Mesh::initialize(int32_t nargs)
 }
 
 Mesh::Mesh()
+: myStride(0)
+, myHaveVertex(false)
+, myHaveNormal(false)
+, myHaveColor(false)
+, myNumTexCoords(0)
+, myMode(GL_TRIANGLES)
+, myVertex(NULL)
+, myIndex(NULL)
+, myIndexSize(0)
 {
 }
 
@@ -237,6 +246,8 @@ Mesh::setIndex(lua_State* l)
 void
 Mesh::render(Window* window)
 {
+	printf("**** render: myIndexSize=%d\n", myIndexSize);
+	
 	if (!myHaveVertex || myVertex == NULL || myIndex == NULL || myIndexSize == 0)
 		return;
 	
