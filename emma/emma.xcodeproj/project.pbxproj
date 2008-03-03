@@ -41,6 +41,7 @@
 		496879300D633EE90000C7F2 /* svg.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 496879160D633DE80000C7F2 /* svg.cpp */; };
 		496879370D633F760000C7F2 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 496879350D633F760000C7F2 /* InfoPlist.strings */; };
 		4984FB2D0C3BF57B00553F9D /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4984FB2C0C3BF57B00553F9D /* main.cpp */; };
+		498CA60F0D7C447F00F5C6AE /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 49CDC0800D64A5E800F587B3 /* Carbon.framework */; };
 		49991C230D7076D0004C5058 /* svg.bundle in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 4968792B0D633EC60000C7F2 /* svg.bundle */; };
 		49991C2E0D7076DB004C5058 /* emmacore.bundle in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 496879C50D63413D0000C7F2 /* emmacore.bundle */; };
 		49991C3B0D707703004C5058 /* fusion.framework in Copy Embedded Frameworks */ = {isa = PBXBuildFile; fileRef = 496879810D63406F0000C7F2 /* fusion.framework */; };
@@ -685,6 +686,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				498CA60F0D7C447F00F5C6AE /* Carbon.framework in Frameworks */,
 				49CDC3E30D64B20800F587B3 /* fusion.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -159,6 +159,8 @@ Window::renderTimerFired()
 	
 	// exit rendering if we get a non-zero return
 	myReturnCode = emmacore::getEmmaCore()->processEvents(ts);
+	if (getEngine()->shouldQuit())
+		myReturnCode = -1;
 	if (myReturnCode != 0)
 		return;
 	

@@ -148,6 +148,9 @@ public:
 
 
 		static ResultType		doCall(const Id& id, Args& args, int32_t nargs, Value& retval);
+		
+		void					setShouldQuit()			{ myShouldQuit = true; }
+		bool					shouldQuit() const		{ return myShouldQuit; }
 
 		virtual ILogger*		setLogger(ILogger* logger)
 		{
@@ -240,6 +243,7 @@ public:
 		static tlskey_t			mygTLSKey;
 		int32_t					myRefCount;
 		String					myFileBase;
+		bool					myShouldQuit;
 
 		struct ACLEntry {
 			String	path;

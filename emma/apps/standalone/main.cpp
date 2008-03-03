@@ -33,14 +33,31 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 -------------------------------------------------------------------------*/
 
+#include <Carbon/Carbon.h>
+
 #include "fusion/FusionEngine.h"
 #include "fusion/FusionBasic.h"
+
+//------------------------------------------------------------------------
+OSStatus doAppQuit (EventHandlerCallRef nextHandler, EventRef theEvent, void* userData)
+{
+	Fusion::Engine* engine = static_cast<Fusion::Engine*>(userData);
+	engine->setShouldQuit();
+	return CallNextEventHandler (nextHandler, theEvent);
+}
 
 int main(int argc, char* argv[])
 {
 	Fusion::Engine *engine = Fusion::Engine::createEngine();
 	engine->ref();
 	
+	// setup the app event handler
+	EventTypeSpec eventType;
+	eventType.eventClass = kEventClassApplication;
+	eventType.eventKind = kEventAppQuit;
+	EventHandlerUPP handlerUPP = NewEventHandlerUPP(doAppQuit);
+	InstallApplicationEventHandler (handlerUPP, 1, &eventType, engine, nil);
+
 	Fusion::String filename = Fusion::Basic::getResourcePath("org.emma3d.emma", "standalone.lua");
 
 	Fusion::Value retval;
@@ -48,5 +65,7 @@ int main(int argc, char* argv[])
 
 	printf("Return value='%s'\n", retval.getString().getString());
 	engine->unref();
-	return 0;
+	QuitApplicationEventLoop();
+	QuitApplicationEventLoop();
+	exit(0);
 }

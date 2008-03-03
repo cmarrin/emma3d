@@ -540,10 +540,11 @@ Engine::createEngine(lua_State* L)
 	return engine;
 }	
 
-Engine::Engine() :
-	myState(getStaticState()),
-	myLogger(NULL),
-	myRefCount(0)
+Engine::Engine()
+	: myState(getStaticState())
+	, myLogger(NULL)
+	, myRefCount(0)
+	, myShouldQuit(false)
 {
 	// first we set the engine pointer so everything else can reference the state
 	ref();
