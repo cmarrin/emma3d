@@ -23,7 +23,7 @@
 		499D05190B4FFCFA00D50379 /* OpenGL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 499D05180B4FFCFA00D50379 /* OpenGL.framework */; };
 		49B061070B67321C00DF39D1 /* PlatformMac.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49B061060B67321C00DF39D1 /* PlatformMac.cpp */; };
 		49B061990B6CEFAD00DF39D1 /* Text.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49B061970B6CEFAD00DF39D1 /* Text.cpp */; };
-		49B810080D612A3600041412 /* luafusion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 498DE7210D6129A60036C3A7 /* luafusion.framework */; };
+		49B810080D612A3600041412 /* fusion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 498DE7210D6129A60036C3A7 /* fusion.framework */; };
 		49E124770D5F49C60071091B /* liblua.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 49E124720D5F49A00071091B /* liblua.a */; };
 		49E1247B0D5F49F70071091B /* libagg.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 49BB521F0B7F669400117287 /* libagg.a */; };
 		49F07CA70BBF1C4F00069A3A /* Event.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49F07CA50BBF1C4F00069A3A /* Event.cpp */; };
@@ -163,7 +163,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				49B810080D612A3600041412 /* luafusion.framework in Frameworks */,
+				49B810080D612A3600041412 /* fusion.framework in Frameworks */,
 				49E124770D5F49C60071091B /* liblua.a in Frameworks */,
 				49E1247B0D5F49F70071091B /* libagg.a in Frameworks */,
 				8D01CCCE0486CAD60068D4B7 /* Carbon.framework in Frameworks */,
@@ -270,7 +270,7 @@
 		498DE71D0D6129A60036C3A7 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				498DE7210D6129A60036C3A7 /* luafusion.framework */,
+				498DE7210D6129A60036C3A7 /* fusion.framework */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -350,10 +350,10 @@
 /* End PBXProject section */
 
 /* Begin PBXReferenceProxy section */
-		498DE7210D6129A60036C3A7 /* luafusion.framework */ = {
+		498DE7210D6129A60036C3A7 /* fusion.framework */ = {
 			isa = PBXReferenceProxy;
 			fileType = wrapper.framework;
-			path = luafusion.framework;
+			path = fusion.framework;
 			remoteRef = 498DE7200D6129A60036C3A7 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
@@ -513,8 +513,16 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CONFIGURATION_BUILD_DIR = "build/$(CONFIGURATION)";
+				DEBUG_INFORMATION_FORMAT = stabs;
 				FRAMEWORK_SEARCH_PATHS = "";
+				GCC_ENABLE_OBJC_EXCEPTIONS = NO;
+				GCC_ENABLE_SYMBOL_SEPARATION = YES;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_MODEL_TUNING = G4;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = MACOS;
+				GCC_THREADSAFE_STATICS = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = (
@@ -528,12 +536,14 @@
 					"../../../dependencies/src/lua-5.1/build/${CONFIGURATION}/",
 					"../../../dependencies/lib/osx/freetype-2.3.0/lib",
 				);
+				LINKER_DISPLAYS_MANGLED_NAMES = NO;
 				OTHER_LDFLAGS = (
 					"-lfreetype",
 					"-lz",
 				);
 				PREBINDING = NO;
 				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
+				STRIP_INSTALLED_PRODUCT = YES;
 			};
 			name = debug;
 		};

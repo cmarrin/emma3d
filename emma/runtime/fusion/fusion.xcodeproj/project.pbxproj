@@ -12,9 +12,10 @@
 		4912A7760BFD6A1100D13BEB /* FusionInt32Array.h in Headers */ = {isa = PBXBuildFile; fileRef = 4912A7740BFD6A1100D13BEB /* FusionInt32Array.h */; };
 		4924E85F0D5F7D9300F52AF2 /* FusionColor.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4924E85D0D5F7D9300F52AF2 /* FusionColor.cpp */; };
 		4924E8600D5F7D9300F52AF2 /* FusionColor.h in Headers */ = {isa = PBXBuildFile; fileRef = 4924E85E0D5F7D9300F52AF2 /* FusionColor.h */; };
-		4949ADD20B35DE5D00DDE726 /* initFusion.h in Headers */ = {isa = PBXBuildFile; fileRef = 4949ADD10B35DE5D00DDE726 /* initFusion.h */; };
 		4949AE2B0B364DF400DDE726 /* FusionXML.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4949AE290B364DF400DDE726 /* FusionXML.cpp */; };
 		4949AE2C0B364DF400DDE726 /* FusionXML.h in Headers */ = {isa = PBXBuildFile; fileRef = 4949AE2A0B364DF400DDE726 /* FusionXML.h */; };
+		49739EE50D7E495E00EA093A /* FusionLoader.h in Headers */ = {isa = PBXBuildFile; fileRef = 49739EE30D7E495E00EA093A /* FusionLoader.h */; };
+		49739EE60D7E495E00EA093A /* FusionMacOSLoader.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 49739EE40D7E495E00EA093A /* FusionMacOSLoader.cpp */; };
 		4996C8510B755792000C317F /* FusionFloatArray.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4996C84F0B755792000C317F /* FusionFloatArray.cpp */; };
 		4996C8520B755792000C317F /* FusionFloatArray.h in Headers */ = {isa = PBXBuildFile; fileRef = 4996C8500B755792000C317F /* FusionFloatArray.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		49CA33380B3DAAD1007D1CD0 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 49CA33370B3DAAD1007D1CD0 /* Carbon.framework */; };
@@ -45,9 +46,7 @@
 		83D726770A4768310095C711 /* FusionFile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 83D726480A4768310095C711 /* FusionFile.cpp */; };
 		83D726780A4768310095C711 /* FusionFile.h in Headers */ = {isa = PBXBuildFile; fileRef = 83D726490A4768310095C711 /* FusionFile.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		83D726790A4768310095C711 /* FusionIDataStreamHandler.h in Headers */ = {isa = PBXBuildFile; fileRef = 83D7264A0A4768310095C711 /* FusionIDataStreamHandler.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		83D7267E0A4768310095C711 /* FusionLoader.h in Headers */ = {isa = PBXBuildFile; fileRef = 83D7264F0A4768310095C711 /* FusionLoader.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		83D7267F0A4768310095C711 /* FusionMacOS.h in Headers */ = {isa = PBXBuildFile; fileRef = 83D726500A4768310095C711 /* FusionMacOS.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		83D726800A4768310095C711 /* FusionMacOSLoader.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 83D726510A4768310095C711 /* FusionMacOSLoader.cpp */; };
 		83D726810A4768310095C711 /* FusionMath.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 83D726520A4768310095C711 /* FusionMath.cpp */; };
 		83D726820A4768310095C711 /* FusionMath.h in Headers */ = {isa = PBXBuildFile; fileRef = 83D726530A4768310095C711 /* FusionMath.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		83D726830A4768310095C711 /* FusionObject.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 83D726540A4768310095C711 /* FusionObject.cpp */; };
@@ -67,34 +66,8 @@
 		83D726910A4768310095C711 /* FusionVec4f.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 83D726620A4768310095C711 /* FusionVec4f.cpp */; };
 		83D726920A4768310095C711 /* FusionVec4f.h in Headers */ = {isa = PBXBuildFile; fileRef = 83D726630A4768310095C711 /* FusionVec4f.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		83D726930A4768310095C711 /* FusionVector.h in Headers */ = {isa = PBXBuildFile; fileRef = 83D726640A4768310095C711 /* FusionVector.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		83D726AD0A476A630095C711 /* genthunks.lua in Sources */ = {isa = PBXBuildFile; fileRef = 83D726940A4768500095C711 /* genthunks.lua */; };
 		8DC2EF530486A6940098B216 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 089C1666FE841158C02AAC07 /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
-
-/* Begin PBXBuildRule section */
-		4949ADBF0B35DD9100DDE726 /* PBXBuildRule */ = {
-			isa = PBXBuildRule;
-			compilerSpec = com.apple.compilers.proxy.script;
-			filePatterns = "*initFusion.lua";
-			fileType = pattern.proxy;
-			isEditable = 1;
-			outputFiles = (
-				"${PROJECT_DIR}/initFusion.h",
-			);
-			script = "\"../makec\" initFusion \"${INPUT_FILE_PATH}\" -o \"${PROJECT_DIR}/initFusion.h\"";
-		};
-		83D726AB0A476A0A0095C711 /* PBXBuildRule */ = {
-			isa = PBXBuildRule;
-			compilerSpec = com.apple.compilers.proxy.script;
-			filePatterns = "*genthunks.lua";
-			fileType = pattern.proxy;
-			isEditable = 1;
-			outputFiles = (
-				"${PROJECT_DIR}/thunks.h",
-			);
-			script = "\"../../bin/${CONFIGURATION}\"/lua \"${INPUT_FILE_PATH}\" > \"${PROJECT_DIR}/thunks.h\"";
-		};
-/* End PBXBuildRule section */
 
 /* Begin PBXContainerItemProxy section */
 		493AF67F0D5B7D4E0032A010 /* PBXContainerItemProxy */ = {
@@ -134,18 +107,6 @@
 		};
 /* End PBXContainerItemProxy section */
 
-/* Begin PBXCopyFilesBuildPhase section */
-		83427B000A59C24D00ABC672 /* CopyFiles */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = fusion.framework/Versions/A/Headers;
-			dstSubfolderSpec = 16;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
-
 /* Begin PBXFileReference section */
 		0867D69BFE84028FC02AAC07 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = /System/Library/Frameworks/Foundation.framework; sourceTree = "<absolute>"; };
 		0867D6A5FE840307C02AAC07 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = /System/Library/Frameworks/AppKit.framework; sourceTree = "<absolute>"; };
@@ -161,6 +122,8 @@
 		4949ADD10B35DE5D00DDE726 /* initFusion.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = initFusion.h; sourceTree = "<group>"; };
 		4949AE290B364DF400DDE726 /* FusionXML.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = FusionXML.cpp; sourceTree = "<group>"; };
 		4949AE2A0B364DF400DDE726 /* FusionXML.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = FusionXML.h; sourceTree = "<group>"; };
+		49739EE30D7E495E00EA093A /* FusionLoader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FusionLoader.h; sourceTree = "<group>"; };
+		49739EE40D7E495E00EA093A /* FusionMacOSLoader.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = FusionMacOSLoader.cpp; sourceTree = "<group>"; };
 		4996C84F0B755792000C317F /* FusionFloatArray.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = FusionFloatArray.cpp; sourceTree = "<group>"; };
 		4996C8500B755792000C317F /* FusionFloatArray.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = FusionFloatArray.h; sourceTree = "<group>"; };
 		49CA33370B3DAAD1007D1CD0 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = /System/Library/Frameworks/Carbon.framework; sourceTree = "<absolute>"; };
@@ -192,9 +155,7 @@
 		83D726480A4768310095C711 /* FusionFile.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = FusionFile.cpp; sourceTree = "<group>"; };
 		83D726490A4768310095C711 /* FusionFile.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = FusionFile.h; sourceTree = "<group>"; };
 		83D7264A0A4768310095C711 /* FusionIDataStreamHandler.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = FusionIDataStreamHandler.h; sourceTree = "<group>"; };
-		83D7264F0A4768310095C711 /* FusionLoader.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = FusionLoader.h; sourceTree = "<group>"; };
 		83D726500A4768310095C711 /* FusionMacOS.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = FusionMacOS.h; sourceTree = "<group>"; };
-		83D726510A4768310095C711 /* FusionMacOSLoader.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = FusionMacOSLoader.cpp; sourceTree = "<group>"; };
 		83D726520A4768310095C711 /* FusionMath.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = FusionMath.cpp; sourceTree = "<group>"; };
 		83D726530A4768310095C711 /* FusionMath.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = FusionMath.h; sourceTree = "<group>"; };
 		83D726540A4768310095C711 /* FusionObject.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = FusionObject.cpp; sourceTree = "<group>"; };
@@ -217,7 +178,7 @@
 		83D726940A4768500095C711 /* genthunks.lua */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = text; path = genthunks.lua; sourceTree = "<group>"; };
 		83D726950A4768500095C711 /* initFusion.lua */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = text; path = initFusion.lua; sourceTree = "<group>"; };
 		8DC2EF5A0486A6940098B216 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		8DC2EF5B0486A6940098B216 /* luafusion.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = luafusion.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		8DC2EF5B0486A6940098B216 /* fusion.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = fusion.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D2F7E79907B2D74100F64583 /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = /System/Library/Frameworks/CoreData.framework; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
 
@@ -237,7 +198,7 @@
 		034768DFFF38A50411DB9C8B /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				8DC2EF5B0486A6940098B216 /* luafusion.framework */,
+				8DC2EF5B0486A6940098B216 /* fusion.framework */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -278,6 +239,8 @@
 		08FB77AEFE84172EC02AAC07 /* fusion source */ = {
 			isa = PBXGroup;
 			children = (
+				49739EE30D7E495E00EA093A /* FusionLoader.h */,
+				49739EE40D7E495E00EA093A /* FusionMacOSLoader.cpp */,
 				49F0755B0BB421E500069A3A /* base64.c */,
 				83D726360A4768310095C711 /* format.cpp */,
 				83D726370A4768310095C711 /* Fusion.h */,
@@ -306,9 +269,7 @@
 				83D7264A0A4768310095C711 /* FusionIDataStreamHandler.h */,
 				4912A7730BFD6A1100D13BEB /* FusionInt32Array.cpp */,
 				4912A7740BFD6A1100D13BEB /* FusionInt32Array.h */,
-				83D7264F0A4768310095C711 /* FusionLoader.h */,
 				83D726500A4768310095C711 /* FusionMacOS.h */,
-				83D726510A4768310095C711 /* FusionMacOSLoader.cpp */,
 				83D726520A4768310095C711 /* FusionMath.cpp */,
 				83D726530A4768310095C711 /* FusionMath.h */,
 				835B33760A96197B005CA169 /* FusionMatrix.cpp */,
@@ -393,10 +354,12 @@
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8328DF1F0A9B678C002396BF /* thunks.h in Headers */,
 				83D726660A4768310095C711 /* Fusion.h in Headers */,
 				83D726680A4768310095C711 /* FusionArgs.h in Headers */,
 				83D7266A0A4768310095C711 /* FusionArray.h in Headers */,
 				83D7266B0A4768310095C711 /* FusionBasic.h in Headers */,
+				4924E8600D5F7D9300F52AF2 /* FusionColor.h in Headers */,
 				83D7266E0A4768310095C711 /* FusionColor3f.h in Headers */,
 				83D726700A4768310095C711 /* FusionColor4f.h in Headers */,
 				83D726720A4768310095C711 /* FusionDataStream.h in Headers */,
@@ -406,7 +369,6 @@
 				4996C8520B755792000C317F /* FusionFloatArray.h in Headers */,
 				83D726790A4768310095C711 /* FusionIDataStreamHandler.h in Headers */,
 				4912A7760BFD6A1100D13BEB /* FusionInt32Array.h in Headers */,
-				83D7267E0A4768310095C711 /* FusionLoader.h in Headers */,
 				83D7267F0A4768310095C711 /* FusionMacOS.h in Headers */,
 				83D726820A4768310095C711 /* FusionMath.h in Headers */,
 				835B33790A96197B005CA169 /* FusionMatrix.h in Headers */,
@@ -422,37 +384,34 @@
 				83D726920A4768310095C711 /* FusionVec4f.h in Headers */,
 				83D726930A4768310095C711 /* FusionVector.h in Headers */,
 				4949AE2C0B364DF400DDE726 /* FusionXML.h in Headers */,
-				8328DF1F0A9B678C002396BF /* thunks.h in Headers */,
-				4949ADD20B35DE5D00DDE726 /* initFusion.h in Headers */,
-				4924E8600D5F7D9300F52AF2 /* FusionColor.h in Headers */,
+				49739EE50D7E495E00EA093A /* FusionLoader.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXHeadersBuildPhase section */
 
 /* Begin PBXNativeTarget section */
-		8DC2EF4F0486A6940098B216 /* luafusion */ = {
+		8DC2EF4F0486A6940098B216 /* fusion */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 1DEB91AD08733DA50010E9CD /* Build configuration list for PBXNativeTarget "luafusion" */;
+			buildConfigurationList = 1DEB91AD08733DA50010E9CD /* Build configuration list for PBXNativeTarget "fusion" */;
 			buildPhases = (
+				49739EEB0D7E49A000EA093A /* Generate thunks.h */,
+				49739EF90D7E4A0800EA093A /* Generate initFusion.h */,
 				8DC2EF500486A6940098B216 /* Headers */,
 				8DC2EF520486A6940098B216 /* Resources */,
 				8DC2EF540486A6940098B216 /* Sources */,
 				8DC2EF560486A6940098B216 /* Frameworks */,
-				83427B000A59C24D00ABC672 /* CopyFiles */,
 			);
 			buildRules = (
-				4949ADBF0B35DD9100DDE726 /* PBXBuildRule */,
-				83D726AB0A476A0A0095C711 /* PBXBuildRule */,
 			);
 			dependencies = (
 				49E123640D5E1FF60071091B /* PBXTargetDependency */,
 				49E123660D5E20020071091B /* PBXTargetDependency */,
 			);
-			name = luafusion;
+			name = fusion;
 			productInstallPath = "$(HOME)/Library/Frameworks";
 			productName = fusion;
-			productReference = 8DC2EF5B0486A6940098B216 /* luafusion.framework */;
+			productReference = 8DC2EF5B0486A6940098B216 /* fusion.framework */;
 			productType = "com.apple.product-type.framework";
 		};
 /* End PBXNativeTarget section */
@@ -478,7 +437,7 @@
 			);
 			projectRoot = "";
 			targets = (
-				8DC2EF4F0486A6940098B216 /* luafusion */,
+				8DC2EF4F0486A6940098B216 /* fusion */,
 			);
 		};
 /* End PBXProject section */
@@ -518,38 +477,72 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		49739EEB0D7E49A000EA093A /* Generate thunks.h */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				genthunks.lua,
+			);
+			name = "Generate thunks.h";
+			outputPaths = (
+				thunks.h,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "../../bin/$CONFIGURATION/lua genthunks.lua > thunks.h";
+		};
+		49739EF90D7E4A0800EA093A /* Generate initFusion.h */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				initFusion.lua,
+			);
+			name = "Generate initFusion.h";
+			outputPaths = (
+				initFusion.h,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh ../makec initFusion initFusion.lua -o initFusion.h";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		8DC2EF540486A6940098B216 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				83D726AD0A476A630095C711 /* genthunks.lua in Sources */,
+				49F0755C0BB421E500069A3A /* base64.c in Sources */,
 				83D726650A4768310095C711 /* format.cpp in Sources */,
 				83D726670A4768310095C711 /* FusionArgs.cpp in Sources */,
 				83D726690A4768310095C711 /* FusionArray.cpp in Sources */,
 				83D7266C0A4768310095C711 /* FusionBasicMacOS.cpp in Sources */,
+				4924E85F0D5F7D9300F52AF2 /* FusionColor.cpp in Sources */,
 				83D7266D0A4768310095C711 /* FusionColor3f.cpp in Sources */,
 				83D7266F0A4768310095C711 /* FusionColor4f.cpp in Sources */,
 				83D726710A4768310095C711 /* FusionDataStream.cpp in Sources */,
 				83D726730A4768310095C711 /* FusionDate.cpp in Sources */,
 				83D726750A4768310095C711 /* FusionEngine.cpp in Sources */,
 				83D726770A4768310095C711 /* FusionFile.cpp in Sources */,
-				83D726800A4768310095C711 /* FusionMacOSLoader.cpp in Sources */,
+				4996C8510B755792000C317F /* FusionFloatArray.cpp in Sources */,
+				4912A7750BFD6A1100D13BEB /* FusionInt32Array.cpp in Sources */,
 				83D726810A4768310095C711 /* FusionMath.cpp in Sources */,
+				835B33780A96197B005CA169 /* FusionMatrix.cpp in Sources */,
 				83D726830A4768310095C711 /* FusionObject.cpp in Sources */,
+				49F079580BBBFE0E00069A3A /* FusionPosixThread.cpp in Sources */,
 				83D726870A4768310095C711 /* FusionRotation.cpp in Sources */,
 				83D726890A4768310095C711 /* FusionString.cpp in Sources */,
 				83D7268B0A4768310095C711 /* FusionValue.cpp in Sources */,
 				83D7268D0A4768310095C711 /* FusionVec2f.cpp in Sources */,
 				83D7268F0A4768310095C711 /* FusionVec3f.cpp in Sources */,
 				83D726910A4768310095C711 /* FusionVec4f.cpp in Sources */,
-				835B33780A96197B005CA169 /* FusionMatrix.cpp in Sources */,
 				4949AE2B0B364DF400DDE726 /* FusionXML.cpp in Sources */,
-				4996C8510B755792000C317F /* FusionFloatArray.cpp in Sources */,
-				49F0755C0BB421E500069A3A /* base64.c in Sources */,
-				49F079580BBBFE0E00069A3A /* FusionPosixThread.cpp in Sources */,
-				4912A7750BFD6A1100D13BEB /* FusionInt32Array.cpp in Sources */,
-				4924E85F0D5F7D9300F52AF2 /* FusionColor.cpp in Sources */,
+				49739EE60D7E495E00EA093A /* FusionMacOSLoader.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -596,7 +589,7 @@
 				GCC_PREFIX_HEADER = fusion_Prefix.pch;
 				INFOPLIST_FILE = Info.plist;
 				INSTALL_PATH = "@executable_path/../Frameworks";
-				PRODUCT_NAME = luafusion;
+				PRODUCT_NAME = fusion;
 				WRAPPER_EXTENSION = framework;
 				ZERO_LINK = YES;
 			};
@@ -616,7 +609,7 @@
 				GCC_PREFIX_HEADER = fusion_Prefix.pch;
 				INFOPLIST_FILE = Info.plist;
 				INSTALL_PATH = "@executable_path/../Frameworks";
-				PRODUCT_NAME = luafusion;
+				PRODUCT_NAME = fusion;
 				WRAPPER_EXTENSION = framework;
 			};
 			name = release;
@@ -626,6 +619,10 @@
 			buildSettings = {
 				ARCHS = i386;
 				CONFIGURATION_BUILD_DIR = "build/$(CONFIGURATION)";
+				DEBUG_INFORMATION_FORMAT = stabs;
+				GCC_ENABLE_OBJC_EXCEPTIONS = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					MACOS,
 					LUA_USE_MACOSX,
@@ -671,7 +668,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		1DEB91AD08733DA50010E9CD /* Build configuration list for PBXNativeTarget "luafusion" */ = {
+		1DEB91AD08733DA50010E9CD /* Build configuration list for PBXNativeTarget "fusion" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1DEB91AE08733DA50010E9CD /* debug */,
